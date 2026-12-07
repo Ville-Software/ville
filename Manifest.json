@@ -1,0 +1,25 @@
+{
+  "$schema": "https://qooxdoo.org/schema/Manifest-2-0-0.json",
+  "info": {
+    "name": "Ville UI (@villeui/core)",
+    "summary": "Zero-qx.* ES2025 Object-Oriented & Reactive-Property Web Standards, SSR & NativeScript UI Framework",
+    "description": "Ville UI v1.0.0 (Guadalupe) Path B core library across 237 pure ES2025 classes and 7 Chameleon CSS themes.",
+    "homepage": "https://villeui.com",
+    "license": "MIT",
+    "authors": [
+      {
+        "name": "Chris Eskew (sqville)",
+        "email": "sqville@gmail.com"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "provides": {
+    "namespace": "ville",
+    "encoding": "utf-8",
+    "class": "source/class",
+    "resource": "source/resource",
+    "translation": "source/translation",
+    "type": "library"
+  }
+}

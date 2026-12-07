@@ -1,0 +1,1196 @@
+{
+  "version": "1.2.0",
+  "strategyId": "STRAT-QX7-02",
+  "title": "Qooxdoo v7.9.x to Ville UI (@villeui/core Path B) Canonical Class & Architecture Map (Calibrated on ville.Wax)",
+  "migrationTiers": {
+    "tier1_drop_in": "1:1 class replacement preserving constructor, reactive properties, and data bindings while upgrading to native CSS layout and semantic HTML5.",
+    "tier2_property_or_layout": "1:1 or 1:Many replacement where JS pixel layout arguments (flex, width, edge) move to CSS flex/grid or semantic props (variant, size, gap).",
+    "tier3_web_api_native": "Legacy 1&1-era (2005\u20132015) Qooxdoo subsystem replaced by a modern Baseline 2024\u20132026 Web API or Ville UI first-class service (Navigation API Router, Fetch Store, Web Worker / Wasm, Popover / Top-Layer <dialog>, WAAPI widget.animate(), native CSS overflow & 3-Layer CSS)."
+  },
+  "classes": {
+    "qx.application.Standalone": {
+      "target": "ville.ui.application.Standalone",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Preserves main() and getRoot(). Eliminates qx.html.Root flush loop in favor of ville.html.Root and 3-Layer CSS bundle."
+    },
+    "qx.core.Environment": {
+      "target": "ville.core.Environment",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Drops legacy IE/Flash/VML/Silverlight checks; adds 21 memoized Baseline 2024\u20132026 _lazyChecks (webapi.navigation, webapi.popover, webapi.dialog, webapi.wasm, webapi.worker, css.baseSelect, css.anchorPositioning)."
+    },
+    "qx.bom.History": {
+      "target": "ville.core.Router",
+      "tier": "tier3_web_api_native",
+      "pattern": "1:1",
+      "notes": "Upgrades legacy hash-only qx.bom.History to W3C Navigation API (window.navigation) with automatic HTML5 History API fallback, clean pathname routing (mode: 'path'), URLPattern matching, and AbortSignal cancellation."
+    },
+    "qx.ui.core.Widget": {
+      "target": "ville.ui.core.Widget",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Zero JS layout-queue calculation; delegates box geometry to native CSS Flexbox/Grid and Appearance theme utility classes + data-* state attributes."
+    },
+    "qx.ui.core.LayoutItem": {
+      "target": "ville.ui.core.Widget",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Merged directly into ville.ui.core.Widget with CSS-backed width/height/min*/max*/alignX/alignY, setLayoutProperties(), setUserBounds(), and getBounds()."
+    },
+    "qx.ui.core.MContentPadding": {
+      "target": "ville.ui.core.MContentPadding",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Preserved 1:1 mixin forwarding contentPadding to the inner pane subcontrol via CSS padding tokens."
+    },
+    "qx.ui.core.Spacer": {
+      "target": "ville.ui.core.Box",
+      "tier": "tier2_property_or_layout",
+      "pattern": "CSS-Replaced",
+      "notes": "Replace synthetic Spacer widgets with CSS Flexbox justify ('space-between' / 'flex-end' on HGroup/HBox) or a flex: 1 Box."
+    },
+    "qx.ui.core.Blocker": {
+      "target": "HTMLDialogElement / Popover API",
+      "tier": "tier3_web_api_native",
+      "pattern": "Top-Layer Native",
+      "notes": "Replaced by native <dialog>.showModal() ::backdrop and Popover #top-layer."
+    },
+    "qx.ui.core.MBlocker": {
+      "target": "HTMLDialogElement / Popover API",
+      "tier": "tier3_web_api_native",
+      "pattern": "Top-Layer Native",
+      "notes": "Replaced by native <dialog>.showModal() ::backdrop and Popover #top-layer."
+    },
+    "qx.ui.core.MNativeOverflow": {
+      "target": "Native CSS overflow-x / overflow-y on ville.ui.core.Widget",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "All Ville UI containers use native browser overflow by default; no separate MNativeOverflow mixin is required."
+    },
+    "qx.ui.core.scroll.AbstractScrollArea": {
+      "target": "ville.ui.container.Scroll",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "Replaces 2008 2D virtual ScrollBar/ScrollSlider/ScrollPane widget trees with a single native CSS overflow: auto container + scrollend events."
+    },
+    "qx.ui.core.scroll.ScrollPane": {
+      "target": "ville.ui.container.Scroll",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "Eliminates synthetic ScrollPane geometry clip math in favor of native browser scrolling and overscroll-behavior."
+    },
+    "qx.ui.container.Composite": {
+      "target": "ville.ui.core.Box",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:1",
+      "notes": "Accepts semantic HTML tag name (new ville.ui.core.Box('section' | 'nav' | 'header' | 'main' | 'aside' | 'div')) or a Ville layout manager (VBox, HBox, Grid, Dock, Grow); ville.ui.container.Composite is also available as a 1:1 alias."
+    },
+    "qx.ui.container.Stack": {
+      "target": "ville.ui.container.Stack",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 replacement (ville.ui.container.Stack) with optional View Transitions API cross-fade support."
+    },
+    "qx.ui.container.Scroll": {
+      "target": "ville.ui.container.Scroll",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 replacement backed by native CSS overflow: auto instead of synthetic JS scrollbars."
+    },
+    "qx.ui.container.SlideBar": {
+      "target": "ville.ui.container.SlideBar",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 replacement using native smooth scrollBy() and scrollend."
+    },
+    "qx.ui.splitpane.Pane": {
+      "target": "ville.ui.splitpane.Pane",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Uses CSS Flexbox + pointer-captured Splitter (setPointerCapture) without legacy blocker div overlays."
+    },
+    "qx.ui.layout.Abstract": {
+      "target": "ville.ui.layout.Abstract",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Preserves custom renderLayout(availWidth, availHeight) subclasses, driven by a shared browser ResizeObserver instead of qx.ui.core.queue.Layout."
+    },
+    "qx.ui.layout.VBox": {
+      "target": "ville.ui.layout.VBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager (CSS flex-direction: column); for declarative containers without a separate layout object, use ville.ui.layout.VStack."
+    },
+    "qx.ui.layout.HBox": {
+      "target": "ville.ui.layout.HBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager (CSS flex-direction: row); for declarative containers without a separate layout object, use ville.ui.layout.HGroup."
+    },
+    "qx.ui.layout.Dock": {
+      "target": "ville.ui.layout.Dock",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager mapping north/south/west/east/center edges to CSS Grid template areas; for full application shells, consider ville.ui.layout.AppShell."
+    },
+    "qx.ui.layout.Grid": {
+      "target": "ville.ui.layout.Grid",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager mapping row/column/rowSpan/colSpan, setColumnFlex, and setRowFlex directly to native CSS Grid."
+    },
+    "qx.ui.layout.Canvas": {
+      "target": "ville.ui.layout.Canvas",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager mapping left/top/right/bottom/edge layout properties to native CSS positioned layout."
+    },
+    "qx.ui.layout.Grow": {
+      "target": "ville.ui.layout.Grow",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager (CSS Grid 1fr stretch)."
+    },
+    "qx.ui.layout.Flow": {
+      "target": "ville.ui.layout.Flow",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Standards-backed QxLayout manager (CSS Flexbox flex-wrap: wrap)."
+    },
+    "qx.ui.basic.Label": {
+      "target": "ville.ui.basic.Label",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "For semantic headings and body paragraphs, prefer ville.ui.typography.Title (<h1>-<h6>) and ville.ui.typography.Text (<p>)."
+    },
+    "qx.ui.basic.Image": {
+      "target": "ville.ui.basic.Image",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders a native <img loading='lazy' decoding='async'> without qx.io.ImageLoader."
+    },
+    "qx.ui.mobile.basic.Image": {
+      "target": "ville.ui.basic.Image",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:1",
+      "notes": "Retires qx.ui.mobile.*; use unified responsive ville.ui.basic.Image or inline SVG icons via ville.ui.icon.Default."
+    },
+    "qx.ui.basic.Atom": {
+      "target": "ville.ui.core.Box",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:Many",
+      "notes": "Compose zero-widget icon via ville.ui.icon.Default.createElement() + ville.ui.basic.Label, or use ville.ui.navigation.NavLink / ville.ui.form.Button."
+    },
+    "qx.ui.form.Button": {
+      "target": "ville.ui.form.Button",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders native <button type='button'> with themeable variant ('filled', 'default', 'subtle', 'outline'), size, radius, and loading state."
+    },
+    "qx.ui.form.ToggleButton": {
+      "target": "ville.ui.form.ToggleButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Synchronizes aria-pressed and checked state automatically."
+    },
+    "qx.ui.form.TextField": {
+      "target": "ville.ui.form.TextField",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders native <input type='text'> participating in <form> FormData and HTML5 Constraint Validation."
+    },
+    "qx.ui.form.PasswordField": {
+      "target": "ville.ui.form.PasswordField",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders native <input type='password'> with optional visibility toggle."
+    },
+    "qx.ui.form.TextArea": {
+      "target": "ville.ui.form.TextArea",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders native <textarea> with CSS field-sizing: content support."
+    },
+    "qx.ui.form.CheckBox": {
+      "target": "ville.ui.form.CheckBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders semantic <label><input type='checkbox'><span>...</span></label>; use ville.ui.form.Switch for toggle switches."
+    },
+    "qx.ui.form.RadioButton": {
+      "target": "ville.ui.form.RadioButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Pair with ville.ui.form.RadioGroup or ville.ui.form.RadioButtonGroup."
+    },
+    "qx.ui.form.RadioGroup": {
+      "target": "ville.ui.form.RadioGroup",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Lightweight selection group controller synchronizing native radio inputs and reactive value/selection bindings without 29.8 KB SingleSelectionManager."
+    },
+    "qx.ui.form.RadioButtonGroup": {
+      "target": "ville.ui.form.RadioButtonGroup",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 visual radio group container."
+    },
+    "qx.ui.form.IRadioItem": {
+      "target": "ville.ui.form.IRadioItem",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 radio item interface."
+    },
+    "qx.ui.form.SelectBox": {
+      "target": "ville.ui.form.NativeSelect",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:Many",
+      "notes": "Use ville.ui.form.NativeSelect (upgraded with CSS appearance: base-select) for native form selects, or ville.ui.form.SelectBox (Popover + MDataView) for custom rich option templates."
+    },
+    "qx.ui.form.CheckedSelectBox": {
+      "target": "ville.ui.form.CheckedSelectBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Path B multi-select dropdown with All/None actions and removable Tag chips."
+    },
+    "qx.ui.form.CheckedList": {
+      "target": "ville.ui.form.CheckedList",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Path B checkable list backed by MDataView."
+    },
+    "qx.ui.form.List": {
+      "target": "ville.ui.list.List",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Powered by ville.ui.core.MDataView (<template> cloning + content-visibility: auto + W3C CSS.highlights)."
+    },
+    "qx.ui.form.Form": {
+      "target": "ville.ui.form.Form",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Pairs with ville.ui.form.Validator and ville.ui.form.renderer.Abstract subclasses."
+    },
+    "qx.ui.toolbar.ToolBar": {
+      "target": "ville.ui.toolbar.ToolBar",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders semantic <div role='toolbar'> with consolidated MenuBar support."
+    },
+    "qx.ui.toolbar.Part": {
+      "target": "ville.ui.toolbar.Part",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 toolbar grouping part."
+    },
+    "qx.ui.toolbar.Button": {
+      "target": "ville.ui.toolbar.Button",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 toolbar button extending AbstractButton."
+    },
+    "qx.ui.toolbar.MenuButton": {
+      "target": "ville.ui.toolbar.MenuButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 toolbar menu trigger wired to #top-layer Popover Menu."
+    },
+    "qx.ui.toolbar.SplitButton": {
+      "target": "ville.ui.toolbar.SplitButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 toolbar split button."
+    },
+    "qx.ui.toolbar.Separator": {
+      "target": "ville.ui.toolbar.Separator",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 toolbar separator."
+    },
+    "qx.ui.menu.Menu": {
+      "target": "ville.ui.menu.Menu",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Uses W3C Popover API (popover='auto') and CSS Anchor Positioning in #top-layer instead of body-appended absolute divs."
+    },
+    "qx.ui.menu.Button": {
+      "target": "ville.ui.menu.Button",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 menu item button with zero child-widget icon/shortcut overhead."
+    },
+    "qx.ui.menu.Separator": {
+      "target": "ville.ui.menu.Separator",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 menu separator."
+    },
+    "qx.ui.popup.Popup": {
+      "target": "ville.ui.overlay.Popup",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Consolidated under ville.ui.overlay.Popup; uses #top-layer popover='auto' and CSS Anchor Positioning MPlacement."
+    },
+    "qx.ui.popup.Manager": {
+      "target": "Native W3C Popover API Light-Dismiss (popover='auto')",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web-API-Replaced",
+      "notes": "Remove qx.ui.popup.Manager.getInstance().hideAll() calls; browser #top-layer popover='auto' handles outside-click and Escape light-dismiss natively."
+    },
+    "qx.ui.tooltip.ToolTip": {
+      "target": "ville.ui.overlay.ToolTip",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Consolidated under ville.ui.overlay.ToolTip."
+    },
+    "qx.ui.window.Window": {
+      "target": "ville.ui.overlay.Modal",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:Many",
+      "notes": "Use ville.ui.overlay.Modal (<dialog>.showModal()), ville.ui.overlay.Drawer / Sheet (for slide-over mobile/desktop drawers), or ville.ui.overlay.Window for floating windows."
+    },
+    "qx.ui.table.Table": {
+      "target": "ville.ui.table.Table",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Preserves ITableModel and ville.ui.table.model.{Simple,Filtered,Remote} API while replacing TableScroller/TablePane with a semantic <table> supporting Tier 1/2 virtualization, pinned columns, and W3C CSS.highlights."
+    },
+    "qx.ui.table.model.Simple": {
+      "target": "ville.ui.table.model.Simple",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "100% compatible with setColumns(names, ids), setData(rows), sortByColumn(), and setValue()."
+    },
+    "qx.ui.table.model.Remote": {
+      "target": "ville.ui.table.model.Remote",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Path B LRU block cache with automatic AbortController cancellation."
+    },
+    "qx.ui.tree.Tree": {
+      "target": "ville.ui.tree.Tree",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:1",
+      "notes": "Renders semantic WAI-ARIA <ul role='tree'> and <li role='treeitem'>."
+    },
+    "qx.ui.tabview.TabView": {
+      "target": "ville.ui.tabview.TabView",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Supports responsiveVertical mode, View Transitions API tab switching, and hidden='until-found' on inactive Page panels."
+    },
+    "qx.ui.tabview.Page": {
+      "target": "ville.ui.tabview.Page",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Direct 1:1 replacement."
+    },
+    "qx.ui.groupbox.GroupBox": {
+      "target": "ville.ui.form.FieldSet",
+      "tier": "tier2_property_or_layout",
+      "pattern": "1:Many",
+      "notes": "Use ville.ui.form.FieldSet (with legendMode: 'checkbox'|'radio' for CheckGroupBox/RadioGroupBox) for form sections, or ville.ui.layout.Paper for generic cards."
+    },
+    "qx.ui.indicator.ProgressBar": {
+      "target": "ville.ui.indicator.ProgressBar",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Renders native <progress class='ville-progressbar'>."
+    },
+    "qx.ui.decoration.Decorator": {
+      "target": "3-Layer CSS Bundle & Appearance.js (cssUtilityClass / cssStates)",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "Retire Decoration.js and runtime JS Decorator classes; define visual styles in theme Appearance.js + Layer 2 CSS tokens."
+    },
+    "qx.ui.decoration.MBackgroundImage": {
+      "target": "Native CSS background-image / mask-image in Layer 2/3 CSS",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "Retire JS decoration mixins; use CSS background/mask rules or ville.ui.icon.Default SVG sprites."
+    },
+    "qx.ui.decoration.MLinearBackgroundGradient": {
+      "target": "Native CSS linear-gradient() in Layer 2/3 CSS",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "Retire JS gradient decoration mixins; use standard CSS linear-gradient()."
+    },
+    "qx.bom.element.Animation": {
+      "target": "widget.animate() (W3C Web Animations API) or CSS @starting-style",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web-API-Replaced",
+      "notes": "Replace qx.bom.element.Animation.animate/animateReverse with accessible widget.animate(keyframes, options) (auto-respects prefers-reduced-motion) or declarative CSS @starting-style transitions."
+    },
+    "qx.bom.element.AnimationCss": {
+      "target": "widget.animate() (W3C Web Animations API) or CSS @starting-style",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web-API-Replaced",
+      "notes": "Replace qx.bom.element.AnimationCss with widget.animate() or Layer 1 CSS transitions (mechanics/dialog.css, mechanics/popover.css)."
+    },
+    "qx.bom.element.Transform": {
+      "target": "Native CSS transform / translate / scale properties or widget.animate()",
+      "tier": "tier3_web_api_native",
+      "pattern": "CSS-Replaced",
+      "notes": "Replace qx.bom.element.Transform.translate/scale with CSS transform rules or WAAPI keyframes."
+    },
+    "qx.bom.MediaQuery": {
+      "target": "window.matchMedia() & CSS @media / @container queries",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web-API-Replaced",
+      "notes": "Replace qx.bom.MediaQuery with native window.matchMedia('(max-width: 768px)') or declarative AppShell / Drawer responsive CSS."
+    },
+    "qx.bom.Element": {
+      "target": "ville.html.Element / Native DOM addEventListener",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web-API-Replaced",
+      "notes": "Replace qx.bom.Element.addListener with widget.addListener() or native element.addEventListener()."
+    },
+    "qx.data.Array": {
+      "target": "ville.data.Array",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Provided directly by ville-kernel.js with reactive change/changeLength events."
+    },
+    "qx.data.marshal.Json": {
+      "target": "ville.data.marshal.Json",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Uses ES6 Proxy reactive models instead of generating dynamic qx.Class.define classes at runtime."
+    },
+    "qx.data.store.Json": {
+      "target": "ville.data.store.Fetch",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Full-verb `fetch()` + `AbortController` reactive JSON store (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, custom headers, `credentials`, `Proxy` marshaling)."
+    },
+    "qx.data.controller.Form": {
+      "target": "ville.data.controller.Form",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Bidirectional synchronization between ville.ui.form.Form and Proxy-backed models."
+    },
+    "qx.Class": {
+      "target": "ville.Class",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in ville-kernel.js (define, register, patch, aliasNamespace, isSubClassOf, hasMixin, implementsInterface, getByName)."
+    },
+    "qx.Mixin": {
+      "target": "ville.Mixin",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in ville-kernel.js (define, getByName) with per-mixin __private isolation."
+    },
+    "qx.Interface": {
+      "target": "ville.Interface",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in ville-kernel.js (define, getByName)."
+    },
+    "qx.Theme": {
+      "target": "ville.Theme",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in ville-kernel.js (define, getByName)."
+    },
+    "qx.Bootstrap": {
+      "target": "ville.Bootstrap",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in ville-kernel.js."
+    },
+    "qx.Promise": {
+      "target": "Promise",
+      "tier": "tier1_drop_in",
+      "pattern": "Web API Native",
+      "notes": "Aliased to standard ES2025 Promise in ville-kernel.js."
+    },
+    "qx.core.Object": {
+      "target": "ville.core.Object",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible base class with this.base(arguments), reactive properties, MEvent, MBinding, and getDestroySignal()."
+    },
+    "qx.core.ObjectRegistry": {
+      "target": "ville.core.ObjectRegistry",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in ville-kernel.js (register, unregister, toHashCode, fromHashCode, shutdown)."
+    },
+    "qx.core.Property": {
+      "target": "ville.core.Property",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible declarative property engine in ville-kernel.js."
+    },
+    "qx.core.MEvent": {
+      "target": "ville.core.MEvent",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible in-memory event emitter mixin in ville-kernel.js."
+    },
+    "qx.core.Assert": {
+      "target": "ville.core.Assert",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible assertion helpers in ville-kernel.js."
+    },
+    "qx.core.IDisposable": {
+      "target": "ville.core.IDisposable",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible disposable interface in ville-kernel.js."
+    },
+    "qx.core.BaseInit": {
+      "target": "ville.core.Init",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible application initializer in ville-kernel.js."
+    },
+    "qx.data.MBinding": {
+      "target": "ville.data.MBinding",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible single-value binding mixin in ville-kernel.js."
+    },
+    "qx.data.IListData": {
+      "target": "ville.data.IListData",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "100% compatible observable list data interface in ville-kernel.js."
+    },
+    "qx.lang.String": {
+      "target": "ville.lang.String",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "firstUp, firstLow helpers live in ville-kernel.js."
+    },
+    "qx.lang.Array": {
+      "target": "ville.lang.Array",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "insertAt, insertBefore, insertAfter, remove, removeAt, removeAll, contains, clone, equals, append, unique live in ville-kernel.js."
+    },
+    "qx.lang.Object": {
+      "target": "ville.lang.Object",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "clone (structuredClone), isEmpty, mergeWith, getValues, getLength live in ville-kernel.js."
+    },
+    "qx.lang.Number": {
+      "target": "ville.lang.Number",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "limit, isBetweenRange live in ville-kernel.js."
+    },
+    "qx.lang.Type": {
+      "target": "ville.lang.Type",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "isString, isNumber, isBoolean, isFunction, isArray, isObject, isRegExp, isDate, isError, isPromise, isPojo live in ville-kernel.js."
+    },
+    "qx.lang.Function": {
+      "target": "ville.lang.Function",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "bind, curry, listener, delay, periodical live in ville-kernel.js."
+    },
+    "qx.type.Array": {
+      "target": "ville.type.Array",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Subclassable ES2025 Array with contains, append, remove, removeAt, removeAll, insertAt, clone, unique in ville-kernel.js."
+    },
+    "qx.util.AliasManager": {
+      "target": "ville.util.AliasManager",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Singleton resource alias resolver live in ville-kernel.js."
+    },
+    "qx.util.ResourceManager": {
+      "target": "ville.util.ResourceManager",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Singleton resource URI resolver live in ville-kernel.js."
+    },
+    "qx.util.DeferredCall": {
+      "target": "ville.util.DeferredCall",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "queueMicrotask-backed DeferredCall live in ville-kernel.js."
+    },
+    "qx.util.PropertyUtil": {
+      "target": "ville.util.PropertyUtil",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Property value inspector helpers live in ville-kernel.js."
+    },
+    "qx.util.OOUtil": {
+      "target": "ville.util.OOUtil",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Class/Interface/Property reflection helpers live in ville-kernel.js."
+    },
+    "qx.util.Delegate": {
+      "target": "ville.util.Delegate",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Delegate method lookup helpers live in ville-kernel.js."
+    },
+    "qx.util.DisposeUtil": {
+      "target": "ville.util.DisposeUtil",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Lifecycle disposal helpers live in ville-kernel.js."
+    },
+    "qx.log.Logger": {
+      "target": "ville.log.Logger",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Console-backed logger live in ville-kernel.js."
+    },
+    "qx.log.appender.Native": {
+      "target": "ville.log.appender.Native",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "No-op native console appender alias in ville-kernel.js."
+    },
+    "qx.log.appender.Console": {
+      "target": "ville.log.appender.Console",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "No-op console appender alias in ville-kernel.js."
+    },
+    "qx.theme.manager.Appearance": {
+      "target": "ville.theme.manager.Appearance",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Appearance theme manager singleton live in ville-kernel.js."
+    },
+    "qx.theme.manager.Meta": {
+      "target": "ville.ui.theme.manager.Meta",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "7-theme Chameleon CSS & light/dark mode manager."
+    },
+    "qx.ui.core.queue.Manager": {
+      "target": "ville.ui.core.queue.Manager",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Queue Shim",
+      "notes": "Bridges legacy Manager.flush() to synchronous Widget & Element flush in ville-kernel.js."
+    },
+    "qx.ui.core.queue.Widget": {
+      "target": "ville.ui.core.queue.Widget",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Queue Shim",
+      "notes": "Bridges Widget.add(w, job) to microtask syncWidget(jobs) in ville-kernel.js."
+    },
+    "qx.ui.core.queue.Layout": {
+      "target": "ville.ui.core.queue.Layout",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Queue Shim",
+      "notes": "Compatibility shim in ville-kernel.js (layout runs natively via CSS Grid/Flexbox)."
+    },
+    "qx.ui.core.queue.Appearance": {
+      "target": "ville.ui.core.queue.Appearance",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Queue Shim",
+      "notes": "Bridges Appearance.add(w) to widget._invalidateAppearance() in ville-kernel.js."
+    },
+    "qx.ui.core.queue.Visibility": {
+      "target": "ville.ui.core.queue.Visibility",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Queue Shim",
+      "notes": "Compatibility shim in ville-kernel.js."
+    },
+    "qx.ui.core.queue.Dispose": {
+      "target": "ville.ui.core.queue.Dispose",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Queue Shim",
+      "notes": "Queues widget disposal on microtask or Manager.flush() in ville-kernel.js."
+    },
+    "qx.ui.control.DateChooser": {
+      "target": "ville.ui.control.DateChooser",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B interactive calendar DateChooser widget."
+    },
+    "qx.ui.control.ColorSelector": {
+      "target": "ville.ui.control.ColorSelector",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B ColorSelector widget."
+    },
+    "qx.ui.control.ColorPopup": {
+      "target": "ville.ui.control.ColorPopup",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B top-layer ColorPopup widget."
+    },
+    "qx.ui.tree.TreeFolder": {
+      "target": "ville.ui.tree.TreeFolder",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B TreeFolder node for ville.ui.tree.Tree."
+    },
+    "qx.ui.tree.TreeFile": {
+      "target": "ville.ui.tree.TreeFile",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B TreeFile leaf node for ville.ui.tree.Tree."
+    },
+    "qx.ui.container.Resizer": {
+      "target": "ville.ui.container.Resizer",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B pointer-captured Resizer container."
+    },
+    "qx.ui.form.ListItem": {
+      "target": "ville.ui.form.ListItem",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B ListItem for SelectBox, ComboBox, and List."
+    },
+    "qx.ui.form.Tag": {
+      "target": "ville.ui.form.Tag",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B pill/chip Tag widget."
+    },
+    "qx.ui.form.RepeatButton": {
+      "target": "ville.ui.form.RepeatButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B auto-repeating pointer button."
+    },
+    "qx.ui.form.HoverButton": {
+      "target": "ville.ui.form.HoverButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B hover-repeating button."
+    },
+    "qx.ui.form.FileSelectorButton": {
+      "target": "ville.ui.form.FileSelectorButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B native file selector button."
+    },
+    "qx.ui.menubar.MenuBar": {
+      "target": "ville.ui.menubar.MenuBar",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B MenuBar extending ToolBar."
+    },
+    "qx.ui.menubar.Button": {
+      "target": "ville.ui.menubar.Button",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B MenuBar button."
+    },
+    "qx.ui.menu.CheckBox": {
+      "target": "ville.ui.menu.CheckBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B checkable menu item."
+    },
+    "qx.ui.menu.RadioButton": {
+      "target": "ville.ui.menu.RadioButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B radio menu item."
+    },
+    "qx.ui.toolbar.CheckBox": {
+      "target": "ville.ui.toolbar.CheckBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B toolbar toggle checkbox button."
+    },
+    "qx.ui.toolbar.RadioButton": {
+      "target": "ville.ui.toolbar.RadioButton",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B toolbar radio button."
+    },
+    "qx.ui.toolbar.PartContainer": {
+      "target": "ville.ui.toolbar.PartContainer",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B toolbar part container."
+    },
+    "qx.ui.table.model.Filtered": {
+      "target": "ville.ui.table.model.Filtered",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B filtered table model with Web Worker & regex/substring filtering."
+    },
+    "qx.ui.table.ITableModel": {
+      "target": "ville.ui.table.ITableModel",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B table model interface."
+    },
+    "qx.ui.list.List": {
+      "target": "ville.ui.list.List",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Drop-In",
+      "notes": "Path B MDataView-backed List widget."
+    },
+    "qx.ui.groupbox.CheckGroupBox": {
+      "target": "ville.ui.form.FieldSet",
+      "tier": "tier2_property_or_layout",
+      "pattern": "Property Upgrade",
+      "notes": "Use ville.ui.form.FieldSet with legendMode: \"checkbox\" (native <fieldset disabled>)."
+    },
+    "qx.ui.groupbox.RadioGroupBox": {
+      "target": "ville.ui.form.FieldSet",
+      "tier": "tier2_property_or_layout",
+      "pattern": "Property Upgrade",
+      "notes": "Use ville.ui.form.FieldSet with legendMode: \"radio\" (native <fieldset disabled>)."
+    },
+    "qx.io.request.Xhr": {
+      "target": "ville.data.store.Fetch",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Full-verb `ville.data.store.Fetch` (`send()`, `setRequestHeader()`, `setBearerToken()`, `post()`, `put()`, `patch()`, `del()`, `statusCode`, `responseHeaders`)."
+    },
+    "qx.bom.Cookie": {
+      "target": "document.cookie / CookieStore",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web API Upgrade",
+      "notes": "Replace qx.bom.Cookie with native CookieStore API or document.cookie."
+    },
+    "qx.bom.storage.Web": {
+      "target": "window.localStorage / sessionStorage",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web API Upgrade",
+      "notes": "Use standard Web Storage API (localStorage / sessionStorage) directly."
+    },
+    "qx.ui.embed.Html": {
+      "target": "ville.ui.basic.Element",
+      "tier": "tier2_property_or_layout",
+      "pattern": "Semantic Element Upgrade",
+      "notes": "Use ville.ui.basic.Element or Box with setHtml()."
+    },
+    "qx.ui.embed.Canvas": {
+      "target": "ville.ui.core.Box",
+      "tier": "tier2_property_or_layout",
+      "pattern": "Semantic Element Upgrade",
+      "notes": "Use new ville.ui.core.Box(\"canvas\") with ResizeObserver."
+    },
+    "qx.ui.embed.Iframe": {
+      "target": "ville.ui.core.Box",
+      "tier": "tier2_property_or_layout",
+      "pattern": "Semantic Element Upgrade",
+      "notes": "Use new ville.ui.core.Box(\"iframe\") with native loading=\"lazy\"."
+    },
+    "qx.ui.embed.ThemedIframe": {
+      "target": "ville.ui.core.Box",
+      "tier": "tier2_property_or_layout",
+      "pattern": "Semantic Element Upgrade",
+      "notes": "Use new ville.ui.core.Box(\"iframe\")."
+    },
+    "qx.theme.Simple": {
+      "target": "ville.theme.ville.Theme",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Theme",
+      "notes": "Superseded by Ville UI 7-Theme Chameleon CSS Foundry."
+    },
+    "qx.theme.Indigo": {
+      "target": "ville.theme.ville.Theme",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Theme",
+      "notes": "Superseded by Ville UI 7-Theme Chameleon CSS Foundry."
+    },
+    "qx.theme.Modern": {
+      "target": "ville.theme.ville.Theme",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Theme",
+      "notes": "Superseded by Ville UI 7-Theme Chameleon CSS Foundry."
+    },
+    "qx.theme.Classic": {
+      "target": "ville.theme.ville.Theme",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Theme",
+      "notes": "Superseded by Ville UI 7-Theme Chameleon CSS Foundry."
+    },
+    "qx.theme.icon.Tango": {
+      "target": "ville.ui.icon.Default",
+      "tier": "tier2_property_or_layout",
+      "pattern": "SVG Sprite / Iconify",
+      "notes": "Use ville.ui.icon.Default SVG sprites or npm run icons:gen (tools/ville-icons.js)."
+    },
+    "qx.theme.icon.Oxygen": {
+      "target": "ville.ui.icon.Default",
+      "tier": "tier2_property_or_layout",
+      "pattern": "SVG Sprite / Iconify",
+      "notes": "Use ville.ui.icon.Default SVG sprites or npm run icons:gen."
+    },
+    "qx.data.Conversion": {
+      "target": "ville.data.SingleValueBinding",
+      "tier": "tier1_drop_in",
+      "pattern": "Binding Converter",
+      "notes": "Standard binding converter functions."
+    },
+    "qx.event.Registration": {
+      "target": "ville.core.MEvent / EventTarget",
+      "tier": "tier3_web_api_native",
+      "pattern": "Web API Upgrade",
+      "notes": "Use widget.addListener() or native addEventListener({ signal: this.getDestroySignal() })."
+    },
+    "qx.event.type.Data": {
+      "target": "ville.event.type.Data",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Native in-memory SimEvent data payload carrier (`getData()`, `getOldData()`) provided in `ville-kernel.js`."
+    },
+    "qx.event.type.Event": {
+      "target": "ville.event.type.Event",
+      "tier": "tier1_drop_in",
+      "pattern": "Kernel Alias",
+      "notes": "Native in-memory SimEvent carrier (`getType()`, `getTarget()`, `preventDefault()`, `stopPropagation()`) provided in `ville-kernel.js`."
+    },
+    "qx.html.Element": {
+      "target": "ville.html.Element",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Path B microtask-coalesced virtual DOM element wrapper (`ville.html.Element`)."
+    },
+    "qx.event.Timer": {
+      "target": "ville.util.DeferredCall (or native setTimeout / setInterval)",
+      "tier": "tier3_web_api_native",
+      "pattern": "Native Timer / DeferredCall",
+      "notes": "Replace `qx.event.Timer.once(fn, ctx, ms)` with `qx.lang.Function.delay(fn, ms, ctx)` or native `setTimeout` + `getDestroySignal()`."
+    },
+    "qx.application.Basic": {
+      "target": "ville.application.Standalone",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Headless or CLI/Node Path B application root (`ville.core.Init.ready()`)."
+    },
+    "qx.theme.manager.Color": {
+      "target": "ville.ui.theme.manager.Meta (CSS Custom Properties)",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Token Upgrade",
+      "notes": "Resolve semantic color tokens via CSS custom properties (`var(--ville-*)`) and `ThemeMeta.setColorScheme()`."
+    },
+    "qx.theme.indigo.Appearance": {
+      "target": "ville.ui.theme.Appearance",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Theme Upgrade",
+      "notes": "Replace legacy Indigo appearance map with Path B Mode 3 `ville.ui.theme.Appearance` (`cssUtilityClass` & `cssStates`)."
+    },
+    "qx.theme.indigo.Color": {
+      "target": "dist/themes/ville.css (Layer 2 Vendor CSS Tokens)",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Token Upgrade",
+      "notes": "Replaced by 7-theme CSS custom property palettes (`dist/themes/{ville,mantine,obsidian,shadcn,fluent,carbon,mui}.css`)."
+    },
+    "qx.theme.indigo.Decoration": {
+      "target": "dist/themes/ville.css (Layer 1 & 2 CSS Mechanics)",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Token Upgrade",
+      "notes": "Replaced by native CSS border, radius, and shadow tokens in Layer 1/2 stylesheets."
+    },
+    "qx.theme.indigo.Font": {
+      "target": "dist/themes/ville.css (Layer 2 Typography Tokens)",
+      "tier": "tier2_property_or_layout",
+      "pattern": "3-Layer CSS Token Upgrade",
+      "notes": "Replaced by native CSS `--ville-font-*` typography custom properties."
+    },
+    "qx.data.controller.Object": {
+      "target": "ville.data.controller.Object",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "First-class reactive single-object multi-target controller (`addTarget`, `removeTarget`, bidirectional `SingleValueBinding`)."
+    },
+    "qx.data.controller.List": {
+      "target": "ville.data.controller.List",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "First-class observable `DataArray`-to-`List`/`SelectBox`/`ComboBox` controller (`labelPath`, `iconPath`, `delegate`, two-way `selection`)."
+    },
+    "qx.data.controller.Tree": {
+      "target": "ville.data.controller.Tree",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "First-class hierarchical model-to-`ville.ui.tree.Tree` controller (`childPath`, `labelPath`, `iconPath`, `delegate`, two-way `selection`)."
+    },
+    "qx.locale.Manager": {
+      "target": "ville.locale.Manager",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Zero-CLDR `Intl`-backed localization manager singleton (`getInstance()`, `setLocale()`, `getLanguage()`, `getTerritory()`, `addTranslation()`, `tr()`, `trn()`, `changeLocale`)."
+    },
+    "qx.ui.table.ICellRenderer": {
+      "target": "ville.ui.table.ICellRenderer",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Interface Rename",
+      "notes": "Pluggable table cell renderer interface (`createDataCellHtml(cellInfo, htmlArr)`)."
+    },
+    "qx.ui.table.ICellEditorFactory": {
+      "target": "ville.ui.table.ICellEditorFactory",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Interface Rename",
+      "notes": "Pluggable table cell editor factory interface (`createCellEditor(cellInfo)`, `getCellEditorValue(editor)`)."
+    },
+    "qx.ui.table.IHeaderRenderer": {
+      "target": "ville.ui.table.IHeaderRenderer",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Interface Rename",
+      "notes": "Pluggable table header renderer interface (`createHeaderCell(cellInfo)`)."
+    },
+    "qx.ui.table.selection.Model": {
+      "target": "ville.ui.table.selection.Model",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Full 5-mode table selection model (`SINGLE_SELECTION`, `MULTIPLE_INTERVAL_SELECTION`, `setSelectionInterval`, `addSelectionInterval`, `iterateSelection`, `getSelectedRanges`)."
+    },
+    "qx.ui.table.columnmodel.Basic": {
+      "target": "ville.ui.table.columnmodel.Basic",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Pluggable column model (`setDataCellRenderer`, `setHeaderCellRenderer`, `setCellEditorFactory`, `setColumnVisible`, `setColumnWidth`, `moveColumn`)."
+    },
+    "qx.ui.table.columnmodel.Resize": {
+      "target": "ville.ui.table.columnmodel.Resize",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Resize-capable column model (`getBehavior().setWidth(col, \"1*\")`, `setMinWidth`, `setMaxWidth`)."
+    },
+    "qx.ui.table.columnmodel.resizebehavior.Abstract": {
+      "target": "ville.ui.table.columnmodel.resizebehavior.Abstract",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Base column resize behavior class."
+    },
+    "qx.ui.table.columnmodel.resizebehavior.Default": {
+      "target": "ville.ui.table.columnmodel.resizebehavior.Default",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Default column resize behavior (`setWidth`, `setMinWidth`, `setMaxWidth`, `set`)."
+    },
+    "qx.ui.table.headerrenderer.Default": {
+      "target": "ville.ui.table.headerrenderer.Default",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Default semantic `<th scope=\"col\">` header renderer with `toolTip` support."
+    },
+    "qx.ui.table.headerrenderer.Icon": {
+      "target": "ville.ui.table.headerrenderer.Icon",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Icon `<th scope=\"col\">` header renderer supporting SVG glyph keys and image URIs."
+    },
+    "qx.ui.table.cellrenderer.Abstract": {
+      "target": "ville.ui.table.cellrenderer.Abstract",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Base cell renderer supporting `_getContentHtml`, `_getCellClass`, `_getCellStyle`, `_getCellAttributes`, and `createDataCellHtml`."
+    },
+    "qx.ui.table.cellrenderer.Default": {
+      "target": "ville.ui.table.cellrenderer.Default",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Default cell renderer with `useAutoAlign` and `_formatValue`."
+    },
+    "qx.ui.table.cellrenderer.Boolean": {
+      "target": "ville.ui.table.cellrenderer.Boolean",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Boolean checkbox cell renderer inside semantic `<td>`."
+    },
+    "qx.ui.table.cellrenderer.Number": {
+      "target": "ville.ui.table.cellrenderer.Number",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Numeric cell renderer with `NumberFormat` and `Intl.NumberFormat` support."
+    },
+    "qx.ui.table.cellrenderer.Date": {
+      "target": "ville.ui.table.cellrenderer.Date",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Date cell renderer with `DateFormat` and `Intl.DateTimeFormat` support."
+    },
+    "qx.ui.table.cellrenderer.Html": {
+      "target": "ville.ui.table.cellrenderer.Html",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Unescaped HTML cell renderer."
+    },
+    "qx.ui.table.cellrenderer.Conditional": {
+      "target": "ville.ui.table.cellrenderer.Conditional",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Conditional cell renderer (`addNumericCondition`, `addBetweenCondition`, `addRegex`)."
+    },
+    "qx.ui.table.cellrenderer.Replace": {
+      "target": "ville.ui.table.cellrenderer.Replace",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Dictionary / callback value-replacement cell renderer (`replaceMap`, `replaceFunction`)."
+    },
+    "qx.ui.table.cellrenderer.Password": {
+      "target": "ville.ui.table.cellrenderer.Password",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Masked password cell renderer."
+    },
+    "qx.ui.table.cellrenderer.Image": {
+      "target": "ville.ui.table.cellrenderer.Image",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Image and SVG glyph cell renderer (`_identifyImage`)."
+    },
+    "qx.ui.table.cellrenderer.Dynamic": {
+      "target": "ville.ui.table.cellrenderer.Dynamic",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Dynamic per-cell renderer dispatcher (`cellRendererFactoryFunction`)."
+    },
+    "qx.ui.table.celleditor.AbstractField": {
+      "target": "ville.ui.table.celleditor.AbstractField",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Base text-field cell editor factory (`validationFunction`)."
+    },
+    "qx.ui.table.celleditor.TextField": {
+      "target": "ville.ui.table.celleditor.TextField",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "TextField inline cell editor factory."
+    },
+    "qx.ui.table.celleditor.PasswordField": {
+      "target": "ville.ui.table.celleditor.PasswordField",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "PasswordField inline cell editor factory."
+    },
+    "qx.ui.table.celleditor.CheckBox": {
+      "target": "ville.ui.table.celleditor.CheckBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "CheckBox inline cell editor factory."
+    },
+    "qx.ui.table.celleditor.SelectBox": {
+      "target": "ville.ui.table.celleditor.SelectBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "SelectBox inline cell editor factory (`listData`)."
+    },
+    "qx.ui.table.celleditor.ComboBox": {
+      "target": "ville.ui.table.celleditor.ComboBox",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "ComboBox inline cell editor factory (`listData`)."
+    },
+    "qx.ui.table.celleditor.Dynamic": {
+      "target": "ville.ui.table.celleditor.Dynamic",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1 Class Rename",
+      "notes": "Dynamic per-cell editor factory dispatcher (`cellEditorFactoryFunction`)."
+    }
+  },
+  "updated": "2026-12-07",
+  "totalMappedSymbols": 197
+}

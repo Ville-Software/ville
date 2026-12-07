@@ -1,0 +1,213 @@
+/**
+ * Ville UI — Layer 1 Browser Mechanics: Top-Layer Popover & CSS Anchor Positioning
+ * (`STRAT-BUILD-05`, `STRAT-EVENT-03`, `STRAT-CORE-09`)
+ *
+ * Provides vendor-agnostic top-layer positioning, automatic viewport collision
+ * flipping (`position-try-fallbacks`), and reduced-motion-safe `@starting-style`
+ * entry/exit transitions for:
+ *  - `ville.ui.menu.Menu` (`.ville-menu-dropdown`, submenus, context menus)
+ *  - `ville.ui.overlay.Popup` & `MPlacement` (`.ville-popover`)
+ *  - `ville.ui.overlay.ToolTip` (`.ville-tooltip`)
+ *  - `ville.ui.form.SelectBox` & `ComboBox` dropdowns (`.ville-select-dropdown`)
+ *
+ * IMPORTANT: Positioning rules (`position: fixed`, `inset: auto`, `margin: 0`,
+ * `position-anchor`, `position-area`) are applied directly to the base popover
+ * classes (NOT gated behind `:popover-open`) so that during `allow-discrete`
+ * closing transitions (when `:popover-open` is immediately removed by the browser),
+ * the popover stays locked to its anchor instead of snapping to the UA `[popover]`
+ * default (`inset: 0; margin: auto;` -> center of viewport).
+ */
+
+/* --- 1. Shared Popover Base Reset & Persistent Anchor Positioning --- */
+.ville-menu-dropdown,
+.ville-popover,
+.ville-tooltip,
+.ville-select-dropdown {
+  backface-visibility: hidden;
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  position-anchor: var(--ville-anchor, var(--menu-anchor));
+  position-area: block-end span-inline-end;
+  margin-block-start: var(--ville-popover-offset, 4px);
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+
+/* --- 2. Menu Dropdown Specifics (`ville.ui.menu.Menu`) --- */
+.ville-menu-dropdown {
+  min-width: 12rem;
+  max-height: min(80dvh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Nested Submenu Placement: right of parent menu-button, top-aligned, 4px gap */
+.ville-menu-dropdown[data-submenu="true"] {
+  position-area: inline-end span-block-end;
+  margin-block-start: 0;
+  margin-inline-start: 4px;
+  position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block;
+}
+
+/* Context Menu / Coordinate Placement: pinned to pointer coordinates */
+.ville-menu-dropdown[data-contextmenu="true"],
+.ville-popover[data-contextmenu="true"] {
+  position-anchor: none;
+  position-area: none;
+  left: clamp(8px, var(--menu-x, var(--ville-popover-x, 0px)), calc(100dvw - 100% - 8px));
+  top: clamp(8px, var(--menu-y, var(--ville-popover-y, 0px)), calc(100dvh - 100% - 8px));
+  margin: 0;
+}
+
+/* Menu Item Button Layout (Left Icon + Label + Right Shortcut/Arrow) */
+.ville-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ville-spacing-xs, 0.5rem);
+  width: 100%;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.ville-menu-item-shortcut,
+.ville-menu-item-arrow {
+  margin-inline-start: auto;
+}
+
+/* --- 3. MPlacement Declarative Anchor Positions (`data-placement="..."`) --- */
+.ville-popover[data-placement="bottom-left"],
+.ville-popover[data-placement="bottom-start"],
+.ville-tooltip[data-placement="bottom-left"],
+.ville-tooltip[data-placement="bottom-start"],
+.ville-select-dropdown[data-placement="bottom-left"],
+.ville-select-dropdown[data-placement="bottom-start"] {
+  position-area: block-end span-inline-end;
+}
+
+.ville-popover[data-placement="bottom-center"],
+.ville-popover[data-placement="bottom"],
+.ville-tooltip[data-placement="bottom-center"],
+.ville-tooltip[data-placement="bottom"] {
+  position-area: block-end center;
+}
+
+.ville-popover[data-placement="bottom-right"],
+.ville-popover[data-placement="bottom-end"],
+.ville-tooltip[data-placement="bottom-right"],
+.ville-tooltip[data-placement="bottom-end"],
+.ville-select-dropdown[data-placement="bottom-right"],
+.ville-select-dropdown[data-placement="bottom-end"] {
+  position-area: block-end span-inline-start;
+}
+
+.ville-popover[data-placement="top-left"],
+.ville-popover[data-placement="top-start"],
+.ville-tooltip[data-placement="top-left"],
+.ville-tooltip[data-placement="top-start"] {
+  position-area: block-start span-inline-end;
+  margin-block-start: 0;
+  margin-block-end: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="top-center"],
+.ville-popover[data-placement="top"],
+.ville-tooltip[data-placement="top-center"],
+.ville-tooltip[data-placement="top"] {
+  position-area: block-start center;
+  margin-block-start: 0;
+  margin-block-end: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="top-right"],
+.ville-popover[data-placement="top-end"],
+.ville-tooltip[data-placement="top-right"],
+.ville-tooltip[data-placement="top-end"] {
+  position-area: block-start span-inline-start;
+  margin-block-start: 0;
+  margin-block-end: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="right-top"],
+.ville-popover[data-placement="right-start"],
+.ville-tooltip[data-placement="right-top"],
+.ville-tooltip[data-placement="right-start"] {
+  position-area: inline-end span-block-end;
+  margin-block-start: 0;
+  margin-inline-start: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="right-center"],
+.ville-popover[data-placement="right"],
+.ville-tooltip[data-placement="right-center"],
+.ville-tooltip[data-placement="right"] {
+  position-area: inline-end center;
+  margin-block-start: 0;
+  margin-inline-start: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="right-bottom"],
+.ville-popover[data-placement="right-end"],
+.ville-tooltip[data-placement="right-bottom"],
+.ville-tooltip[data-placement="right-end"] {
+  position-area: inline-end span-block-start;
+  margin-block-start: 0;
+  margin-inline-start: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="left-top"],
+.ville-popover[data-placement="left-start"],
+.ville-tooltip[data-placement="left-top"],
+.ville-tooltip[data-placement="left-start"] {
+  position-area: inline-start span-block-end;
+  margin-block-start: 0;
+  margin-inline-end: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="left-center"],
+.ville-popover[data-placement="left"],
+.ville-tooltip[data-placement="left-center"],
+.ville-tooltip[data-placement="left"] {
+  position-area: inline-start center;
+  margin-block-start: 0;
+  margin-inline-end: var(--ville-popover-offset, 4px);
+}
+
+.ville-popover[data-placement="left-bottom"],
+.ville-popover[data-placement="left-end"],
+.ville-tooltip[data-placement="left-bottom"],
+.ville-tooltip[data-placement="left-end"] {
+  position-area: inline-start span-block-start;
+  margin-block-start: 0;
+  margin-inline-end: var(--ville-popover-offset, 4px);
+}
+
+/* --- 4. Accessible Entry/Exit Transitions (`@starting-style` + `prefers-reduced-motion`) --- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion="true"]) .ville-menu-dropdown,
+  html:not([data-reduce-motion="true"]) .ville-popover,
+  html:not([data-reduce-motion="true"]) .ville-tooltip,
+  html:not([data-reduce-motion="true"]) .ville-select-dropdown {
+    opacity: 0;
+    transition:
+      opacity 120ms ease,
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+  }
+
+  html:not([data-reduce-motion="true"]) .ville-menu-dropdown:popover-open,
+  html:not([data-reduce-motion="true"]) .ville-popover:popover-open,
+  html:not([data-reduce-motion="true"]) .ville-tooltip:popover-open,
+  html:not([data-reduce-motion="true"]) .ville-select-dropdown:popover-open {
+    opacity: 1;
+  }
+
+  @starting-style {
+    html:not([data-reduce-motion="true"]) .ville-menu-dropdown:popover-open,
+    html:not([data-reduce-motion="true"]) .ville-popover:popover-open,
+    html:not([data-reduce-motion="true"]) .ville-tooltip:popover-open,
+    html:not([data-reduce-motion="true"]) .ville-select-dropdown:popover-open {
+      opacity: 0;
+    }
+  }
+}

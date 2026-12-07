@@ -1,0 +1,41 @@
+{
+  "$schema": "https://qooxdoo.org/schema/compile-1-0-0.json",
+  "targets": [
+    {
+      "type": "source",
+      "outputPath": "dist/source",
+      "exclude": []
+    },
+    {
+      "type": "build",
+      "outputPath": "dist/build",
+      "exclude": []
+    }
+  ],
+  "defaultTarget": "source",
+  "locales": ["en"],
+  "environment": {
+    "qx.nativeScrollBars": true,
+    "qx.dyntheme": false,
+    "qx.dynlocale": false,
+    "qx.Promise.useNativePromise": true,
+    "ville.cssLayout": true,
+    "ville.cssEngine": "ville",
+    "ville.appType": "web",
+    "ville.ssg": false,
+    "ville.css.prune": false,
+    "ville.css.bundleAllThemes": true,
+    "ville.widgets.includeAll": true,
+    "ville.debug.domAttributes": false,
+    "ville.kernel.qxAliases": true
+  },
+  "applications": [
+    {
+      "class": "ville.ui.application.Standalone",
+      "theme": "ville.theme.ville.Theme",
+      "name": "villecore",
+      "include": ["ville.*"],
+      "exclude": []
+    }
+  ]
+}

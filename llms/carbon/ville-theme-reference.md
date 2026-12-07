@@ -1,0 +1,346 @@
+# IBM Carbon v11 ('carbon' Theme — @carbon/styles) — Ville UI 1.0 Theme Parity & LLM Specification
+
+- **Ville UI Theme Key**: `"carbon"`
+- **Appearance Class**: `ville.cssuc.theme.carbon.Appearance` (14 appearance entries)
+- **CSS Slice Map**: `source/resource/ville/carbon-map.json`
+- **Layer 2 Token Sheet**: `source/resource/ville/css/vendors/carbon/tokens.css`
+- **Layer 2 Component Sheet**: `source/resource/ville/css/vendors/carbon/components.css`
+- **Emitted CSS Bundle**: `compiled/source/resource/villeuiapp/css/bundle.carbon.min.css`
+- **MCP / Reference Channel**: `https://mcp.carbondesignsystem.com/mcp (streamable-http)`
+- **Installed Local NPM Package**: `@carbon/styles@1.119.0`
+
+## 1. Ville UI Appearance Selector -> Vendor Class Mapping (`ville.cssuc.theme.carbon.Appearance`)
+
+| Ville UI Appearance Selector | Vendor CSS Class / Utility Mapping |
+| :--- | :--- |
+| `paper` | `cds--tile ville-card` |
+| `button-frame` | `cds--btn ville-btn` |
+| `menu` | `cds--overflow-menu-options ville-menu ville-menu-dropdown` |
+| `menu-button` | `cds--overflow-menu-options__btn ville-menu-item-el ville-menu-item` |
+| `fieldset` | `cds--fieldset ville-fieldset` |
+| `form-label` | `cds--label ville-label` |
+| `input` | `cds--text-input ville-input` |
+| `nativeselect` | `cds--select-input cds--text-input ville-input ville-nativeselect` |
+| `tabview/bar` | `cds--tabs ville-tabview-bar` |
+| `tabview-page/button` | `cds--tabs__nav-item cds--tabs__nav-link cds--btn ville-btn ville-tabview-button` |
+| `simpletable` | `cds--data-table ville-simpletable` |
+| `table` | `cds--data-table-container ville-table` |
+| `list` | `cds--structured-list ville-list ville-dataview-list` |
+| `tree` | `cds--tree ville-tree` |
+
+## 2. Layer 2 Design Tokens (`vendors/carbon/tokens.css`)
+
+- `--cds-font-sans`: `"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+- `--cds-font-mono`: `"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
+- `--cds-label-01-font-size`: `0.75rem`
+- `--cds-label-01-line-height`: `1.33333`
+- `--cds-label-01-letter-spacing`: `0.32px`
+- `--cds-helper-text-01-font-size`: `0.75rem`
+- `--cds-body-compact-01-font-size`: `0.875rem`
+- `--cds-body-compact-01-font-weight`: `400`
+- `--cds-body-compact-01-line-height`: `1.28572`
+- `--cds-body-compact-01-letter-spacing`: `0.16px`
+- `--cds-body-01-font-size`: `0.875rem`
+- `--cds-body-01-line-height`: `1.42857`
+- `--cds-heading-compact-01-font-size`: `0.875rem`
+- `--cds-heading-compact-01-font-weight`: `600`
+- `--cds-heading-compact-01-line-height`: `1.28572`
+- `--cds-heading-02-font-size`: `1rem`
+- `--cds-heading-02-font-weight`: `600`
+- `--cds-heading-03-font-size`: `1.25rem`
+- `--cds-heading-03-font-weight`: `400`
+- `--cds-spacing-01`: `0.125rem`
+- `--cds-spacing-02`: `0.25rem`
+- `--cds-spacing-03`: `0.5rem`
+- `--cds-spacing-04`: `0.75rem`
+- `--cds-spacing-05`: `1rem`
+- `--cds-spacing-06`: `1.5rem`
+- `--cds-spacing-07`: `2rem`
+- `--cds-spacing-08`: `2.5rem`
+- `--cds-spacing-09`: `3rem`
+- `--cds-layout-size-height-xs`: `1.5rem`
+- `--cds-layout-size-height-sm`: `2rem`
+- `--cds-layout-size-height-md`: `2.5rem`
+- `--cds-layout-size-height-lg`: `3rem`
+- `--cds-layout-size-height-xl`: `4rem`
+- `--cds-button-radius`: `0px`
+- `--cds-duration-fast-01`: `70ms`
+- `--cds-duration-fast-02`: `110ms`
+- `--cds-duration-moderate-01`: `150ms`
+- `--cds-duration-moderate-02`: `240ms`
+- `--cds-motion-standard-productive`: `cubic-bezier(0.2, 0, 0.38, 0.9)`
+- `--cds-motion-entrance-productive`: `cubic-bezier(0, 0, 0.38, 0.9)`
+- `--cds-motion-exit-productive`: `cubic-bezier(0.2, 0, 1, 0.9)`
+- `--cds-background`: `#f4f4f4`
+- `--cds-background-hover`: `rgba(141, 141, 141, 0.12)`
+- `--cds-background-active`: `rgba(141, 141, 141, 0.5)`
+- `--cds-background-selected`: `rgba(141, 141, 141, 0.2)`
+- `--cds-background-selected-hover`: `rgba(141, 141, 141, 0.32)`
+- `--cds-background-inverse`: `#393939`
+- `--cds-background-brand`: `#0f62fe`
+- `--cds-layer-01`: `#ffffff`
+- `--cds-layer-02`: `#f4f4f4`
+- `--cds-layer-03`: `#ffffff`
+- `--cds-layer-hover-01`: `#e8e8e8`
+- `--cds-layer-hover-02`: `#e8e8e8`
+- `--cds-layer-active-01`: `#c6c6c6`
+- `--cds-layer-selected-01`: `#e0e0e0`
+- `--cds-layer-selected-hover-01`: `#cacaca`
+- `--cds-layer-selected-inverse`: `#161616`
+- `--cds-layer-accent-01`: `#e0e0e0`
+- `--cds-field-01`: `#ffffff`
+- `--cds-field-02`: `#f4f4f4`
+- `--cds-field-hover-01`: `#e8e8e8`
+- `--cds-field-hover-02`: `#e8e8e8`
+- `--cds-text-primary`: `#161616`
+- `--cds-text-secondary`: `#525252`
+- `--cds-text-placeholder`: `#a8a8a8`
+- `--cds-text-helper`: `#6f6f6f`
+- `--cds-text-error`: `#da1e28`
+- `--cds-text-inverse`: `#ffffff`
+- `--cds-text-on-color`: `#ffffff`
+- `--cds-text-on-color-disabled`: `#8d8d8d`
+- `--cds-text-disabled`: `rgba(22, 22, 22, 0.25)`
+- `--cds-link-primary`: `#0f62fe`
+- `--cds-link-primary-hover`: `#0043ce`
+- `--cds-link-secondary`: `#0043ce`
+- `--cds-link-visited`: `#8a3ffc`
+- `--cds-icon-primary`: `#161616`
+- `--cds-icon-secondary`: `#525252`
+- `--cds-icon-on-color`: `#ffffff`
+- `--cds-icon-disabled`: `rgba(22, 22, 22, 0.25)`
+- `--cds-border-subtle-00`: `#e0e0e0`
+- `--cds-border-subtle-01`: `#e0e0e0`
+- `--cds-border-subtle-02`: `#c6c6c6`
+- `--cds-border-strong-01`: `#8d8d8d`
+- `--cds-border-strong-02`: `#8d8d8d`
+- `--cds-border-inverse`: `#161616`
+- `--cds-border-interactive`: `#0f62fe`
+- `--cds-border-disabled`: `#c6c6c6`
+- `--cds-interactive`: `#0f62fe`
+- `--cds-focus`: `#0f62fe`
+- `--cds-focus-inset`: `#ffffff`
+- `--cds-focus-inverse`: `#ffffff`
+- `--cds-button-primary`: `#0f62fe`
+- `--cds-button-primary-hover`: `#0050e6`
+- `--cds-button-primary-active`: `#002d9c`
+- `--cds-button-secondary`: `#393939`
+- `--cds-button-secondary-hover`: `#4c4c4c`
+- `--cds-button-secondary-active`: `#6f6f6f`
+- `--cds-button-tertiary`: `#0f62fe`
+- `--cds-button-tertiary-hover`: `#0050e6`
+- `--cds-button-tertiary-active`: `#002d9c`
+- `--cds-button-danger-primary`: `#da1e28`
+- `--cds-button-danger-secondary`: `#da1e28`
+- `--cds-button-danger-hover`: `#b81921`
+- `--cds-button-danger-active`: `#750e13`
+- `--cds-button-separator`: `#e0e0e0`
+- `--cds-button-disabled`: `#c6c6c6`
+- `--cds-support-error`: `#da1e28`
+- `--cds-support-success`: `#24a148`
+- `--cds-support-warning`: `#f1c21b`
+- `--cds-support-info`: `#0043ce`
+- `--cds-skeleton-background`: `#e5e5e5`
+- `--cds-skeleton-element`: `#c6c6c6`
+- `--cds-shadow`: `0 2px 6px rgba(0, 0, 0, 0.2)`
+- `--ville-font-sans`: `var(--cds-font-sans)`
+- `--ville-font-display`: `var(--cds-font-sans)`
+- `--ville-font-mono`: `var(--cds-font-mono)`
+- `--villeui-color-filled`: `var(--cds-button-primary)`
+- `--villeui-color-filled-hover`: `var(--cds-button-primary-hover)`
+- `--villeui-color-text`: `var(--cds-link-primary)`
+- `--villeui-color-light`: `rgba(15, 98, 254, 0.12)`
+- `--villeui-color-light-hover`: `rgba(15, 98, 254, 0.2)`
+- `--villeui-color-outline`: `var(--cds-button-tertiary)`
+- `--radius`: `0px`
+- `--field-radius`: `0px`
+- `--container-radius`: `0px`
+- `--background`: `var(--cds-background)`
+- `--foreground`: `var(--cds-text-primary)`
+- `--surface`: `var(--cds-layer-01)`
+- `--surface-secondary`: `var(--cds-layer-02)`
+- `--surface-foreground`: `var(--cds-text-primary)`
+- `--overlay`: `var(--cds-layer-01)`
+- `--overlay-foreground`: `var(--cds-text-primary)`
+- `--card`: `var(--cds-layer-01)`
+- `--card-foreground`: `var(--cds-text-primary)`
+- `--popover`: `var(--cds-layer-01)`
+- `--popover-foreground`: `var(--cds-text-primary)`
+- `--primary`: `var(--cds-button-primary)`
+- `--primary-foreground`: `var(--cds-text-on-color)`
+- `--default`: `var(--cds-layer-02)`
+- `--default-foreground`: `var(--cds-text-primary)`
+- `--accent`: `var(--cds-button-primary)`
+- `--accent-soft`: `rgba(15, 98, 254, 0.12)`
+- `--accent-foreground`: `var(--cds-text-on-color)`
+- `--link`: `var(--cds-link-primary)`
+- `--muted`: `var(--cds-text-secondary)`
+- `--muted-foreground`: `var(--cds-text-secondary)`
+- `--border`: `var(--cds-border-subtle-01)`
+- `--separator`: `var(--cds-border-subtle-00)`
+- `--input`: `var(--cds-border-strong-01)`
+- `--ring`: `var(--cds-focus)`
+- `--focus`: `var(--cds-focus)`
+- `--danger`: `var(--cds-support-error)`
+- `--danger-foreground`: `#ffffff`
+- `--cds-background`: `#161616`
+- `--cds-background-hover`: `rgba(141, 141, 141, 0.16)`
+- `--cds-background-active`: `rgba(141, 141, 141, 0.4)`
+- `--cds-background-selected`: `rgba(141, 141, 141, 0.24)`
+- `--cds-background-selected-hover`: `rgba(141, 141, 141, 0.32)`
+- `--cds-background-inverse`: `#f4f4f4`
+- `--cds-background-brand`: `#0f62fe`
+- `--cds-layer-01`: `#262626`
+- `--cds-layer-02`: `#393939`
+- `--cds-layer-03`: `#525252`
+- `--cds-layer-hover-01`: `#333333`
+- `--cds-layer-hover-02`: `#474747`
+- `--cds-layer-active-01`: `#525252`
+- `--cds-layer-selected-01`: `#393939`
+- `--cds-layer-selected-hover-01`: `#4c4c4c`
+- `--cds-layer-selected-inverse`: `#f4f4f4`
+- `--cds-layer-accent-01`: `#393939`
+- `--cds-field-01`: `#262626`
+- `--cds-field-02`: `#393939`
+- `--cds-field-hover-01`: `#333333`
+- `--cds-field-hover-02`: `#474747`
+- `--cds-text-primary`: `#f4f4f4`
+- `--cds-text-secondary`: `#c6c6c6`
+- `--cds-text-placeholder`: `#6f6f6f`
+- `--cds-text-helper`: `#8d8d8d`
+- `--cds-text-error`: `#ff8389`
+- `--cds-text-inverse`: `#161616`
+
+## 3. Layer 2 Component Selectors (`vendors/carbon/components.css`)
+
+- `html`
+- `body`
+- `.ville-appshell`
+- `.ville-appshell-header`
+- `.ville-appshell-main`
+- `.ville-hgroup`
+- `.ville-vstack`
+- `.ville-center`
+- `.cds--tile, .ville-card`
+- `html[data-ville-theme="carbon"] .wtx-stat-card, html[data-ville-theme="carbon"] .wtx-activity-panel, html[data-ville-theme="carbon"] .wtx-range-card, html[data-ville-theme="carbon"] .wtx-ranges-toolbar, html[data-ville-theme="carbon"] .wtx-detail-data-card, html[data-ville-theme="carbon"] .wtx-detail-notes-card, html[data-ville-theme="carbon"] .wtx-detail-kv-grid, html[data-ville-theme="carbon"] .wtx-detail-note-item, html[data-ville-theme="carbon"] .wtx-welcome-card, html[data-ville-theme="carbon"] .wtx-topbar, html[data-ville-theme="carbon"] .wtx-main-content, html[data-ville-theme="carbon"] .wtx-user-popover, html[data-ville-theme="carbon"] .sixman-sql-runner-bar, html[data-ville-theme="carbon"] .sixman-kpi-badge, html[data-ville-theme="carbon"] .sixman-sql-pill, html[data-ville-theme="carbon"] .sixman-modal-kpi-card, html[data-ville-theme="carbon"] .sixman-modal-chart-card, html[data-ville-theme="carbon"] .sixman-brand-badge, html[data-ville-theme="carbon"] .sixman-header-navlink`
+- `.cds--btn, .ville-btn`
+- `.cds--btn:focus-visible, .ville-btn:focus-visible`
+- `.cds--btn[disabled], .cds--btn[aria-disabled="true"], .ville-btn[disabled], .ville-btn[aria-disabled="true"], .ville-btn[data-disabled="true"]`
+- `.cds--btn--primary, .cds--btn[data-variant="filled"], .cds--btn[data-variant="primary"], .ville-btn[data-variant="filled"], .ville-btn[data-variant="primary"]`
+- `.cds--btn[data-variant="default"], .ville-btn[data-variant="default"]`
+- `.cds--btn--ghost, .cds--btn[data-variant="subtle"], .cds--btn[data-variant="ghost"], .ville-btn[data-variant="subtle"], .ville-btn[data-variant="ghost"]`
+- `.cds--btn--tertiary, .cds--btn[data-variant="outline"], .cds--btn[data-variant="light"], .ville-btn[data-variant="outline"], .ville-btn[data-variant="light"]`
+- `.cds--btn[data-active="true"], .ville-btn[data-active="true"]`
+- `.cds--text-input, .cds--select-input, .ville-input`
+- `.cds--text-input::placeholder, .ville-input::placeholder`
+- `.cds--text-input:focus, .cds--text-input:focus-visible, .cds--select-input:focus, .cds--select-input:focus-visible, .ville-input:focus, .ville-input:focus-visible`
+- `.cds--text-input--invalid, .cds--text-input[data-invalid="true"], .ville-input-invalid, .ville-input[data-invalid="true"], .ville-input[aria-invalid="true"]`
+- `.cds--label, .ville-label`
+- `.cds--fieldset, .ville-fieldset`
+- `html[data-ville-theme="carbon"] .ville-navlink`
+- `html[data-ville-theme="carbon"] .sixman-header-navlink.ville-navlink`
+- `html[data-ville-theme="carbon"] .ville-navlink[data-active="true"]`
+- `html[data-ville-theme="carbon"] .sixman-header-navlink.ville-navlink[data-active="true"]`
+- `html[data-ville-theme="carbon"] .ville-tabview-bar`
+- `html[data-ville-theme="carbon"] .ville-tabview-button`
+- `html[data-ville-theme="carbon"] .ville-tabview-button[data-active="true"]`
+- `html[data-ville-theme="carbon"] .ville-table, html[data-ville-theme="carbon"] table.ville-simpletable`
+- `html[data-ville-theme="carbon"] .ville-table thead th, html[data-ville-theme="carbon"] table.ville-simpletable thead th`
+- `html[data-ville-theme="carbon"] .ville-table tbody tr:hover td, html[data-ville-theme="carbon"] table.ville-simpletable tbody tr:hover td`
+- `html[data-ville-theme="carbon"] dialog.ville-modal, html[data-ville-theme="carbon"] dialog.ville-window`
+- `.cds--overflow-menu-options, .ville-menu.ville-menu-dropdown`
+- `.cds--overflow-menu-options__btn, .ville-menu-item-el.ville-menu-item`
+
+## 4. Local Node Modules Inventory
+
+### Installed `@carbon/styles` v1.119.0 Components (90 SCSS modules in `node_modules/@carbon/styles/scss/components/`)
+- `@carbon/styles/scss/components/ConditionBuilder` (`.cds--ConditionBuilder`)
+- `@carbon/styles/scss/components/TagOverflow` (`.cds--TagOverflow`)
+- `@carbon/styles/scss/components/Tearsheet` (`.cds--Tearsheet`)
+- `@carbon/styles/scss/components/__tests__` (`.cds--__tests__`)
+- `@carbon/styles/scss/components/accordion` (`.cds--accordion`)
+- `@carbon/styles/scss/components/action-set` (`.cds--action-set`)
+- `@carbon/styles/scss/components/add-select` (`.cds--add-select`)
+- `@carbon/styles/scss/components/ai-label` (`.cds--ai-label`)
+- `@carbon/styles/scss/components/aspect-ratio` (`.cds--aspect-ratio`)
+- `@carbon/styles/scss/components/badge-indicator` (`.cds--badge-indicator`)
+- `@carbon/styles/scss/components/big-number` (`.cds--big-number`)
+- `@carbon/styles/scss/components/breadcrumb` (`.cds--breadcrumb`)
+- `@carbon/styles/scss/components/button` (`.cds--button`)
+- `@carbon/styles/scss/components/card` (`.cds--card`)
+- `@carbon/styles/scss/components/chat-button` (`.cds--chat-button`)
+- `@carbon/styles/scss/components/checkbox` (`.cds--checkbox`)
+- `@carbon/styles/scss/components/coachmark` (`.cds--coachmark`)
+- `@carbon/styles/scss/components/code-snippet` (`.cds--code-snippet`)
+- `@carbon/styles/scss/components/combo-box` (`.cds--combo-box`)
+- `@carbon/styles/scss/components/combo-button` (`.cds--combo-button`)
+- `@carbon/styles/scss/components/contained-list` (`.cds--contained-list`)
+- `@carbon/styles/scss/components/content-switcher` (`.cds--content-switcher`)
+- `@carbon/styles/scss/components/copy-button` (`.cds--copy-button`)
+- `@carbon/styles/scss/components/data-table` (`.cds--data-table`)
+- `@carbon/styles/scss/components/date-picker` (`.cds--date-picker`)
+- `@carbon/styles/scss/components/dialog` (`.cds--dialog`)
+- `@carbon/styles/scss/components/dropdown` (`.cds--dropdown`)
+- `@carbon/styles/scss/components/edit-in-place` (`.cds--edit-in-place`)
+- `@carbon/styles/scss/components/file-uploader` (`.cds--file-uploader`)
+- `@carbon/styles/scss/components/fluid-combo-box` (`.cds--fluid-combo-box`)
+- `@carbon/styles/scss/components/fluid-date-picker` (`.cds--fluid-date-picker`)
+- `@carbon/styles/scss/components/fluid-dropdown` (`.cds--fluid-dropdown`)
+- `@carbon/styles/scss/components/fluid-list-box` (`.cds--fluid-list-box`)
+- `@carbon/styles/scss/components/fluid-multiselect` (`.cds--fluid-multiselect`)
+- `@carbon/styles/scss/components/fluid-number-input` (`.cds--fluid-number-input`)
+- `@carbon/styles/scss/components/fluid-search` (`.cds--fluid-search`)
+- `@carbon/styles/scss/components/fluid-select` (`.cds--fluid-select`)
+- `@carbon/styles/scss/components/fluid-text-area` (`.cds--fluid-text-area`)
+- `@carbon/styles/scss/components/fluid-text-input` (`.cds--fluid-text-input`)
+- `@carbon/styles/scss/components/fluid-time-picker` (`.cds--fluid-time-picker`)
+- `@carbon/styles/scss/components/form` (`.cds--form`)
+- `@carbon/styles/scss/components/full-page-error` (`.cds--full-page-error`)
+- `@carbon/styles/scss/components/guidebanner` (`.cds--guidebanner`)
+- `@carbon/styles/scss/components/icon-indicator` (`.cds--icon-indicator`)
+- `@carbon/styles/scss/components/inline-loading` (`.cds--inline-loading`)
+- `@carbon/styles/scss/components/interstitial-screen` (`.cds--interstitial-screen`)
+- `@carbon/styles/scss/components/link` (`.cds--link`)
+- `@carbon/styles/scss/components/list` (`.cds--list`)
+- `@carbon/styles/scss/components/list-box` (`.cds--list-box`)
+- `@carbon/styles/scss/components/loading` (`.cds--loading`)
+- `@carbon/styles/scss/components/menu` (`.cds--menu`)
+- `@carbon/styles/scss/components/menu-button` (`.cds--menu-button`)
+- `@carbon/styles/scss/components/modal` (`.cds--modal`)
+- `@carbon/styles/scss/components/multiselect` (`.cds--multiselect`)
+- `@carbon/styles/scss/components/notification` (`.cds--notification`)
+- `@carbon/styles/scss/components/notifications-panel` (`.cds--notifications-panel`)
+- `@carbon/styles/scss/components/number-input` (`.cds--number-input`)
+- `@carbon/styles/scss/components/options-tile` (`.cds--options-tile`)
+- `@carbon/styles/scss/components/overflow-menu` (`.cds--overflow-menu`)
+- `@carbon/styles/scss/components/page-header` (`.cds--page-header`)
+- `@carbon/styles/scss/components/pagination` (`.cds--pagination`)
+- `@carbon/styles/scss/components/pagination-nav` (`.cds--pagination-nav`)
+- `@carbon/styles/scss/components/popover` (`.cds--popover`)
+- `@carbon/styles/scss/components/progress-bar` (`.cds--progress-bar`)
+- `@carbon/styles/scss/components/progress-indicator` (`.cds--progress-indicator`)
+- `@carbon/styles/scss/components/radio-button` (`.cds--radio-button`)
+- `@carbon/styles/scss/components/resizer` (`.cds--resizer`)
+- `@carbon/styles/scss/components/scroll-gradient` (`.cds--scroll-gradient`)
+- `@carbon/styles/scss/components/search` (`.cds--search`)
+- `@carbon/styles/scss/components/select` (`.cds--select`)
+- `@carbon/styles/scss/components/shape-indicator` (`.cds--shape-indicator`)
+- `@carbon/styles/scss/components/side-panel` (`.cds--side-panel`)
+- `@carbon/styles/scss/components/skeleton-styles` (`.cds--skeleton-styles`)
+- `@carbon/styles/scss/components/slider` (`.cds--slider`)
+- `@carbon/styles/scss/components/slug` (`.cds--slug`)
+- `@carbon/styles/scss/components/stack` (`.cds--stack`)
+- `@carbon/styles/scss/components/structured-list` (`.cds--structured-list`)
+- `@carbon/styles/scss/components/tabs` (`.cds--tabs`)
+- `@carbon/styles/scss/components/tag` (`.cds--tag`)
+- `@carbon/styles/scss/components/text-area` (`.cds--text-area`)
+- `@carbon/styles/scss/components/text-input` (`.cds--text-input`)
+- `@carbon/styles/scss/components/tile` (`.cds--tile`)
+- `@carbon/styles/scss/components/time-picker` (`.cds--time-picker`)
+- `@carbon/styles/scss/components/toggle` (`.cds--toggle`)
+- `@carbon/styles/scss/components/toggletip` (`.cds--toggletip`)
+- `@carbon/styles/scss/components/tooltip` (`.cds--tooltip`)
+- `@carbon/styles/scss/components/treeview` (`.cds--treeview`)
+- `@carbon/styles/scss/components/truncated-text` (`.cds--truncated-text`)
+- `@carbon/styles/scss/components/ui-shell` (`.cds--ui-shell`)
+- `@carbon/styles/scss/components/user-avatar` (`.cds--user-avatar`)

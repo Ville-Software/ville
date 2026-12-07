@@ -1,0 +1,1063 @@
+{
+  "meta": {
+    "title": "VCU & Ville UI Master Atlas",
+    "version": "1.4.0",
+    "updated": "2026-12-06",
+    "overallCompletionPct": 100,
+    "activeReleaseTarget": "v1.0.0 Guadalupe (8,751 ft — SUMMITED 100% FIRST ITERATION): @villeui/core@1.0.0, @villeui/core/nativescript (STRAT-NATIVE-01), Fluent 2 + ville.Fluent Two-Layer Evaluation Kit, Mobile AppShell Drawer Parity & SSG Public Sites Live",
+    "roots": [
+      {
+        "name": "Ville Code Repositories",
+        "path": "/Users/sqville/Documents/My Projects/ville",
+        "summary": "18 repositories anchored by ville.CssUtilityClasses (@villeui/core@1.0.0: 205 pure Path B classes in dist/{index,kernel,ssr,nativescript}.{mjs,cjs,d.ts}, 0 qx.ui.* references, 77-symbol calibrated QX7_TO_VILLEUI_CLASS_MAP.json, icons:gen, audit:risk, build:ssg & test:v1 live)."
+      },
+      {
+        "name": "Obsidian Second Brain & Three Big Brains Vault",
+        "path": "/Users/sqville/Documents/SQville/Ville Software",
+        "summary": "Canonical VCU Charter, CEO Operating Manual (E9w8), Three Big Brains Strategy Hub (Qooxdoo v7, Laravel Ecosystem, Google Antigravity), NativeScript v1.0 Track (STRAT-NATIVE-01), and Strategy & Decision Tracker."
+      },
+      {
+        "name": "Laravel + Inertia Full-Stack Herd",
+        "path": "/Users/sqville/Herd",
+        "summary": "7 local Laravel apps led by villeui-starter-kit (495ms client + 291ms SSR build, 12/12 pages SSR-verified, 0 TS errors; frozen as our TypeScript interop specimen while pure .js + JSDoc leads v1.0)."
+      }
+    ]
+  },
+  "winsSnapshot": [
+    "2026-12-06 Fluent 2 (@fluentui/tokens) & ville.Fluent 100% Parity + Two-Layer Evaluation Kit: Audited vendors/fluent/{tokens.css,components.css} against official Fluent 2 @fluentui/token-pipeline (184 tokens, Brand1 Blue & Brand2 Amber 16-stop scales, 8px ambient shadow28/shadow64, shadow*Brand, .fui-Caption1..Display typography ramp, [data-appearance] bridges for ville.Fluent/Appearance.js, left-aligned vertical TabView buttons + left 3px vertical pill indicator, breadcrumb <button> reset across all 7 themes, and .ville-navlink hover states); shipped llms/evaluation/{VILLE_FLUENT_TO_CSS_MAP.json v1.1.0, llms-villeui-v1-fluent-theming.md, villeui-v1-fluent-theming-addendum.zip (37 KB), villeui-v1-llm-evaluation-kit.zip (57 KB)}",
+    "2026-12-05 WTM Demo App Mobile (<= 768px) Laravel Starter Kit Parity & Zero-Config Server: Added npm run serve (python3 -m http.server 8080 --directory compiled/source), fixed MScrollShadow._observeScrollShadow / _bindScrollShadowTarget for Drawer.js (Widget or ville.html.Element), and upgraded AppShell.js + app.css (Section 12) so narrow mobile viewports toggle a slide-out left sidebar Drawer from the header collapse button with full-bleed header/main (zero outer margins or rounded corners)",
+    "2026-12-05 v1.0.0 Guadalupe Summited (100% First Iteration — All 7/7 West Texas Peaks Complete!): Promoted @villeui/core to v1.0.0 (205 Path B classes + standalone zero-@qooxdoo/compiler transpiler fallback), shipped @villeui/core/nativescript (STRAT-NATIVE-01 / ATTN-09: ville.native.Element Layer C2 bridge, 15-widget @nativescript/core View mappings, reactive .bind() & 'tap' events), built ATTN-07 static SSG sites (tools/build-ssg-site.js dogfooding renderToString() -> villewebsite/dist/), and verified 5/5 end-to-end v1.0.0 checks in tools/test-v1-first-iteration.js",
+    "2026-12-05 v0.9 Davis Summited (100% — 6/7 Peaks Summited!): Shipped npm run audit:risk (tools/check-ville-risk.js 7/7 4-pillar checks passing), folded ville.Embed on-demand Iconify pure-CSS generator into npm run icons:gen (tools/ville-icons.js -> mechanics/icons.css), completed ATTN-05 ville.Wax migration audit (21 files, 139 symbols, 0 unmapped), and wired Three Big Brains (STRAT-BRAIN-01..03)",
+    "2026-12-04 v0.5 Chisos Summited (ATTN-01 Done): Wired @villeui/core@0.5.0-alpha.1 + @villeui/core/ssr + @inertiajs/core v3.9.1 into Herd villeui-starter-kit (custom @inertiajs/vite FrameworkConfig, PartLoader + JsonMarshal page models, 3 layouts + 12 pages incl. WebAuthn Passkeys & 2FA PinInput, 0 tsc errors, 12/12 Node SSR pages passing)",
+    "2026-12-04 v0.4 Chinati Summited (ATTN-03 Done): Expanded carbon, mui, fluent, ville, shadcn, and obsidian Appearance.js + vendors/{carbon,mui,fluent}/components.css to 100% 65-widget / 157-key Chameleon Foundry parity (verified across all 7 themes in headless SSR & LightningCSS bundles)",
+    "2026-12-04 Alpha Packaging & SixMan Build (ATTN-04 & ATTN-06 Done): Promoted package.json to @villeui/core@0.5.0-alpha.1 with dual ESM/CJS/SSR/CSS exports (dist/{index,kernel,ssr}.{mjs,cjs,d.ts} + 7 standalone CSS themes, 204 Path B classes), shipped zero-DOM ville.html.Serializer (renderToString), and added npm run bundle:sixman (69 classes, 0 leaks)",
+    "2026-12-04 Pre-Alpha Hygiene (ATTN-02 Done): Quarantined 250 retired Mode 1/2 QxMods & legacy sub-renderer JS files across 47 paths into archived/qxmods-legacy/; source/class/ville now holds 205 pure Path B files with 0 qx.ui.* references and compile.json exclude: []",
+    "2026-12-04 100% Qooxdoo v7.9 Widget & Model Parity: FieldSet legendMode (checkbox/radio on native <fieldset disabled>), Path B Tag, CheckedList, CheckedSelectBox (All/None + removable Tag chips), and table.model.Remote (LRU block cache + AbortController) unexcluded in compile.json (132 classes, 0 leaks)",
+    "2026-12-04 Overlay & Grid Wins: ville.ui.overlay.Drawer & swipeable Sheet (native <dialog> + @starting-style + snapPoints + nested sheets) + Stage 7B Wide-Table pinnedLeftColumns/pinnedRightColumns & Column Visibility Popover",
+    "2026-12-04 Wins: Full Hero UI v3 Toast parity in ville.ui.overlay.Notification (7 variants, promise morphing, 3D hover-fan-out stack + timer pause, action buttons, persistent mode, 6 placements, SVG icons) & ville.ui.form.MInputMask on Input/TextField/InputGroup",
+    "Zero-qx.* Path B Kernel (~15 KB ville-kernel.js) with 130 bundled JS classes and 0 qx.ui.* leaks verified by audit:leaks",
+    "26 semantic ville.ui.* widget namespaces (60+ components) including Typography, responsive TabView, bottom-right Notification popover stack, Disclosure, Accordion, PinInput, and FileUpload",
+    "STRAT-EXC-03 WebTransport HTTP/3 QUIC + automatic WebSocket fallback + loopback telemetry live in ville.io.Transport and AdminView.js",
+    "7-Theme Chameleon CSS Engine (ville, mantine, shadcn, material, carbon, fluent, obsidian) + 7 offline llms/ corpora + .vscode/mcp.json vendor MCPs",
+    "Two rich flagship demo apps in villeuiapp: Application.js (30 West Texas Mountain Ranges) and ApplicationSixMan.js (Texas 6-Man Football 2022-2026 + DuckDB-WASM + Plotly.js)"
+  ],
+  "pillars": [
+    {
+      "id": "PILLAR-01",
+      "title": "1. VCU Governance, Three Big Brains, Consultancy & Brand",
+      "completionPct": 100,
+      "quality": "Summited (Charter + Three Big Brains + SSG Public Sites Built)",
+      "servesBigPicture": "CORE — Governs scope, anchors the Three Big Brains (Qooxdoo v7, Laravel Ecosystem, Google Antigravity), and powers VilleSoftware.com & villeui.com SSG.",
+      "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software",
+      "delta": "Complete — static SSG sites generated in /Users/sqville/Documents/My Projects/ville/villewebsite/dist/.",
+      "items": [
+        {
+          "name": "VCU Charter, Base Terms, Ecosystem Map & Big Brains Hub",
+          "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software/00_Ville Cinematic Universe (VCU)/VCU - Big Brains Strategy Hub.md",
+          "status": "Done (2026-12-05)",
+          "completionPct": 100,
+          "quality": "Production Canon",
+          "relatesTo": "Unifies STRAT-BRAIN-01 (Qooxdoo v7), STRAT-BRAIN-02 (Laravel Ecosystem), and STRAT-BRAIN-03 (Google Antigravity).",
+          "bigPicture": "Yes — Ultimate scope gatekeeper & 3-pillar IP/revenue engine.",
+          "delta": "None — complete."
+        },
+        {
+          "name": "CEO Operating Manual (E9w8 + ND Protocols)",
+          "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software/CEO-Operating-Manual.md",
+          "status": "Done",
+          "completionPct": 100,
+          "quality": "Production Canon",
+          "relatesTo": "Guides daily execution, <2-min micro-slice toe-holds, Done Lists, and 2-Option autonomy menus.",
+          "bigPicture": "Yes — Protects founder momentum and focus.",
+          "delta": "None — active operating system."
+        },
+        {
+          "name": "Uniqueness Seeds & West Texas Mountain Identity",
+          "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software/01_Business & Web/Ville Software and Ville UI Uniqueness seeds.md",
+          "status": "Done",
+          "completionPct": 100,
+          "quality": "High",
+          "relatesTo": "Defines the 7 Mountain Range release codenames (Hueco -> Guadalupe) & 'Outlast Framework Churn' positioning.",
+          "bigPicture": "Yes — Differentiates Ville UI in market.",
+          "delta": "Woven into villewebsite/dist/ SSG pages."
+        },
+        {
+          "name": "VilleSoftware.com & villeui.com Public Web Presence (ATTN-07)",
+          "path": "/Users/sqville/Documents/My Projects/ville/villewebsite/dist",
+          "status": "Done (ATTN-07 — 2026-12-05)",
+          "completionPct": 100,
+          "quality": "Dogfooded via @villeui/core/ssr renderToString() + Flagship Green Theme",
+          "relatesTo": "tools/build-ssg-site.js (npm run build:ssg) + VCU - Website Draft.md.",
+          "bigPicture": "Yes — Public proof & inbound funnel for T&M retainers.",
+          "delta": "Complete — emitted index.html, projects/index.html, villeui/index.html, services/index.html, assets/villeui.css & villeui_logo.svg."
+        },
+        {
+          "name": "Big Brain for Google Antigravity & AI Capabilities Track (STRAT-BRAIN-03)",
+          "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software/Ville UI/06_Google Antigravity/Big Brain - Google Antigravity & Agentic Engineering.md",
+          "status": "Done / Active Big Brain (2026-12-05)",
+          "completionPct": 100,
+          "quality": "Production Strategy & VCU-Internal 90/10 Routing Rule",
+          "relatesTo": "Section 2.1 VCU-internal Auto/Hydrogen/Neon/Carbon routing rule + Service Tiers 1-3 + @villeui/agent-ui compass.",
+          "bigPicture": "Yes — Internal Gemini Ultra force multiplier + external AI capabilities consulting catalog.",
+          "delta": "Selectively promote internal routing patterns (e.g., Builder/Adversary split) into Service Tier 1 whenever they yield a client differentiator."
+        }
+      ]
+    },
+    {
+      "id": "PILLAR-02",
+      "title": "2. Ville UI Core Engine (@villeui/core@1.0.0 + @villeui/core/nativescript)",
+      "completionPct": 100,
+      "quality": "Production-Grade v1.0.0 Flagship (205 Path B Classes)",
+      "servesBigPicture": "CORE HUB — Preserves Qooxdoo OOP + reactive-property DX on pure 2026 Web Standards with zero legacy DOM/layout bloat, plus NativeScript V8 iOS/Android bridge in v1.0.0.",
+      "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville",
+      "delta": "Complete — Web, Node SSR, and NativeScript V8 (STRAT-NATIVE-01 / ATTN-09) verified in tools/test-v1-first-iteration.js.",
+      "items": [
+        {
+          "name": "Zero-qx.* Runtime Kernel (ville-kernel.js / @villeui/core/kernel)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/resource/ville/core/ville-kernel.js",
+          "status": "Done (Web, Node SSR & NativeScript V8 Ready)",
+          "completionPct": 100,
+          "quality": "Excellent (~15 KB, 0 qx.* runtime deps, 0 DOM deps)",
+          "relatesTo": "Powers Class, Interface, Mixin, reactive Properties, bindings, and lazy webapi.* checks across Web, Node SSR, and NativeScript (Phase N1 Done).",
+          "bigPicture": "Yes — Eliminates legacy framework weight while keeping OOP DX.",
+          "delta": "None — complete."
+        },
+        {
+          "name": "Virtual HTML, JSX & Node SSR (ville.html.*)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/html",
+          "status": "Done (2026-12-04)",
+          "completionPct": 100,
+          "quality": "High",
+          "relatesTo": "Element.js (with setHtml/getHtml), Jsx.js, Serializer.js (Node SSR & SSG).",
+          "bigPicture": "Yes — Unlocks 100% Node.js Widget SSR for Laravel Inertia & SSG.",
+          "delta": "Complete — ville.html.Serializer & @villeui/core/ssr renderToString() verified in headless Node."
+        },
+        {
+          "name": "26 Semantic Widget Namespaces (ville.ui.* — 60+ Widgets)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/ui",
+          "status": "Done (100% Qx 7.9 Parity)",
+          "completionPct": 100,
+          "quality": "High (Popover API, <dialog>, Anchor Pos, Responsive TabView)",
+          "relatesTo": "form, dialog, menu, overlay, navigation, table, dataview, chart, disclosure, typography, toast,appshell.",
+          "bigPicture": "Yes — Achieves Qooxdoo Widget Browser parity with semantic HTML.",
+          "delta": "Complete — TextArea(value) constructor fixed & verified in v1.0.0 suite."
+        },
+        {
+          "name": "Reactive Data, DuckDB-WASM & IO Transport (ville.data.* / ville.io.*)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/io",
+          "status": "Done",
+          "completionPct": 100,
+          "quality": "Excellent",
+          "relatesTo": "ville.io.Transport (WebTransport QUIC + WebSocket + loopback), PartLoader, DuckDB-WASM worker.",
+          "bigPicture": "Yes — Enterprise real-time & high-volume analytical capability.",
+          "delta": "Complete."
+        },
+        {
+          "name": "Navigation API Router (ville.core.Router)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/core/Router.js",
+          "status": "Done",
+          "completionPct": 100,
+          "quality": "High",
+          "relatesTo": "Native browser Navigation API intercept with console.error surfacing.",
+          "bigPicture": "Yes — Zero-dependency SPA & Inertia client routing.",
+          "delta": "Complete."
+        },
+        {
+          "name": "NativeScript iOS & Android Bridge (@villeui/core/nativescript — STRAT-NATIVE-01)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/native/Element.js",
+          "status": "Done (ATTN-09 — 2026-12-05)",
+          "completionPct": 100,
+          "quality": "Verified in tools/test-v1-first-iteration.js (15 Widget View Mappings + Reactive .bind() + tap Events)",
+          "relatesTo": "source/class/ville/native/Element.js + dist/nativescript.{mjs,cjs,d.ts} + 'ville.appType': 'native'.",
+          "bigPicture": "Yes — Ville UI's VuiDX counterpart to Hero UI's heroui-native for native iOS & Android in v1.0.0.",
+          "delta": "Complete — exported as @villeui/core/nativescript."
+        }
+      ]
+    },
+    {
+      "id": "PILLAR-03",
+      "title": "3. 7-Theme Chameleon CSS Foundry & Vendor MCPs",
+      "completionPct": 100,
+      "quality": "Summited (All 7 Themes at 100% Parity + Fluent 2 / ville.Fluent Two-Layer Evaluation Kit)",
+      "servesBigPicture": "CORE DIFFERENTIATOR — Write OOP widgets once, switch across 7 industry design systems without rewriting component trees.",
+      "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/resource/ville/css",
+      "delta": "Complete — Fluent 2 184-token pass, vertical TabView left pill, breadcrumb button reset & .ville-navlink hover states verified across all 7 themes (2026-12-06).",
+      "items": [
+        {
+          "name": "3-Layer CSS Architecture (properties.css + mechanics/ + vendors/)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/resource/ville/css",
+          "status": "Done (2026-12-04)",
+          "completionPct": 100,
+          "quality": "Excellent",
+          "relatesTo": "Decouples functional browser mechanics (Popover/Dialog/TabView) from vendor visual tokens.",
+          "bigPicture": "Yes — Keeps core Mantine-educated yet vendor-independent.",
+          "delta": "Visual regression sweep across narrow mobile viewports for all 7 themes."
+        },
+        {
+          "name": "Full-Coverage Themes: ville (Hero Green), mantine, shadcn, obsidian",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/theme",
+          "status": "Done (2026-12-04)",
+          "completionPct": 100,
+          "quality": "High",
+          "relatesTo": "60-widget Appearance.js parity + light/dark mode live switching.",
+          "bigPicture": "Yes — Ready for Alpha showcase.",
+          "delta": "Minor token polish from synced Hero UI v3 & Mantine llms-full.txt."
+        },
+        {
+          "name": "Enterprise Adapter Themes: carbon, material (MUI), fluent (Fluent 2)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/theme",
+          "status": "Done (Fluent 2 100% Pass — 2026-12-06)",
+          "completionPct": 100,
+          "quality": "Full 157-Key Appearance Map + 184-Token Fluent 2 & [data-appearance] Bridge",
+          "relatesTo": "Harvested from ville.Carbon & ville.Fluent + @mui/mcp & carbon-mcp.",
+          "bigPicture": "Yes — Proves enterprise B2B chameleon capability.",
+          "delta": "Complete — includes Brand1/Brand2 16-stop palettes, vertical TabList left pill + left-aligned buttons, and VILLE_FLUENT_TO_CSS_MAP.json (v1.1.0)."
+        },
+        {
+          "name": "Local Vendor LLMs Corpus & .vscode/mcp.json",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/llms",
+          "status": "Done (Evaluation Kits Live — 2026-12-06)",
+          "completionPct": 100,
+          "quality": "Excellent (8.7 MB Hero UI + 6 Vendor Corpora + 6 MCPs)",
+          "relatesTo": "llms/evaluation/ (villeui-v1-llm-evaluation-kit.zip 57 KB & villeui-v1-fluent-theming-addendum.zip 37 KB), tools/heroui-mcp-client.js, .vscode/mcp.json.",
+          "bigPicture": "Yes — Enables comprehensive AI-assisted theme & widget runs.",
+          "delta": "None — live and synced 2026-12-03."
+        }
+      ]
+    },
+    {
+      "id": "PILLAR-04",
+      "title": "4. Flagship Showcase Apps (villeuiapp)",
+      "completionPct": 100,
+      "quality": "Summited (Desktop + Mobile <= 768px Laravel Starter Kit Drawer Parity)",
+      "servesBigPicture": "CORE PROOF — Demonstrates AppShell, 7-Theme live switching, DuckDB-WASM, Plotly.js, and WebTransport in real apps.",
+      "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/villeuiapp",
+      "delta": "Complete — npm run serve live at http://localhost:8080/villeuiapp/; ready for Ville Software GitHub Org showcase.",
+      "items": [
+        {
+          "name": "Demo App 1: 30 West Texas Mountain Ranges (Application.js)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/villeuiapp/Application.js",
+          "status": "Done (Mobile Drawer & Fluent 2 Polish — 2026-12-06)",
+          "completionPct": 100,
+          "quality": "High (Desktop + Mobile <= 768px Slide-Out Sidebar Drawer & Full-Bleed Header/Main)",
+          "relatesTo": "Dashboard, RangeDetails (Typography), Settings (Profile/Security/Appearance 7-Theme switcher), AdminView (WebTransport).",
+          "bigPicture": "Yes — Signature brand showcase for Ville UI.",
+          "delta": "Live via npm run serve; ready to publish to Ville Software GitHub Organization site."
+        },
+        {
+          "name": "Demo App 2: Texas 6-Man Football Stats 2022-2026 (ApplicationSixMan.js)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/villeuiapp/ApplicationSixMan.js",
+          "status": "Done (ATTN-06 — 2026-12-04)",
+          "completionPct": 100,
+          "quality": "High (64 KB App + 435 KB JSON + Python Scrapers)",
+          "relatesTo": "tools/sixman-data-pipeline.js, python/scrape_scores.py, DuckDB-WASM, Plotly.js, DataView tables.",
+          "bigPicture": "Yes — Proves large-dataset analytics & regional Texas storytelling.",
+          "delta": "npm run bundle:sixman live (69 classes, 0 qx.* files, 7 CSS themes)."
+        }
+      ]
+    },
+    {
+      "id": "PILLAR-05",
+      "title": "5. Full-Stack Laravel 13 & Inertia v3 (/Users/sqville/Herd)",
+      "completionPct": 100,
+      "quality": "Summited (@villeui/core + @villeui/core/ssr + Inertia v3.9.1 Live + Laravel Big Brain)",
+      "servesBigPicture": "HIGH-LEVERAGE BRIDGE — Proves Node.js Widget SSR, Parts, Data Binding, and Passkeys inside mainstream Laravel 13.",
+      "path": "/Users/sqville/Herd",
+      "delta": "Complete — ATTN-01 live & frozen as .ts specimen; pure-.js contract + v1.1-v1.3 roadmap locked in STRAT-BRAIN-02.",
+      "items": [
+        {
+          "name": "Big Brain for Laravel Ecosystem & Post-1.0 Roadmap (STRAT-BRAIN-02)",
+          "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software/Ville UI/02_Laravel Integrations (Active)/Big Brain - Laravel Ecosystem & Full-Stack Strategy.md",
+          "status": "Done (2026-12-05)",
+          "completionPct": 100,
+          "quality": "Canonical Strategy Hub (Pure .js Flagship + v1.1-v1.3 Roadmap)",
+          "relatesTo": "STRAT-BRAIN-02: Champions 100% pure .js + JSDoc for Ville UI apps and defines v1.1 (Reverb/Blade), v1.2 (Wayfinder/Precognition/Cashier), and v1.3 (Scout/Pulse/Boost MCP).",
+          "bigPicture": "Yes — Elevates Laravel to a full VCU Big Brain on par with Qooxdoo v7 and Google Antigravity.",
+          "delta": "None — active roadmap for v1.0 Guadalupe and v1.1-v1.3."
+        },
+        {
+          "name": "villeui-starter-kit (Completed & Frozen TypeScript Interop Specimen)",
+          "path": "/Users/sqville/Herd/villeui-starter-kit",
+          "status": "Done & Frozen Specimen (ATTN-01 — 2026-12-05)",
+          "completionPct": 100,
+          "quality": "Full-Stack A+ (495ms client + 291ms SSR build, 12/12 Node SSR pages, 0 TS errors)",
+          "relatesTo": "Big Brain - Laravel Ecosystem & Full-Stack Strategy.md, ville.html.Serializer, ville.io.PartLoader.",
+          "bigPicture": "Yes — Preserved as our learning reference for TypeScript boundary interop while pure .js leads forward.",
+          "delta": "Frozen per 2026-12-05 strategy decision — zero further edits needed."
+        },
+        {
+          "name": "Historical Stepping-Stone Kits (qooxdoo-starter-kit, pingcrm-qooxdoo, ville-wax-*)",
+          "path": "/Users/sqville/Herd/qooxdoo-starter-kit",
+          "status": "Reference Only",
+          "completionPct": 100,
+          "quality": "Legacy Mode 1/2 + Inertia v2.3.6 + Qx 7.9.3",
+          "relatesTo": "pingcrm-qooxdoo, ville-wax-qx-laravel, ville-wax-rect-inertia.",
+          "bigPicture": "Reference patterns only — do not invest new feature work here.",
+          "delta": "Harvest Inertia page-resolver patterns into villeui-starter-kit, then archive."
+        },
+        {
+          "name": "Upstream Laravel Reference Starters (Latest-13-vue-starter, Latest-vue-starter)",
+          "path": "/Users/sqville/Herd/Latest-13-vue-starter",
+          "status": "Reference Baseline",
+          "completionPct": 100,
+          "quality": "Upstream Clean Reference",
+          "relatesTo": "Diff reference for Laravel 13 auth, passkeys, and settings controllers.",
+          "bigPicture": "Support — Read-only reference.",
+          "delta": "None."
+        }
+      ]
+    },
+    {
+      "id": "PILLAR-06",
+      "title": "6. Qooxdoo v7 Big Brain, Sibling ville Repos & QxMods Portfolio (18 Directories)",
+      "completionPct": 100,
+      "quality": "Audited, Gated, Calibrated on ville.Wax & Harvested into Core CLI",
+      "servesBigPicture": "BIG BRAIN MOAT — Preserves 20 years of sqville Qooxdoo IP (1&1 late-2015 cutoff + v5/v6->v7 Pre-Flight Playbook) while keeping legacy QxMods gated outside @villeui/core.",
+      "path": "/Users/sqville/Documents/My Projects/ville",
+      "delta": "Complete — ville.Embed Iconify generator harvested into tools/ville-icons.js; ville.Connect parked post-1.0.",
+      "items": [
+        {
+          "name": "Big Brain for Qooxdoo v7, 1&1 Late-2015 Cutoff & v5/v6 Pre-Flight Playbook (STRAT-BRAIN-01)",
+          "path": "/Users/sqville/Documents/SQville/Ville Software/Ville Software/Ville UI/01_Ville UI (Active)/Big Brain - Qooxdoo v7 & Modernization Moat.md",
+          "status": "Done (2026-12-05)",
+          "completionPct": 100,
+          "quality": "Canonical Modernization Moat",
+          "relatesTo": "Documents 1&1 late-2015 handover / July 2016 MIT relicensing (#9092), Ville UI v1.0 separation, and 6-point v5/v6 -> v7 Pre-Flight Playbook.",
+          "bigPicture": "Yes — Unfair 20-year moat for Qooxdoo -> Ville UI modernization retainers.",
+          "delta": "None — complete and wired into Strategy Tracker."
+        },
+        {
+          "name": "Harvested into Core: ville.Fluent & ville.Carbon",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.Fluent",
+          "status": "Harvested",
+          "completionPct": 100,
+          "quality": "Superseded by Path B Themes",
+          "relatesTo": "source/class/ville/theme/fluent & carbon.",
+          "bigPicture": "Served its purpose; only standalone if QxMods marketed separately.",
+          "delta": "Frozen."
+        },
+        {
+          "name": "Superseded by Native Path B Widgets: ville.Upload & ville.GroupBox",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.Upload",
+          "status": "Superseded",
+          "completionPct": 100,
+          "quality": "Replaced by ville.ui.form.FileUpload & FieldSet/Disclosure",
+          "relatesTo": "source/class/ville/ui/form/FileUpload.js.",
+          "bigPicture": "Complete — no further work needed.",
+          "delta": "Frozen."
+        },
+        {
+          "name": "Migration CLI Guinea Pig: ville.Wax (ATTN-05 Dry-Run Audit Completed)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.Wax",
+          "status": "Done (ATTN-05 — 2026-12-05)",
+          "completionPct": 100,
+          "quality": "100% Symbol Classification Coverage Verified (0 Unmapped Symbols)",
+          "relatesTo": "tools/ville-migrate.js + llms/migration/VILLEUI_MIGRATION_REPORT_VILLE_WAX.md.",
+          "bigPicture": "Yes — Empirical proof across 21 files (139 symbols: 94 Tier 1 drop-ins, 17 Tier 2 layout upgrades, 28 Tier 3 Web API upgrades, 0 unmapped).",
+          "delta": "Complete — report saved in llms/migration/VILLEUI_MIGRATION_REPORT_VILLE_WAX.md."
+        },
+        {
+          "name": "Harvested into Core CLI: ville.Embed -> tools/ville-icons.js (npm run icons:gen)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/tools/ville-icons.js",
+          "status": "Done (2026-12-05)",
+          "completionPct": 100,
+          "quality": "On-Demand Pure-CSS Iconify Mask Generator",
+          "relatesTo": "tools/ville-icons.js -> source/resource/ville/css/mechanics/icons.css; ville.Connect remains parked post-1.0.",
+          "bigPicture": "Yes — Completes v0.9 Davis CLI harvest.",
+          "delta": "Complete — ville.Embed frozen; ville.Connect held for post-1.0 ville.ui.workflow."
+        },
+        {
+          "name": "Frozen / Archive Repos (9 Directories)",
+          "path": "/Users/sqville/Documents/My Projects/ville",
+          "status": "Archived / Gated",
+          "completionPct": 100,
+          "quality": "Historical",
+          "relatesTo": "ville.Clean, ville.Wireframe, qxtabris, qxl.mobileshowcase, qooxdoo, qooxdoo-starter-kit, spectrumcss, testapp, ville.cssuc.",
+          "bigPicture": "Gated outside Ville UI per VCU Boundary Rule — zero cognitive tax.",
+          "delta": "Optional: move into an _archive/ subfolder whenever convenient."
+        }
+      ]
+    },
+    {
+      "id": "PILLAR-07",
+      "title": "7. Build Pipeline, Packaging, Risk Audit & Migration CLI",
+      "completionPct": 100,
+      "quality": "Summited (@villeui/core@1.0.0 Packaging, Standalone Transpiler, SSG, Migration, Iconify & Risk CLI Live)",
+      "servesBigPicture": "CORE DELIVERY — Turns ville.CssUtilityClasses into an installable @villeui/core@1.0.0 package with zero-@qooxdoo/compiler lock-in.",
+      "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses",
+      "delta": "Complete — v1.0.0 Guadalupe First Iteration verified in tools/test-v1-first-iteration.js.",
+      "items": [
+        {
+          "name": "Zero-Leak Bundler & Guardrails (ville-build.js + check-ville-leaks.js)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/ville-build.js",
+          "status": "Done",
+          "completionPct": 100,
+          "quality": "Excellent (0 qx.* leaks, clean ESM output)",
+          "relatesTo": "npm run bundle:ville, npm run audit:leaks, types:gen.",
+          "bigPicture": "Yes — Enforces Path B purity automatically.",
+          "delta": "Complete — ville-build.js auto-detects app/theme/resourceNs across villeuiapp, sixmanapp & villecore."
+        },
+        {
+          "name": "Pre-Alpha Deadwood Quarantine (Legacy Mode 1/2 Cleanup)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/cssuc",
+          "status": "Done (2026-12-04)",
+          "completionPct": 100,
+          "quality": "100% Pure Path B Source Tree (205 classes, 0 qx.ui.* refs)",
+          "relatesTo": "ville/cssuc/{patch,include,register,theme/middleman,theme/blankslate} & ville/ui/form/nextup.",
+          "bigPicture": "Yes — Prevents legacy qx.ui.* references from polluting @villeui/core & TypeScript defs.",
+          "delta": "Complete — 250 legacy JS files archived with manifest in archived/qxmods-legacy/README.md."
+        },
+        {
+          "name": "Namespace & NPM Package Exports (@villeui/core@1.0.0 ESM/CJS/SSR/NativeScript/CSS)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/package.json",
+          "status": "Done (v1.0.0 — 2026-12-05)",
+          "completionPct": 100,
+          "quality": "Live (@villeui/core@1.0.0 with 205 Path B classes & standalone transpiler)",
+          "relatesTo": "package.json exports ., ./kernel, ./ssr, ./nativescript, ./css, ./themes/*, ./bundler, ./ssg, ./migrate, ./icons, ./risk.",
+          "bigPicture": "Yes — Full v1.0.0 multi-runtime package distribution.",
+          "delta": "Complete."
+        },
+        {
+          "name": "Automated Migration, Iconify, SSG & 4-Pillar Risk CLI (test:v1 5/5 Passing)",
+          "path": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/tools/test-v1-first-iteration.js",
+          "status": "Done (v1.0.0 Guadalupe Summited — 2026-12-05)",
+          "completionPct": 100,
+          "quality": "5/5 v1.0.0 Suite + 7/7 Risk Gates Passing",
+          "relatesTo": "npm run build:v1, npm run test:v1, npm run build:ssg, npm run audit:risk, npm run icons:gen, npm run migrate:analyze.",
+          "bigPicture": "Yes — Completes Peak 7 (v1.0.0 Guadalupe First Iteration) at 100%.",
+          "delta": "Complete."
+        }
+      ]
+    }
+  ],
+  "attentionRadar": [
+    {
+      "id": "ATTN-01",
+      "priority": "DONE (2026-12-05)",
+      "title": "COMPLETED & FROZEN SPECIMEN: Wired @villeui/core + @villeui/core/ssr + Inertia v3.9.1 into Herd villeui-starter-kit",
+      "where": "/Users/sqville/Herd/villeui-starter-kit",
+      "completionPct": 100,
+      "whyUrgent": "Backend is already upgraded to Laravel 13 + Inertia v3 + Passkeys + Vite 8. Bridging this proves Milestone 1's full-stack SSR & data-binding architecture.",
+      "delta": "Complete & Frozen as .ts Interop Specimen — 495ms client build, 291ms SSR build, 3 layouts + 12 pages live on @villeui/core with 0 TS errors and 12/12 Node SSR pages verified.",
+      "toeHoldUnder2Min": "Run npm run test:ssr in villeui-starter-kit to verify all 12 Inertia v3 pages render semantic HTML5 in Node."
+    },
+    {
+      "id": "ATTN-02",
+      "priority": "DONE (2026-12-04)",
+      "title": "COMPLETED: Quarantined 250 Retired Mode 1/2 QxMods Files to archived/qxmods-legacy/",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/cssuc",
+      "completionPct": 100,
+      "whyUrgent": "Retired Mode 1/2 files (cssuc/patch, include, register, middleman, blankslate) and form scratch files (nextup/, Groupold.js, TextFieldWrapper.js, PasswordWrapper.js) still sit next to pure Path B classes, muddying TypeScript generation and Alpha packaging.",
+      "delta": "Complete — source/class/ville has 205 pure Path B files, 0 qx.ui.* references, and compile.json exclude: [].",
+      "toeHoldUnder2Min": "Run a dry-run check of references to Groupold, TextFieldWrapper, PasswordWrapper, and cssuc.patch across source/class/villeuiapp (takes 10 seconds)."
+    },
+    {
+      "id": "ATTN-03",
+      "priority": "DONE (2026-12-04)",
+      "title": "COMPLETED: Expanded carbon, mui, and fluent Appearance.js & CSS to Full 65-Widget / 157-Key Parity",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/theme",
+      "completionPct": 100,
+      "whyUrgent": "ville, mantine, shadcn, and obsidian cover the full 60-widget catalog, whereas carbon, mui, and fluent currently map 14 core widgets. Our newly synced llms/ & vendor MCPs make finishing the remaining 46 entries fast and deterministic.",
+      "delta": "Complete — 0 missing keys across ville, carbon, mui, fluent, shadcn, and obsidian; v0.4 Chinati Summited.",
+      "toeHoldUnder2Min": "Run a 1-line key diff between source/class/ville/theme/ville/Appearance.js and source/class/ville/theme/carbon/Appearance.js to print the exact missing widget keys."
+    },
+    {
+      "id": "ATTN-04",
+      "priority": "DONE (2026-12-05)",
+      "title": "COMPLETED: Promoted package.json to @villeui/core@1.0.0 with Clean ESM/CJS/SSR/NativeScript/CSS Exports",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/package.json",
+      "completionPct": 100,
+      "whyUrgent": "Defining clean exports ('@villeui/core', '@villeui/core/kernel', '@villeui/core/ssr', '@villeui/core/nativescript', '@villeui/core/css', '@villeui/core/themes/*') lets Herd Laravel 13, NativeScript, and external apps install Ville UI 1.0 cleanly.",
+      "delta": "Complete — 205 Path B classes packaged in dist/{index,kernel,ssr,nativescript}.{mjs,cjs,d.ts} + 8 standalone CSS bundles.",
+      "toeHoldUnder2Min": "Run npm run test:v1 to verify all package exports."
+    },
+    {
+      "id": "ATTN-05",
+      "priority": "DONE (2026-12-05)",
+      "title": "COMPLETED: Ran tools/ville-migrate.js Dry-Run Audit Against ville.Wax (100% Symbol Coverage)",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.Wax",
+      "completionPct": 100,
+      "whyUrgent": "Ville Software's #1 near-term revenue driver is Qooxdoo -> Ville UI modernization retainers. Running ville-migrate.js on ville.Wax gives immediate empirical metrics on % automated vs manual migration.",
+      "delta": "Complete — Calibrated QX7_TO_VILLEUI_CLASS_MAP.json (v1.1.0, 77 symbols) and verified across all 21 ville.Wax JS files (139 symbols: 94 Tier 1 drop-ins, 17 Tier 2 layout upgrades, 28 Tier 3 Web API upgrades, 0 unmapped symbols).",
+      "toeHoldUnder2Min": "Inspect llms/migration/VILLEUI_MIGRATION_REPORT_VILLE_WAX.md for the file-by-file ville.Wax migration plan."
+    },
+    {
+      "id": "ATTN-08",
+      "priority": "DONE (2026-12-04)",
+      "title": "COMPLETED: CheckedSelectBox, CheckedList, Tag, FieldSet legendMode & table.model.Remote Live on Path B",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/compile.json",
+      "completionPct": 100,
+      "whyUrgent": "Qooxdoo v7.9 Widget Browser parity is already at 94%, with only CheckedSelectBox, CheckedList, and server-paginated table.model.Remote still sitting in compile.json's exclude list.",
+      "delta": "Complete — unexcluded in compile.json, verified at 132 classes and 0 qx.ui.* leaks.",
+      "toeHoldUnder2Min": "Inspect source/class/ville/ui/form/CheckedSelectBox.js (first 60 lines) to see what qx.ui.* calls remain."
+    },
+    {
+      "id": "ATTN-06",
+      "priority": "DONE (2026-12-04)",
+      "title": "COMPLETED: Added bundle:sixman One-Command Build & Multi-App Bundler Auto-Detection",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/villeuiapp/ApplicationSixMan.js",
+      "completionPct": 100,
+      "whyUrgent": "ApplicationSixMan.js (64 KB) and tx_sixman_stats.json (435 KB) are built, but package.json only has bundle:ville hardcoded to --app-name=villeuiapp Application.js.",
+      "delta": "Complete — npm run bundle:sixman builds compiled/source/sixmanapp/ville-bundle.js (69 classes, 0 leaks, 7 themes).",
+      "toeHoldUnder2Min": "Add a 'bundle:sixman' script line to package.json and verify compile.json application entry."
+    },
+    {
+      "id": "ATTN-09",
+      "priority": "DONE (2026-12-05)",
+      "title": "COMPLETED: Built @villeui/core/nativescript Bridge (ville.native.Element + 15 Core NativeScript View Mappings)",
+      "where": "/Users/sqville/Documents/My Projects/ville/ville.CssUtilityClasses/source/class/ville/native/Element.js",
+      "completionPct": 100,
+      "whyUrgent": "Promoted into Ville UI v1.0 Guadalupe release scope (2026-12-05). Gives Ville UI a 1.0 heroui-native counterpart for native iOS & Android on NativeScript V8.",
+      "delta": "Complete — Implemented source/class/ville/native/Element.js, exported dist/nativescript.{mjs,cjs,d.ts}, and verified 15-widget View mapping + reactive .bind() + tap events in tools/test-v1-first-iteration.js.",
+      "toeHoldUnder2Min": "Run npm run test:v1 to verify the ProfileScreen NativeScript View tree and reactive bindings."
+    },
+    {
+      "id": "ATTN-07",
+      "priority": "DONE (2026-12-05)",
+      "title": "COMPLETED: Built villeui.com & VilleSoftware.com Static Pages via ville.html.Serializer SSG",
+      "where": "/Users/sqville/Documents/My Projects/ville/villewebsite/dist",
+      "completionPct": 100,
+      "whyUrgent": "Dogfooding Ville UI's own ville.html.Serializer SSG + Flagship Green theme proves the framework publicly for VilleSoftware.com and villeui.com.",
+      "delta": "Complete — Created tools/build-ssg-site.js (npm run build:ssg) and emitted index.html, projects/index.html, villeui/index.html, services/index.html, assets/villeui.css, and assets/villeui_logo.svg in ../villewebsite/dist/.",
+      "toeHoldUnder2Min": "Open /Users/sqville/Documents/My Projects/ville/villewebsite/dist/index.html in a browser to review the generated SSG pages."
+    }
+  ],
+  "mountainRoadmap": [
+    {
+      "order": 1,
+      "codename": "Hueco (6,767 ft)",
+      "version": "v0.1",
+      "theme": "Core ~15 KB Zero-qx.* Kernel, OOP Class/Mixin/Property & Base Vessels",
+      "completionPct": 100,
+      "status": "Summited",
+      "remainingDelta": "Complete."
+    },
+    {
+      "order": 2,
+      "codename": "Franklin (7,192 ft)",
+      "version": "v0.2",
+      "theme": "Semantic HTML5 Widget Bedrock (Popover API, <dialog>, Anchor Pos, Typography, Responsive TabView)",
+      "completionPct": 100,
+      "status": "Summited",
+      "remainingDelta": "Complete."
+    },
+    {
+      "order": 3,
+      "codename": "Eagle (7,484 ft)",
+      "version": "v0.3",
+      "theme": "Stage 7B Reactive Data, Workers, DuckDB-WASM, Plotly.js & WebTransport/WebSocket (ville.io.Transport)",
+      "completionPct": 100,
+      "status": "Summited",
+      "remainingDelta": "Complete (WebTransport + loopback telemetry finished 2026-12-03)."
+    },
+    {
+      "order": 4,
+      "codename": "Chinati (7,728 ft)",
+      "version": "v0.4",
+      "theme": "7-Theme Chameleon CSS Foundry + Offline Vendor LLMs & MCP Servers",
+      "completionPct": 100,
+      "status": "Summited",
+      "remainingDelta": "Complete (all 7 themes at full 65-widget / 157-key parity, 2026-12-04)."
+    },
+    {
+      "order": 5,
+      "codename": "Chisos (7,825 ft)",
+      "version": "v0.5 Alpha",
+      "theme": "@villeui/core Alpha Packaging, Mode 1/2 Quarantine, Herd Laravel 13 + Inertia v3 + Serializer SSR",
+      "completionPct": 100,
+      "status": "Summited",
+      "remainingDelta": "Complete (@villeui/core@0.5.0-alpha.1 + Herd Laravel 13 + Inertia v3.9.1 + 12-page Node SSR live, 2026-12-04)."
+    },
+    {
+      "order": 6,
+      "codename": "Davis (8,378 ft)",
+      "version": "v0.9 Beta",
+      "theme": "Dark-Sky Observatory: villeui migrate CLI (verified on ville.Wax), Three Big Brains Wired, Iconify CLI & audit:risk",
+      "completionPct": 100,
+      "status": "Summited",
+      "remainingDelta": "Complete (ATTN-05 ville.Wax migration audit, Three Big Brains STRAT-BRAIN-01..03, npm run icons:gen & npm run audit:risk live, 2026-12-05)."
+    },
+    {
+      "order": 7,
+      "codename": "Guadalupe (8,751 ft)",
+      "version": "v1.0.0 LTS (First Iteration)",
+      "theme": "Texas High Point: @villeui/core@1.0.0, @villeui/core/nativescript (STRAT-NATIVE-01), Standalone Transpiler & villewebsite/dist SSG",
+      "completionPct": 100,
+      "status": "Summited (First Iteration Ready for Review)",
+      "remainingDelta": "First iteration complete (ATTN-09 @villeui/core/nativescript + ATTN-07 SSG sites + 5/5 test:v1 suite passing, 2026-12-05)."
+    }
+  ],
+  "directoryInventory": {
+    "villeRepos": [
+      {
+        "name": "ville.CssUtilityClasses",
+        "category": "ACTIVE FLAGSHIP",
+        "pct": 100,
+        "verdict": "Primary workspace (@villeui/core@1.0.0 + @villeui/core/nativescript + 205 Path B classes + 7 themes + 2 demo apps + LLM Evaluation Kits)"
+      },
+      {
+        "name": "ville.Wax",
+        "category": "MIGRATION TESTBED",
+        "pct": 100,
+        "verdict": "ATTN-05 Migration Audit Complete (21 files, 139 symbols, 100% symbol coverage, 0 unmapped)"
+      },
+      {
+        "name": "ville.Embed",
+        "category": "CLI HARVEST QUEUE",
+        "pct": 100,
+        "verdict": "Harvested into Core CLI: tools/ville-icons.js (npm run icons:gen -> mechanics/icons.css)"
+      },
+      {
+        "name": "villewebsite",
+        "category": "SSG REPLACEMENT TARGET",
+        "pct": 100,
+        "verdict": "ATTN-07 SSG Complete: villewebsite/dist/ generated via @villeui/core/ssr renderToString() + evaluation zip downloads"
+      },
+      {
+        "name": "ville.Connect",
+        "category": "PARKED POST-1.0",
+        "pct": 50,
+        "verdict": "Inspiration for post-1.0 ville.ui.workflow node/canvas package"
+      },
+      {
+        "name": "ville.Fluent",
+        "category": "HARVESTED",
+        "pct": 100,
+        "verdict": "100% harvested into vendors/fluent/ + VILLE_FLUENT_TO_CSS_MAP.json (v1.1.0); legacy QxMods repo frozen"
+      },
+      {
+        "name": "ville.Carbon",
+        "category": "HARVESTED",
+        "pct": 100,
+        "verdict": "Tokens harvested into ville/theme/carbon; legacy QxMods repo frozen"
+      },
+      {
+        "name": "ville.Upload",
+        "category": "SUPERSEDED",
+        "pct": 100,
+        "verdict": "Replaced by native Path B ville.ui.form.FileUpload; frozen"
+      },
+      {
+        "name": "ville.GroupBox",
+        "category": "SUPERSEDED",
+        "pct": 100,
+        "verdict": "Replaced by FieldSet, Paper, and Disclosure; frozen"
+      },
+      {
+        "name": "ville.Clean",
+        "category": "GATED / ARCHIVE",
+        "pct": 100,
+        "verdict": "Legacy QxMods theme; gated outside Ville UI"
+      },
+      {
+        "name": "ville.Wireframe",
+        "category": "GATED / ARCHIVE",
+        "pct": 100,
+        "verdict": "Legacy QxMods theme; gated outside Ville UI"
+      },
+      {
+        "name": "qxtabris",
+        "category": "GATED / ARCHIVE",
+        "pct": 100,
+        "verdict": "Mobile experiment; gated outside Milestone 1"
+      },
+      {
+        "name": "qxl.mobileshowcase",
+        "category": "GATED / ARCHIVE",
+        "pct": 100,
+        "verdict": "Upstream Qx mobile reference; archive"
+      },
+      {
+        "name": "qooxdoo",
+        "category": "REFERENCE",
+        "pct": 100,
+        "verdict": "Local upstream Qx reference clone; informational only"
+      },
+      {
+        "name": "qooxdoo-starter-kit",
+        "category": "SUPERSEDED",
+        "pct": 100,
+        "verdict": "Older starter repo; superseded by Herd villeui-starter-kit"
+      },
+      {
+        "name": "spectrumcss",
+        "category": "ARCHIVE",
+        "pct": 100,
+        "verdict": "Early CSS vendor spike; superseded by 7-theme foundry"
+      },
+      {
+        "name": "testapp",
+        "category": "ARCHIVE",
+        "pct": 100,
+        "verdict": "Scratch Qx test project; safe to archive"
+      },
+      {
+        "name": "ville.cssuc",
+        "category": "ARCHIVE",
+        "pct": 100,
+        "verdict": "Predecessor repo superseded by ville.CssUtilityClasses"
+      }
+    ],
+    "herdProjects": [
+      {
+        "name": "villeui-starter-kit",
+        "role": "COMPLETED & FROZEN TS SPECIMEN (ATTN-01 DONE)",
+        "stack": "Laravel 13 + Inertia v3.9.1 + @villeui/core@1.0.0 + @villeui/core/ssr + Passkeys + Vite 8 (12/12 SSR pages verified)",
+        "pct": 100
+      },
+      {
+        "name": "Latest-13-vue-starter",
+        "role": "UPSTREAM REFERENCE",
+        "stack": "Clean Laravel 13 Vue starter for diffing auth/passkey controllers",
+        "pct": 100
+      },
+      {
+        "name": "qooxdoo-starter-kit",
+        "role": "HISTORICAL STEPPING STONE",
+        "stack": "Mode 1/2 + Qx 7.9.3 + Inertia v2.3.6 (Harvest patterns only)",
+        "pct": 100
+      },
+      {
+        "name": "pingcrm-qooxdoo",
+        "role": "HISTORICAL PROOF",
+        "stack": "PingCRM port on Qx; useful reference for CRUD forms/tables in Inertia",
+        "pct": 100
+      },
+      {
+        "name": "ville-wax-qx-laravel",
+        "role": "HISTORICAL STEPPING STONE",
+        "stack": "Earlier ville.Wax + Laravel integration experiment",
+        "pct": 100
+      },
+      {
+        "name": "ville-wax-rect-inertia",
+        "role": "HISTORICAL STEPPING STONE",
+        "stack": "Earlier Inertia layout experiment",
+        "pct": 100
+      },
+      {
+        "name": "Latest-vue-starter",
+        "role": "UPSTREAM ARCHIVE",
+        "stack": "Prior Laravel 12 Vue reference starter",
+        "pct": 100
+      }
+    ],
+    "vaultFolders": [
+      {
+        "name": "00_Ville Cinematic Universe (VCU)",
+        "role": "SUPREME CHARTER",
+        "notes": "VCU - Charter.md, VCU - Base Terms.md, VCU - Ecosystem Map.md"
+      },
+      {
+        "name": "CEO-Operating-Manual.md",
+        "role": "FOUNDER OS",
+        "notes": "E9w8 + ND executive function protocols, Done Lists, <2-min micro-slice toe-holds"
+      },
+      {
+        "name": "01_Business & Web",
+        "role": "PORTFOLIO & BRAND",
+        "notes": "Master Project Portfolio, Team Tasks Brain Dump, Website Draft, Uniqueness Seeds"
+      },
+      {
+        "name": "Ville UI / 00_Canvases & Hubs",
+        "role": "VISUAL HUBS",
+        "notes": "Hosts Xmind Master MindMap & architecture hubs"
+      },
+      {
+        "name": "Ville UI / 01_Ville UI (Active)",
+        "role": "CORE ARCHITECTURE",
+        "notes": "Strategy & Decision Tracker (STRAT-*), Glossary, ESM Integration"
+      },
+      {
+        "name": "Ville UI / 02_Laravel Integrations (Active)",
+        "role": "FULL-STACK SPEC",
+        "notes": "Laravel Integration - Key Topics and Goals.md (SSR, Parts, Data Binding)"
+      },
+      {
+        "name": "Ville UI / 03..08 & 99_Scratch Area",
+        "role": "SPECIALIZED TRACKS",
+        "notes": "Testing, UI for Agents, Native Platforms, Antigravity, Custom Namespace, Risk Mitigation, Next Day's Topics"
+      },
+      {
+        "name": "Daily Engineering Logs (Root)",
+        "role": "CHRONOLOGICAL DONE LOGS",
+        "notes": "2026-12-02.md, 2026-12-03.md (verified wins & screenshots)"
+      }
+    ]
+  },
+  "webStandardsMatrix": {
+    "summary": "Grounded in Ville UI - HTML Standards, CSS Specs & Web APIs Master Audit.md, source/resource/ville/core/ville-kernel.js (21 memoized lazyFeatureChecks), and source/resource/ville/css/mechanics/.",
+    "overallBaseline2025Pct": 86,
+    "approvedBaseline2026ExceptionsLive": 5,
+    "groups": [
+      {
+        "id": "WEB-DOM-01",
+        "title": "1. Semantic HTML5 & Top-Layer Primitives (Domain 1)",
+        "completionPct": 92,
+        "status": "Adopted / Active",
+        "notes": "Replaces legacy qx.ui.* div soup, popup/window z-index managers, and JS focus traps with native C++ HTML5 elements.",
+        "items": [
+          {
+            "spec": "<button>, <form>, <fieldset>, <legend>, <label>, <input> (22 types), <textarea>",
+            "baseline": "Widely Available",
+            "status": "LIVE (100%)",
+            "where": "ville.ui.core.AbstractButton, ville.ui.form.*",
+            "replaces": "qx.ui.form.Button div shims, qx.ui.groupbox.GroupBox, qx.html.Input"
+          },
+          {
+            "spec": "Popover API (popover='auto|manual', #top-layer)",
+            "baseline": "Baseline Jan 2025",
+            "status": "LIVE (100%)",
+            "where": "mechanics/popover.css, Menu, MenuButton, Popup, ToolTip, Notification, SelectBox, ComboBox",
+            "replaces": "qx.ui.popup.Manager, qx.ui.menu.Manager, qx.ui.core.Blocker"
+          },
+          {
+            "spec": "<dialog> (showModal(), close(), ::backdrop, native focus trap)",
+            "baseline": "Widely Available",
+            "status": "LIVE (100%)",
+            "where": "mechanics/dialog.css, ville.ui.overlay.Modal, Window",
+            "replaces": "qx.ui.window.Manager, MBlocker, synthetic focus-trap loops"
+          },
+          {
+            "spec": "<details> & <summary> + exclusive <details name='...'> accordions",
+            "baseline": "Baseline 2024 / 2025",
+            "status": "LIVE (100%)",
+            "where": "ville.ui.disclosure.Disclosure, ville.ui.disclosure.Accordion",
+            "replaces": "Custom JS accordion state controllers (fixed construct _add & padding 2026-12-03)"
+          },
+          {
+            "spec": "<progress>, <meter>, <img loading='lazy' decoding='async'>, SVG <symbol>/<use> sprites",
+            "baseline": "Widely Available",
+            "status": "LIVE (100%)",
+            "where": "ProgressBar, Meter, basic.Image, icon.Default",
+            "replaces": "qx.ui.indicator.ProgressBar div math, qx.io.ImageLoader, icon Widget wrappers"
+          },
+          {
+            "spec": "hidden='until-found' + beforematch Event (Find-in-Page across inactive tabs)",
+            "baseline": "Baseline Dec 2025",
+            "status": "LIVE in TabView / Queued for Accordion",
+            "where": "ville.ui.tabview.TabView",
+            "replaces": "display:none hidden tabs invisible to Ctrl+F / Cmd+F"
+          },
+          {
+            "spec": "Invoker Commands API (commandfor + command + CommandEvent)",
+            "baseline": "Baseline Dec 2025",
+            "status": "KERNEL CHECK LIVE / WIDGET PROPS QUEUED (70%)",
+            "where": "ville-kernel.js (webapi.invokerCommands), STRAT-EVENT-02",
+            "replaces": "Imperative button.addListener('execute', () => modal.open()) boilerplate"
+          }
+        ]
+      },
+      {
+        "id": "WEB-CSS-02",
+        "title": "2. Modern CSS Architecture & Baseline 2024–2025 Specs (Domain 2)",
+        "completionPct": 90,
+        "status": "Adopted / Active",
+        "notes": "Powers the 3-Layer CSS Bundle and 7-Theme Chameleon Foundry with zero JS layout queues.",
+        "items": [
+          {
+            "spec": "CSS Flexbox, CSS Grid, Subgrid & Responsive matchMedia('(max-width: 768px)')",
+            "baseline": "Widely Available / Baseline 2023+",
+            "status": "LIVE (100%)",
+            "where": "ville.ui.layout.* (HBox, VBox, Grid, Dock, Flow, Grow, HGroup, VStack, AppShell), TabView",
+            "replaces": "qx.ui.core.queue.Layout & synchronous computeSizeHint pixel solver"
+          },
+          {
+            "spec": "CSS Anchor Positioning (anchor-name, position-anchor, position-area, position-try-fallbacks)",
+            "baseline": "Baseline 2025 / Progressive Fallback",
+            "status": "LIVE (100%)",
+            "where": "ville-kernel.js (css.anchorPositioning), mechanics/popover.css, MPlacement",
+            "replaces": "qx.util.Placement (21.5 KB JS coordinate collision math)"
+          },
+          {
+            "spec": "@starting-style & transition-behavior: allow-discrete + prefers-reduced-motion",
+            "baseline": "Baseline Aug 2024 / 2025",
+            "status": "LIVE (100%)",
+            "where": "mechanics/popover.css, mechanics/dialog.css (STRAT-EVENT-03)",
+            "replaces": "JS setTimeout fade-out delay timers before hide()/exclude()"
+          },
+          {
+            "spec": "4-Tier State Selectors (:hover, :focus-visible, :checked, :has(), :user-invalid)",
+            "baseline": "Baseline Dec 2023 / 2024",
+            "status": "LIVE (100%)",
+            "where": "All 7 vendor themes (STRAT-STATE-01 & STRAT-STATE-02)",
+            "replaces": "JS pointermove/focus state-bridging listeners & parent state bubbling"
+          },
+          {
+            "spec": "content-visibility: auto & contain-intrinsic-size + field-sizing: content + OKLCH color-mix()",
+            "baseline": "Baseline 2024 / 2025",
+            "status": "LIVE (95%)",
+            "where": "MDataView Tier 1 (<2,500 rows), TextArea, vendors/ville/tokens.css",
+            "replaces": "Heavyweight VirtualList/VirtualSelectBox widget pooling & JS color utils"
+          },
+          {
+            "spec": "W3C Customizable <select> (appearance: base-select — STRAT-FORM-05 Exception)",
+            "baseline": "Progressive Enhancement (@supports)",
+            "status": "LIVE WITH FALLBACK (100%)",
+            "where": "ville-kernel.js (css.baseSelect), mechanics/dialog.css, NativeSelect",
+            "replaces": "Custom non-semantic div dropdowns when styling native <select>"
+          },
+          {
+            "spec": "CSS @property (CSS.registerProperty) & @layer Cascade Orchestration",
+            "baseline": "Baseline Jul 2024",
+            "status": "PARTIAL (65% — STRAT-CSS-03)",
+            "where": "mechanics/properties.css, ville-kernel.js (css.registerProperty)",
+            "replaces": "Nested layout variable bleed (--group-gap, --stack-align)"
+          }
+        ]
+      },
+      {
+        "id": "WEB-API-2025",
+        "title": "3. Web API Baseline 2024 & Max Baseline 2025 (Domains 3–7)",
+        "completionPct": 86,
+        "status": "Core Active / Audit Polish Queued",
+        "notes": "Replaces 72 legacy qx.bom.*, qx.event.handler.*, qx.io.request.*, and qx.locale.* runtime classes.",
+        "items": [
+          {
+            "spec": "CSS Custom Highlight API (CSS.highlights, new Highlight(), ::highlight() — Baseline Jun 2025)",
+            "baseline": "Baseline Jun 2025",
+            "status": "LIVE (100%)",
+            "where": "ville-kernel.js (webapi.cssHighlights), MDataView, Table.setHighlightQuery()",
+            "replaces": "Mutating thousands of <mark>/<span> nodes during live table search"
+          },
+          {
+            "spec": "View Transitions API (document.startViewTransition() — Baseline Oct 2025)",
+            "baseline": "Baseline Oct 2025",
+            "status": "LIVE (95%)",
+            "where": "ville-kernel.js (webapi.viewTransitions), Router, TabView",
+            "replaces": "Custom JS tab/route cross-fade animation queues"
+          },
+          {
+            "spec": "URLPattern API (new URLPattern() — Baseline Sep 2025)",
+            "baseline": "Baseline Sep 2025",
+            "status": "LIVE (100%)",
+            "where": "ville-kernel.js (webapi.urlPattern), ville.core.Router",
+            "replaces": "path-to-regexp & manual hash-splitting regexes"
+          },
+          {
+            "spec": "ES Module Web Workers + Transferable ArrayBuffer + DuckDB WebAssembly + BroadcastChannel",
+            "baseline": "Widely Available / Baseline 2024",
+            "status": "LIVE (100%)",
+            "where": "ville.core.WorkerClient, ville.data.DuckDBService, Table model (useWorker: true)",
+            "replaces": "Main-thread 50k+ row sort/filter stalls & duplicate per-tab sync polling"
+          },
+          {
+            "spec": "fetch() + AbortController + getDestroySignal() + AbortSignal.any()/timeout()",
+            "baseline": "Baseline Mar/Apr 2024",
+            "status": "LIVE (100%)",
+            "where": "ville.core.Object#getDestroySignal, ville.data.store.Fetch",
+            "replaces": "qx.io.request.Xhr & manual dispose listener cleanup"
+          },
+          {
+            "spec": "Element.checkVisibility(), ResizeObserver, Pointer Capture (setPointerCapture), queueMicrotask, structuredClone",
+            "baseline": "Baseline Mar 2024 / Widely Available",
+            "status": "LIVE (100%)",
+            "where": "Widget, layout.Abstract, MMovable, MResizable, splitpane.Splitter, LangObject.clone",
+            "replaces": "qx.event.handler.Resize, DragDrop blocker divs, Appearance/Element timer queues"
+          },
+          {
+            "spec": "Remaining Max Baseline 2025 Candidates: Intl locale replacement (STRAT-BUILD-01), IntersectionObserver appear bridge (STRAT-EVENT-01), ElementInternals/CustomStateSet outbound Web Components, OPFS & Web Locks caching, document.fonts.ready",
+            "baseline": "Baseline 2024–2025",
+            "status": "QUEUED PRE-v1.0 (55%)",
+            "where": "ville-kernel.js checks ready (opfs, webLocks); implementation queued for Stage 8 / v0.9 Davis",
+            "replaces": "qx.locale.MTranslation, qx.event.handler.Appear, qx.bom.webfonts"
+          }
+        ]
+      },
+      {
+        "id": "WEB-API-2026",
+        "title": "4. Web API Baseline 2026 (Newly Available) — Approved Exceptions vs. Parked Queue (Domain 8)",
+        "completionPct": 75,
+        "status": "2 Flagship Exceptions Live + 3 Kernel Checks Ready + 10 Parked Post-1.0",
+        "notes": "Ville UI enforces a strict Baseline 2025 floor EXCEPT where a Baseline 2026 API is wrapped with a 100% automatic Baseline fallback (STRAT-EXC-*).",
+        "items": [
+          {
+            "spec": "Navigation API (window.navigation, NavigateEvent.intercept() — Baseline Jan 2026) [STRAT-EXC-02]",
+            "baseline": "Baseline Jan 2026 (Approved Exception)",
+            "status": "LIVE WITH HISTORY FALLBACK (100%)",
+            "where": "ville.core.Router + ville-kernel.js (webapi.navigation)",
+            "replaces": "qx.bom.History (#hash-only routing); falls back to HTML5 History API + <a> click delegation"
+          },
+          {
+            "spec": "WebTransport API over HTTP/3 QUIC (Baseline Mar 2026) [STRAT-EXC-03]",
+            "baseline": "Baseline Mar 2026 (Approved Exception)",
+            "status": "LIVE WITH WEBSOCKET FALLBACK (100%)",
+            "where": "ville.io.Transport + AdminView.js + ville-kernel.js (webapi.webTransport)",
+            "replaces": "Raw WebSocket-only telemetry; auto-falls back to Tier 2 WebSocket or loopback:// responder"
+          },
+          {
+            "spec": "ToggleEvent.source (May 2026) & Document.activeViewTransition (Jun 2026)",
+            "baseline": "Baseline May/Jun 2026",
+            "status": "KERNEL CHECKS LIVE / PROGRESSIVE ENHANCEMENT (80%)",
+            "where": "ville-kernel.js (webapi.toggleEventSource, webapi.activeViewTransition)",
+            "replaces": "Manual shared-popover opener tracking & manual view-transition promise plumbing"
+          },
+          {
+            "spec": "Parked Baseline 2026 Post-1.0 Queue (STRAT-CORE-08 — Held to protect Baseline 2025 compatibility)",
+            "baseline": "Baseline Feb–Oct 2026 (#status/on-hold)",
+            "status": "INTENTIONALLY PARKED POST-1.0",
+            "where": "Ville UI - HTML Standards, CSS Specs & Web APIs Master Audit.md (Domain 8)",
+            "replaces": "Trusted Types (Feb), Map.getOrInsert (Feb), ReadableByteStreamController & transferable ReadableStream (Mar/Sep), ReportingObserver (Mar), Iterator.concat & Math.sumPrecise (Apr), ESM SharedWorker/ServiceWorker (May), Intl.Locale.getWeekInfo (Jul), AnimationEvent.animation (Sep), ScrollTimeline/ViewTimeline (Oct), Scoped CustomElementRegistry (Oct)"
+          }
+        ]
+      }
+    ]
+  },
+  "qx79CoverageMatrix": {
+    "summary": "Audited against @qooxdoo/framework v7.9.3, Qooxdoo Widget Browser, QX7_TO_VILLEUI_CLASS_MAP.json, and compile.json excludes.",
+    "coreRuntimeParityPct": 100,
+    "widgetBrowserParityPct": 100,
+    "categories": [
+      {
+        "id": "QX79-CORE",
+        "title": "1. Core OOP, Property, Event, Data & IO Subsystems (qx.Class / qx.core / qx.data / qx.io)",
+        "coveragePct": 100,
+        "status": "100% Covered (Zero-Rewrite Compatible)",
+        "details": [
+          "OOP & Types (100%): qx.Class.define + native ES2025 class extends auto-registration, qx.Mixin, qx.Interface, qx.Theme, statics, defer, singleton, destruct.",
+          "Reactive Properties (100%): init, check, nullable, refine, themeable, apply, event, transform, shorthand property groups, get*/set*/reset*/toggle*/is*/setThemed*.",
+          "Lifecycle & Events (100%): qx.core.Object, ObjectRegistry, Assert, MEvent, plus modern getDestroySignal() AbortController integration.",
+          "Data Binding & Models (100%): SingleValueBinding (deep a.b.c chains + converter), qx.data.Array, ES6 Proxy-backed ville.data.marshal.Json, controller.Form, store.Fetch + DuckDBService.",
+          "PartLoader & Transport (100%): ville.io.PartLoader (compile.json parts + Vite import() resolver + Blade mountDomParts) & ville.io.Transport (WebTransport + WebSocket)."
+        ]
+      },
+      {
+        "id": "QX79-WIDGETS-ACTIVE",
+        "title": "2. Active Path B Widget Browser Coverage (100% Parity, 0 Leaks, Unexcluded in compile.json)",
+        "coveragePct": 100,
+        "status": "26 Active Namespaces / 65+ Widgets & Models Live (132 Bundled Classes)",
+        "details": [
+          "Basic & Typography (100%): basic.Label, basic.Image, basic.Icon, basic.Element, icon.Default (<svg><use> sprite sheet) + modern typography.Title, Text, Typography.",
+          "Layouts & Containers (100%): Standards-backed QxLayout (HBox, VBox, Grid, Dock, Canvas, Flow, Grow, ResizeObserver Abstract) + modern AppShell, Box, Paper, Divider, HGroup, VStack, SimpleGrid, Flex, Center, Container, Scroll, Stack, SlideBar, Resizer, SplitPane.",
+          "Buttons, Commands & Navigation (100%): Button, ToggleButton, ActionIcon, ToggleActionIcon, RepeatButton, HoverButton, MenuButton, SplitButton, FileSelectorButton, Command/Group/GroupManager, Anchor, Breadcrumbs, Burger, NavLink.",
+          "Forms & Standalone Controls (100%): Form, Validator, FieldSet (with legendMode checkbox/radio for CheckGroupBox & RadioGroupBox parity), Input + MInputMask, InputGroup, TextField, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, FileUpload, Tag + control.DateChooser, ColorSelector, ColorPopup.",
+          "Menus, Toolbars, Tabs & Disclosures (100%): Menu (Button, CheckBox, RadioButton, Separator), ToolBar + consolidated MenuBar/MenuBarButton, TabView (responsiveVertical + hidden=\"until-found\") + Page/ScrollingPage, Disclosure, Accordion.",
+          "Overlays, Indicators & Data Views (100%): Modal (<dialog>), Window, Drawer, Sheet (snapPoints + swipe-to-dismiss + nested sheets), Popup, ToolTip, Notification (Hero UI v3 Toast parity), Affix, FloatingIndicator, ProgressBar, Meter, SimpleList, List, Tree (TreeFolder/TreeFile), SimpleTable, Table (model.Simple, model.Filtered, model.Remote LRU + AbortSignal, pinnedLeftColumns/pinnedRightColumns, Tier 1/2 windowing + WorkerClient + CSS.highlights)."
+        ]
+      },
+      {
+        "id": "QX79-GAPS",
+        "title": "3. Optional Post-Parity Polish (Locale Intl Helper & Strangler-Fig Drop-Ins)",
+        "coveragePct": 85,
+        "status": "100% Widget & Model Parity Complete (ATTN-08 Done)",
+        "details": [
+          "DONE (2026-12-04): ville.ui.form.FieldSet legendMode (\"checkbox\" | \"radio\"), ville.ui.form.Tag, ville.ui.form.CheckedList, ville.ui.form.CheckedSelectBox, and ville.ui.table.model.Remote converted to Path B and unexcluded in compile.json (0 leaks).",
+          "OPTIONAL PRE-v1.0: ville.locale.MTranslation -> Native Intl helper (STRAT-BUILD-01) — Replace remaining MTranslation stub with lightweight Intl.DateTimeFormat / NumberFormat / PluralRules helper.",
+          "OPTIONAL CONSULTING PACK: @villeui/qx7-plugins Strangler-Fig Drop-Ins (STRAT-QX7-01) — Package Proxy marshal, Fetch store, and VilleIsland host for stock Qx 7.9 client apps."
+        ]
+      },
+      {
+        "id": "QX79-INTENTIONAL",
+        "title": "4. Intentionally Replaced or Retired Legacy Qx v7.9 Subsystems (By Design)",
+        "coveragePct": 100,
+        "status": "Architectural Upgrade — Do NOT Port 1:1",
+        "details": [
+          "9 Banned Legacy Folders: qx.ui.mobile, qx.ui.website, qx.ui.virtual (replaced by unified MDataView Tier 1/2), qx.ui.treevirtual, qx.ui.progressive, qx.ui.decoration, qx.ui.embed, qx.ui.groupbox (-> Paper / FieldSet), and Desktop/IDesktop/MDesktop.",
+          "Basic.Atom Retired: Replaced by zero-widget icon.Default sprites inside AbstractButton, HGroup, and NavLink.",
+          "Legacy Sub-Renderers Retired: table.pane.*, table.cellrenderer.*, table.celleditor.*, list.core.*, tree.core.* remain excluded in compile.json because semantic <table>/<ul> + CSS.highlights + MDataView replaced them (quarantine with ATTN-02).",
+          "Tier C Category Killers Delegated (STRAT-WIDGET-05): Charts -> Plotly.js, In-Browser SQL -> DuckDB-WASM, Rich Text -> Tiptap, Pivot Spreadsheets -> AG Grid via ~40-line ville.ui.external.* ESM wrappers."
+        ]
+      }
+    ]
+  }
+}

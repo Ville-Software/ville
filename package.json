@@ -1,0 +1,74 @@
+{
+  "name": "@villeui/core",
+  "version": "1.0.0",
+  "description": "Ville UI (v1.0.0 Guadalupe) — Zero-qx.* ES2025 Object-Oriented & Reactive-Property Web Standards, SSR & NativeScript UI Framework",
+  "author": "Chris Eskew",
+  "license": "MIT",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "source/class/ville",
+    "source/resource/ville",
+    "tools/build-core-package.js",
+    "tools/ville-migrate.js",
+    "tools/ville-own.js",
+    "tools/ville-icons.js",
+    "tools/check-ville-risk.js",
+    "tools/build-ssg-site.js",
+    "tools/test-kernel-contracts.js",
+    "Manifest.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.mjs"
+    },
+    "./kernel": {
+      "types": "./dist/kernel.d.ts",
+      "import": "./dist/kernel.mjs",
+      "require": "./dist/kernel.cjs",
+      "default": "./dist/kernel.mjs"
+    },
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "import": "./dist/ssr.mjs",
+      "require": "./dist/ssr.cjs",
+      "default": "./dist/ssr.mjs"
+    },
+    "./nativescript": {
+      "types": "./dist/nativescript.d.ts",
+      "import": "./dist/nativescript.mjs",
+      "require": "./dist/nativescript.cjs",
+      "default": "./dist/nativescript.mjs"
+    },
+    "./css": "./dist/villeui.css",
+    "./themes/*": "./dist/themes/*",
+    "./ssg": "./tools/build-ssg-site.js",
+    "./migrate": "./tools/ville-migrate.js",
+    "./own": "./tools/ville-own.js",
+    "./icons": "./tools/ville-icons.js",
+    "./risk": "./tools/check-ville-risk.js",
+    "./test-kernel": "./tools/test-kernel-contracts.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build:core": "node tools/build-core-package.js",
+    "build:ssg": "node tools/build-ssg-site.js",
+    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js",
+    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js",
+    "test:kernel": "node tools/test-kernel-contracts.js",
+    "audit:risk": "node tools/check-ville-risk.js",
+    "icons:gen": "node tools/ville-icons.js",
+    "migrate:analyze": "node tools/ville-migrate.js --analyze",
+    "own": "node tools/ville-own.js",
+    "atlas:build": "python3 tools/build_xmind.py && node tools/vcu-mindmap-mcp.js build",
+    "atlas:status": "node tools/vcu-mindmap-mcp.js status"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.2"
+  }
+}
