@@ -5,6 +5,13 @@
 
 **Ville UI (`@villeui/core` v1.0.0 `Guadalupe`)** is a 100% pure ES2025 JavaScript (`.js` + JSDoc) object-oriented and reactive-property UI framework built on Max Baseline 2025–2026 Web Standards, headless Node.js SSR (`@villeui/core/ssr`), and NativeScript V8 (`@villeui/core/nativescript`).
 
+## Live Previews & Companion Repositories
+
+- **Live Flagship Web Demos**: [https://ville-software.github.io/villeui-demos/](https://ville-software.github.io/villeui-demos/) ([`Ville-Software/villeui-demos`](https://github.com/Ville-Software/villeui-demos))
+- **Live Interactive API Viewer (237 Classes)**: [https://ville-software.github.io/villeui-apiviewer/](https://ville-software.github.io/villeui-apiviewer/) ([`Ville-Software/villeui-apiviewer`](https://github.com/Ville-Software/villeui-apiviewer))
+- **NativeScript Mobile Companion**: [`Ville-Software/villeui-nativescript-wtm`](https://github.com/Ville-Software/villeui-nativescript-wtm)
+- **Self-Service LLM Evaluation Kit & Migration Scanner**: [`llms/evaluation/README.md`](./llms/evaluation/README.md)
+
 ## Key Capabilities (`v1.0.0 Guadalupe — Iteration 2`)
 
 - **Zero-`qx.*` ES2025 Kernel (`source/resource/ville/core/ville-kernel.js`)**:
