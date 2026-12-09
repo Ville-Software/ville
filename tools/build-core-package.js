@@ -104,6 +104,7 @@ const NAMED_EXPORT_MAP = {
   CheckedList: "ville.ui.form.CheckedList",
   ComboBox: "ville.ui.form.ComboBox",
   DateField: "ville.ui.form.DateField",
+  DateChooser: "ville.ui.control.DateChooser",
   FileUpload: "ville.ui.form.FileUpload",
   ListItem: "ville.ui.form.ListItem",
   Tag: "ville.ui.form.Tag",
