@@ -23,7 +23,7 @@ qx.Class.define("ville.ui.command.Command", {
 
   statics: {
     /**
-     * Legacy alias map translating common shorthand key names to standard W3C
+     * Compatibility alias map translating common shorthand key names to standard W3C
      * `KeyboardEvent.key` values (lowercase lookup keys).
      *
      * @type {Object<string, string>}

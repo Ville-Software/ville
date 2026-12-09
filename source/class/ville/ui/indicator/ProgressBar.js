@@ -1,7 +1,7 @@
 /**
  * Mode 3 / Path B Semantic HTML5 `<progress>` Widget (`ville.ui.indicator.ProgressBar` — `STRAT-CORE-06`).
  *
- * Replaces legacy `qx.ui.indicator.ProgressBar` (which nested `Composite` + `Canvas`
+ * Standards-first counterpart to `qx.ui.indicator.ProgressBar` (which nested `Composite` + `Canvas`
  * divs and calculated percentages in JS) with a single native `<progress>` element.
  * When `value` is `null`, the `<progress>` element automatically enters the native
  * browser `:indeterminate` animation state.

@@ -1,7 +1,7 @@
 /**
  * Segmented OTP / TOTP PIN Input Widget (`ville.ui.form.PinInput`).
  *
- * A modern form control not present in legacy Qooxdoo, designed for Two-Factor
+ * A modern form control beyond classic Qooxdoo v7, designed for Two-Factor
  * Authentication (2FA / TOTP), one-time passcodes, and verification PINs:
  *  - Renders `length` (default `6`) single-character `<input>` cells inside a semantic
  *    `role="group"` container (`.ville-pin-input`).

@@ -1,6 +1,6 @@
 (function(){
 
-// Redirect legacy `unload` listeners (e.g. qx.event.handler.Application) to
+// Redirect deprecated `unload` listeners (e.g. qx.event.handler.Application) to
 // bfcache-safe `pagehide` to prevent Chromium Permissions-Policy violations.
 var origAddEventListener = window.addEventListener.bind(window);
 var origRemoveEventListener = window.removeEventListener.bind(window);

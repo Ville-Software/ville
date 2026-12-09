@@ -1,11 +1,11 @@
 /**
  * Mode 3 / Path B ColorSelector & ColorPopup Controls (`ville.ui.control.ColorSelector` & `ColorPopup` — `STRAT-WIDGET-06`).
  *
- * Replaces the 39 KB legacy `qx.ui.control.ColorSelector` with a standards-first
+ * Standards-first counterpart to classic `qx.ui.control.ColorSelector` with a standards-first
  * native `<input type="color">` picker (`ville.ui.form.core.Input`) plus an optional
  * delegated preset swatch strip and hex readout (`getValue()` / `setValue()` returning
  * `"#rrggbb"` strings as well as `red`, `green`, `blue` integer properties for
- * legacy Qooxdoo compatibility).
+ * classic Qooxdoo compatibility).
  */
 qx.Class.define("ville.ui.control.ColorSelector", {
   extend: ville.ui.layout.HGroup,

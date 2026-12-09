@@ -1,6 +1,6 @@
 /**
  * Mode 3 abstract base class for GUI applications (`ville.ui.application.AbstractGui`),
- * decoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and legacy Qooxdoo
+ * decoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and classic Qooxdoo
  * layout engines (`STRAT-BUILD-07`, `STRAT-CSS-04`).
  *
  * @ignore(FontFace)

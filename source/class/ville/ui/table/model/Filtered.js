@@ -3,7 +3,7 @@
  *
  * Since `ville.ui.table.model.Simple` natively includes `filter()`, `setSearchQuery()`,
  * and `resetFilter()`, `Filtered` extends `Simple` directly and adds `addNumericFilter()`
- * and `addBetweenFilter()` helpers for legacy Qooxdoo applications.
+ * and `addBetweenFilter()` helpers for existing Qooxdoo applications.
  */
 qx.Class.define("ville.ui.table.model.Filtered", {
   extend: ville.ui.table.model.Simple,

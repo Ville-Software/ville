@@ -1,7 +1,7 @@
 /**
  * Mode 3 / Path B Range Slider Widget (`ville.ui.form.Slider` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).
  *
- * Replaces the 30 KB legacy `qx.ui.form.Slider` (which manually computed pixel knob offsets
+ * Standards-first counterpart to classic `qx.ui.form.Slider` (which manually computed pixel knob offsets
  * in JS) with a single semantic `<input type="range">` element via `ville.ui.form.core.Input`.
  */
 qx.Class.define("ville.ui.form.Slider", {

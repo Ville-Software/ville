@@ -2,7 +2,7 @@
  * Table Model Interface (`ville.ui.table.ITableModel` — `STRAT-CORE-09`, `STRAT-WIDGET-08`).
  *
  * Preserves Qooxdoo's timeless `qx.ui.table.ITableModel` contract while decoupling
- * from legacy `TableScroller` / `TableClipper` DOM internals.
+ * from classic `TableScroller` / `TableClipper` DOM internals.
  */
 qx.Interface.define("ville.ui.table.ITableModel", {
   events: {

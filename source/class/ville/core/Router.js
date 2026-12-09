@@ -47,7 +47,7 @@ qx.Class.define("ville.core.Router", {
      * URL routing mode:
      * - `"path"` (default): Uses clean pathname URLs (`/welcome`, `/dashboard`,
      *   `/ranges/chisos-mountains`) automatically prefixed with `basePath`.
-     * - `"hash"`: Legacy hash fragment routing (`#/path`).
+     * - `"hash"`: Classic hash fragment routing (`#/path`).
      */
     mode: {
       check: ["path", "hash"],

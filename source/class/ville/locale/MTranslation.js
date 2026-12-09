@@ -8,7 +8,7 @@
  *
  * Preserves 100% backward compatibility with Qooxdoo's `this.tr()`, `this.trn()`,
  * `this.trc()`, `this.trnc()`, and `this.marktr()` APIs while adding `this.formatDate()`,
- * `this.formatNumber()`, and zero-legacy dynamic locale change listeners.
+ * `this.formatNumber()`, and native dynamic locale change listeners.
  *
  * @ignore(Intl, Intl.*)
  */

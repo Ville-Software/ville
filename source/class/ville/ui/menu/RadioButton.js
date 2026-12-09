@@ -3,7 +3,7 @@
  *
  * Extends `ville.ui.menu.Button` (`<button role="menuitemradio">`) managed by
  * `ville.ui.form.RadioGroup`, syncing `aria-checked` and `CHECK` sprite indicator
- * with zero legacy `qx.ui.menu.AbstractButton` overhead.
+ * without `qx.ui.menu.AbstractButton` wrapper overhead.
  */
 qx.Class.define("ville.ui.menu.RadioButton", {
   extend: ville.ui.menu.Button,

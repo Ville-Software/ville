@@ -2,7 +2,7 @@
  * Mode 3 virtual DOM base node (`ville.html.Node`) wrapping a browser DOM `Node`
  * (`HTMLElement`, `SVGElement`, or `Text`).
  *
- * Replaces `qx.html.Node` with a zero-legacy-dependency implementation that
+ * Replaces `qx.html.Node` with a standalone ES2025 implementation that
  * completely omits `qx.event.Registration`, `qx.event.Manager`, `qx.html.Factory`,
  * `qx.html.Serializer`, `qx.html.Iframe`, `qx.html.Input`, and `qx.bom.element.Attribute`.
  */

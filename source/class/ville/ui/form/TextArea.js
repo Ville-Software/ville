@@ -1,7 +1,7 @@
 /**
  * Path B Semantic `<textarea>` Widget (`STRAT-FORM-01` & `STRAT-WIDGET-03`).
  *
- * Replaces legacy `qx.ui.form.TextArea` (`qx.ui.form.AbstractField`) by extending
+ * Standards-first counterpart to `qx.ui.form.TextArea` (`qx.ui.form.AbstractField`) by extending
  * `ville.ui.form.core.Input` directly with a `<textarea>` root tag, supporting
  * `rows`, `wrap`, and CSS `field-sizing: content` (`autoSize`).
  */

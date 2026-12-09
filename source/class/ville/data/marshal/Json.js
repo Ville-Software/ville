@@ -1,7 +1,7 @@
 /**
  * ES2025 `Proxy`-backed reactive JSON marshaler (`ville.data.marshal.Json` — `STRAT-CORE-09` #2).
  *
- * Replaces Qooxdoo's legacy `qx.data.marshal.Json` (which recursively traversed every
+ * Standards-first counterpart to classic `qx.data.marshal.Json` (which recursively traversed every
  * JSON payload twice and dynamically executed `qx.Class.define("qx.data.model." + hash)`
  * at runtime for every distinct JSON object shape).
  *
@@ -89,7 +89,7 @@ qx.Class.define("ville.data.marshal.Json", {
     __delegate: null,
 
     /**
-     * No-op compatibility method for legacy `qx.data.store.Json` callers that invoke
+     * No-op compatibility method for existing `qx.data.store.Json` callers that invoke
      * `marshaler.toClass(data, includeBubbleEvents)` prior to `toModel()`.
      *
      * @param {*} data Input JSON data.

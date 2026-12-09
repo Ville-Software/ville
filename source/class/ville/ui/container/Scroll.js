@@ -1,7 +1,7 @@
 /**
  * Native CSS overflow scroll container with Baseline 2025 `scrollend` support.
  *
- * Replaces the legacy synthetic `qx.ui.core.scroll.AbstractScrollArea` and its
+ * Standards-first counterpart to `qx.ui.core.scroll.AbstractScrollArea` and its
  * two-scrollbar child controls with hardware-accelerated native browser overflow
  * scrolling (`overflow-x` / `overflow-y`, `scroll-behavior`, `overscroll-behavior`).
  */

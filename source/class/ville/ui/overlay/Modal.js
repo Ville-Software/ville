@@ -1,7 +1,7 @@
 /**
  * Path B Top-Layer Semantic `<dialog>` Modal Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
- * Replaces legacy `qx.ui.window.Window` + `qx.ui.window.Manager` with the native
+ * Standards-first counterpart to `qx.ui.window.Window` + `qx.ui.window.Manager` with the native
  * HTML5 `<dialog class="ville-modal">` element (`showModal()`, `close()`,
  * `::backdrop`, top-layer promotion, native focus trapping, `Escape` cancel,
  * and W3C Invoker Commands `command="show-modal"` / `command="close"`).

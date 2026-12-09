@@ -3,14 +3,14 @@
  * action widgets such as `ville.ui.core.AbstractButton`, `ville.ui.form.Button`,
  * and `ville.ui.menu.Button`.
  *
- * Architectural differences from legacy `qx.ui.core.MExecutable`:
+ * Architectural differences from classic `qx.ui.core.MExecutable`:
  * - Binds `command` to `ville.ui.command.Command` instead of `qx.ui.command.Command`,
  *   eliminating the transitive `qx.ui.menu.Menu` -> `qx.ui.core.Widget` dependency leak.
  * - Implements the Mode 3 two-tier hybrid event dispatch inside `execute()`:
  *   1. Fires the Qooxdoo `"execute"` event (`qx.core.MEvent`) for controller/binding compatibility.
  *   2. Dispatches a bubbling native `CustomEvent("ville:execute", { detail: { command } })`
  *      via `_dispatchNativeEvent()` when mixed into a `ville.ui.core.Widget`.
- * - Replaces legacy `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`
+ * - Replaces `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`
  *   with `ville.ui.core.Widget#syncAppearance()`.
  */
 qx.Mixin.define("ville.ui.core.MExecutable", {

@@ -2,7 +2,7 @@
  * Lightweight, non-DOM option/item descriptor for Ville UI data views
  * (`SelectBox`, `ComboBox`, `List`, `CheckedList` — `STRAT-WIDGET-08`).
  *
- * Unlike legacy `qx.ui.form.ListItem` (which allocated a full `Widget` + `Atom` +
+ * Unlike classic `qx.ui.form.ListItem` (which allocated a full `Widget` + `Atom` +
  * `Image` + `Label` layout hierarchy per option), `ville.ui.form.ListItem` is a
  * pure reactive data descriptor (`ville.core.Object`) whose rows are materialized
  * in C++ via `ville.ui.core.MDataView`'s pre-compiled `<template>` cloner.

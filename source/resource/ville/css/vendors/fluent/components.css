@@ -891,7 +891,7 @@ html[data-ville-theme="fluent"] input[type="range"].ville-slider {
   accent-color: var(--colorCompoundBrandBackground);
 }
 /* ============================================================================
- * 10. LEGACY `ville.Fluent` (`Appearance.js`) `[data-appearance]` SELECTOR BRIDGE
+ * 10. CLASSIC `ville.Fluent` (`Appearance.js`) `[data-appearance]` SELECTOR BRIDGE
  *     Ensures existing `widget.setAppearance("...")` calls from `ville.Fluent`
  *     render with 100% visual parity and zero JavaScript changes.
  * ========================================================================== */

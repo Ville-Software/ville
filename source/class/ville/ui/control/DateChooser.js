@@ -1,7 +1,7 @@
 /**
  * Mode 3 / Path B Inline Calendar DateChooser Control (`ville.ui.control.DateChooser` — `STRAT-WIDGET-06`).
  *
- * Replaces the 23 KB legacy `qx.ui.control.DateChooser` with a lightweight,
+ * Standards-first counterpart to classic `qx.ui.control.DateChooser` with a lightweight,
  * `Intl.DateTimeFormat`-powered calendar grid using a single delegated click
  * handler for day cells and zero child `Widget` instances per day cell.
  */

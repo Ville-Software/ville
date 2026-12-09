@@ -3,7 +3,7 @@
  *
  * Layers Qooxdoo's high-level `qx.ui.table.Table` developer ergonomics directly onto
  * Ville UI's pure semantic HTML5 `<table>` foundation (`SimpleTable`):
- *  - **Zero `TableScroller` / `TableClipper` / `TablePane` Bloat**: Renders a real semantic
+ *  - **Direct Semantic `<table>` Architecture**: Renders a real semantic
  *    `<table>` (`<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th scope="col">`, `<td>`) inside a
  *    native overflow scroll container (`scrollend`) with sticky `<thead>` (`position: sticky`).
  *  - **100% `ITableModel` / `ville.ui.table.model.Simple` Contract**:

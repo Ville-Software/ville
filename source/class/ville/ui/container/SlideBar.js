@@ -3,7 +3,7 @@
  * forward/backward step buttons when content overflows the available space.
  *
  * Built on native overflow scrolling and the Baseline 2025 `scrollend` event
- * (zero legacy `qx.ui.core.scroll.ScrollPane`).
+ * (native CSS scroll without `qx.ui.core.scroll.ScrollPane`).
  *
  * @childControl button-forward {ville.ui.form.Button} Button to step forward
  * @childControl button-backward {ville.ui.form.Button} Button to step backward

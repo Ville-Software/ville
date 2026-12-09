@@ -1,7 +1,7 @@
 /**
  * Path B Semantic Checkbox Widget (`STRAT-STATE-02` & `STRAT-WIDGET-03`).
  *
- * Replaces legacy `qx.ui.form.CheckBox` + child `Atom` / `Icon` widgets with
+ * Standards-first counterpart to `qx.ui.form.CheckBox` + child `Atom` / `Icon` widgets with
  * semantic HTML (`<label>` root containing `<input type="checkbox">`, an inline
  * check/indeterminate SVG indicator from `ville.ui.icon.Default`, and a raw
  * `ville.html.Text` label node) with zero child `Widget` instance overhead.

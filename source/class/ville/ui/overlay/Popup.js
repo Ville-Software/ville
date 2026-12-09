@@ -1,7 +1,7 @@
 /**
  * Path B Top-Layer Popover Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
- * Replaces legacy `qx.ui.popup.Popup` + `qx.ui.popup.Manager` with the native
+ * Standards-first counterpart to `qx.ui.popup.Popup` + `qx.ui.popup.Manager` with the native
  * HTML5 Popover API (`popover="auto" | "manual" | "hint"`), `#top-layer`
  * rendering, native light-dismiss, and CSS Anchor Positioning via
  * `ville.ui.core.MPlacement`.
@@ -61,7 +61,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
     },
 
     /**
-     * Legacy compatibility alias for `popoverMode: "auto"` vs `"manual"`.
+     * Qooxdoo compatibility alias for `popoverMode: "auto"` vs `"manual"`.
      */
     autoHide: {
       check: "Boolean",

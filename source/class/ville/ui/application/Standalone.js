@@ -3,7 +3,7 @@
  *
  * Sets `ville.cssLayout` to `true` and mounts a pure DOM root widget
  * (`ville.ui.root.Application`) inside `<div id="ville-app">` without loading
- * Qooxdoo's legacy layout engine or DOM event handlers.
+ * Qooxdoo v7's JS layout engine or DOM event handlers.
  *
  * @example
  * qx.Class.define("myapp.Application", {

@@ -2,7 +2,7 @@
  * The stack container shows only one of its child widgets at a time.
  * All other children are hidden using `visibility: "excluded"`.
  *
- * Uses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (zero legacy `qx.ui.*`).
+ * Uses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (standalone `@villeui/core` runtime).
  */
 qx.Class.define("ville.ui.container.Stack", {
   extend: ville.ui.core.Box,

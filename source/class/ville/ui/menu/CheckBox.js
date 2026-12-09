@@ -3,7 +3,7 @@
  *
  * Extends `ville.ui.menu.Button` (`<button role="menuitemcheckbox">`) with a reactive
  * boolean `value` property, `aria-checked` state, and `<svg><use>` `CHECK` sprite icon
- * when checked—eliminating legacy `qx.ui.menu.AbstractButton` and `ButtonLayout`.
+ * when checked—using semantic HTML instead of `qx.ui.menu.AbstractButton` and `ButtonLayout`.
  */
 qx.Class.define("ville.ui.menu.CheckBox", {
   extend: ville.ui.menu.Button,

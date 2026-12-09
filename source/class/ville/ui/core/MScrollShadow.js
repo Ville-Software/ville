@@ -1,7 +1,7 @@
 /**
  * Hero UI-inspired `ScrollShadow` Mixin (`ville.ui.core.MScrollShadow`).
  *
- * Adds zero-wrapper-bloat CSS `mask-image: linear-gradient(...)` scroll edge fade
+ * Adds zero-wrapper CSS `mask-image: linear-gradient(...)` scroll edge fade
  * indicators (`data-scroll-shadow="none|left|right|both|top|bottom|both-v"`) to any
  * scrollable widget or child control whenever its content overflows:
  *  - Avoids extra overlay `<div>` elements or hardcoded background-color gradients by

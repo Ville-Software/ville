@@ -1,7 +1,7 @@
 /**
  * Mode 3 / Path B Multi-Select CheckedSelectBox (`ville.ui.form.CheckedSelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
- * Replaces Qooxdoo v7.9's `qx.ui.form.CheckedSelectBox` (which depended on legacy
+ * Replaces Qooxdoo v7.9's `qx.ui.form.CheckedSelectBox` (which depended on classic
  * `AbstractSelectBox`, `qx.ui.popup.Popup`, `qx.ui.basic.Atom`, and per-row `CheckBox` widgets)
  * with a zero-leak Path B multi-select dropdown:
  *  - **Trigger Tag Bar**: Displays removable `ville.ui.form.Tag` chips for checked options

@@ -264,7 +264,7 @@ html[data-theme="light"] {
   --shadow28Brand: 0 0 8px rgba(0, 0, 0, 0.3), 0 14px 28px rgba(0, 0, 0, 0.25);
   --shadow64Brand: 0 0 8px rgba(0, 0, 0, 0.3), 0 32px 64px rgba(0, 0, 0, 0.25);
 
-  /* --- 11. Legacy `ville.Fluent` (`Common.js` & `Brand1.js`) Compatibility Token Aliases --- */
+  /* --- 11. Classic `ville.Fluent` (`Common.js` & `Brand1.js`) Compatibility Token Aliases --- */
   --ville-fluent-table-header-cell: var(--colorNeutralBackground1);
   --ville-fluent-table-row-background-focused-selected: var(--colorBrandBackground2);
   --ville-fluent-table-row-background-focused: var(--colorBrandBackground2);

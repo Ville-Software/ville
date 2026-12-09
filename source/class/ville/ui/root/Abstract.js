@@ -4,7 +4,7 @@
  * Extends `ville.ui.core.Widget` directly and includes `ville.ui.core.MChildrenHandling`
  * to expose the public container API (`add`, `addAt`, `addBefore`, `addAfter`,
  * `remove`, `removeAt`, `removeAll`, `getChildren`, `hasChildren`, `indexOf`)
- * for mounting top-level widgets without legacy layout or focus-handler queues.
+ * for mounting top-level widgets without JS layout or focus-handler queues.
  */
 qx.Class.define("ville.ui.root.Abstract", {
   type: "abstract",

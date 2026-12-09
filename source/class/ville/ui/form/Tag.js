@@ -1,7 +1,7 @@
 /**
  * Path B Semantic Pill/Chip Tag Widget (`ville.ui.form.Tag` — `STRAT-CORE-09`).
  *
- * Replaces the legacy `qx.ui.basic.Atom`-backed `qx.ui.form.Tag` with a lightweight
+ * Standards-first counterpart to the `qx.ui.basic.Atom`-backed `qx.ui.form.Tag` with a lightweight
  * semantic `<span>` chip used inside `ville.ui.form.CheckedSelectBox` (and standalone
  * filter/status tag bars) with optional icon and removable `×` button.
  */

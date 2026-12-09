@@ -1,7 +1,7 @@
 /**
  * Path B Semantic Radio Button Group (`STRAT-FORM-04` & `STRAT-CORE-09`).
  *
- * Replaces legacy `qx.ui.form.RadioButtonGroup` + `qx.ui.form.RadioGroup`
+ * Standards-first counterpart to `qx.ui.form.RadioButtonGroup` + `qx.ui.form.RadioGroup`
  * manager with a standards-backed `<div role="radiogroup">` container that:
  * 1. Assigns a shared `name` attribute to every child `ville.ui.form.RadioButton`
  *    so the browser natively handles mutual exclusion and arrow-key roving focus.

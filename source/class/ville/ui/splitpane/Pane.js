@@ -4,7 +4,7 @@
  * Baseline 2025 Architecture:
  * - Built on native CSS Flexbox (`HBox` for `"horizontal"`, `VBox` for `"vertical"`) and
  *   W3C Pointer Events with `Element.setPointerCapture(e.pointerId)` on the splitter bar.
- * - Eliminates the legacy `SplitPaneLayout` pixel-calculation engine and the `blocker` overlay div:
+ * - Replaces the JS `SplitPaneLayout` pixel-calculation engine and `blocker` overlay div with CSS Flexbox:
  *   pointer capture routes all `pointermove` / `pointerup` events directly to the splitter even
  *   over iframes or outside the window.
  *
