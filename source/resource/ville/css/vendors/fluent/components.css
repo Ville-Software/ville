@@ -499,6 +499,51 @@ html[data-ville-theme="fluent"] .ville-switch > input:checked + span[aria-hidden
   border: none;
 }
 
+/* Fluent 2 Menu & Submenu Reveal Effect (adapted from `ville.Fluent` `MMenu.js` / `Appearance.js`):
+   - Root menu unfolds vertically (`-16px` + subtle `scaleY(0.92)` grow) from `top center`
+   - Nested submenu (`[data-submenu="true"]`) unfolds horizontally (`-16px` + subtle `scaleX(0.92)` grow) from `left top`
+   - Uses Fluent 2's `--durationSlower` (`400ms`) + `--curveDecelerateMid` (`cubic-bezier(0.1, 0.9, 0.2, 1)`) on open
+     and crisp `--durationFaster` (`100ms`) dismiss on close, scoped strictly to `html[data-ville-theme="fluent"]`. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ville-theme="fluent"]:not([data-reduce-motion="true"]) .ville-menu-dropdown {
+    opacity: 0;
+    transform-origin: top center;
+    transform: translate3d(0, calc(-1 * var(--spacingVerticalL, 16px)), 0) scaleY(0.92);
+    transition:
+      transform var(--durationFaster, 100ms) var(--curveAccelerateMid, cubic-bezier(0.7, 0, 1, 0.5)),
+      opacity var(--durationFaster, 100ms) var(--curveAccelerateMid, cubic-bezier(0.7, 0, 1, 0.5)),
+      display var(--durationFaster, 100ms) allow-discrete,
+      overlay var(--durationFaster, 100ms) allow-discrete;
+  }
+
+  html[data-ville-theme="fluent"]:not([data-reduce-motion="true"]) .ville-menu-dropdown[data-submenu="true"] {
+    transform-origin: left top;
+    transform: translate3d(calc(-1 * var(--spacingHorizontalL, 16px)), 0, 0) scaleX(0.92);
+  }
+
+  html[data-ville-theme="fluent"]:not([data-reduce-motion="true"]) .ville-menu-dropdown:popover-open {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      transform var(--durationSlower, 400ms) var(--curveDecelerateMid, cubic-bezier(0.1, 0.9, 0.2, 1)),
+      opacity var(--durationNormal, 200ms) var(--curveDecelerateMid, cubic-bezier(0.1, 0.9, 0.2, 1)),
+      display var(--durationSlower, 400ms) allow-discrete,
+      overlay var(--durationSlower, 400ms) allow-discrete;
+  }
+
+  @starting-style {
+    html[data-ville-theme="fluent"]:not([data-reduce-motion="true"]) .ville-menu-dropdown:popover-open {
+      opacity: 0;
+      transform: translate3d(0, calc(-1 * var(--spacingVerticalL, 16px)), 0) scaleY(0.92);
+    }
+
+    html[data-ville-theme="fluent"]:not([data-reduce-motion="true"]) .ville-menu-dropdown[data-submenu="true"]:popover-open {
+      opacity: 0;
+      transform: translate3d(calc(-1 * var(--spacingHorizontalL, 16px)), 0, 0) scaleX(0.92);
+    }
+  }
+}
+
 html[data-ville-theme="fluent"] dialog.ville-modal,
 html[data-ville-theme="fluent"] dialog.ville-window {
   border-radius: var(--borderRadiusXLarge);

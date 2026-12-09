@@ -165,6 +165,7 @@ qx.Class.define("ville.ui.menu.Button", {
         old.removeListener("changeOpen", this._onMenuOpenChange, this);
         old.resetOpener();
         old.removeState("submenu");
+        old.getContentElement().removeAttribute("data-submenu");
       }
 
       const contentEl = this.getContentElement();
@@ -172,6 +173,7 @@ qx.Class.define("ville.ui.menu.Button", {
       if (value) {
         this.__ensureArrowElement();
         value.addState("submenu");
+        value.getContentElement().setAttribute("data-submenu", "true");
         value.setOpener(this);
         value.addListener("changeOpen", this._onMenuOpenChange, this);
 
