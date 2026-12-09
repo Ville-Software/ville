@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 246,
+  "totalClasses": 245,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -1272,15 +1272,6 @@
     "ks.ui.form.renderer.AbstractVStackRenderer": {
       "canonical": "ville.ui.form.renderer.AbstractVStackRenderer",
       "superclass": "ville.ui.form.renderer.Abstract",
-      "mixins": [],
-      "interfaces": [],
-      "status": "unmodified",
-      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
-      "license": "MIT (Ville Software / Chris Eskew)"
-    },
-    "ks.ui.form.renderer.TestRenderer": {
-      "canonical": "ville.ui.form.renderer.TestRenderer",
-      "superclass": "ville.ui.form.renderer.AbstractVStackRenderer",
       "mixins": [],
       "interfaces": [],
       "status": "unmodified",
