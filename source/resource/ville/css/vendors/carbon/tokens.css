@@ -17,8 +17,10 @@
  */
 
 :root,
+:root[data-mantine-color-scheme="light"],
 .light,
 html[data-theme="light"],
+html[data-mantine-color-scheme="light"],
 html[data-carbon-theme="g10"] {
   color-scheme: light;
 
@@ -170,6 +172,7 @@ html[data-carbon-theme="g10"] {
   --villeui-color-text: var(--cds-link-primary);
   --villeui-color-light: rgba(15, 98, 254, 0.12);
   --villeui-color-light-hover: rgba(15, 98, 254, 0.2);
+  --villeui-color-light-color: var(--cds-link-primary);
   --villeui-color-outline: var(--cds-button-tertiary);
 
   --radius: 0px;
@@ -206,8 +209,10 @@ html[data-carbon-theme="g10"] {
   --danger-foreground: #ffffff;
 }
 
+:root[data-mantine-color-scheme="dark"],
 .dark,
 html[data-theme="dark"],
+html[data-mantine-color-scheme="dark"],
 html[data-carbon-theme="g100"] {
   color-scheme: dark;
 
@@ -303,6 +308,7 @@ html[data-carbon-theme="g100"] {
   --villeui-color-text: var(--cds-link-primary);
   --villeui-color-light: rgba(69, 137, 255, 0.18);
   --villeui-color-light-hover: rgba(69, 137, 255, 0.28);
+  --villeui-color-light-color: var(--cds-link-primary);
   --villeui-color-outline: var(--cds-link-primary);
 
   --accent: var(--cds-interactive);

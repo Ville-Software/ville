@@ -495,14 +495,56 @@ html {
 }
 
 progress.ville-progressbar {
+  appearance: none;
+  -webkit-appearance: none;
   accent-color: var(--primary, var(--interactive-accent, var(--mantine-primary-color-filled, var(--villeui-color-filled, #30a133))));
   height: 0.625rem;
+  border: none;
   border-radius: 9999px;
+  background-color: var(--default, var(--surface-secondary, var(--background-modifier-border, rgba(128, 128, 128, 0.25))));
   overflow: hidden;
 }
 
+progress.ville-progressbar::-webkit-progress-bar {
+  background-color: var(--default, var(--surface-secondary, var(--background-modifier-border, rgba(128, 128, 128, 0.25))));
+  border-radius: inherit;
+}
+
+progress.ville-progressbar::-webkit-progress-value {
+  background-color: var(--primary, var(--interactive-accent, var(--mantine-primary-color-filled, var(--villeui-color-filled, #30a133))));
+  border-radius: inherit;
+  transition: width 160ms ease;
+}
+
+progress.ville-progressbar::-moz-progress-bar {
+  background-color: var(--primary, var(--interactive-accent, var(--mantine-primary-color-filled, var(--villeui-color-filled, #30a133))));
+  border-radius: inherit;
+}
+
 meter.ville-meter {
-  height: 0.75rem;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 0.625rem;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--default, var(--surface-secondary, var(--background-modifier-border, rgba(128, 128, 128, 0.25))));
+  overflow: hidden;
+}
+
+meter.ville-meter::-webkit-meter-bar {
+  background: var(--default, var(--surface-secondary, var(--background-modifier-border, rgba(128, 128, 128, 0.25))));
+  border: none;
+  border-radius: inherit;
+}
+
+meter.ville-meter::-webkit-meter-optimum-value {
+  background: var(--primary, var(--interactive-accent, var(--mantine-primary-color-filled, var(--villeui-color-filled, #30a133))));
+  border-radius: inherit;
+}
+
+meter.ville-meter::-moz-meter-bar {
+  background: var(--primary, var(--interactive-accent, var(--mantine-primary-color-filled, var(--villeui-color-filled, #30a133))));
+  border-radius: inherit;
 }
 
 /* --- 4. DateField, DateChooser & ColorSelector --- */
@@ -605,7 +647,8 @@ meter.ville-meter {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  width: 17.75rem;
+  width: 19rem;
+  min-width: 18rem;
   max-width: 100%;
   box-sizing: border-box;
   user-select: none;
@@ -613,34 +656,45 @@ meter.ville-meter {
 
 .ville-datechooser-nav {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem;
+  width: 100%;
 }
 
 .ville-datechooser-nav-group {
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.15rem;
+  flex-shrink: 0;
 }
 
 .ville-datechooser-nav-btn {
   width: 1.75rem !important;
   min-width: 1.75rem !important;
+  max-width: 1.75rem !important;
   height: 1.75rem !important;
   min-height: 1.75rem !important;
   padding: 0 !important;
   font-size: 0.9rem !important;
   line-height: 1 !important;
+  flex-shrink: 0;
   justify-content: center;
 }
 
 .ville-datechooser-title {
   flex: 1 1 auto;
+  min-width: 0;
   text-align: center;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ville-datechooser-grid {

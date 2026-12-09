@@ -16,8 +16,10 @@
  */
 
 :root,
+:root[data-mantine-color-scheme="light"],
 .light,
 html[data-theme="light"],
+html[data-mantine-color-scheme="light"],
 html[data-mui-color-scheme="light"] {
   color-scheme: light;
 
@@ -102,6 +104,7 @@ html[data-mui-color-scheme="light"] {
   --villeui-color-text: var(--mui-palette-primary-main);
   --villeui-color-light: rgba(25, 118, 210, 0.1);
   --villeui-color-light-hover: rgba(25, 118, 210, 0.18);
+  --villeui-color-light-color: var(--mui-palette-primary-main);
   --villeui-color-outline: var(--mui-palette-primary-main);
 
   --radius: var(--mui-shape-borderRadius);
@@ -138,8 +141,10 @@ html[data-mui-color-scheme="light"] {
   --danger-foreground: #ffffff;
 }
 
+:root[data-mantine-color-scheme="dark"],
 .dark,
 html[data-theme="dark"],
+html[data-mantine-color-scheme="dark"],
 html[data-mui-color-scheme="dark"] {
   color-scheme: dark;
 
@@ -205,6 +210,7 @@ html[data-mui-color-scheme="dark"] {
   --villeui-color-text: var(--mui-palette-primary-main);
   --villeui-color-light: rgba(144, 202, 249, 0.16);
   --villeui-color-light-hover: rgba(144, 202, 249, 0.24);
+  --villeui-color-light-color: var(--mui-palette-primary-main);
   --villeui-color-outline: var(--mui-palette-primary-main);
 
   --accent: var(--mui-palette-primary-main);
