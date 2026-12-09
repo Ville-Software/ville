@@ -158,13 +158,11 @@ function runRiskAudit() {
   );
 
   // -------------------------------------------------------------------------
-  // PILLAR 4: AI Agent Governance, Migration Map & Atlas Integrity
+  // PILLAR 4: AI Agent Governance, Migration Map & Package Integrity
   // -------------------------------------------------------------------------
-  const atlasPath = path.join(ROOT, "llms/atlas/vcu-atlas.json");
   const mapPath = path.join(ROOT, "llms/migration/QX7_TO_VILLEUI_CLASS_MAP.json");
   const distKernelPath = path.join(ROOT, "dist/kernel.mjs");
 
-  const hasAtlas = fs.existsSync(atlasPath);
   const hasMap = fs.existsSync(mapPath);
   const hasDistKernel = fs.existsSync(distKernelPath);
   const mapObj = hasMap ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : { classes: {} };
@@ -172,9 +170,9 @@ function runRiskAudit() {
 
   record(
     "Pillar 4: Agent & Package Integrity",
-    "VCU Master Atlas, Calibrated Qx7 Class Map (65+ symbols) & Agnostic @villeui/core/kernel present",
-    hasAtlas && hasMap && mappedCount >= 60 && hasDistKernel,
-    `vcu-atlas.json=${hasAtlas}, QX7_TO_VILLEUI_CLASS_MAP.json=${mappedCount} classes, dist/kernel.mjs=${hasDistKernel}`
+    "Calibrated Qx7 Class Map (65+ symbols) & Agnostic @villeui/core/kernel present",
+    hasMap && mappedCount >= 60 && hasDistKernel,
+    `QX7_TO_VILLEUI_CLASS_MAP.json=${mappedCount} classes, dist/kernel.mjs=${hasDistKernel}`
   );
 
   return {

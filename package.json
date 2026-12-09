@@ -64,9 +64,7 @@
     "audit:risk": "node tools/check-ville-risk.js",
     "icons:gen": "node tools/ville-icons.js",
     "migrate:analyze": "node tools/ville-migrate.js --analyze",
-    "own": "node tools/ville-own.js",
-    "atlas:build": "python3 tools/build_xmind.py && node tools/vcu-mindmap-mcp.js build",
-    "atlas:status": "node tools/vcu-mindmap-mcp.js status"
+    "own": "node tools/ville-own.js"
   },
   "devDependencies": {
     "lightningcss": "^1.30.2"
