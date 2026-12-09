@@ -96,6 +96,7 @@ qx.Class.define("ville.ui.form.DateField", {
       check: "String",
       nullable: true,
       init: "",
+      transform: "_transformValue",
       apply: "_applyValue",
       event: "changeValue"
     },
@@ -370,15 +371,17 @@ qx.Class.define("ville.ui.form.DateField", {
     },
 
     /**
-     * Overridden `setValue` to accept both `Date` instances and ISO `"YYYY-MM-DD"` strings.
+     * Normalizes `Date` instances and strings into ISO `"YYYY-MM-DD"` strings.
      *
-     * @param {Date|string|null} value
+     * @param {Date|string|null|undefined} value
+     * @returns {string}
+     * @protected
      */
-    setValue(value) {
+    _transformValue(value) {
       if (value instanceof Date) {
-        return super.setValue(this.formatIsoDate(value));
+        return this.formatIsoDate(value);
       }
-      return super.setValue(value != null ? String(value) : "");
+      return value != null ? String(value) : "";
     },
 
     /** Opens the top-layer `DateChooser` calendar popover. */

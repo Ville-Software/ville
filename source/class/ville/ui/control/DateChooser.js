@@ -237,7 +237,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
           control = new ville.ui.form.Button("«", null, "subtle");
           control.addClass("ville-datechooser-nav-btn");
           control.setSize("xs");
-          control.setAriaLabel("Previous year");
+          control.setAttribute("aria-label", "Previous year");
           control.addListener("execute", () =>
             this.showMonth(this.__shownMonth, this.__shownYear - 1)
           );
@@ -265,7 +265,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
           control = new ville.ui.form.Button("»", null, "subtle");
           control.addClass("ville-datechooser-nav-btn");
           control.setSize("xs");
-          control.setAriaLabel("Next year");
+          control.setAttribute("aria-label", "Next year");
           control.addListener("execute", () =>
             this.showMonth(this.__shownMonth, this.__shownYear + 1)
           );
