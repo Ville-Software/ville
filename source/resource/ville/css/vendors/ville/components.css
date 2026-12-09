@@ -992,6 +992,7 @@ html[data-ville-theme="ville"] .ville-simpletable-tbody > .ville-simpletable-tr[
 html[data-ville-theme="ville"] .ville-tree-label[data-selected="true"] {
   background-color: var(--accent-soft);
   color: var(--accent-soft-foreground);
+  box-shadow: none;
 }
 
 html[data-ville-theme="ville"] table.ville-simpletable[data-tabular-nums="true"] {
