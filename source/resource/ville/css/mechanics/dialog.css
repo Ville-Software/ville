@@ -776,7 +776,7 @@ meter.ville-meter::-moz-meter-bar {
   font-size: 0.78rem !important;
 }
 
-/* --- 5. TabView, TabBar & TabButton --- */
+/* --- 5. TabView, TabBar & TabButton (Universal Overflow + ScrollShadow + Fluent Menu) --- */
 .ville-tabview {
   display: flex;
   flex-direction: column;
@@ -787,6 +787,7 @@ meter.ville-meter::-moz-meter-bar {
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   max-width: 100%;
   flex-shrink: 0;
 }
@@ -795,14 +796,27 @@ meter.ville-meter::-moz-meter-bar {
   flex-direction: column;
   align-items: stretch;
   min-width: 11.5rem;
+  max-height: 100%;
 }
 
 .ville-tabview-bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
   border-bottom: none;
   padding-bottom: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ville-tabview-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .ville-tabview-bar[aria-orientation="vertical"] {
@@ -810,11 +824,131 @@ meter.ville-meter::-moz-meter-bar {
   align-items: stretch;
   min-width: 11.5rem;
   border-bottom: none !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.ville-tabview-bar-shell[data-overflow-mode="menu"] > .ville-tabview-bar {
+  overflow: hidden;
+}
+
+.ville-tabview-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ville-tabview-button[data-overflow-hidden="true"] {
+  display: none !important;
 }
 
 .ville-tabview-bar[aria-orientation="vertical"] > .ville-tabview-button {
   width: 100%;
   justify-content: center;
+}
+
+/* Universal ScrollShadow edge fade masks when TabBar overflows (scroll mode) */
+.ville-tabview-bar[data-scroll-shadow="left"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
+}
+
+.ville-tabview-bar[data-scroll-shadow="right"] {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2.25rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2.25rem), transparent 100%);
+}
+
+.ville-tabview-bar[data-scroll-shadow="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 calc(100% - 2.25rem), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 calc(100% - 2.25rem), transparent 100%);
+}
+
+.ville-tabview-bar[data-scroll-shadow="top"] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 2rem, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 2rem, #000 100%);
+}
+
+.ville-tabview-bar[data-scroll-shadow="bottom"] {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+}
+
+.ville-tabview-bar[data-scroll-shadow="both-v"] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+}
+
+/* Universal Overflow Prev/Next Chevron Scroll Buttons (`<` / `>`, `^` / `v`) */
+.ville-tabview-scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--foreground, var(--mantine-color-text, var(--cds-text-primary, var(--mui-palette-text-primary, var(--text-normal, currentColor)))));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.ville-tabview-scroll-btn:hover {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.ville-tabview-scroll-prev {
+  left: 0.25rem;
+}
+
+.ville-tabview-scroll-next {
+  right: 0.25rem;
+}
+
+.ville-tabview-bar-shell[data-orientation="vertical"] > .ville-tabview-scroll-prev {
+  top: 0.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ville-tabview-bar-shell[data-orientation="vertical"] > .ville-tabview-scroll-next {
+  top: auto;
+  bottom: 0.25rem;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+/* Overflow `...` Menu Trigger Button (Fluent 2 default & opt-in `overflowMode="menu"`) */
+.ville-tabview-overflow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: var(--radius, var(--borderRadiusMedium, 0.375rem));
+  background: transparent !important;
+  color: var(--muted, var(--colorNeutralForeground2, currentColor));
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ville-tabview-overflow-btn:hover {
+  background-color: color-mix(in srgb, currentColor 10%, transparent) !important;
+  color: var(--foreground, var(--colorNeutralForeground1, currentColor));
+}
+
+.ville-tabview-bar-shell[data-orientation="vertical"] > .ville-tabview-overflow-btn {
+  width: 100%;
+  margin-top: 0.125rem;
 }
 
 .ville-tabview-pane {

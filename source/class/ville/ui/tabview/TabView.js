@@ -62,7 +62,9 @@ qx.Class.define("ville.ui.tabview.TabView", {
     }
 
     this.initAnimateSelection();
+    this.initOverflowMode();
     this._setupResponsiveMediaQuery();
+    this._setupVendorThemeListener();
 
     this.addListener("keydown", this._onKeyDown, this);
     this.addListener("appear", () => {
@@ -126,6 +128,20 @@ qx.Class.define("ville.ui.tabview.TabView", {
     },
 
     /**
+     * Overflow strategy when tab buttons exceed the available tab bar size:
+     * - `"auto"` (default): Uses `"menu"` (Fluent 2 `...` overflow menu with active-tab priority)
+     *   when the active vendor theme is `"fluent"`, and `"scroll"` (ScrollShadow + `<`/`>` scroll
+     *   buttons) for `ville`, `mantine`, `carbon`, `mui`, `obsidian`, and `shadcn`.
+     * - `"scroll"`: Always use scrollable tab bar with ScrollShadow masks and prev/next buttons.
+     * - `"menu"`: Always collapse overflowing tabs into a `...` overflow popover menu.
+     */
+    overflowMode: {
+      check: ["auto", "scroll", "menu"],
+      init: "auto",
+      apply: "_applyOverflowMode"
+    },
+
+    /**
      * Whether tab switches should wrap in `document.startViewTransition()` when available.
      */
     useViewTransition: {
@@ -141,10 +157,14 @@ qx.Class.define("ville.ui.tabview.TabView", {
     __barShell: null,
     __btnScrollPrev: null,
     __btnScrollNext: null,
+    __btnOverflowMenu: null,
+    __overflowMenu: null,
+    __overflowPages: null,
     __resizeObserver: null,
     __narrowMediaQuery: null,
     __onNarrowMediaChange: null,
     __isNarrowViewport: false,
+    __vendorThemeListenerId: null,
 
     /**
      * Adds a Page to the TabView.
@@ -281,9 +301,24 @@ qx.Class.define("ville.ui.tabview.TabView", {
             this._scrollBarBy(140);
           });
 
+          this.__overflowPages = [];
+          this.__btnOverflowMenu = new ville.ui.form.Button();
+          this.__btnOverflowMenu.setVariant("subtle");
+          this.__btnOverflowMenu.addClass("ville-tabview-overflow-btn");
+          this.__btnOverflowMenu.setAttribute("type", "button");
+          this.__btnOverflowMenu.setAttribute("aria-label", "More tabs");
+          this.__btnOverflowMenu.setAttribute("aria-haspopup", "menu");
+          this.__btnOverflowMenu.setAttribute("aria-expanded", "false");
+          this.__btnOverflowMenu.exclude();
+          this._renderOverflowButtonIcon();
+          this.__btnOverflowMenu.addListener("execute", () => {
+            this._toggleOverflowMenu();
+          });
+
           this.__barShell.add(
             this.__btnScrollPrev,
             control,
+            this.__btnOverflowMenu,
             this.__btnScrollNext
           );
           this._addAt(this.__barShell, 0);
@@ -397,6 +432,271 @@ qx.Class.define("ville.ui.tabview.TabView", {
       return pos;
     },
 
+    _renderOverflowButtonIcon() {
+      if (!this.__btnOverflowMenu) return;
+      const el = this.__btnOverflowMenu.getContentElement();
+      if (!el) return;
+      el.removeAll();
+      const svg = new ville.html.Element("svg", null, {
+        width: "16",
+        height: "16",
+        viewBox: "0 0 20 20",
+        fill: "currentColor",
+        "aria-hidden": "true"
+      });
+      svg.setHtml(
+        '<circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/>'
+      );
+      el.add(svg);
+    },
+
+    _setupVendorThemeListener() {
+      const meta =
+        ville.ui && ville.ui.theme && ville.ui.theme.manager && ville.ui.theme.manager.Meta
+          ? ville.ui.theme.manager.Meta.getInstance()
+          : null;
+      if (!meta || typeof meta.addListener !== "function") {
+        return;
+      }
+      this.__vendorThemeListenerId = meta.addListener(
+        "changeVendorTheme",
+        this._onVendorThemeChange,
+        this
+      );
+    },
+
+    _onVendorThemeChange() {
+      if (this.__overflowMenu && this.__overflowMenu.getOpen()) {
+        this.__overflowMenu.close();
+      }
+      queueMicrotask(() => this._updateOverflowState());
+      if (typeof setTimeout === "function") {
+        setTimeout(() => {
+          if (!this.isDisposed()) {
+            this._updateOverflowState();
+          }
+        }, 80);
+      }
+    },
+
+    _applyOverflowMode() {
+      queueMicrotask(() => this._updateOverflowState());
+    },
+
+    _getEffectiveOverflowMode() {
+      const mode = this.getOverflowMode();
+      if (mode !== "auto") {
+        return mode;
+      }
+      const meta =
+        ville.ui && ville.ui.theme && ville.ui.theme.manager && ville.ui.theme.manager.Meta
+          ? ville.ui.theme.manager.Meta.getInstance()
+          : null;
+      const vendor =
+        (meta && typeof meta.getVendorTheme === "function" && meta.getVendorTheme()) ||
+        (typeof document !== "undefined" &&
+          document.documentElement &&
+          document.documentElement.getAttribute("data-ville-theme")) ||
+        "ville";
+      return vendor === "fluent" ? "menu" : "scroll";
+    },
+
+    _ensureOverflowMenu() {
+      if (this.__overflowMenu) {
+        return this.__overflowMenu;
+      }
+      const menu = new ville.ui.menu.Menu();
+      menu.setOpener(this.__btnOverflowMenu);
+      menu.addListener("toggle", (e) => {
+        const data = e && typeof e.getData === "function" ? e.getData() : null;
+        const isOpen = Boolean(data && data.open);
+        if (this.__btnOverflowMenu) {
+          this.__btnOverflowMenu.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+          );
+          this.__btnOverflowMenu.setAttribute(
+            "data-open",
+            isOpen ? "true" : null
+          );
+        }
+      });
+      this.__overflowMenu = menu;
+      return menu;
+    },
+
+    _toggleOverflowMenu() {
+      if (!this.__overflowPages || this.__overflowPages.length === 0) {
+        return;
+      }
+      const menu = this._ensureOverflowMenu();
+      if (menu.getOpen()) {
+        menu.close();
+        return;
+      }
+
+      const prevItems = menu.removeAll();
+      for (let i = 0; i < prevItems.length; i++) {
+        if (prevItems[i] && typeof prevItems[i].dispose === "function") {
+          prevItems[i].dispose();
+        }
+      }
+
+      for (let i = 0; i < this.__overflowPages.length; i++) {
+        const page = this.__overflowPages[i];
+        const label = typeof page.getLabel === "function" ? page.getLabel() : "";
+        const icon = typeof page.getIcon === "function" ? page.getIcon() : null;
+        const item = new ville.ui.menu.Button(label, icon);
+        if (typeof page.getEnabled === "function" && page.getEnabled() === false) {
+          item.setEnabled(false);
+        }
+        item.addListener("execute", () => {
+          menu.close();
+          this.setSelection([page]);
+          queueMicrotask(() => {
+            const btn = page.getButton();
+            if (btn && typeof btn.focus === "function") {
+              btn.focus();
+            }
+          });
+        });
+        menu.add(item);
+      }
+
+      menu.open();
+    },
+
+    _clearOverflowMenuArtifacts() {
+      const pages = this.getChildren();
+      for (let i = 0; i < pages.length; i++) {
+        const btn = pages[i].getButton();
+        if (btn) {
+          btn.setAttribute("data-overflow-hidden", null);
+        }
+      }
+      this.__overflowPages = [];
+      if (this.__btnOverflowMenu) {
+        this.__btnOverflowMenu.exclude();
+      }
+      if (this.__overflowMenu && this.__overflowMenu.getOpen()) {
+        this.__overflowMenu.close();
+      }
+    },
+
+    _updateMenuOverflowState(horizontal) {
+      const bar = this.getChildControl("bar");
+      const barDom = bar ? bar.getContentElement().getDomElement() : null;
+      const hostDom = this.getContentElement().getDomElement();
+      const shellDom = this.__barShell
+        ? this.__barShell.getContentElement().getDomElement()
+        : null;
+      if (!barDom || !this.__barShell) return;
+
+      bar.setAttribute("data-scroll-shadow", "none");
+      this.__btnScrollPrev.exclude();
+      this.__btnScrollNext.exclude();
+
+      const pages = this.getChildren();
+      if (pages.length === 0) {
+        this._clearOverflowMenuArtifacts();
+        this.__barShell.setAttribute("data-overflow", "false");
+        return;
+      }
+
+      // Reveal all buttons synchronously before measuring natural dimensions (no paint occurs mid-tick)
+      for (let i = 0; i < pages.length; i++) {
+        const btn = pages[i].getButton();
+        const btnDom = btn ? btn.getContentElement().getDomElement() : null;
+        if (btn) btn.setAttribute("data-overflow-hidden", null);
+        if (btnDom) btnDom.removeAttribute("data-overflow-hidden");
+      }
+
+      const gap = 2;
+      const sizes = [];
+      let totalSize = 0;
+      for (let i = 0; i < pages.length; i++) {
+        const btnDom = pages[i].getButton().getContentElement().getDomElement();
+        const rect = btnDom ? btnDom.getBoundingClientRect() : null;
+        const sz = rect ? (horizontal ? rect.width : rect.height) : 0;
+        sizes.push(sz);
+        totalSize += sz + (i > 0 ? gap : 0);
+      }
+
+      let available = 0;
+      if (horizontal) {
+        available = hostDom && hostDom.clientWidth > 0 ? hostDom.clientWidth : barDom.clientWidth;
+      } else {
+        // Vertical overflow only triggers when the vertical bar or shell has a constrained height
+        if (barDom.clientHeight > 0 && barDom.scrollHeight > barDom.clientHeight + 2) {
+          available = barDom.clientHeight;
+        } else if (shellDom && shellDom.clientHeight > 0 && shellDom.scrollHeight > shellDom.clientHeight + 2) {
+          available = shellDom.clientHeight;
+        } else {
+          available = totalSize;
+        }
+      }
+
+      if (available <= 0 || totalSize <= available + 1) {
+        this.__overflowPages = [];
+        this.__barShell.setAttribute("data-overflow", "false");
+        if (this.__btnOverflowMenu) this.__btnOverflowMenu.exclude();
+        if (this.__overflowMenu && this.__overflowMenu.getOpen()) {
+          this.__overflowMenu.close();
+        }
+        return;
+      }
+
+      // Fluent 2 priority: selected tab always stays visible (priority = 2),
+      // remaining tabs fill available budget in natural order, rest go into `...` menu.
+      const triggerReserve = horizontal ? 40 : 36;
+      let budget = Math.max(0, available - triggerReserve);
+      const visibleSet = new Set();
+      const selectedIdx = this.__selectedPage ? pages.indexOf(this.__selectedPage) : -1;
+
+      if (selectedIdx !== -1) {
+        visibleSet.add(pages[selectedIdx]);
+        budget -= sizes[selectedIdx];
+      }
+
+      for (let i = 0; i < pages.length; i++) {
+        if (visibleSet.has(pages[i])) continue;
+        const needed = sizes[i] + (visibleSet.size > 0 ? gap : 0);
+        if (needed <= budget) {
+          visibleSet.add(pages[i]);
+          budget -= needed;
+        }
+      }
+
+      this.__overflowPages = [];
+      for (let i = 0; i < pages.length; i++) {
+        const page = pages[i];
+        const btn = page.getButton();
+        const btnDom = btn ? btn.getContentElement().getDomElement() : null;
+        if (visibleSet.has(page)) {
+          if (btn) btn.setAttribute("data-overflow-hidden", null);
+          if (btnDom) btnDom.removeAttribute("data-overflow-hidden");
+        } else {
+          if (btn) btn.setAttribute("data-overflow-hidden", "true");
+          if (btnDom) btnDom.setAttribute("data-overflow-hidden", "true");
+          this.__overflowPages.push(page);
+        }
+      }
+
+      if (this.__overflowPages.length > 0) {
+        this.__barShell.setAttribute("data-overflow", "true");
+        if (this.__btnOverflowMenu) {
+          this.__btnOverflowMenu.setAttribute(
+            "aria-label",
+            `${this.__overflowPages.length} more tabs`
+          );
+          this.__btnOverflowMenu.show();
+        }
+      } else {
+        this.__barShell.setAttribute("data-overflow", "false");
+        if (this.__btnOverflowMenu) this.__btnOverflowMenu.exclude();
+      }
+    },
+
     _setupOverflowObserver() {
       if (this.__resizeObserver || typeof ResizeObserver === "undefined") {
         return;
@@ -404,17 +704,21 @@ qx.Class.define("ville.ui.tabview.TabView", {
       const barDom = this.getChildControl("bar")
         .getContentElement()
         .getDomElement();
+      const hostDom = this.getContentElement().getDomElement();
       if (!barDom) return;
       this.__resizeObserver = new ResizeObserver(() => {
         this._updateOverflowState();
       });
       this.__resizeObserver.observe(barDom);
+      if (hostDom && hostDom !== barDom) {
+        this.__resizeObserver.observe(hostDom);
+      }
     },
 
     /**
-     * Evaluates tab bar overflow dimensions and updates Hero UI `ScrollShadow`
-     * (`data-scroll-shadow="none|left|right|both|top|bottom"`) and the `<` / `>`
-     * overflow scroll buttons.
+     * Evaluates tab bar overflow dimensions and updates either:
+     * - Fluent 2 `...` overflow menu mode (`overflowMode="menu"` or `fluent` theme)
+     * - ScrollShadow + `<` / `>` prev/next scroll buttons mode (all other themes)
      *
      * @protected
      */
@@ -425,6 +729,15 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
       const effPos = this._getEffectiveBarPosition();
       const horizontal = effPos === "top" || effPos === "bottom";
+      const mode = this._getEffectiveOverflowMode();
+      this.__barShell.setAttribute("data-overflow-mode", mode);
+
+      if (mode === "menu") {
+        this._updateMenuOverflowState(horizontal);
+        return;
+      }
+
+      this._clearOverflowMenuArtifacts();
 
       if (horizontal) {
         const maxScroll = barDom.scrollWidth - barDom.clientWidth;
@@ -779,12 +1092,27 @@ qx.Class.define("ville.ui.tabview.TabView", {
   },
 
   destruct() {
+    if (this.__vendorThemeListenerId) {
+      const meta =
+        ville.ui && ville.ui.theme && ville.ui.theme.manager && ville.ui.theme.manager.Meta
+          ? ville.ui.theme.manager.Meta.getInstance()
+          : null;
+      if (meta && typeof meta.removeListenerById === "function") {
+        meta.removeListenerById(this.__vendorThemeListenerId);
+      }
+      this.__vendorThemeListenerId = null;
+    }
     if (this.__resizeObserver) {
       this.__resizeObserver.disconnect();
       this.__resizeObserver = null;
     }
+    if (this.__overflowMenu) {
+      this.__overflowMenu.dispose();
+      this.__overflowMenu = null;
+    }
     this._disposeObjects("__radioGroup");
     this.__barPositionToState = null;
     this.__selectedPage = null;
+    this.__overflowPages = null;
   }
 });

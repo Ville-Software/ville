@@ -651,6 +651,27 @@ html[data-ville-theme="fluent"] .ville-tabview-bar[aria-orientation="vertical"] 
   transform: scaleY(1);
 }
 
+/* Fluent 2 TabList Overflow `...` Button (Horizontal & Vertical) */
+html[data-ville-theme="fluent"] .ville-tabview-overflow-btn {
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground2);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (hover: hover) {
+  html[data-ville-theme="fluent"] .ville-tabview-overflow-btn:hover {
+    background-color: var(--colorSubtleBackgroundHover) !important;
+    color: var(--colorNeutralForeground1);
+  }
+}
+
+html[data-ville-theme="fluent"] .ville-tabview-overflow-btn[aria-expanded="true"],
+html[data-ville-theme="fluent"] .ville-tabview-overflow-btn[data-open="true"] {
+  background-color: var(--colorSubtleBackgroundSelected) !important;
+  color: var(--colorBrandForeground1);
+}
+
 html[data-ville-theme="fluent"] .ville-toolbar,
 html[data-ville-theme="fluent"] .ville-datechooser,
 html[data-ville-theme="fluent"] .ville-colorselector,
