@@ -501,7 +501,17 @@ qx.Theme.define("ville.theme.shadcn.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {

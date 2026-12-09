@@ -1020,7 +1020,13 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     ---------------------------------------------------------------------------
     */
 
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
 
     "datefield/button": "combobox/button",
 
@@ -1872,7 +1878,17 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {

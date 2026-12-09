@@ -495,7 +495,17 @@ qx.Theme.define("ville.theme.obsidian.Appearance", {
         };
       }
     },
-    datefield: "textfield",
+    datefield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-datefield"
+        };
+      }
+    },
+    "datefield/textfield": "textfield",
+    "datefield/button": "actionicon",
+    "datefield/popup": "popup",
+    "datefield/list": "datechooser",
     datechooser: {
       style() {
         return {
