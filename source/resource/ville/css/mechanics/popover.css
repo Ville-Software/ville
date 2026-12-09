@@ -70,9 +70,21 @@
   white-space: nowrap;
 }
 
+.ville-menu-item[data-open="true"],
+.ville-menu-item[data-selected="true"] {
+  background-color: var(--default, var(--accent-soft, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.14)))));
+}
+
 .ville-menu-item-shortcut,
 .ville-menu-item-arrow {
   margin-inline-start: auto;
+}
+
+.ville-menu-item-arrow {
+  width: 0.9rem;
+  height: 0.9rem;
+  opacity: 0.68;
+  flex-shrink: 0;
 }
 
 /* --- 3. MPlacement Declarative Anchor Positions (`data-placement="..."`) --- */

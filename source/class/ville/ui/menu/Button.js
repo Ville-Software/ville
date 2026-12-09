@@ -177,6 +177,7 @@ qx.Class.define("ville.ui.menu.Button", {
 
         const menuId = value.getContentElement().getAttribute("id");
         contentEl.setAttribute("popovertarget", menuId);
+        contentEl.setAttribute("popovertargetaction", "show");
         contentEl.setAttribute("aria-haspopup", "menu");
         contentEl.setAttribute("aria-controls", menuId);
         contentEl.setAttribute("aria-expanded", String(value.getOpen()));
@@ -185,6 +186,7 @@ qx.Class.define("ville.ui.menu.Button", {
           contentEl.remove(this.__arrowElement);
         }
         contentEl.removeAttribute("popovertarget");
+        contentEl.removeAttribute("popovertargetaction");
         contentEl.removeAttribute("aria-haspopup");
         contentEl.removeAttribute("aria-controls");
         contentEl.removeAttribute("aria-expanded");
@@ -235,19 +237,29 @@ qx.Class.define("ville.ui.menu.Button", {
         return;
       }
 
-      if (this.getMenu()) {
-        // Submenu trigger: native `popovertarget` handles toggling the submenu popover
+      const subMenu = this.getMenu();
+      if (subMenu) {
+        // Submenu trigger: coordinate opening via parent menu so hover-open + click never flickers
+        const parentMenu = this.getParent();
+        if (parentMenu instanceof ville.ui.menu.Menu) {
+          parentMenu._cancelHoverTimers();
+          if (parentMenu.getOpenedButton() !== this) {
+            parentMenu.setOpenedButton(this);
+          }
+        } else if (!subMenu.getOpen()) {
+          subMenu.open();
+        }
         return;
       }
 
       this.execute();
 
-      // Close enclosing root menu (which closes any nested submenus in the top layer)
-      let parent = this.getParent();
-      while (parent instanceof ville.ui.menu.Menu) {
-        const nextParent = parent.getParent();
-        parent.close();
-        parent = nextParent;
+      // Close the entire enclosing menu stack (walking getParentMenu() across nested submenus)
+      let menu = this.getParent();
+      while (menu instanceof ville.ui.menu.Menu) {
+        const nextParent = menu.getParentMenu();
+        menu.close();
+        menu = nextParent;
       }
     },
 
