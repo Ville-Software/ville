@@ -57,8 +57,7 @@
 :host([data-mantine-color-scheme="dark"]),
 html.dark,
 html[data-theme="dark"],
-.dark,
-.theme-dark {
+html.theme-dark {
   --mantine-color-anchor: var(--villeui-color-4);
   --villeui-color-text: var(--villeui-color-4);
   --villeui-color-filled: var(--villeui-color-8);
@@ -74,8 +73,7 @@ html[data-theme="dark"],
 :host([data-mantine-color-scheme="light"]),
 html.light,
 html[data-theme="light"],
-.light,
-.theme-light {
+html.theme-light {
   --mantine-color-anchor: var(--villeui-color-6);
   --villeui-color-text: var(--villeui-color-filled);
   --villeui-color-filled: var(--villeui-color-6);

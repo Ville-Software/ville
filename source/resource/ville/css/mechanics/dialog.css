@@ -826,6 +826,12 @@ meter.ville-meter::-moz-meter-bar {
   font-weight: 600;
 }
 
+/* Mantine TabView buttons render as native Mantine `variant="light"` pills when active;
+   omit the generic bottom underline so Mantine doesn't stack a border line under the pill. */
+html[data-ville-theme="mantine"] .ville-tabview-button[data-active="true"] {
+  border-bottom: none;
+}
+
 /* --- 6. ToolBar & SplitPane --- */
 .ville-toolbar {
   display: flex;
