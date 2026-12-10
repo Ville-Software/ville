@@ -409,7 +409,8 @@ body {
 .ville-tabview-bar {
   position: relative;
   display: flex;
-  flex-shrink: 0;
+  min-width: 0;
+  flex-shrink: 1;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
