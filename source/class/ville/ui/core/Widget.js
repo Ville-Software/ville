@@ -1453,9 +1453,16 @@ qx.Class.define("ville.ui.core.Widget", {
       const oldSetClasses = prev["set-classes"];
 
       if (oldSetClasses) {
+        const currentUtility = this.getCssUtilityClass();
+        const utilityList = currentUtility
+          ? currentUtility.trim().split(/\s+/)
+          : null;
         for (let i = 0, l = oldSetClasses.length; i < l; i++) {
           const cls = oldSetClasses[i];
-          if (!setClasses || !setClasses.includes(cls)) {
+          if (
+            (!setClasses || !setClasses.includes(cls)) &&
+            (!utilityList || !utilityList.includes(cls))
+          ) {
             el.removeClass(cls);
           }
         }

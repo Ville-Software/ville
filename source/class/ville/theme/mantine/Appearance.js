@@ -1951,10 +1951,13 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     "tabview-page": "widget",
     "tabview-page/button": {
       include: "button",
-      style(states) {
+      style(states, base) {
+        const baseCls = (base && base.cssUtilityClass) || "";
         return {
+          cssUtilityClass: baseCls
+            ? `${baseCls} ville-tabview-button`
+            : "ville-tabview-button",
           cssStates: {
-            "set-classes": ["ville-tabview-button"],
             "set-attributes": {
               "data-active": states.checked ? "true" : null,
               "data-variant": states.checked ? "light" : "subtle"

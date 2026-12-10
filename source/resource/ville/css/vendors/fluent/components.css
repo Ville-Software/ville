@@ -611,6 +611,8 @@ html[data-ville-theme="fluent"] .ville-tabview-button::after {
 }
 
 html[data-ville-theme="fluent"] .ville-tabview-button[data-active="true"] {
+  background-color: transparent !important;
+  border-bottom: none !important;
   color: var(--colorNeutralForeground1) !important;
   font-weight: var(--fontWeightSemibold);
 }

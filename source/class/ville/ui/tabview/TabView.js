@@ -434,20 +434,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
     _renderOverflowButtonIcon() {
       if (!this.__btnOverflowMenu) return;
-      const el = this.__btnOverflowMenu.getContentElement();
-      if (!el) return;
-      el.removeAll();
-      const svg = new ville.html.Element("svg", null, {
-        width: "16",
-        height: "16",
-        viewBox: "0 0 20 20",
-        fill: "currentColor",
-        "aria-hidden": "true"
-      });
-      svg.setHtml(
-        '<circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/>'
-      );
-      el.add(svg);
+      this.__btnOverflowMenu.setIcon("MORE_HORIZONTAL");
     },
 
     _setupVendorThemeListener() {
@@ -592,6 +579,9 @@ qx.Class.define("ville.ui.tabview.TabView", {
         : null;
       if (!barDom || !this.__barShell) return;
 
+      // Clear any stale scroll offset carried over from scroll-mode themes
+      barDom.scrollLeft = 0;
+      barDom.scrollTop = 0;
       bar.setAttribute("data-scroll-shadow", "none");
       this.__btnScrollPrev.exclude();
       this.__btnScrollNext.exclude();
@@ -611,7 +601,14 @@ qx.Class.define("ville.ui.tabview.TabView", {
         if (btnDom) btnDom.removeAttribute("data-overflow-hidden");
       }
 
-      const gap = 2;
+      let gap = 2;
+      if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+        const cs = window.getComputedStyle(barDom);
+        const parsed = parseFloat(horizontal ? cs.columnGap || cs.gap : cs.rowGap || cs.gap);
+        if (!Number.isNaN(parsed) && parsed >= 0) {
+          gap = parsed;
+        }
+      }
       const sizes = [];
       let totalSize = 0;
       for (let i = 0; i < pages.length; i++) {
@@ -648,7 +645,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
       // Fluent 2 priority: selected tab always stays visible (priority = 2),
       // remaining tabs fill available budget in natural order, rest go into `...` menu.
-      const triggerReserve = horizontal ? 40 : 36;
+      const triggerReserve = horizontal ? 44 : 36;
       let budget = Math.max(0, available - triggerReserve);
       const visibleSet = new Set();
       const selectedIdx = this.__selectedPage ? pages.indexOf(this.__selectedPage) : -1;
@@ -950,8 +947,8 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
       this._animateTabIndicatorTransition(oldButton, button);
 
-      // Ensure newly selected button scrolls smoothly into view if bar is overflowing
-      if (button) {
+      // Ensure newly selected button scrolls smoothly into view in scroll overflow mode
+      if (button && this._getEffectiveOverflowMode() !== "menu") {
         const btnDom = button.getContentElement().getDomElement();
         if (btnDom && typeof btnDom.scrollIntoView === "function") {
           btnDom.scrollIntoView({
