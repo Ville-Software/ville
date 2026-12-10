@@ -887,7 +887,7 @@
     },
     "ks.ui.form.DateField": {
       "canonical": "ville.ui.form.DateField",
-      "superclass": "ville.ui.form.core.Input",
+      "superclass": "ville.ui.core.Widget",
       "mixins": [
         "ville.ui.form.MForm"
       ],

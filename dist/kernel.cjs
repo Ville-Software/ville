@@ -15,7 +15,7 @@
 /**
  * @villeui/core — Path B Vanilla ES2025 Runtime Kernel (`ville.core.*` with `qx.*` Aliases)
  *
- * Replaces all 88 legacy `@qooxdoo/framework` runtime boot files with a single,
+ * Consolidates the classic `@qooxdoo/framework` runtime boot stack with a single,
  * self-contained ES2025 kernel (~15 KB minified) implementing the core primitives
  * Ville UI uses:
  *  1. `ville.Class`, `ville.Mixin`, `ville.Interface`, `ville.Theme`
@@ -2665,7 +2665,7 @@
      * Direct `BaseInit`-style application startup (`STRAT-BUILD-07`), inspired by
      * `loader-node.tmpl.js`: executes pending `defer()` blocks, instantiates the
      * configured `qx.application` class, and runs `app.main()` and `app.finalize()`
-     * without pulling in legacy `qx.event.handler.Application` or `Window`.
+     * without requiring `qx.event.handler.Application` or `Window`.
      */
     ready() {
       if (this.__application) {

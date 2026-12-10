@@ -70,6 +70,7 @@ export declare const CheckedSelectBox: any;
 export declare const CheckedList: any;
 export declare const ComboBox: any;
 export declare const DateField: any;
+export declare const DateChooser: any;
 export declare const FileUpload: any;
 export declare const ListItem: any;
 export declare const Tag: any;
