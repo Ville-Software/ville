@@ -26,7 +26,7 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
      * `bundle.<vendor>.min.css` in the browser without recompiling.
      */
     vendorTheme: {
-      check: ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui"],
+      check: ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean", "clean-raised", "clean-classic"],
       init: "ville",
       apply: "_applyVendorTheme",
       event: "changeVendorTheme"
@@ -87,8 +87,23 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
     _applyVendorTheme(value, old) {
       ville.core.Environment.set("ville.cssEngine", value);
 
+      const isCleanVariant =
+        value === "clean" || value === "clean-raised" || value === "clean-classic";
+      const cssVendor = isCleanVariant ? "clean" : value;
+
       if (typeof document !== "undefined" && document.documentElement) {
         document.documentElement.setAttribute("data-ville-theme", value);
+        if (isCleanVariant) {
+          const variant =
+            value === "clean-raised"
+              ? "raised"
+              : value === "clean-classic"
+              ? "classic"
+              : "default";
+          document.documentElement.setAttribute("data-clean-variant", variant);
+        } else {
+          document.documentElement.removeAttribute("data-clean-variant");
+        }
       }
 
       const vendorThemeMap = {
@@ -98,7 +113,10 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
         shadcn: "ville.theme.shadcn.Theme",
         fluent: "ville.theme.fluent.Theme",
         carbon: "ville.theme.carbon.Theme",
-        mui: "ville.theme.mui.Theme"
+        mui: "ville.theme.mui.Theme",
+        clean: "ville.theme.clean.Theme",
+        "clean-raised": "ville.theme.clean.Raised",
+        "clean-classic": "ville.theme.clean.Classic"
       };
       const targetThemeName = vendorThemeMap[value];
       const themeObj = targetThemeName ? ville.Theme.getByName(targetThemeName) : null;
@@ -114,10 +132,10 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
         const links = document.querySelectorAll('link[rel="stylesheet"]');
         for (let i = 0; i < links.length; i++) {
           const href = links[i].getAttribute("href") || "";
-          if (/bundle(\.(ville|mantine|obsidian|shadcn|fluent|carbon|mui))?\.min\.css/.test(href)) {
+          if (/bundle(\.(ville|mantine|obsidian|shadcn|fluent|carbon|mui|clean))?\.min\.css/.test(href)) {
             const nextHref = href.replace(
-              /bundle(\.(ville|mantine|obsidian|shadcn|fluent|carbon|mui))?\.min\.css/,
-              `bundle.${value}.min.css`
+              /bundle(\.(ville|mantine|obsidian|shadcn|fluent|carbon|mui|clean))?\.min\.css/,
+              `bundle.${cssVendor}.min.css`
             );
             if (nextHref !== href) {
               links[i].setAttribute("href", nextHref);
@@ -210,7 +228,10 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
           mantine: "ville.theme.mantine.Theme",
           fluent: "ville.theme.fluent.Theme",
           carbon: "ville.theme.carbon.Theme",
-          mui: "ville.theme.mui.Theme"
+          mui: "ville.theme.mui.Theme",
+          clean: "ville.theme.clean.Theme",
+          "clean-raised": "ville.theme.clean.Raised",
+          "clean-classic": "ville.theme.clean.Classic"
         };
 
         if (engineMap[cssEngine] && ville.Theme.getByName(engineMap[cssEngine])) {
@@ -227,9 +248,9 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
           this.setTheme(obj);
         }
 
-        if (["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui"].includes(cssEngine)) {
+        if (["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean", "clean-raised", "clean-classic"].includes(cssEngine)) {
           this.setVendorTheme(
-            /** @type {"ville"|"mantine"|"obsidian"|"shadcn"|"fluent"|"carbon"|"mui"} */ (cssEngine)
+            /** @type {"ville"|"mantine"|"obsidian"|"shadcn"|"fluent"|"carbon"|"mui"|"clean"|"clean-raised"|"clean-classic"} */ (cssEngine)
           );
         }
 

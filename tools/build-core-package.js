@@ -21,7 +21,7 @@ try {
   lightningcss = require("lightningcss");
 } catch (_) {}
 
-const VENDORS = ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui"];
+const VENDORS = ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean"];
 
 /**
  * Curated top-level named exports exposed from `@villeui/core` alongside `{ ville, qx }`.

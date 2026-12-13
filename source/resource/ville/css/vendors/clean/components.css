@@ -1,0 +1,1110 @@
+/**
+ * Ville UI — Layer 2 ville.Clean Components (`source/resource/ville/css/vendors/clean/components.css`)
+ * Semantic UI-inspired component stylesheet for all 65+ Ville UI widgets across
+ * Clean - Default, Clean - Raised, and Clean - Classic in both Light & Dark modes.
+ * Copyright (c) 2025-2026 Chris Eskew (Ville Software). Released under the MIT License.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--clean-font-sans);
+  font-size: 14px;
+  line-height: var(--clean-line-height);
+  color: var(--clean-text);
+  background-color: var(--clean-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================================
+ * 1. APPSHELL, LAYOUTS, SEGMENTS (PAPER) & DIVIDERS
+ * ============================================================================ */
+.ui-AppShell,
+.ville-appshell {
+  display: grid;
+  min-height: 100dvh;
+  background-color: var(--clean-bg);
+  color: var(--clean-text);
+}
+
+.ui-TopMenu,
+.ville-appshell-header {
+  background: var(--clean-header-bg);
+  border-bottom: 1px solid var(--clean-border);
+  box-shadow: var(--clean-segment-shadow);
+  color: var(--clean-text);
+}
+
+.ui-VerticalMenu,
+.ville-appshell-navbar {
+  background-color: var(--clean-surface);
+  border-right: 1px solid var(--clean-border);
+}
+
+.ui-Rail,
+.ville-appshell-aside {
+  background-color: var(--clean-surface);
+  border-left: 1px solid var(--clean-border);
+}
+
+.ui-FooterSegment,
+.ville-appshell-footer {
+  background-color: var(--clean-surface-header);
+  border-top: 1px solid var(--clean-border);
+}
+
+.ui-ContainerMain,
+.ville-appshell-main {
+  background-color: var(--clean-bg);
+  color: var(--clean-text);
+}
+
+.ui-HGroup,
+.ville-hgroup {
+  display: flex;
+  flex-direction: row;
+  align-items: var(--group-align, center);
+  justify-content: var(--group-justify, flex-start);
+  gap: var(--group-gap, var(--ville-spacing-sm));
+}
+
+.ui-VStack,
+.ville-vstack {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--stack-align, stretch);
+  justify-content: var(--stack-justify, flex-start);
+  gap: var(--stack-gap, var(--ville-spacing-sm));
+}
+
+.ui-Segment,
+.ville-card {
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  box-shadow: var(--clean-segment-shadow);
+}
+
+.ui-Divider,
+.ville-divider {
+  border: 0;
+  border-top: var(--divider-size, 1px) solid var(--clean-border);
+  margin: 0.75rem 0;
+}
+
+/* ============================================================================
+ * 2. TYPOGRAPHY & LINKS
+ * ============================================================================ */
+.ui-Header,
+.ville-title {
+  margin: 0;
+  font-family: var(--clean-font-sans);
+  font-weight: 700;
+  line-height: 1.28571429em;
+  color: var(--clean-text-strong);
+}
+
+.ui-Text,
+.ville-text {
+  margin: 0;
+  font-family: var(--clean-font-sans);
+  color: var(--clean-text);
+}
+
+.ui-Link,
+.ville-anchor {
+  color: var(--clean-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ui-Link:hover,
+.ville-anchor:hover {
+  color: var(--clean-primary-hover);
+  text-decoration: underline;
+}
+
+/* ============================================================================
+ * 3. BUTTONS, TOGGLE BUTTONS, MENU BUTTONS & TAGS (Semantic UI `.ui-Button`)
+ * ============================================================================ */
+.ui-Button,
+.ville-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: var(--button-height, 2.25rem);
+  min-height: var(--button-height, 2.25rem);
+  padding: 0 1.05rem;
+  font-family: var(--clean-font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--button-radius, var(--clean-radius));
+  border: 1px solid var(--clean-btn-border);
+  background: var(--clean-btn-bg);
+  color: var(--clean-btn-text);
+  box-shadow: var(--clean-btn-shadow);
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 100ms ease;
+}
+
+.ui-Button:not(.ui-TabItem):hover:not(:disabled):not([data-disabled="true"]),
+.ville-btn:not(.ville-tabview-button):hover:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-btn-bg-hover);
+  color: var(--clean-btn-text-hover);
+  box-shadow: var(--clean-btn-shadow-hover);
+}
+
+.ui-Button:not(.ui-TabItem):active:not(:disabled):not([data-disabled="true"]),
+.ville-btn:not(.ville-tabview-button):active:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-btn-bg-active);
+  color: var(--clean-text-strong);
+  box-shadow: var(--clean-btn-shadow-active);
+}
+
+.ui-Button:focus-visible,
+.ville-btn:focus-visible {
+  outline: 2px solid var(--clean-border-focus);
+  outline-offset: 1px;
+}
+
+/* Raised variant: Classic look + taller internal padding for the 3px bottom lip */
+html[data-ville-theme="clean-raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--subtle):not(.ui-Button--iconOnly),
+html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--subtle):not(.ui-Button--iconOnly) {
+  height: auto;
+  min-height: calc(var(--button-height, 2.25rem) + 0.32rem);
+  padding: 0.48rem 1.15rem 0.64rem 1.15rem;
+}
+html[data-ville-theme="clean-raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--subtle):not(.ui-Button--iconOnly):active:not(:disabled):not([data-disabled="true"]),
+html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--subtle):not(.ui-Button--iconOnly):active:not(:disabled):not([data-disabled="true"]) {
+  padding-top: 0.56rem;
+  padding-bottom: 0.56rem;
+}
+
+/* Primary / Filled */
+.ui-Button--primary,
+.ui-Button[data-variant="filled"],
+.ui-Button[data-variant="primary"],
+.ville-btn[data-variant="filled"] {
+  background: var(--clean-btn-primary-bg);
+  color: var(--clean-primary-text);
+  border-color: transparent;
+  box-shadow: var(--clean-btn-primary-shadow, var(--clean-btn-shadow));
+}
+.ui-Button--primary:hover:not(:disabled):not([data-disabled="true"]),
+.ui-Button[data-variant="filled"]:hover:not(:disabled):not([data-disabled="true"]),
+.ville-btn[data-variant="filled"]:hover:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-btn-primary-bg-hover);
+  color: var(--clean-primary-text);
+}
+.ui-Button--primary:active:not(:disabled):not([data-disabled="true"]),
+.ui-Button[data-variant="filled"]:active:not(:disabled):not([data-disabled="true"]),
+.ville-btn[data-variant="filled"]:active:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-btn-primary-bg-active);
+  color: var(--clean-primary-text);
+  box-shadow: var(--clean-btn-primary-shadow-active, var(--clean-btn-shadow-active));
+}
+
+/* Basic / Outline (Semantic UI `.ui.basic.button`) */
+.ui-Button--basic,
+.ui-Button[data-variant="outline"],
+.ville-btn[data-variant="outline"] {
+  background: transparent;
+  color: var(--clean-text-muted);
+  border: 1px solid var(--clean-border-strong);
+  box-shadow: none;
+}
+.ui-Button--basic:hover:not(:disabled):not([data-disabled="true"]),
+.ui-Button[data-variant="outline"]:hover:not(:disabled):not([data-disabled="true"]),
+.ville-btn[data-variant="outline"]:hover:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-surface-hover);
+  color: var(--clean-text-strong);
+  border-color: var(--clean-border-strong);
+}
+
+/* Subtle / Ghost */
+.ui-Button--subtle,
+.ui-Button[data-variant="subtle"],
+.ville-btn[data-variant="subtle"] {
+  background: transparent;
+  color: var(--clean-text-muted);
+  border-color: transparent;
+  box-shadow: none;
+}
+.ui-Button--subtle:hover:not(:disabled):not([data-disabled="true"]),
+.ui-Button[data-variant="subtle"]:hover:not(:disabled):not([data-disabled="true"]),
+.ville-btn[data-variant="subtle"]:hover:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-surface-hover);
+  color: var(--clean-text-strong);
+  box-shadow: none;
+}
+
+/* Negative / Danger */
+.ui-Button--negative,
+.ui-Button[data-variant="danger"],
+.ville-btn[data-variant="danger"] {
+  background: var(--clean-negative);
+  color: #ffffff;
+  border-color: transparent;
+}
+.ui-Button--negative:hover:not(:disabled):not([data-disabled="true"]) {
+  background: var(--clean-negative-hover);
+  color: #ffffff;
+}
+
+/* Disabled */
+.ui-Button:disabled,
+.ui-Button[data-disabled="true"],
+.ui-Button--disabled,
+.ville-btn:disabled,
+.ville-btn[data-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.ui-Button[data-block="true"] {
+  width: 100%;
+}
+
+/* ToggleButton active state */
+.ui-ToggleButton[data-active="true"] {
+  background: var(--clean-btn-primary-bg);
+  color: var(--clean-primary-text);
+  border-color: transparent;
+}
+
+/* Semantic UI Label Tag */
+.ui-LabelTag,
+.ville-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--clean-radius);
+  background-color: var(--clean-bg-subtle);
+  color: var(--clean-text-muted);
+  border: 1px solid var(--clean-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* ============================================================================
+ * 4. INPUTS, TEXTAREA, SELECTS, CHECKBOX, SWITCH, RADIO, SLIDER & SPINNER
+ * ============================================================================ */
+.ui-Input,
+.ville-input,
+.ui-Textarea,
+.ui-Select,
+.ville-nativeselect {
+  font-family: var(--clean-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--clean-text);
+  background-color: var(--clean-surface);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  padding: 0.5rem 0.75rem;
+  box-shadow: var(--clean-input-shadow);
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.ui-Input::placeholder,
+.ville-input::placeholder {
+  color: var(--clean-text-subtle);
+}
+
+.ui-Input:focus,
+.ville-input:focus,
+.ui-Select:focus,
+.ville-nativeselect:focus {
+  border-color: var(--clean-border-focus);
+  box-shadow: 0 0 0 2px var(--clean-focus-ring);
+}
+
+.ui-Input--error,
+.ui-Input[data-invalid="true"],
+.ville-input-invalid {
+  background-color: var(--clean-negative-bg);
+  border-color: var(--clean-negative-border);
+  color: var(--clean-negative);
+}
+
+.ui-Input--disabled,
+.ui-Input:disabled,
+.ville-input:disabled {
+  background-color: var(--clean-surface-disabled);
+  color: var(--clean-text-disabled);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ui-InputGroup,
+.ville-input-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  background-color: var(--clean-surface);
+  box-shadow: var(--clean-input-shadow);
+  overflow: hidden;
+}
+.ui-InputGroup:focus-within,
+.ville-input-group:focus-within {
+  border-color: var(--clean-border-focus);
+  box-shadow: 0 0 0 2px var(--clean-focus-ring);
+}
+.ui-InputGroup .ui-Input,
+.ui-InputGroup .ville-input {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.ui-PinInput,
+.ville-pin-input {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+.ui-PinInput input,
+.ville-pin-input input {
+  width: 2.35rem;
+  height: 2.45rem;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  box-shadow: var(--clean-input-shadow);
+}
+.ui-PinInput input:focus,
+.ville-pin-input input:focus {
+  border-color: var(--clean-border-focus);
+  box-shadow: 0 0 0 2px var(--clean-focus-ring);
+  outline: none;
+}
+
+.ui-Label,
+.ville-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--clean-text-strong);
+}
+
+.ui-Fieldset,
+.ville-fieldset {
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  padding: 1rem 1.15rem;
+  background-color: var(--clean-surface);
+  box-shadow: var(--clean-segment-shadow);
+}
+.ui-Fieldset > legend,
+.ville-fieldset-legend {
+  padding: 0 0.45rem;
+  font-weight: 700;
+  color: var(--clean-text-strong);
+}
+
+/* CheckBox, RadioButton & Switch */
+.ui-Checkbox,
+.ville-checkbox,
+.ui-RadioCheckbox,
+.ville-radiobutton,
+.ui-ToggleCheckbox,
+.ville-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--clean-text);
+  font-size: 0.875rem;
+}
+
+.ui-Checkbox input[type="checkbox"],
+.ville-checkbox input[type="checkbox"],
+.ui-RadioCheckbox input[type="radio"],
+.ville-radiobutton input[type="radio"] {
+  accent-color: var(--clean-primary);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+/* Slider */
+.ui-Slider input[type="range"],
+.ville-slider input[type="range"] {
+  accent-color: var(--clean-primary);
+  cursor: pointer;
+}
+
+/* Spinner */
+.ui-Spinner,
+.ville-spinner {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  overflow: hidden;
+  background-color: var(--clean-surface);
+  box-shadow: var(--clean-input-shadow);
+}
+.ui-Spinner .ui-Input,
+.ville-spinner .ville-input {
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* ============================================================================
+ * 5. TABVIEW (Semantic UI Attached Tabular Menu + Seamlessly Joined Pane)
+ * All bar-position rules use strict direct-child combinators (`>`) so an outer
+ * vertical TabView never leaks orientation or overflow into a nested TabView.
+ * ============================================================================ */
+.ui-TabView,
+.ville-tabview {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 0 !important;
+}
+
+.ui-TabView > .ville-tabview-bar-shell,
+.ville-tabview > .ville-tabview-bar-shell {
+  display: flex;
+  width: 100%;
+  position: relative;
+  z-index: 4;
+}
+
+.ui-TabView > .ville-tabview-bar-shell[data-orientation="vertical"],
+.ville-tabview > .ville-tabview-bar-shell[data-orientation="vertical"] {
+  width: auto;
+}
+
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu,
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  gap: 0.1rem;
+  border-bottom: 1px solid var(--clean-border) !important;
+  padding: 0;
+  background: transparent;
+  overflow: visible !important;
+}
+
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="left"],
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="right"],
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="both"],
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="left"],
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="right"],
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="both"] {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem,
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button {
+  position: relative;
+  height: auto;
+  min-height: 2.45rem;
+  padding: 0.6rem 1.05rem;
+  margin-bottom: -1px;
+  border-radius: var(--clean-radius) var(--clean-radius) 0 0;
+  border: 1px solid transparent;
+  border-bottom: 1px solid transparent !important;
+  background: transparent;
+  color: var(--clean-text-muted);
+  font-weight: 600;
+  box-shadow: none;
+  transform: none !important;
+}
+
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem:hover:not([data-active="true"]),
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button:hover:not([data-active="true"]) {
+  background: transparent !important;
+  color: var(--clean-text-strong);
+  border-top-color: var(--clean-border);
+  border-left-color: var(--clean-border);
+  border-right-color: var(--clean-border);
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"],
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"] {
+  position: relative;
+  z-index: 5;
+  background: var(--clean-surface);
+  color: var(--clean-text-strong);
+  font-weight: 700;
+  border: 1px solid var(--clean-border);
+  border-bottom: 1px solid var(--clean-surface) !important;
+  box-shadow: none;
+}
+
+/* Seam bridge so the active tab opens cleanly into the pane with zero hairline */
+.ui-TabView > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"]::after,
+.ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 5px;
+  background: var(--clean-surface);
+  pointer-events: none;
+}
+
+.ui-TabView > .ui-TabSegment,
+.ville-tabview > .ville-tabview-pane {
+  position: relative;
+  z-index: 1;
+  background-color: var(--clean-surface);
+  border: 1px solid var(--clean-border);
+  border-top: none;
+  border-radius: 0 0 var(--clean-radius) var(--clean-radius);
+  box-shadow: var(--clean-segment-shadow);
+  padding: 1rem;
+}
+
+/* Bottom bar position */
+.ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu,
+.ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar {
+  border-bottom: none !important;
+  border-top: 1px solid var(--clean-border) !important;
+}
+.ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem,
+.ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button {
+  margin-bottom: 0;
+  margin-top: -1px;
+  border-radius: 0 0 var(--clean-radius) var(--clean-radius);
+  border-top: 1px solid transparent !important;
+  border-bottom: 1px solid transparent !important;
+}
+.ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem:hover:not([data-active="true"]),
+.ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button:hover:not([data-active="true"]) {
+  border-top-color: transparent !important;
+  border-left-color: var(--clean-border);
+  border-right-color: var(--clean-border);
+  border-bottom-color: var(--clean-border) !important;
+}
+.ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"],
+.ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"] {
+  border-color: var(--clean-border);
+  border-bottom: 1px solid var(--clean-border) !important;
+  border-top: 1px solid var(--clean-surface) !important;
+}
+.ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"]::after,
+.ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"]::after {
+  left: 0;
+  right: 0;
+  top: -3px;
+  bottom: auto;
+  height: 5px;
+  width: auto;
+}
+.ui-TabView[data-bar-position="bottom"] > .ui-TabSegment,
+.ville-tabview[data-bar-position="bottom"] > .ville-tabview-pane {
+  border-top: 1px solid var(--clean-border);
+  border-bottom: none;
+  border-radius: var(--clean-radius) var(--clean-radius) 0 0;
+}
+
+/* Left vertical bar position */
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu,
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar {
+  align-items: stretch;
+  height: 100%;
+  border-bottom: none !important;
+  border-right: 1px solid var(--clean-border) !important;
+  overflow: visible !important;
+}
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="top"],
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="bottom"],
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="both-v"],
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="top"],
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="bottom"],
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="both-v"] {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem,
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button {
+  width: auto !important;
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: 0;
+  margin-right: -1px;
+  border-radius: var(--clean-radius) 0 0 var(--clean-radius);
+  border-bottom: 1px solid transparent !important;
+  border-right: 1px solid transparent !important;
+}
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem:hover:not([data-active="true"]),
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button:hover:not([data-active="true"]) {
+  border-top-color: var(--clean-border);
+  border-left-color: var(--clean-border);
+  border-bottom-color: var(--clean-border) !important;
+  border-right-color: transparent !important;
+}
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"],
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"] {
+  border-top: 1px solid var(--clean-border);
+  border-left: 1px solid var(--clean-border);
+  border-bottom: 1px solid var(--clean-border) !important;
+  border-right: 1px solid var(--clean-surface) !important;
+}
+.ui-TabView[data-bar-position="left"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"]::after,
+.ville-tabview[data-bar-position="left"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"]::after {
+  top: 0;
+  bottom: 0;
+  right: -3px;
+  left: auto;
+  width: 5px;
+  height: auto;
+}
+.ui-TabView[data-bar-position="left"] > .ui-TabSegment,
+.ville-tabview[data-bar-position="left"] > .ville-tabview-pane {
+  border-top: 1px solid var(--clean-border);
+  border-left: none;
+  border-radius: 0 var(--clean-radius) var(--clean-radius) 0;
+}
+
+/* Right vertical bar position */
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu,
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar {
+  align-items: stretch;
+  height: 100%;
+  border-bottom: none !important;
+  border-left: 1px solid var(--clean-border) !important;
+  overflow: visible !important;
+}
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="top"],
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="bottom"],
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu[data-scroll-shadow="both-v"],
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="top"],
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="bottom"],
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar[data-scroll-shadow="both-v"] {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem,
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button {
+  width: auto !important;
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: 0;
+  margin-left: -1px;
+  border-radius: 0 var(--clean-radius) var(--clean-radius) 0;
+  border-bottom: 1px solid transparent !important;
+  border-left: 1px solid transparent !important;
+}
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem:hover:not([data-active="true"]),
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button:hover:not([data-active="true"]) {
+  border-top-color: var(--clean-border);
+  border-right-color: var(--clean-border);
+  border-bottom-color: var(--clean-border) !important;
+  border-left-color: transparent !important;
+}
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"],
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"] {
+  border-top: 1px solid var(--clean-border);
+  border-right: 1px solid var(--clean-border);
+  border-bottom: 1px solid var(--clean-border) !important;
+  border-left: 1px solid var(--clean-surface) !important;
+}
+.ui-TabView[data-bar-position="right"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"]::after,
+.ville-tabview[data-bar-position="right"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"]::after {
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: auto;
+  width: 5px;
+  height: auto;
+}
+.ui-TabView[data-bar-position="right"] > .ui-TabSegment,
+.ville-tabview[data-bar-position="right"] > .ville-tabview-pane {
+  border-top: 1px solid var(--clean-border);
+  border-right: none;
+  border-radius: var(--clean-radius) 0 0 var(--clean-radius);
+}
+
+/* Overflow menu button inside TabView bar */
+.ville-tabview-overflow-btn {
+  margin-bottom: 0.2rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+ * 6. TOOLBAR, MENUS, POPUPS, TOOLTIPS, MODALS, DRAWERS & TOASTS
+ * ============================================================================ */
+.ui-MenuToolbar,
+.ville-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--clean-header-bg);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  box-shadow: var(--clean-segment-shadow);
+}
+
+.ui-DropdownMenu,
+.ville-menu,
+.ui-Popup,
+.ville-popover {
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  box-shadow: var(--clean-overlay-shadow);
+  padding: 0.3rem;
+}
+
+/* Semantic UI Menu & Submenu Transitions (`.menu.transition.hidden` -> `.menu.transition.visible`)
+   - Root dropdown menus unroll vertically (`slide down`: `scaleY(0) -> scaleY(1)` from `center top`)
+   - Nested submenus (`[data-submenu="true"]`) unroll horizontally (`slide right`: `scaleX(0) -> scaleX(1)` from `left top`)
+   - Pure Path B native `:popover-open` + `@starting-style` + `allow-discrete` across all Clean variants */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ville-theme^="clean"]:not([data-reduce-motion="true"]) .ville-menu-dropdown {
+    opacity: 0;
+    transform-origin: center top;
+    transform: scaleY(0);
+    transition:
+      transform 150ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 130ms ease-in,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  html[data-ville-theme^="clean"]:not([data-reduce-motion="true"]) .ville-menu-dropdown[data-submenu="true"] {
+    transform-origin: left top;
+    transform: scaleX(0);
+    transition:
+      transform 140ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 120ms ease-in,
+      display 140ms allow-discrete,
+      overlay 140ms allow-discrete;
+  }
+
+  html[data-ville-theme^="clean"]:not([data-reduce-motion="true"]) .ville-menu-dropdown:popover-open {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 160ms ease-out,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  html[data-ville-theme^="clean"]:not([data-reduce-motion="true"]) .ville-menu-dropdown[data-submenu="true"]:popover-open {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 150ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  @starting-style {
+    html[data-ville-theme^="clean"]:not([data-reduce-motion="true"]) .ville-menu-dropdown:popover-open {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+
+    html[data-ville-theme^="clean"]:not([data-reduce-motion="true"]) .ville-menu-dropdown[data-submenu="true"]:popover-open {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+}
+
+.ui-MenuItem,
+.ville-menu-item,
+.ui-SelectionItem,
+.ville-dataview-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.75rem;
+  border-radius: var(--clean-radius-sm);
+  color: var(--clean-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.ui-MenuItem:hover,
+.ville-menu-item:hover,
+.ui-SelectionItem:hover,
+.ville-dataview-item:hover {
+  background-color: var(--clean-surface-hover);
+  color: var(--clean-text-strong);
+}
+.ui-SelectionItem[data-selected="true"],
+.ville-dataview-item[data-selected="true"] {
+  background-color: var(--clean-primary-soft);
+  color: var(--clean-primary);
+  font-weight: 700;
+}
+
+.ui-MenuDivider,
+.ville-menu-separator {
+  height: 1px;
+  margin: 0.3rem 0;
+  background-color: var(--clean-border-subtle);
+}
+
+.ui-Tooltip,
+.ville-tooltip {
+  background-color: #1b1c1d;
+  color: #ffffff;
+  border-radius: var(--clean-radius);
+  padding: 0.4rem 0.65rem;
+  font-size: 0.78rem;
+  box-shadow: var(--clean-overlay-shadow);
+}
+
+dialog.ui-Modal,
+dialog.ville-modal,
+dialog.ville-window {
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius-lg);
+  box-shadow: var(--clean-modal-shadow);
+  padding: 1.25rem 1.4rem;
+}
+dialog.ui-Modal::backdrop,
+dialog.ville-modal::backdrop,
+dialog.ville-window::backdrop,
+dialog.ui-SidebarDrawer::backdrop,
+dialog.ville-drawer::backdrop {
+  background-color: var(--clean-backdrop);
+}
+
+dialog.ui-SidebarDrawer,
+dialog.ville-drawer {
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  border: 1px solid var(--clean-border);
+  box-shadow: var(--clean-modal-shadow);
+}
+
+/* ============================================================================
+ * 7. TABLES, TREES, LISTS, ACCORDIONS, BREADCRUMBS, PROGRESS & SPLITPANE
+ * ============================================================================ */
+.ui-Table,
+.ville-simpletable,
+.ui-DataTable table,
+.ville-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  font-size: 0.875rem;
+}
+
+.ui-Table th,
+.ville-simpletable th,
+.ui-DataTable th,
+.ville-table th {
+  background: var(--clean-table-header-bg);
+  color: var(--clean-text-strong);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--clean-border);
+}
+
+.ui-Table td,
+.ville-simpletable td,
+.ui-DataTable td,
+.ville-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--clean-border-subtle);
+}
+
+.ui-Table tbody tr:hover,
+.ville-simpletable tbody tr:hover,
+.ui-DataTable tbody tr:hover,
+.ville-table tbody tr:hover {
+  background-color: var(--clean-surface-hover);
+}
+
+.ui-TableFooter,
+.ville-table-statusbar {
+  padding: 0.45rem 0.8rem;
+  background: var(--clean-table-header-bg);
+  border-top: 1px solid var(--clean-border);
+  font-size: 0.8rem;
+  color: var(--clean-text-muted);
+}
+
+/* Tree */
+.ui-Tree,
+.ville-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  background-color: var(--clean-surface);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  box-shadow: var(--clean-segment-shadow);
+}
+.ui-Tree:focus-visible,
+.ville-tree:focus-visible {
+  outline: 2px solid var(--clean-border-focus);
+  outline-offset: 1px;
+}
+.ui-Tree .ville-tree-label,
+.ville-tree .ville-tree-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.6rem;
+  border-radius: var(--clean-radius-sm);
+  color: var(--clean-text);
+  cursor: pointer;
+}
+.ui-Tree .ville-tree-label:hover,
+.ville-tree .ville-tree-label:hover {
+  background-color: var(--clean-surface-hover);
+}
+.ui-Tree .ville-tree-label[data-selected="true"],
+.ville-tree .ville-tree-label[data-selected="true"] {
+  background-color: var(--clean-primary-soft);
+  color: var(--clean-primary-ink);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 0 var(--clean-primary);
+}
+
+/* Accordion & Disclosure */
+.ui-Accordion,
+.ville-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ui-AccordionItem,
+.ville-disclosure {
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  background-color: var(--clean-surface);
+  box-shadow: var(--clean-segment-shadow);
+  overflow: hidden;
+}
+.ui-AccordionItem > summary,
+.ville-disclosure > summary {
+  padding: 0.7rem 0.95rem;
+  font-weight: 700;
+  color: var(--clean-text-strong);
+  background: var(--clean-table-header-bg);
+  cursor: pointer;
+}
+
+/* NavLink & Breadcrumbs */
+.ui-NavItem,
+.ville-navlink {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--clean-radius);
+  color: var(--clean-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ui-NavItem:hover,
+.ville-navlink:hover {
+  background-color: var(--clean-surface-hover);
+}
+.ui-NavItem[data-active="true"],
+.ville-navlink[data-active="true"] {
+  background-color: var(--clean-primary-soft);
+  color: var(--clean-primary);
+  font-weight: 700;
+}
+
+.ui-Breadcrumb,
+.ville-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--clean-text-muted);
+}
+
+/* Calendar / DateChooser */
+.ui-Calendar,
+.ville-datechooser {
+  background-color: var(--clean-surface);
+  color: var(--clean-text);
+  border: 1px solid var(--clean-border);
+  border-radius: var(--clean-radius);
+  box-shadow: var(--clean-segment-shadow);
+  padding: 0.65rem;
+}
+
+/* ProgressBar & Meter */
+.ui-Progress,
+.ville-progressbar,
+.ville-meter {
+  width: 100%;
+  height: 0.75rem;
+  border-radius: var(--clean-radius);
+  overflow: hidden;
+  background-color: var(--clean-bg-subtle);
+  border: 1px solid var(--clean-border);
+}
+.ui-Progress::-webkit-progress-value,
+.ville-progressbar::-webkit-progress-value {
+  background-color: var(--clean-primary);
+}
+.ui-Progress::-moz-progress-bar,
+.ville-progressbar::-moz-progress-bar {
+  background-color: var(--clean-primary);
+}
+
+/* SplitPane */
+.ui-SplitPane,
+.ville-splitpane {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.ui-SplitPane-divider,
+.ville-splitpane-splitter {
+  background-color: var(--clean-border-subtle);
+  transition: background-color 120ms ease;
+}
+.ui-SplitPane-divider:hover,
+.ville-splitpane-splitter:hover,
+.ui-SplitPane-divider[data-active="true"] {
+  background-color: var(--clean-primary);
+}
