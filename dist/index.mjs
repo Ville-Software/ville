@@ -38931,7 +38931,11 @@ qx.Class.define("ville.ui.form.InputGroup", {
       });
 
       this.__input.addListener("input", (e) => {
-        this.fireDataEvent("input", e.getData());
+        const val =
+          e && typeof e.getData === "function"
+            ? e.getData()
+            : this.__input.getValue();
+        this.fireDataEvent("input", val);
       });
 
       if (typeof this.__input.addListener === "function") {
