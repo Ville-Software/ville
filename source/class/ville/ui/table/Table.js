@@ -686,7 +686,7 @@ qx.Class.define("ville.ui.table.Table", {
     },
 
     _populateColumnMenuDom(pop, model) {
-      pop.innerHTML = "";
+      pop.replaceChildren();
       const colCount = model.getColumnCount();
 
       const hdr = document.createElement("div");
@@ -1607,6 +1607,7 @@ qx.Class.define("ville.ui.table.Table", {
       };
 
       input.addEventListener("keydown", (ke) => {
+        if (ke.isComposing || ke.keyCode === 229) return;
         if (ke.key === "Enter") {
           ke.preventDefault();
           commit(true);

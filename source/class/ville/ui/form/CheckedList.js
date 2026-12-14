@@ -101,7 +101,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
           rowEl.insertBefore(box, rowEl.firstChild);
         }
         box.setAttribute("data-checked", isChecked ? "true" : "false");
-        box.innerHTML = "";
+        box.replaceChildren();
         if (isChecked) {
           const svg = ville.ui.icon.Default.createDomElement("CHECK", {
             size: 12,

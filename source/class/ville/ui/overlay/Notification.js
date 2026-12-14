@@ -565,7 +565,7 @@ qx.Class.define("ville.ui.overlay.Notification", {
      */
     _populateCardDom(rec) {
       const { card } = rec;
-      card.innerHTML = "";
+      card.replaceChildren();
       card.setAttribute("data-variant", rec.variant);
       card.setAttribute(
         "data-persistent",

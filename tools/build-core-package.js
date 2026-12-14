@@ -301,7 +301,7 @@ function sortVilleClassesTopologically(allClasses, classInfoMap) {
     ordered.push(cls);
   }
 
-  const priorityOrder = allClasses.slice().sort((a, b) => {
+  const priorityOrder = allClasses.toSorted((a, b) => {
     const score = (n) =>
       n.startsWith("ville.lang.") || n.startsWith("ville.util.")
         ? 0

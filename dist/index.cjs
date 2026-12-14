@@ -6236,14 +6236,12 @@ qx.Class.define("ville.data.DuckDBService", {
               g.away_team === teamObj.school_name ||
               g.home_team === teamObj.school_name
           )
-          .slice()
-          .sort((a, b) => b.season - a.season || b.week - a.week);
+          .toSorted((a, b) => b.season - a.season || b.week - a.week);
         teamRankings = (ds.rankings || [])
           .filter(
             (r) => r.team === teamObj.school_name && r.week === "FINAL"
           )
-          .slice()
-          .sort((a, b) => a.season - b.season);
+          .toSorted((a, b) => a.season - b.season);
       }
 
       let wins = 0;
@@ -34236,7 +34234,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
           rowEl.insertBefore(box, rowEl.firstChild);
         }
         box.setAttribute("data-checked", isChecked ? "true" : "false");
-        box.innerHTML = "";
+        box.replaceChildren();
         if (isChecked) {
           const svg = ville.ui.icon.Default.createDomElement("CHECK", {
             size: 12,
@@ -49703,7 +49701,7 @@ qx.Class.define("ville.ui.overlay.Notification", {
      */
     _populateCardDom(rec) {
       const { card } = rec;
-      card.innerHTML = "";
+      card.replaceChildren();
       card.setAttribute("data-variant", rec.variant);
       card.setAttribute(
         "data-persistent",
@@ -56054,7 +56052,7 @@ qx.Class.define("ville.ui.table.Table", {
     },
 
     _populateColumnMenuDom(pop, model) {
-      pop.innerHTML = "";
+      pop.replaceChildren();
       const colCount = model.getColumnCount();
 
       const hdr = document.createElement("div");
@@ -56975,6 +56973,7 @@ qx.Class.define("ville.ui.table.Table", {
       };
 
       input.addEventListener("keydown", (ke) => {
+        if (ke.isComposing || ke.keyCode === 229) return;
         if (ke.key === "Enter") {
           ke.preventDefault();
           commit(true);

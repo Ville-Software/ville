@@ -522,14 +522,12 @@ qx.Class.define("ville.data.DuckDBService", {
               g.away_team === teamObj.school_name ||
               g.home_team === teamObj.school_name
           )
-          .slice()
-          .sort((a, b) => b.season - a.season || b.week - a.week);
+          .toSorted((a, b) => b.season - a.season || b.week - a.week);
         teamRankings = (ds.rankings || [])
           .filter(
             (r) => r.team === teamObj.school_name && r.week === "FINAL"
           )
-          .slice()
-          .sort((a, b) => a.season - b.season);
+          .toSorted((a, b) => a.season - b.season);
       }
 
       let wins = 0;
