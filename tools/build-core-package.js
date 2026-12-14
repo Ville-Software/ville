@@ -79,6 +79,8 @@ const NAMED_EXPORT_MAP = {
 
   // Forms, Buttons & Controls
   Form: "ville.ui.form.Form",
+  FormLabel: "ville.ui.form.Label",
+  SingleFormRenderer: "ville.ui.form.renderer.Single",
   FieldSet: "ville.ui.form.FieldSet",
   Button: "ville.ui.form.Button",
   ToggleButton: "ville.ui.form.ToggleButton",

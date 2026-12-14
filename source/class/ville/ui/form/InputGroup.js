@@ -53,6 +53,19 @@ qx.Class.define("ville.ui.form.InputGroup", {
 
     this._rebuildSlots();
     this._bindInnerInputEvents();
+
+    if (
+      this.__input &&
+      typeof this.__input.getRequired === "function" &&
+      this.__input.getRequired()
+    ) {
+      this.setRequired(true);
+    }
+    this.addListener("changeRequired", (e) => {
+      if (this.__input && typeof this.__input.setRequired === "function") {
+        this.__input.setRequired(Boolean(e.getData()));
+      }
+    });
   },
 
   events: {
@@ -119,6 +132,22 @@ qx.Class.define("ville.ui.form.InputGroup", {
         return this.__input.getDomId();
       }
       return super.getDomId();
+    },
+
+    /**
+     * Forwards explicit `domId` assignments to the inner `<input>` so the wrapper
+     * `<div>` never duplicates the control's `id`.
+     *
+     * @override
+     * @param {string|null} value New DOM `id`.
+     * @protected
+     */
+    _applyDomId(value) {
+      if (this.__input && typeof this.__input.setDomId === "function") {
+        this.__input.setDomId(value);
+        return;
+      }
+      super._applyDomId(value);
     },
 
     _applyVariant(value, old) {
@@ -277,6 +306,44 @@ qx.Class.define("ville.ui.form.InputGroup", {
     },
 
     // --- IField / IForm / IStringForm Delegation ---
+
+    getInputElement() {
+      return this.__input && typeof this.__input.getInputElement === "function"
+        ? this.__input.getInputElement()
+        : null;
+    },
+
+    setName(name) {
+      if (this.__input && typeof this.__input.setName === "function") {
+        this.__input.setName(name);
+      }
+    },
+
+    getName() {
+      return this.__input && typeof this.__input.getName === "function"
+        ? this.__input.getName()
+        : null;
+    },
+
+    checkValidity() {
+      if (this.__input && typeof this.__input.checkValidity === "function") {
+        const valid = this.__input.checkValidity();
+        this.setValid(valid);
+        this.setAttribute("data-invalid", valid ? null : "true");
+        return valid;
+      }
+      return true;
+    },
+
+    reportValidity() {
+      if (this.__input && typeof this.__input.reportValidity === "function") {
+        const valid = this.__input.reportValidity();
+        this.setValid(valid);
+        this.setAttribute("data-invalid", valid ? null : "true");
+        return valid;
+      }
+      return true;
+    },
 
     setValue(value) {
       return this.__input ? this.__input.setValue(value) : null;

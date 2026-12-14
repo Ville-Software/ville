@@ -90,6 +90,14 @@ qx.Class.define("ville.ui.form.PinInput", {
       apply: "_rebuildCells"
     },
 
+    /** Native HTML base `name` attribute applied to each PIN cell (`<name>-digit-<n>`). */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName"
+    },
+
     /** Combined string value across all PIN cells. */
     value: {
       check: "String",
@@ -110,6 +118,46 @@ qx.Class.define("ville.ui.form.PinInput", {
       this._rebuildCells();
     },
 
+    _getBaseCellId() {
+      return this.getDomId() || `ville-pin-${this.toHashCode()}`;
+    },
+
+    _getBaseCellName() {
+      return this.getName() || `ville-pin-${this.toHashCode()}`;
+    },
+
+    /**
+     * Returns the first digit cell's `<input>` ID so `<label for="...">` targets
+     * a valid labelable form control without duplicating the group container's `id`.
+     *
+     * @returns {string}
+     */
+    getLabelTargetId() {
+      return `${this._getBaseCellId()}-digit-1`;
+    },
+
+    _applyDomId(value) {
+      super._applyDomId(value);
+      this._syncCellIdentifiers();
+    },
+
+    _applyName() {
+      this._syncCellIdentifiers();
+    },
+
+    _syncCellIdentifiers() {
+      if (!this.__cellInputs || this.__cellInputs.length === 0) return;
+      const baseId = this._getBaseCellId();
+      const baseName = this._getBaseCellName();
+      for (let i = 0; i < this.__cellInputs.length; i++) {
+        const el = this.__cellInputs[i].getContentElement();
+        el.setAttributes({
+          id: `${baseId}-digit-${i + 1}`,
+          name: `${baseName}-digit-${i + 1}`
+        });
+      }
+    },
+
     _rebuildCells() {
       this._removeAll();
       this.__cellInputs = [];
@@ -119,12 +167,16 @@ qx.Class.define("ville.ui.form.PinInput", {
       const isMasked = this.getMask();
       const ph = this.getPlaceholder() || "·";
       const currentChars = String(this.getValue() || "").split("");
+      const baseId = this._getBaseCellId();
+      const baseName = this._getBaseCellName();
 
       for (let i = 0; i < count; i++) {
         const cell = new ville.ui.core.Box("input");
         cell.addClass("ville-pin-cell");
         const el = cell.getContentElement();
         el.setAttributes({
+          id: `${baseId}-digit-${i + 1}`,
+          name: `${baseName}-digit-${i + 1}`,
           type: isMasked ? "password" : "text",
           inputmode: isNum ? "numeric" : "text",
           pattern: isNum ? "[0-9]*" : "[A-Za-z0-9]*",
@@ -332,6 +384,14 @@ qx.Class.define("ville.ui.form.PinInput", {
           cell.setAttribute("value", ch);
         }
       }
+    },
+
+    checkValidity() {
+      const val = String(this.getValue() || "");
+      const ok = !this.getRequired() || val.length >= (this.getLength() || 6);
+      this.setValid(ok);
+      this.setAttribute("data-invalid", ok ? null : "true");
+      return ok;
     },
 
     resetValue() {

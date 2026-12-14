@@ -45,6 +45,8 @@ export declare const Title: any;
 export declare const Text: any;
 export declare const Typography: any;
 export declare const Form: any;
+export declare const FormLabel: any;
+export declare const SingleFormRenderer: any;
 export declare const FieldSet: any;
 export declare const Button: any;
 export declare const ToggleButton: any;

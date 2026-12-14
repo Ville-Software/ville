@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 245,
+  "totalClasses": 250,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -248,6 +248,42 @@
     },
     "ks.theme.carbon.Theme": {
       "canonical": "ville.theme.carbon.Theme",
+      "superclass": null,
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.theme.clean.Appearance": {
+      "canonical": "ville.theme.clean.Appearance",
+      "superclass": null,
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.theme.clean.Classic": {
+      "canonical": "ville.theme.clean.Classic",
+      "superclass": null,
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.theme.clean.Raised": {
+      "canonical": "ville.theme.clean.Raised",
+      "superclass": null,
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.theme.clean.Theme": {
+      "canonical": "ville.theme.clean.Theme",
       "superclass": null,
       "mixins": [],
       "interfaces": [],
@@ -1271,6 +1307,15 @@
     },
     "ks.ui.form.renderer.AbstractVStackRenderer": {
       "canonical": "ville.ui.form.renderer.AbstractVStackRenderer",
+      "superclass": "ville.ui.form.renderer.Abstract",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.renderer.Single": {
+      "canonical": "ville.ui.form.renderer.Single",
       "superclass": "ville.ui.form.renderer.Abstract",
       "mixins": [],
       "interfaces": [],

@@ -50,6 +50,9 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
     /** @type {ville.ui.core.Widget[]} @protected */
     _errorLabels: null,
 
+    /** @type {number} @protected */
+    _buttonCount: 0,
+
     /**
      * Intercepts native HTML `<form>` submission (`Enter` key or `<button type="submit">`)
      * and invokes `this._form.submit()`.
@@ -73,6 +76,8 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
      */
     _render() {
       if (!this._form) return;
+
+      this._buttonCount = 0;
 
       const groups = this._form.getGroups();
       for (let i = 0; i < groups.length; i++) {
@@ -134,19 +139,23 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
       fieldBox.addClass("wtx-field-group ville-form-field");
 
       const itemId =
-        item && typeof item.getDomId === "function" ? item.getDomId() : null;
+        item && typeof item.getLabelTargetId === "function"
+          ? item.getLabelTargetId()
+          : item && typeof item.getDomId === "function"
+            ? item.getDomId()
+            : null;
 
       if (labelText && !opts.hideLabel) {
-        const labelWidget = new ville.ui.basic.Label(labelText);
+        const labelWidget = new ville.ui.form.Label(labelText, itemId);
         labelWidget.setStyles({ fontSize: "0.875rem", fontWeight: "500" });
-        if (itemId) {
-          labelWidget.setAttribute("for", itemId);
+        if (item && typeof item.getRequired === "function" && item.getRequired()) {
+          labelWidget.setAttribute("data-required", "true");
         }
         this._labels.push(labelWidget);
 
         if (opts.rightAccessory instanceof ville.ui.core.Widget) {
           const labelRow = new ville.ui.core.Box("div");
-          labelRow.addClass("wtx-field-label-row");
+          labelRow.addClass("wtx-field-label-row ville-form-label-row");
           labelRow.add(labelWidget);
           labelRow.add(opts.rightAccessory);
           fieldBox.add(labelRow);
@@ -242,7 +251,9 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
      * @param {Object|null} [options]
      */
     addButton(button, options) {
-      const btnType = (options && options.type) || "submit";
+      const btnType =
+        (options && options.type) || (this._buttonCount === 0 ? "submit" : "button");
+      this._buttonCount++;
       if (button && typeof button.setAttribute === "function") {
         button.setAttribute("type", btnType);
       }
