@@ -15,6 +15,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { runModernWebGuidanceCheck } = require("./check-modern-web-guidance.js");
 
 let lightningcss = null;
 try {
@@ -685,6 +686,7 @@ function buildCorePackage() {
 
 if (require.main === module) {
   buildCorePackage();
+  runModernWebGuidanceCheck(process.cwd(), { label: "@villeui/core (ville)" });
 }
 
 module.exports = { buildCorePackage };
