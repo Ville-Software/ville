@@ -46,16 +46,192 @@ function runV1Verification() {
 
   const ssrHtml = ssr.renderToString(() => {
     const stack = new core.VStack({ gap: "md" });
+    const alert = new core.ville.ui.feedback.Alert("Heads up", "Sprint 1 primitives live", "warning");
+    alert.setDismissible(true);
+    const avatar = new core.ville.ui.basic.Avatar("Chris Eskew", null, "lg");
+    avatar.setStatus("online");
+    const badge = new core.ville.ui.indicator.Badge(142, "error");
+    const loader = new core.ville.ui.indicator.Loader("md", "dots", "Syncing data");
+    const skeleton = new core.ville.ui.indicator.Skeleton("text", "100%", null);
+    skeleton.setLines(3);
+
+    // Sprint 2 primitives: Card, Pagination, Stepper, AlertDialog
+    const card = new core.ville.ui.container.Card("Guadalupe Summit", "8,751 ft elevation", "elevated");
+    card.add(new core.Label("Semantic <article> card body"));
+    card.addToFooter(new core.Button("Details", { variant: "subtle" }));
+
+    const pagination = new core.ville.ui.navigation.Pagination(12, 6);
+    assert.deepStrictEqual(
+      core.ville.ui.navigation.Pagination.computeRange(12, 6, 1, 1),
+      [1, "dots", 5, 6, 7, "dots", 12],
+      "Pagination.computeRange emits symmetric ellipsis markers"
+    );
+    pagination.next();
+    assert.strictEqual(pagination.getValue(), 7, "Pagination.next() advances current page");
+
+    const stepper = new core.ville.ui.navigation.Stepper(
+      [
+        { label: "Select Theme", description: "8 Chameleon themes" },
+        { label: "Configure Tokens" },
+        { label: "Deploy LTS" }
+      ],
+      1
+    );
+    stepper.nextStep();
+    assert.strictEqual(stepper.getActive(), 2, "Stepper.nextStep() advances active step");
+
+    const alertDialog = new core.ville.ui.overlay.AlertDialog(
+      "Delete Snapshot?",
+      "This action cannot be undone.",
+      "danger"
+    );
+    let confirmed = false;
+    alertDialog.addListener("confirm", () => { confirmed = true; });
+    alertDialog.confirm();
+    assert.strictEqual(confirmed, true, "AlertDialog.confirm() fires confirm event");
+    assert.strictEqual(alertDialog.getReturnValue(), "confirm", "AlertDialog sets returnValue=confirm");
+
+    assert.strictEqual(core.ville.ui.basic.Avatar.computeInitials("Chris Eskew"), "CE");
+    let alertClosed = false;
+    alert.addListener("close", () => { alertClosed = true; });
+    alert.dismiss();
+    assert.strictEqual(alertClosed, true, "Alert fires close event on dismiss()");
+    alert.showAlert();
+    assert.strictEqual(alert.getDismissed(), false, "Alert restores cleanly on showAlert()");
+
+    // Sprint 3 primitives: ButtonGroup, EmptyState, SearchField, SegmentedControl
+    const btnGroup = new core.ville.ui.form.ButtonGroup("horizontal", true);
+    btnGroup.add(
+      new core.Button("Day", { variant: "default" }),
+      new core.Button("Week", { variant: "default" }),
+      new core.Button("Month", { variant: "default" })
+    );
+
+    const emptyState = new core.ville.ui.feedback.EmptyState(
+      "No matching peaks",
+      "Adjust your elevation filter or reset search.",
+      "SEARCH"
+    );
+    emptyState.addAction(new core.Button("Reset Filters", { variant: "filled" }));
+
+    const searchField = new core.ville.ui.form.SearchField("Search ranges...", "Guadalupe");
+    let clearedSearch = false;
+    searchField.addListener("clear", () => { clearedSearch = true; });
+    searchField.clear();
+    assert.strictEqual(clearedSearch, true, "SearchField.clear() fires clear event");
+    assert.strictEqual(searchField.getValue(), "", "SearchField.clear() resets value");
+    searchField.setValue("Chisos");
+
+    const segCtrl = new core.ville.ui.form.SegmentedControl(["List", "Grid", "Map"], "Grid");
+    assert.strictEqual(segCtrl.getValue(), "Grid", "SegmentedControl initializes selected value");
+    segCtrl.setValue("Map");
+    assert.strictEqual(segCtrl.getValue(), "Map", "SegmentedControl updates selected value");
+
+    // Sprint 4 completions: FieldError + Validator.bindField() + Table.selectAll() & contextMenu
+    const emailField = new core.TextField("not-an-email");
+    const emailError = new core.ville.ui.form.FieldError();
+    const binding = core.ville.ui.form.Validator.bindField(
+      emailField,
+      core.ville.ui.form.Validator.string().required().email("Enter a valid email"),
+      emailError
+    );
+    assert.strictEqual(binding.validate(), false, "Validator.bindField catches invalid email");
+    assert.strictEqual(emailError.getMessage(), "Enter a valid email", "FieldError displays validation message");
+    emailField.setValue("chris@ville.software");
+    assert.strictEqual(emailError.getMessage(), null, "FieldError auto-clears when field becomes valid");
+    emailField.setValue("bad");
+    assert.strictEqual(emailError.getMessage(), "Enter a valid email", "FieldError re-triggers on changeValue");
+
+    const tblModel = new core.ville.ui.table.model.Simple();
+    tblModel.setColumns(["Range", "Peak"], ["range", "peak"]);
+    tblModel.setData([
+      ["Guadalupe", "Guadalupe Peak"],
+      ["Davis", "Mount Livermore"],
+      ["Chisos", "Emory Peak"]
+    ]);
+    const finderTable = new core.ville.ui.table.Table(tblModel);
+    finderTable.setSelectionMode("multi");
+    const ctxMenu = new core.ville.ui.menu.Menu();
+    finderTable.setContextMenu(ctxMenu);
+    assert.strictEqual(finderTable.getContextMenu(), ctxMenu, "Table.contextMenu attaches Menu");
+    finderTable.selectAll();
+    assert.deepStrictEqual(
+      finderTable.getSelectedRowIndices(),
+      [0, 1, 2],
+      "Table.selectAll() selects all rows in multi-selection mode"
+    );
+    finderTable.resetSelection();
+    assert.deepStrictEqual(finderTable.getSelectedRowIndices(), [], "Table.resetSelection() clears selection");
+
+    // LightBox (`ville.ui.overlay.LightBox`) full-screen editorial hero & gallery assertions
+    const lightBox = new core.ville.ui.overlay.LightBox(
+      [
+        {
+          kicker: "1 · West Texas",
+          title: "Guadalupe Peak",
+          description: "Highest natural point in Texas at 8,751 ft.",
+          img: "/assets/villeui_logo.svg",
+          alt: "Guadalupe Peak",
+          ctaLabel: "Explore Park",
+          ctaHref: "#guadalupe"
+        },
+        {
+          kicker: "2 · Permian Reef",
+          title: "El Capitan",
+          description: "Sheer 1,000-foot limestone cliff.",
+          img: "/assets/villeui_logo.svg",
+          alt: "El Capitan"
+        }
+      ],
+      "fullscreen"
+    );
+    assert.strictEqual(lightBox.getActiveIndex(), 0, "LightBox initializes at slide 0");
+    lightBox.next();
+    assert.strictEqual(lightBox.getActiveIndex(), 1, "LightBox.next() advances slide");
+    lightBox.next();
+    assert.strictEqual(lightBox.getActiveIndex(), 0, "LightBox.next() loops back to slide 0");
+
     stack.add(
       new core.Title(1, "Guadalupe Peak 8,751 ft"),
-      new core.Button("Summit v1.0", { variant: "filled" })
+      new core.Button("Summit v1.0", { variant: "filled" }),
+      alert,
+      avatar,
+      badge,
+      loader,
+      skeleton,
+      card,
+      pagination,
+      stepper,
+      alertDialog,
+      btnGroup,
+      emptyState,
+      searchField,
+      segCtrl,
+      emailField,
+      emailError,
+      lightBox
     );
     return stack;
   });
   assert.ok(ssrHtml.includes("<h1"), "SSR renders semantic <h1> for Title(1)");
   assert.ok(ssrHtml.includes("<button"), "SSR renders semantic <button> for Button");
+  assert.ok(ssrHtml.includes('role="alert"'), "SSR renders Alert with role=alert for warning/error");
+  assert.ok(ssrHtml.includes("ville-avatar") && ssrHtml.includes(">CE<"), "SSR renders Avatar with computed initials");
+  assert.ok(ssrHtml.includes("ville-badge") && ssrHtml.includes(">99+<"), "SSR renders Badge with max overflow 99+");
+  assert.ok(ssrHtml.includes("ville-loader") && ssrHtml.includes('role="status"'), "SSR renders Loader with role=status");
+  assert.ok(ssrHtml.includes("ville-skeleton") && ssrHtml.includes('data-multiline="true"'), "SSR renders multiline Skeleton");
+  assert.ok(ssrHtml.includes("<article") && ssrHtml.includes("ville-card"), "SSR renders semantic <article> Card");
+  assert.ok(ssrHtml.includes('aria-label="Pagination"') && ssrHtml.includes('aria-current="page"'), "SSR renders semantic Pagination");
+  assert.ok(ssrHtml.includes("ville-stepper") && ssrHtml.includes('aria-current="step"'), "SSR renders semantic Stepper");
+  assert.ok(ssrHtml.includes('role="alertdialog"'), "SSR renders AlertDialog with role=alertdialog");
+  assert.ok(ssrHtml.includes("ville-button-group") && ssrHtml.includes('role="group"'), "SSR renders ButtonGroup with role=group");
+  assert.ok(ssrHtml.includes("ville-empty-state") && ssrHtml.includes("No matching peaks"), "SSR renders EmptyState");
+  assert.ok(ssrHtml.includes("ville-search-field") && ssrHtml.includes('type="search"'), "SSR renders SearchField");
+  assert.ok(ssrHtml.includes("ville-segmented-control") && ssrHtml.includes('role="radiogroup"'), "SSR renders SegmentedControl");
+  assert.ok(ssrHtml.includes("ville-field-error") && ssrHtml.includes("Enter a valid email"), "SSR renders FieldError with role=alert");
+  assert.ok(ssrHtml.includes("ville-lightbox") && ssrHtml.includes('data-mode="fullscreen"'), "SSR renders full-screen LightBox");
   assert.ok(!ssrHtml.includes("[object Object]"), "SSR output has zero [object Object]");
-  console.log("✅ [2/5] @villeui/core/ssr: Semantic HTML5 renderToString() verified.");
+  console.log("✅ [2/5] @villeui/core/ssr: Semantic HTML5 renderToString() + Sprints 1–4 (All 14 v1.0 Core Gap Items) verified.");
 
   // 3. Verify @villeui/core/nativescript (`STRAT-NATIVE-01` / `ATTN-09`)
   const ns = require(path.join(ROOT, "dist/nativescript.cjs"));

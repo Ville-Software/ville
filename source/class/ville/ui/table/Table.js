@@ -44,6 +44,7 @@ qx.Class.define("ville.ui.table.Table", {
     this.__columnAlignments = {};
     this.__hiddenColumns = new Set();
     this.__selectedRowIndices = new Set();
+    this.__anchorRowIndex = -1;
     this.__scrollTop = 0;
     this.__focusedCol = 0;
     this.__focusedRow = 0;
@@ -92,7 +93,10 @@ qx.Class.define("ville.ui.table.Table", {
     cellDbltap: "qx.event.type.Data",
 
     /** Fired when column visibility changes. Data: `{ columnIndex, visible }` */
-    columnVisibilityChanged: "qx.event.type.Data"
+    columnVisibilityChanged: "qx.event.type.Data",
+
+    /** Fired when a table row is right-clicked (`contextmenu`). Data: `{ rowIndex, colIndex, rowData, nativeEvent }` */
+    rowContextMenu: "qx.event.type.Data"
   },
 
   properties: {
@@ -263,12 +267,27 @@ qx.Class.define("ville.ui.table.Table", {
       init: true
     },
 
+    /** Optional callback `(rowData, rowIndex) => string|null` returning extra CSS class(es) for each `<tr>`. */
+    rowClassCallback: {
+      check: "Function",
+      nullable: true,
+      init: null,
+      apply: "_scheduleTableRender"
+    },
+
     /** Live search substring highlighted across visible cells via `CSS.highlights`. */
     highlightQuery: {
       check: "String",
       nullable: true,
       init: null,
       apply: "_applyHighlightQuery"
+    },
+
+    /** Optional `ville.ui.menu.Menu` automatically opened on row right-click (`contextmenu`). */
+    contextMenu: {
+      nullable: true,
+      init: null,
+      event: "changeContextMenu"
     }
   },
 
@@ -371,6 +390,7 @@ qx.Class.define("ville.ui.table.Table", {
           });
           tblEl.addListener("click", this._onTableClick, this);
           tblEl.addListener("dblclick", this._onTableDblClick, this);
+          tblEl.addListener("contextmenu", this._onTableContextMenu, this);
           tblEl.addListener("keydown", this._onTableKeyDown, this);
           tblEl.addListener("pointerdown", this._onHeaderResizePointerDown, this);
           break;
@@ -486,6 +506,10 @@ qx.Class.define("ville.ui.table.Table", {
     _applySelectionMode(value) {
       if (this.__selectionModel) {
         this.__selectionModel.setSelectionMode(value);
+      }
+      const tblWidget = this.getChildControl("table-el", true);
+      if (tblWidget) {
+        tblWidget.setAttribute("aria-multiselectable", value === "multi" ? "true" : null);
       }
     },
 
@@ -937,6 +961,21 @@ qx.Class.define("ville.ui.table.Table", {
     },
 
     /**
+     * Selects all rows in the current table model (Finder `Cmd/Ctrl+A` parity).
+     */
+    selectAll() {
+      const model = this.getTableModel();
+      if (!model || this.getSelectionMode() === "none") return;
+      const rowCount = model.getRowCount();
+      const all = [];
+      for (let i = 0; i < rowCount; i++) {
+        all.push(i);
+      }
+      this.setSelectedRowIndices(all);
+      this.fireDataEvent("changeSelection", this.getSelectedRowIndices());
+    },
+
+    /**
      * Clears the current row selection.
      */
     resetSelection() {
@@ -994,6 +1033,10 @@ qx.Class.define("ville.ui.table.Table", {
       const isCompact = Boolean(this.getCompact());
       this._setAttribute("data-compact", flagBool(isCompact));
       tableWidget.setAttribute("data-compact", flagBool(isCompact));
+      tableWidget.setAttribute(
+        "aria-multiselectable",
+        this.getSelectionMode() === "multi" ? "true" : null
+      );
 
       const totalCols = model.getColumnCount();
       const tcm = this.getTableColumnModel();
@@ -1270,6 +1313,7 @@ qx.Class.define("ville.ui.table.Table", {
           );
         }
 
+        const rowClassCb = this.getRowClassCallback();
         for (let r = startRow; r < endRow; r++) {
           const isSelected = this.__selectedRowIndices.has(r);
           const rowLoaded =
@@ -1283,9 +1327,20 @@ qx.Class.define("ville.ui.table.Table", {
           const cvStyle = useTier2
             ? `height:${rowH}px;`
             : `content-visibility:auto;contain-intrinsic-size:auto ${rowH}px;`;
+          let extraRowCls = "";
+          if (typeof rowClassCb === "function" && rowLoaded) {
+            const rowDataForCls =
+              typeof model.getRowDataAsMap === "function"
+                ? model.getRowDataAsMap(r)
+                : model.getRowData(r);
+            const cbRes = rowClassCb(rowDataForCls, r);
+            if (cbRes) {
+              extraRowCls = " " + escape(String(cbRes).trim());
+            }
+          }
 
           parts.push(
-            `<tr class="${trCls}" data-row-index="${r}" tabindex="0"${rowBorderAttr}${hoverAttr}${stripedAttr}${selAttr}${loadingAttr} style="${cvStyle}">`
+            `<tr class="${trCls}${extraRowCls}" data-row-index="${r}" tabindex="0"${rowBorderAttr}${hoverAttr}${stripedAttr}${selAttr}${loadingAttr} style="${cvStyle}">`
           );
 
           for (let v = 0; v < visibleCols.length; v++) {
@@ -1526,13 +1581,22 @@ qx.Class.define("ville.ui.table.Table", {
 
       const selMode = this.getSelectionMode();
       if (selMode !== "none") {
-        if (selMode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey)) {
+        if (selMode === "multi" && nativeEvt.shiftKey && this.__anchorRowIndex >= 0) {
+          const lo = Math.min(this.__anchorRowIndex, rowIdx);
+          const hi = Math.max(this.__anchorRowIndex, rowIdx);
+          this.__selectedRowIndices.clear();
+          for (let i = lo; i <= hi; i++) {
+            this.__selectedRowIndices.add(i);
+          }
+        } else if (selMode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey)) {
+          this.__anchorRowIndex = rowIdx;
           if (this.__selectedRowIndices.has(rowIdx)) {
             this.__selectedRowIndices.delete(rowIdx);
           } else {
             this.__selectedRowIndices.add(rowIdx);
           }
         } else {
+          this.__anchorRowIndex = rowIdx;
           this.__selectedRowIndices.clear();
           this.__selectedRowIndices.add(rowIdx);
         }
@@ -1549,6 +1613,55 @@ qx.Class.define("ville.ui.table.Table", {
           selectedIndices: selIndices
         });
         this.fireDataEvent("changeSelection", selIndices);
+      }
+    },
+
+    _onTableContextMenu(e) {
+      if (!this.getEnabled()) return;
+      const model = this.getTableModel();
+      if (!model) return;
+
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      if (!target || typeof target.closest !== "function") return;
+
+      const tr = target.closest("tr[data-row-index]");
+      if (!tr) return;
+      const td = target.closest("td[data-col-index]");
+
+      const rowIdx = Number(tr.getAttribute("data-row-index"));
+      const colIdx = td ? Number(td.getAttribute("data-col-index")) : -1;
+      const rowData =
+        typeof model.getRowDataAsMap === "function"
+          ? model.getRowDataAsMap(rowIdx)
+          : model.getRowData(rowIdx);
+
+      if (this.getSelectionMode() !== "none" && !this.__selectedRowIndices.has(rowIdx)) {
+        this.setSelectedRowIndices([rowIdx]);
+      }
+
+      this.fireDataEvent("rowContextMenu", {
+        rowIndex: rowIdx,
+        colIndex: colIdx,
+        rowData,
+        nativeEvent: nativeEvt
+      });
+
+      const menu = this.getContextMenu();
+      if (menu) {
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") {
+          nativeEvt.preventDefault();
+        }
+        const x = nativeEvt && typeof nativeEvt.clientX === "number" ? nativeEvt.clientX : 0;
+        const y = nativeEvt && typeof nativeEvt.clientY === "number" ? nativeEvt.clientY : 0;
+        if (typeof menu.openAtPoint === "function") {
+          menu.openAtPoint({ left: x, top: y });
+        } else if (typeof menu.placeToPoint === "function" && typeof menu.show === "function") {
+          menu.placeToPoint({ left: x, top: y });
+          menu.show();
+        } else if (typeof menu.open === "function") {
+          menu.open();
+        }
       }
     },
 
@@ -1705,6 +1818,23 @@ qx.Class.define("ville.ui.table.Table", {
 
       const rowIdx = Number(tr.getAttribute("data-row-index"));
       const rowCount = model.getRowCount();
+
+      if (
+        (nativeEvt.metaKey || nativeEvt.ctrlKey) &&
+        String(key).toLowerCase() === "a" &&
+        this.getSelectionMode() === "multi"
+      ) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+        this.selectAll();
+        return;
+      }
+
+      if (key === "Escape" && this.__selectedRowIndices.size > 0) {
+        this.resetSelection();
+        this.fireDataEvent("changeSelection", []);
+        return;
+      }
 
       if (key === "ArrowDown" || key === "ArrowUp") {
         if (typeof e.preventDefault === "function") e.preventDefault();

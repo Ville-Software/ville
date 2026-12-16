@@ -34,6 +34,7 @@ qx.Class.define("ville.ui.list.List", {
 
     this.__selectedItems = [];
     this.__activeIndex = -1;
+    this.__anchorIndex = -1;
 
     this.setItemAppearance("selectbox-item");
 
@@ -115,7 +116,8 @@ qx.Class.define("ville.ui.list.List", {
     /** Selection mode (`"single"`, `"multi"`, `"additive"`, `"one"`, `"none"`). */
     selectionMode: {
       check: ["single", "multi", "additive", "one", "none"],
-      init: "single"
+      init: "single",
+      apply: "_applySelectionMode"
     },
 
     /** Currently selected value (or array of values in `"multi"` mode). */
@@ -142,6 +144,9 @@ qx.Class.define("ville.ui.list.List", {
 
     /** @type {number} @private */
     __activeIndex: -1,
+
+    /** @type {number} @private */
+    __anchorIndex: -1,
 
     /** @type {boolean} @private */
     __syncingSelection: false,
@@ -218,6 +223,15 @@ qx.Class.define("ville.ui.list.List", {
       this.setItems(mapped);
     },
 
+    _applySelectionMode(value) {
+      const isMulti = value === "multi" || value === "additive";
+      this.getContentElement().setAttribute(
+        "aria-multiselectable",
+        isMulti ? "true" : null
+      );
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
     _syncDataViewDom() {
       const domEl = this._ensureDomElement();
       if (!domEl) return;
@@ -228,6 +242,12 @@ qx.Class.define("ville.ui.list.List", {
         showCheckmark: true,
         highlightQuery: this.getHighlightQuery() || this.getFilterText() || null
       });
+      const rows = domEl.querySelectorAll("[data-ville-index]");
+      for (let i = 0; i < rows.length; i++) {
+        const rowEl = /** @type {HTMLElement} */ (rows[i]);
+        const isSel = rowEl.getAttribute("data-selected") === "true";
+        rowEl.setAttribute("aria-selected", isSel ? "true" : "false");
+      }
     },
 
     _applyFilterText(value) {
@@ -245,12 +265,26 @@ qx.Class.define("ville.ui.list.List", {
       if (!rowEl) return;
 
       const idx = Number(rowEl.getAttribute("data-ville-index"));
-      const item = this.getItems()[idx];
+      const items = this.getItems();
+      const item = items[idx];
       if (!item || !item.getEnabled()) return;
 
       this.__activeIndex = idx;
       const mode = this.getSelectionMode();
-      if (mode === "additive" || (mode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey))) {
+      const isMulti = mode === "multi" || mode === "additive";
+
+      if (isMulti && nativeEvt.shiftKey && this.__anchorIndex >= 0) {
+        const lo = Math.min(this.__anchorIndex, idx);
+        const hi = Math.max(this.__anchorIndex, idx);
+        const range = [];
+        for (let i = lo; i <= hi; i++) {
+          if (items[i] && items[i].getEnabled()) {
+            range.push(items[i]);
+          }
+        }
+        this.setSelection(range);
+      } else if (mode === "additive" || (mode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey))) {
+        this.__anchorIndex = idx;
         const next = this.__selectedItems.slice();
         const pos = next.indexOf(item);
         if (pos !== -1) {
@@ -260,6 +294,7 @@ qx.Class.define("ville.ui.list.List", {
         }
         this.setSelection(next);
       } else {
+        this.__anchorIndex = idx;
         this.setSelection([item]);
       }
 
@@ -272,32 +307,79 @@ qx.Class.define("ville.ui.list.List", {
 
     _onKeyDown(e) {
       if (!this.getEnabled() || this.getSelectionMode() === "none") return;
-      const key = typeof e.getKey === "function" ? e.getKey() : e.key;
-      if (key !== "ArrowDown" && key !== "ArrowUp") return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
 
-      if (typeof e.preventDefault === "function") {
-        e.preventDefault();
-      }
+      const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const items = this.getItems();
       if (items.length === 0) return;
 
-      const dir = key === "ArrowDown" ? 1 : -1;
-      let nextIdx =
-        this.__activeIndex >= 0
-          ? this.__activeIndex
-          : this.__selectedItems.length > 0
-          ? items.indexOf(this.__selectedItems[0])
-          : dir > 0
-          ? -1
-          : items.length;
+      if (key === "ArrowDown" || key === "ArrowUp") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const dir = key === "ArrowDown" ? 1 : -1;
+        let nextIdx =
+          this.__activeIndex >= 0
+            ? this.__activeIndex
+            : this.__selectedItems.length > 0
+            ? items.indexOf(this.__selectedItems[0])
+            : dir > 0
+            ? -1
+            : items.length;
 
-      for (let step = 0; step < items.length; step++) {
-        nextIdx = (nextIdx + dir + items.length) % items.length;
-        if (items[nextIdx].getEnabled()) {
-          this.__activeIndex = nextIdx;
-          this.setSelection([items[nextIdx]]);
-          break;
+        for (let step = 0; step < items.length; step++) {
+          nextIdx = (nextIdx + dir + items.length) % items.length;
+          if (items[nextIdx].getEnabled()) {
+            this.__activeIndex = nextIdx;
+            this.__anchorIndex = nextIdx;
+            this.setSelection([items[nextIdx]]);
+            break;
+          }
         }
+      } else if (key === "Home") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].getEnabled()) {
+            this.__activeIndex = i;
+            this.__anchorIndex = i;
+            this.setSelection([items[i]]);
+            break;
+          }
+        }
+      } else if (key === "End") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        for (let i = items.length - 1; i >= 0; i--) {
+          if (items[i].getEnabled()) {
+            this.__activeIndex = i;
+            this.__anchorIndex = i;
+            this.setSelection([items[i]]);
+            break;
+          }
+        }
+      } else if (key === "Enter" || key === " " || key === "Spacebar") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const idx = this.__activeIndex >= 0 ? this.__activeIndex : 0;
+        const item = items[idx];
+        if (!item || !item.getEnabled()) return;
+        this.__activeIndex = idx;
+        this.__anchorIndex = idx;
+        const mode = this.getSelectionMode();
+        if (mode === "multi" || mode === "additive") {
+          const next = this.__selectedItems.slice();
+          const pos = next.indexOf(item);
+          if (pos !== -1) {
+            next.splice(pos, 1);
+          } else {
+            next.push(item);
+          }
+          this.setSelection(next);
+        } else {
+          this.setSelection([item]);
+        }
+        this.fireDataEvent("itemClick", {
+          index: idx,
+          item,
+          value: item.getEffectiveValue()
+        });
       }
     },
 

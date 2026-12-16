@@ -556,6 +556,10 @@ qx.Class.define("ville.ui.form.SelectBox", {
       if (!this.isEnabled()) {
         return;
       }
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      if (nativeEvt?.isComposing || nativeEvt?.keyCode === 229) {
+        return;
+      }
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const items = this.getItems();
       if (items.length === 0) {

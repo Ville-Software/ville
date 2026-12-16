@@ -961,6 +961,47 @@ table[data-compact="false"] td,
   width: 100%;
 }
 
+.ville-form-label-row > .ville-label,
+.ville-form-label-row > label {
+  width: auto;
+  flex: 0 1 auto;
+}
+
+.ville-form-label-row > :last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ville-anchor[data-size="xs"],
+.mantine-Anchor-root[data-size="xs"] {
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.ville-anchor[data-size="sm"],
+.mantine-Anchor-root[data-size="sm"] {
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.ville-anchor[data-size="md"],
+.mantine-Anchor-root[data-size="md"] {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.ville-anchor[data-size="lg"],
+.mantine-Anchor-root[data-size="lg"] {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.ville-anchor[data-size="xl"],
+.mantine-Anchor-root[data-size="xl"] {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
 .ville-form-actions {
   display: flex;
   align-items: center;

@@ -15,7 +15,7 @@
  */
 qx.Class.define("ville.ui.tree.Tree", {
   extend: ville.ui.core.Widget,
-  implement: [ville.ui.core.ISingleSelection],
+  implement: [ville.ui.core.ISingleSelection, ville.ui.core.IMultiSelection],
 
   /**
    * @param {ville.ui.tree.TreeFolder|Array<Object>|null} [rootOrItems=null] Optional initial root folder or items array.
@@ -25,7 +25,8 @@ qx.Class.define("ville.ui.tree.Tree", {
     super();
 
     this.__nodeByHash = new Map();
-    this.__selectedNode = null;
+    this.__selectedNodes = [];
+    this.__anchorNode = null;
 
     const el = this.getContentElement();
     el.setAttributes({
@@ -87,6 +88,14 @@ qx.Class.define("ville.ui.tree.Tree", {
       event: "changeValue"
     },
 
+    /** Selection mode (`"single"`, `"multi"`, `"additive"`, `"one"`). */
+    selectionMode: {
+      check: ["single", "multi", "additive", "one"],
+      init: "single",
+      apply: "_applySelectionMode",
+      event: "changeSelectionMode"
+    },
+
     /** Live search substring highlighted across visible tree labels via `CSS.highlights`. */
     highlightQuery: {
       check: "String",
@@ -100,8 +109,11 @@ qx.Class.define("ville.ui.tree.Tree", {
     /** @type {Map<string, ville.ui.tree.TreeFolder>} @private */
     __nodeByHash: null,
 
+    /** @type {ville.ui.tree.TreeFolder[]} @private */
+    __selectedNodes: null,
+
     /** @type {ville.ui.tree.TreeFolder|null} @private */
-    __selectedNode: null,
+    __anchorNode: null,
 
     /** @type {boolean} @private */
     __renderScheduled: false,
@@ -260,7 +272,7 @@ qx.Class.define("ville.ui.tree.Tree", {
 
         const isFolder = node.isFolder();
         const isOpen = isFolder && node.getOpen();
-        const isSelected = this.__selectedNode === node;
+        const isSelected = this.__selectedNodes.includes(node);
         const children = node.getChildren();
 
         const chevronGlyphKey = isFolder
@@ -356,6 +368,18 @@ qx.Class.define("ville.ui.tree.Tree", {
       ville.ui.core.MDataView.applyCssHighlight(domEl, value);
     },
 
+    _applySelectionMode(value) {
+      const isMulti = value === "multi" || value === "additive";
+      this.getContentElement().setAttribute(
+        "aria-multiselectable",
+        isMulti ? "true" : null
+      );
+      if (!isMulti && this.__selectedNodes && this.__selectedNodes.length > 1) {
+        this.setSelection([this.__selectedNodes[0]]);
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
     _onTreeClick(e) {
       if (!this.getEnabled()) return;
       const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
@@ -370,11 +394,37 @@ qx.Class.define("ville.ui.tree.Tree", {
       const node = this.__nodeByHash.get(hash);
       if (!node) return;
 
-      if (node.isFolder() && node.hasChildren()) {
+      const mode = this.getSelectionMode();
+      const isMulti = mode === "multi" || mode === "additive";
+
+      if (node.isFolder() && node.hasChildren() && !nativeEvt.shiftKey && !nativeEvt.ctrlKey && !nativeEvt.metaKey) {
         node.setOpen(!node.getOpen());
       }
 
-      this.setSelection([node]);
+      if (isMulti && nativeEvt.shiftKey && this.__anchorNode) {
+        const visibleNodes = Array.from(this.__nodeByHash.values());
+        const startIdx = visibleNodes.indexOf(this.__anchorNode);
+        const endIdx = visibleNodes.indexOf(node);
+        if (startIdx !== -1 && endIdx !== -1) {
+          const lo = Math.min(startIdx, endIdx);
+          const hi = Math.max(startIdx, endIdx);
+          this.setSelection(visibleNodes.slice(lo, hi + 1));
+        } else {
+          this.__anchorNode = node;
+          this.setSelection([node]);
+        }
+      } else if (mode === "additive" || (mode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey))) {
+        this.__anchorNode = node;
+        if (this.isSelected(node)) {
+          this.removeFromSelection(node);
+        } else {
+          this.addToSelection(node);
+        }
+      } else {
+        this.__anchorNode = node;
+        this.setSelection([node]);
+      }
+
       this.fireDataEvent("nodeClick", {
         node,
         value: node.getEffectiveValue(),
@@ -384,18 +434,28 @@ qx.Class.define("ville.ui.tree.Tree", {
 
     _onKeyDown(e) {
       if (!this.getEnabled()) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
+
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const visibleNodes = Array.from(this.__nodeByHash.values());
       if (visibleNodes.length === 0) return;
 
-      const node = this.__selectedNode || visibleNodes[0];
+      const node =
+        (this.__anchorNode && visibleNodes.includes(this.__anchorNode)
+          ? this.__anchorNode
+          : null) ||
+        this.__selectedNodes[0] ||
+        visibleNodes[0];
 
       if (key === "ArrowRight" && node.isFolder()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
         if (!node.getOpen()) {
           node.setOpen(true);
         } else if (node.hasChildren()) {
-          this.setSelection([node.getChildren()[0]]);
+          const firstChild = node.getChildren()[0];
+          this.__anchorNode = firstChild;
+          this.setSelection([firstChild]);
         }
       } else if (key === "ArrowLeft" && node.isFolder() && node.getOpen()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
@@ -408,28 +468,79 @@ qx.Class.define("ville.ui.tree.Tree", {
             ? Math.min(visibleNodes.length - 1, idx + 1)
             : Math.max(0, idx - 1);
         if (visibleNodes[nextIdx]) {
+          this.__anchorNode = visibleNodes[nextIdx];
           this.setSelection([visibleNodes[nextIdx]]);
         }
+      } else if (key === "Home") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        this.__anchorNode = visibleNodes[0];
+        this.setSelection([visibleNodes[0]]);
+      } else if (key === "End") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const last = visibleNodes[visibleNodes.length - 1];
+        this.__anchorNode = last;
+        this.setSelection([last]);
+      } else if (key === "Enter") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (node.isFolder() && node.hasChildren()) {
+          node.setOpen(!node.getOpen());
+        }
+        this.fireDataEvent("nodeClick", {
+          node,
+          value: node.getEffectiveValue(),
+          open: node.getOpen()
+        });
+      } else if (key === " " || key === "Spacebar") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const mode = this.getSelectionMode();
+        if (mode === "multi" || mode === "additive") {
+          if (this.isSelected(node)) {
+            this.removeFromSelection(node);
+          } else {
+            this.addToSelection(node);
+          }
+        } else {
+          this.__anchorNode = node;
+          this.setSelection([node]);
+        }
+        this.fireDataEvent("nodeClick", {
+          node,
+          value: node.getEffectiveValue(),
+          open: node.getOpen()
+        });
       }
     },
 
     // ------------------------------------------------------------------------
-    // ISingleSelection Implementation
+    // ISingleSelection & IMultiSelection Implementation
     // ------------------------------------------------------------------------
 
     getSelection() {
-      return this.__selectedNode ? [this.__selectedNode] : [];
+      return this.__selectedNodes ? this.__selectedNodes.slice() : [];
     },
 
     setSelection(items) {
-      const next = Array.isArray(items) && items.length > 0 ? items[0] : null;
-      const old = this.__selectedNode;
-      if (old === next) return;
+      const resolved = [];
+      if (Array.isArray(items)) {
+        for (const item of items) {
+          if (item && !resolved.includes(item)) {
+            resolved.push(item);
+          }
+        }
+      }
 
-      this.__selectedNode = next;
-      this.setValue(next ? next.getEffectiveValue() : null);
+      const mode = this.getSelectionMode();
+      const finalList =
+        mode === "multi" || mode === "additive" ? resolved : resolved.slice(0, 1);
+
+      const old = this.__selectedNodes ? this.__selectedNodes.slice() : [];
+      if (qx.lang.Array.equals(old, finalList)) return;
+
+      this.__selectedNodes = finalList;
+      const first = finalList[0] || null;
+      this.setValue(first ? first.getEffectiveValue() : null);
       this._scheduleTreeRender();
-      this.fireDataEvent("changeSelection", next ? [next] : [], old ? [old] : []);
+      this.fireDataEvent("changeSelection", finalList.slice(), old);
     },
 
     resetSelection() {
@@ -437,15 +548,46 @@ qx.Class.define("ville.ui.tree.Tree", {
     },
 
     isSelected(item) {
-      return this.__selectedNode === item;
+      return Boolean(this.__selectedNodes && this.__selectedNodes.includes(item));
     },
 
     isSelectionEmpty() {
-      return this.__selectedNode === null;
+      return !this.__selectedNodes || this.__selectedNodes.length === 0;
     },
 
     getSelectables() {
       return Array.from(this.__nodeByHash.values());
+    },
+
+    selectAll() {
+      const mode = this.getSelectionMode();
+      if (mode === "multi" || mode === "additive") {
+        this.setSelection(this.getSelectables());
+      }
+    },
+
+    addToSelection(item) {
+      if (!item) return;
+      const mode = this.getSelectionMode();
+      if (mode === "multi" || mode === "additive") {
+        const current = this.getSelection();
+        if (!current.includes(item)) {
+          current.push(item);
+          this.setSelection(current);
+        }
+      } else {
+        this.setSelection([item]);
+      }
+    },
+
+    removeFromSelection(item) {
+      if (!item) return;
+      const current = this.getSelection();
+      const idx = current.indexOf(item);
+      if (idx !== -1) {
+        current.splice(idx, 1);
+        this.setSelection(current);
+      }
     }
   },
 
@@ -455,6 +597,7 @@ qx.Class.define("ville.ui.tree.Tree", {
       root.removeListenerById(this.__rootListenerId);
     }
     this.__nodeByHash = null;
-    this.__selectedNode = null;
+    this.__selectedNodes = null;
+    this.__anchorNode = null;
   }
 });

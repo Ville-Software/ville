@@ -14,6 +14,12 @@
       "pattern": "1:1",
       "notes": "Preserves main() and getRoot(). Eliminates qx.html.Root flush loop in favor of ville.html.Root and 3-Layer CSS bundle."
     },
+    "qx.ui.root.Inline": {
+      "target": "ville.ui.root.Inline",
+      "tier": "tier1_drop_in",
+      "pattern": "1:1",
+      "notes": "Lightweight Path B inline root mounting ville.html.Root onto any existing host DOM element or selector (Strangler-Fig / Laravel Blade embeds)."
+    },
     "qx.core.Environment": {
       "target": "ville.core.Environment",
       "tier": "tier1_drop_in",
@@ -777,16 +783,16 @@
       "notes": "Path B native file selector button."
     },
     "qx.ui.menubar.MenuBar": {
-      "target": "ville.ui.menubar.MenuBar",
+      "target": "ville.ui.toolbar.MenuBar",
       "tier": "tier1_drop_in",
-      "pattern": "1:1 Drop-In",
-      "notes": "Path B MenuBar extending ToolBar."
+      "pattern": "1:1 Consolidated",
+      "notes": "Path B MenuBar consolidated under ville.ui.toolbar.MenuBar (extending ToolBar)."
     },
     "qx.ui.menubar.Button": {
-      "target": "ville.ui.menubar.Button",
+      "target": "ville.ui.toolbar.MenuBarButton",
       "tier": "tier1_drop_in",
-      "pattern": "1:1 Drop-In",
-      "notes": "Path B MenuBar button."
+      "pattern": "1:1 Consolidated",
+      "notes": "Path B MenuBar button consolidated under ville.ui.toolbar.MenuBarButton."
     },
     "qx.ui.menu.CheckBox": {
       "target": "ville.ui.menu.CheckBox",
@@ -1191,6 +1197,6 @@
       "notes": "Dynamic per-cell editor factory dispatcher (`cellEditorFactoryFunction`)."
     }
   },
-  "updated": "2026-12-07",
-  "totalMappedSymbols": 197
+  "updated": "2026-12-16",
+  "totalMappedSymbols": 198
 }

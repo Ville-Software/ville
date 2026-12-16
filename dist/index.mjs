@@ -1,4 +1,4 @@
-/* @villeui/core v1.0.0 — 241 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
+/* @villeui/core v1.0.0 — 257 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
 
 /* @villeui/core/kernel v1.0.0 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -12093,6 +12093,111 @@ qx.Theme.define("ville.theme.ville.Appearance", {
           cssUtilityClass: "ville-overlay"
         };
       }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
+        };
+      }
     }
   }
 });
@@ -13081,6 +13186,111 @@ qx.Theme.define("ville.theme.carbon.Appearance", {
       style() {
         return {
           cssUtilityClass: "cds--tree-node cds--tree-leaf-node"
+        };
+      }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "cds--inline-notification ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "cds--tag ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "cds--inline-loading ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "cds--skeleton__text ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "cds--tile ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "cds--pagination ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "cds--progress ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "cds--modal-container ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
         };
       }
     }
@@ -14100,6 +14310,111 @@ qx.Theme.define("ville.theme.clean.Appearance", {
       style() {
         return {
           cssUtilityClass: "ui-TreeItem ui-TreeItem--leaf"
+        };
+      }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Alert ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Avatar ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Badge ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Loader ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Skeleton ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Card ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Pagination ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Stepper ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Dialog ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
         };
       }
     }
@@ -15150,6 +15465,111 @@ qx.Theme.define("ville.theme.fluent.Appearance", {
       style() {
         return {
           cssUtilityClass: "fui-TreeItem fui-TreeItem--leaf"
+        };
+      }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "fui-MessageBar ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "fui-Avatar ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "fui-Badge ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "fui-Spinner ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "fui-Skeleton ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "fui-Card ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "fui-DialogSurface ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
         };
       }
     }
@@ -17244,7 +17664,112 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
       }
     },
     "tree-folder": {},
-    "tree-file": {}
+    "tree-file": {},
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
+        };
+      }
+    }
   }
 });
 
@@ -18365,6 +18890,111 @@ qx.Theme.define("ville.theme.mui.Appearance", {
           cssUtilityClass: "MuiTreeItem-root"
         };
       }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "MuiAlert-root ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "MuiAvatar-root ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "MuiBadge-root ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "MuiCircularProgress-root ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "MuiSkeleton-root ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "MuiCard-root ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "MuiPagination-root ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "MuiStepper-root ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "MuiDialog-paper ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
+        };
+      }
     }
   }
 });
@@ -19288,6 +19918,111 @@ qx.Theme.define("ville.theme.obsidian.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-overlay"
+        };
+      }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
         };
       }
     }
@@ -20215,6 +20950,111 @@ qx.Theme.define("ville.theme.shadcn.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-overlay"
+        };
+      }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
         };
       }
     }
@@ -28711,6 +29551,257 @@ qx.Class.define("ville.ui.application.Standalone", {
 });
 
 
+/* === ville.ui.basic.Avatar (Standalone Transpiled) === */
+/**
+ * Path B Semantic Avatar Primitive (`ville.ui.basic.Avatar` — v1.0 Core Gap Batch).
+ *
+ * Lightweight `<span>` avatar supporting lazy-loaded `<img>`, automatic 2-letter initials
+ * fallback from `name` (including automatic fallback if the image fails to load), size/radius
+ * scales, and an optional presence status indicator dot.
+ */
+qx.Class.define("ville.ui.basic.Avatar", {
+  extend: ville.ui.core.Box,
+
+  statics: {
+    /**
+     * Derive up to 2 uppercase initials from a display name.
+     *
+     * @param {string|null|undefined} name Full display name.
+     * @returns {string}
+     */
+    computeInitials(name) {
+      if (!name || typeof name !== "string") return "";
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+  },
+
+  /**
+   * @param {string|null} [name=null] Person or entity name (used for `aria-label` and fallback initials).
+   * @param {string|null} [src=null] Optional image URL.
+   * @param {"xs"|"sm"|"md"|"lg"|"xl"} [size="md"] Avatar size scale.
+   */
+  construct(name = null, src = null, size = "md") {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "span");
+    this.addClass("ville-avatar");
+    this._setAttribute("role", "img");
+
+    const el = this.getContentElement();
+
+    const imgEl = new ville.html.Element("img", null, {
+      class: "ville-avatar-img",
+      loading: "lazy",
+      decoding: "async",
+      alt: ""
+    });
+    imgEl.setStyle("display", "none");
+    imgEl.addListener("error", () => {
+      this.__imageFailed = true;
+      this._syncVisual();
+    });
+    imgEl.addListener("load", () => {
+      this.__imageFailed = false;
+      this._syncVisual();
+    });
+
+    const fallbackEl = new ville.html.Element("span", null, {
+      class: "ville-avatar-initials",
+      "aria-hidden": "true"
+    });
+    const fallbackText = new ville.html.Text("");
+    fallbackEl.add(fallbackText);
+
+    const statusEl = new ville.html.Element("span", null, {
+      class: "ville-avatar-status",
+      "aria-hidden": "true"
+    });
+    statusEl.setStyle("display", "none");
+
+    el.add(imgEl);
+    el.add(fallbackEl);
+    el.add(statusEl);
+
+    this.__imgEl = imgEl;
+    this.__fallbackEl = fallbackEl;
+    this.__fallbackText = fallbackText;
+    this.__statusEl = statusEl;
+
+    this.initRadius();
+    this.setSize(size || "md");
+
+    if (name != null) {
+      this.setName(String(name));
+    }
+    if (src != null) {
+      this.setSrc(String(src));
+    } else {
+      this._syncVisual();
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "avatar"
+    },
+
+    /** Image URL for the avatar. Falls back to initials if omitted or on load error. */
+    src: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applySrc",
+      event: "changeSrc"
+    },
+
+    /** Accessible alt text (falls back to `name`). */
+    alt: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyAccessibleLabel",
+      event: "changeAlt"
+    },
+
+    /** Entity/person name used to compute fallback initials and default accessible label. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName",
+      event: "changeName"
+    },
+
+    /** Explicit initials override (e.g. `"VS"`). */
+    initials: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyInitials",
+      event: "changeInitials"
+    },
+
+    /** Avatar size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Corner radius (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"full"`). */
+    radius: {
+      check: ["xs", "sm", "md", "lg", "full"],
+      init: "full",
+      themeable: true,
+      apply: "_applyRadius",
+      event: "changeRadius"
+    },
+
+    /** Optional presence indicator dot (`"online"`, `"offline"`, `"away"`, `"busy"`). */
+    status: {
+      check: ["online", "offline", "away", "busy"],
+      nullable: true,
+      init: null,
+      apply: "_applyStatus",
+      event: "changeStatus"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element|null} @private */
+    __imgEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __fallbackEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __fallbackText: null,
+    /** @type {ville.html.Element|null} @private */
+    __statusEl: null,
+    /** @type {boolean} @private */
+    __imageFailed: false,
+
+    /** @protected */
+    _syncVisual() {
+      if (!this.__imgEl || !this.__fallbackEl || !this.__fallbackText) return;
+      const src = this.getSrc();
+      const showImg = Boolean(src && !this.__imageFailed);
+
+      if (showImg) {
+        this.__imgEl.setAttribute("src", src);
+        this.__imgEl.setStyle("display", "block");
+        this.__fallbackEl.setStyle("display", "none");
+      } else {
+        this.__imgEl.setAttribute("src", null);
+        this.__imgEl.setStyle("display", "none");
+        const explicit = this.getInitials();
+        const computed =
+          explicit != null && explicit !== ""
+            ? explicit.slice(0, 2).toUpperCase()
+            : ville.ui.basic.Avatar.computeInitials(this.getName());
+        this.__fallbackText.setText(computed || "?");
+        this.__fallbackEl.setStyle("display", "inline-flex");
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applySrc() {
+      this.__imageFailed = false;
+      this._syncVisual();
+    },
+
+    _applyName() {
+      this._applyAccessibleLabel();
+      this._syncVisual();
+    },
+
+    _applyInitials() {
+      this._syncVisual();
+    },
+
+    _applyAccessibleLabel() {
+      const label = this.getAlt() || this.getName() || "Avatar";
+      this._setAttribute("aria-label", label);
+      if (this.__imgEl) {
+        this.__imgEl.setAttribute("alt", label);
+      }
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyRadius(value, old) {
+      this._setAttribute("data-radius", value || "full");
+      this._syncModifierState("radius", value, old);
+    },
+
+    _applyStatus(value) {
+      if (!this.__statusEl) return;
+      if (value) {
+        this.__statusEl.setAttribute("data-status", value);
+        this.__statusEl.setStyle("display", "block");
+      } else {
+        this.__statusEl.setAttribute("data-status", null);
+        this.__statusEl.setStyle("display", "none");
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__imgEl = null;
+    this.__fallbackEl = null;
+    this.__fallbackText = null;
+    this.__statusEl = null;
+  }
+});
+
+
 /* === ville.ui.basic.Element (Standalone Transpiled) === */
 /**
  * Used as a base component or as a replacement for HTML elements
@@ -30376,6 +31467,273 @@ qx.Class.define("ville.ui.command.GroupManager", {
 
   destruct() {
     this.__groups = this.__activeGroup = null;
+  }
+});
+
+
+/* === ville.ui.container.Card (Standalone Transpiled) === */
+/**
+ * Path B Semantic Card Container (`ville.ui.container.Card` — v1.0 Core Gap Batch).
+ *
+ * Semantic `<article>` surface container with structured `header`, `body`, and `footer` slots,
+ * CSS `@container` responsiveness, and 4-Tier `data-*` styling (distinct from bare `core.Paper`).
+ * Calling `card.add(child)` populates the inner `body` container cleanly.
+ */
+qx.Class.define("ville.ui.container.Card", {
+  extend: ville.ui.core.Widget,
+  include: [
+    ville.ui.core.MRemoteChildrenHandling,
+    ville.ui.core.MRemoteLayoutHandling
+  ],
+
+  /**
+   * @param {string|null} [title=null] Optional card header title.
+   * @param {string|null} [subtitle=null] Optional card header subtitle.
+   * @param {"elevated"|"outlined"|"filled"} [variant="outlined"] Card surface variant.
+   */
+  construct(title = null, subtitle = null, variant = "outlined") {
+    // @ts-ignore
+    ville.ui.core.Widget.call(this);
+    this.addClass("ville-card");
+
+    this.getChildControl("header");
+    this.getChildControl("body");
+    this.getChildControl("footer");
+
+    this.initPadding();
+    this.initRadius();
+    this.initInteractive();
+    this.setVariant(variant || "outlined");
+
+    if (title != null) {
+      this.setTitle(String(title));
+    }
+    if (subtitle != null) {
+      this.setSubtitle(String(subtitle));
+    }
+    this._syncHeaderVisibility();
+    this._syncFooterVisibility();
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "card"
+    },
+
+    /** Optional card title displayed in the header slot. */
+    title: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyTitle",
+      event: "changeTitle"
+    },
+
+    /** Optional card subtitle displayed below the title. */
+    subtitle: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applySubtitle",
+      event: "changeSubtitle"
+    },
+
+    /** Surface visual style (`"elevated"`, `"outlined"`, `"filled"`). */
+    variant: {
+      check: ["elevated", "outlined", "filled"],
+      init: "outlined",
+      themeable: true,
+      apply: "_applyVariant",
+      event: "changeVariant"
+    },
+
+    /** Internal slot padding scale (`"none"`, `"sm"`, `"md"`, `"lg"`). */
+    padding: {
+      check: ["none", "sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applyPadding",
+      event: "changePadding"
+    },
+
+    /** Corner radius scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    radius: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "md",
+      themeable: true,
+      apply: "_applyRadius",
+      event: "changeRadius"
+    },
+
+    /** Enables hover elevation/border feedback for clickable cards. */
+    interactive: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyInteractive",
+      event: "changeInteractive"
+    }
+  },
+
+  members: {
+    /** @type {ville.ui.basic.Label|null} @private */
+    __titleLabel: null,
+    /** @type {ville.ui.basic.Label|null} @private */
+    __subtitleLabel: null,
+    /** @type {boolean} @private */
+    __hasCustomHeader: false,
+    /** @type {boolean} @private */
+    __hasFooterContent: false,
+
+    /** @override */
+    _createContentElement() {
+      return new ville.html.Element("article");
+    },
+
+    /** @override */
+    getChildrenContainer() {
+      return this.getChildControl("body");
+    },
+
+    /** @override */
+    _createChildControlImpl(id) {
+      let control;
+      switch (id) {
+        case "header":
+          control = new ville.ui.core.Box("header");
+          control.addClass("ville-card-header");
+          this._add(control);
+          break;
+
+        case "body":
+          control = new ville.ui.core.Box("div");
+          control.addClass("ville-card-body");
+          this._add(control);
+          break;
+
+        case "footer":
+          control = new ville.ui.core.Box("footer");
+          control.addClass("ville-card-footer");
+          this._add(control);
+          break;
+      }
+      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id);
+    },
+
+    /**
+     * Add a widget to the card's header slot.
+     *
+     * @param {ville.ui.core.Widget} widget Child widget.
+     * @returns {this}
+     */
+    addToHeader(widget) {
+      this.__hasCustomHeader = true;
+      this.getChildControl("header").add(widget);
+      this._syncHeaderVisibility();
+      return this;
+    },
+
+    /**
+     * Add a widget to the card's body slot (alias for `add()`).
+     *
+     * @param {ville.ui.core.Widget} widget Child widget.
+     * @returns {this}
+     */
+    addToBody(widget) {
+      this.getChildControl("body").add(widget);
+      return this;
+    },
+
+    /**
+     * Add a widget to the card's footer slot.
+     *
+     * @param {ville.ui.core.Widget} widget Child widget.
+     * @returns {this}
+     */
+    addToFooter(widget) {
+      this.__hasFooterContent = true;
+      this.getChildControl("footer").add(widget);
+      this._syncFooterVisibility();
+      return this;
+    },
+
+    /** @protected */
+    _syncHeaderVisibility() {
+      const header = this.getChildControl("header", true);
+      if (!header) return;
+      const has =
+        this.__hasCustomHeader ||
+        Boolean(this.getTitle()) ||
+        Boolean(this.getSubtitle());
+      header.setStyle("display", has ? null : "none");
+    },
+
+    /** @protected */
+    _syncFooterVisibility() {
+      const footer = this.getChildControl("footer", true);
+      if (!footer) return;
+      footer.setStyle("display", this.__hasFooterContent ? null : "none");
+    },
+
+    _applyTitle(value) {
+      const header = this.getChildControl("header");
+      if (value != null && String(value).length > 0) {
+        if (!this.__titleLabel) {
+          this.__titleLabel = new ville.ui.basic.Label(String(value));
+          this.__titleLabel.addClass("ville-card-title");
+          header.add(this.__titleLabel);
+        } else {
+          this.__titleLabel.setValue(String(value));
+          this.__titleLabel.setStyle("display", null);
+        }
+      } else if (this.__titleLabel) {
+        this.__titleLabel.setValue("");
+        this.__titleLabel.setStyle("display", "none");
+      }
+      this._syncHeaderVisibility();
+    },
+
+    _applySubtitle(value) {
+      const header = this.getChildControl("header");
+      if (value != null && String(value).length > 0) {
+        if (!this.__subtitleLabel) {
+          this.__subtitleLabel = new ville.ui.basic.Label(String(value));
+          this.__subtitleLabel.addClass("ville-card-subtitle");
+          header.add(this.__subtitleLabel);
+        } else {
+          this.__subtitleLabel.setValue(String(value));
+          this.__subtitleLabel.setStyle("display", null);
+        }
+      } else if (this.__subtitleLabel) {
+        this.__subtitleLabel.setValue("");
+        this.__subtitleLabel.setStyle("display", "none");
+      }
+      this._syncHeaderVisibility();
+    },
+
+    _applyVariant(value, old) {
+      this._setAttribute("data-variant", value || "outlined");
+      this._syncModifierState("variant", value, old);
+    },
+
+    _applyPadding(value, old) {
+      this._setAttribute("data-padding", value || "md");
+      this._syncModifierState("padding", value, old);
+    },
+
+    _applyRadius(value, old) {
+      this._setAttribute("data-radius", value || "md");
+      this._syncModifierState("radius", value, old);
+    },
+
+    _applyInteractive(value) {
+      this._setAttribute("data-interactive", value ? "true" : null);
+    }
+  },
+
+  destruct() {
+    this.__titleLabel = null;
+    this.__subtitleLabel = null;
   }
 });
 
@@ -32847,6 +34205,450 @@ qx.Class.define("ville.ui.disclosure.Disclosure", {
 });
 
 
+/* === ville.ui.feedback.Alert (Standalone Transpiled) === */
+/**
+ * Path B Semantic Inline Alert Banner (`ville.ui.feedback.Alert` — v1.0 Core Gap Batch).
+ *
+ * Standards-first inline status/feedback banner using native `role="alert"` (for warning/error)
+ * or `role="status"` (for info/success), 4-Tier `data-*` state attributes, optional icon glyph,
+ * title/message slots, and an accessible dismiss button.
+ */
+qx.Class.define("ville.ui.feedback.Alert", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {string|null} [title=null] Optional bold heading text.
+   * @param {string|null} [message=null] Optional body message text.
+   * @param {"info"|"success"|"warning"|"error"} [severity="info"] Semantic severity level.
+   */
+  construct(title = null, message = null, severity = "info") {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "div");
+    this.addClass("ville-alert");
+
+    const el = this.getContentElement();
+
+    const iconWrap = new ville.html.Element("span", null, {
+      class: "ville-alert-icon",
+      "aria-hidden": "true"
+    });
+    iconWrap.setStyle("display", "none");
+
+    const bodyWrap = new ville.html.Element("div", null, {
+      class: "ville-alert-body"
+    });
+
+    const titleEl = new ville.html.Element("div", null, {
+      class: "ville-alert-title"
+    });
+    const titleText = new ville.html.Text("");
+    titleEl.add(titleText);
+    titleEl.setStyle("display", "none");
+
+    const messageEl = new ville.html.Element("div", null, {
+      class: "ville-alert-message"
+    });
+    const messageText = new ville.html.Text("");
+    messageEl.add(messageText);
+    messageEl.setStyle("display", "none");
+
+    bodyWrap.add(titleEl);
+    bodyWrap.add(messageEl);
+
+    const closeBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-alert-close",
+      "aria-label": "Dismiss alert"
+    });
+    closeBtn.add(new ville.html.Text("×"));
+    closeBtn.setStyle("display", "none");
+    closeBtn.addListener("click", () => {
+      if (this.isEnabled()) {
+        this.dismiss();
+      }
+    });
+
+    el.add(iconWrap);
+    el.add(bodyWrap);
+    el.add(closeBtn);
+
+    this.__iconEl = iconWrap;
+    this.__titleEl = titleEl;
+    this.__titleText = titleText;
+    this.__messageEl = messageEl;
+    this.__messageText = messageText;
+    this.__closeBtn = closeBtn;
+
+    this.initVariant();
+    this.initDismissible();
+    this.initDismissed();
+    this.setSeverity(severity || "info");
+
+    if (title != null) {
+      this.setTitle(String(title));
+    }
+    if (message != null) {
+      this.setMessage(String(message));
+    }
+  },
+
+  events: {
+    /** Fired when the user dismisses the alert via the close button or `dismiss()`. */
+    close: "qx.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "alert"
+    },
+
+    /** Optional alert heading text. */
+    title: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyTitle",
+      event: "changeTitle"
+    },
+
+    /** Optional alert body text. */
+    message: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMessage",
+      event: "changeMessage"
+    },
+
+    /** Semantic severity level controlling color tokens and ARIA live role. */
+    severity: {
+      check: ["info", "success", "warning", "error"],
+      init: "info",
+      themeable: true,
+      apply: "_applySeverity",
+      event: "changeSeverity"
+    },
+
+    /** Visual fill style (`"light"`, `"filled"`, `"outline"`). */
+    variant: {
+      check: ["light", "filled", "outline"],
+      init: "light",
+      themeable: true,
+      apply: "_applyVariant",
+      event: "changeVariant"
+    },
+
+    /** Optional icon glyph key (`ville.ui.icon.Default`). */
+    icon: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyIcon",
+      event: "changeIcon"
+    },
+
+    /** Whether an accessible dismiss button is rendered. */
+    dismissible: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyDismissible",
+      event: "changeDismissible"
+    },
+
+    /** Whether the alert is currently dismissed/hidden. */
+    dismissed: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyDismissed",
+      event: "changeDismissed"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element|null} @private */
+    __iconEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __titleEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __titleText: null,
+    /** @type {ville.html.Element|null} @private */
+    __messageEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __messageText: null,
+    /** @type {ville.html.Element|null} @private */
+    __closeBtn: null,
+
+    /** Dismiss the alert and fire the `close` event. */
+    dismiss() {
+      if (!this.getDismissed()) {
+        this.setDismissed(true);
+        this.fireEvent("close");
+      }
+    },
+
+    /** Restore a previously dismissed alert. */
+    showAlert() {
+      if (this.getDismissed()) {
+        this.setDismissed(false);
+      }
+    },
+
+    _applyTitle(value) {
+      if (!this.__titleEl || !this.__titleText) return;
+      const has = value != null && String(value).length > 0;
+      this.__titleText.setText(has ? String(value) : "");
+      this.__titleEl.setStyle("display", has ? "block" : "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyMessage(value) {
+      if (!this.__messageEl || !this.__messageText) return;
+      const has = value != null && String(value).length > 0;
+      this.__messageText.setText(has ? String(value) : "");
+      this.__messageEl.setStyle("display", has ? "block" : "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applySeverity(value, old) {
+      const sev = value || "info";
+      this._setAttribute("data-severity", sev);
+      this._setAttribute("role", sev === "error" || sev === "warning" ? "alert" : "status");
+      this._syncModifierState("severity", sev, old);
+    },
+
+    _applyVariant(value, old) {
+      this._setAttribute("data-variant", value || "light");
+      this._syncModifierState("variant", value, old);
+    },
+
+    _applyIcon(value) {
+      if (!this.__iconEl) return;
+      this.__iconEl.removeAll();
+      if (value && ville.ui.icon && ville.ui.icon.Default) {
+        const vdom = ville.ui.icon.Default.createElement(value, {
+          size: 16,
+          useSprite: true
+        });
+        if (vdom) {
+          this.__iconEl.add(vdom);
+          this.__iconEl.setStyle("display", "inline-flex");
+          ville.ui.core.Widget.scheduleFlush();
+          return;
+        }
+      }
+      this.__iconEl.setStyle("display", "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyDismissible(value) {
+      if (!this.__closeBtn) return;
+      this.__closeBtn.setStyle("display", value ? "inline-flex" : "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyDismissed(value) {
+      this._setAttribute("hidden", value ? "" : null);
+      this.setStyle("display", value ? "none" : null);
+    }
+  },
+
+  destruct() {
+    this.__iconEl = null;
+    this.__titleEl = null;
+    this.__titleText = null;
+    this.__messageEl = null;
+    this.__messageText = null;
+    this.__closeBtn = null;
+  }
+});
+
+
+/* === ville.ui.feedback.EmptyState (Standalone Transpiled) === */
+/**
+ * Path B Semantic Empty State (`ville.ui.feedback.EmptyState` — v1.0 Core Gap Batch).
+ *
+ * Standardized zero-data placeholder surface (`<section role="status">`) with optional icon,
+ * title, description, and CTA action slot — reusable standalone or inside `Table` & `Tree`.
+ */
+qx.Class.define("ville.ui.feedback.EmptyState", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {string} [title="No data"] Primary empty-state heading.
+   * @param {string|null} [description=null] Supporting guidance text.
+   * @param {string|null} [icon=null] Optional icon glyph key (`ville.ui.icon.Default`).
+   */
+  construct(title = "No data", description = null, icon = null) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "section");
+    this.addClass("ville-empty-state");
+    this._setAttribute("role", "status");
+
+    const el = this.getContentElement();
+
+    const iconEl = new ville.html.Element("div", null, {
+      class: "ville-empty-state-icon",
+      "aria-hidden": "true"
+    });
+    iconEl.setStyle("display", "none");
+
+    const titleEl = new ville.html.Element("h4", null, {
+      class: "ville-empty-state-title"
+    });
+    const titleText = new ville.html.Text("");
+    titleEl.add(titleText);
+
+    const descEl = new ville.html.Element("p", null, {
+      class: "ville-empty-state-description"
+    });
+    const descText = new ville.html.Text("");
+    descEl.add(descText);
+    descEl.setStyle("display", "none");
+
+    const actionsBox = new ville.ui.core.Box("div");
+    actionsBox.addClass("ville-empty-state-actions");
+    actionsBox.setStyle("display", "none");
+
+    el.add(iconEl);
+    el.add(titleEl);
+    el.add(descEl);
+    this._add(actionsBox);
+
+    this.__iconEl = iconEl;
+    this.__titleText = titleText;
+    this.__descEl = descEl;
+    this.__descText = descText;
+    this.__actionsBox = actionsBox;
+
+    this.initSize();
+    this.setTitle(title != null ? String(title) : "No data");
+    if (description != null) {
+      this.setDescription(String(description));
+    }
+    if (icon != null) {
+      this.setIcon(icon);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "emptystate"
+    },
+
+    /** Primary heading text. */
+    title: {
+      check: "String",
+      init: "No data",
+      apply: "_applyTitle",
+      event: "changeTitle"
+    },
+
+    /** Optional supporting description text. */
+    description: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyDescription",
+      event: "changeDescription"
+    },
+
+    /** Optional icon glyph key (`ville.ui.icon.Default`). */
+    icon: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyIcon",
+      event: "changeIcon"
+    },
+
+    /** Padding & typography scale (`"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element|null} @private */
+    __iconEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __titleText: null,
+    /** @type {ville.html.Element|null} @private */
+    __descEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __descText: null,
+    /** @type {ville.ui.core.Box|null} @private */
+    __actionsBox: null,
+
+    /**
+     * Append a CTA button or widget to the empty-state action bar.
+     *
+     * @param {ville.ui.core.Widget} widget Action control.
+     * @returns {this}
+     */
+    addAction(widget) {
+      if (this.__actionsBox && widget) {
+        this.__actionsBox.add(widget);
+        this.__actionsBox.setStyle("display", "flex");
+      }
+      return this;
+    },
+
+    _applyTitle(value) {
+      if (this.__titleText) {
+        this.__titleText.setText(value != null ? String(value) : "");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _applyDescription(value) {
+      if (!this.__descEl || !this.__descText) return;
+      const has = value != null && String(value).length > 0;
+      this.__descText.setText(has ? String(value) : "");
+      this.__descEl.setStyle("display", has ? "block" : "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyIcon(value) {
+      if (!this.__iconEl) return;
+      this.__iconEl.removeAll();
+      if (value && ville.ui.icon && ville.ui.icon.Default) {
+        const vdom = ville.ui.icon.Default.createElement(value, {
+          size: 32,
+          useSprite: true
+        });
+        if (vdom) {
+          this.__iconEl.add(vdom);
+          this.__iconEl.setStyle("display", "inline-flex");
+          ville.ui.core.Widget.scheduleFlush();
+          return;
+        }
+      }
+      this.__iconEl.setStyle("display", "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    }
+  },
+
+  destruct() {
+    this.__iconEl = null;
+    this.__titleText = null;
+    this.__descEl = null;
+    this.__descText = null;
+    this.__actionsBox = null;
+  }
+});
+
+
 /* === ville.ui.form.Button (Standalone Transpiled) === */
 /**
  * Mode 3 standard action Button (`ville.ui.form.Button`).
@@ -33106,6 +34908,79 @@ qx.Class.define("ville.ui.form.ActionIcon", {
   members: {
     _applyAriaLabel(value) {
       this._setAttribute("aria-label", value);
+    }
+  }
+});
+
+
+/* === ville.ui.form.ButtonGroup (Standalone Transpiled) === */
+/**
+ * Path B Semantic Button Group (`ville.ui.form.ButtonGroup` — v1.0 Core Gap Batch).
+ *
+ * Semantic `role="group"` container that visually joins buttons horizontally or vertically
+ * with collapsed interior borders and shared corner radii (`attached: true` by default).
+ */
+qx.Class.define("ville.ui.form.ButtonGroup", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {"horizontal"|"vertical"} [orientation="horizontal"] Group layout axis.
+   * @param {boolean} [attached=true] Whether adjacent buttons share borders and joined radii.
+   */
+  construct(orientation = "horizontal", attached = true) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "div");
+    this.addClass("ville-button-group");
+    this._setAttribute("role", "group");
+
+    this.setOrientation(orientation || "horizontal");
+    this.setAttached(attached !== false);
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "buttongroup"
+    },
+
+    /** Group layout axis (`"horizontal"` or `"vertical"`). */
+    orientation: {
+      check: ["horizontal", "vertical"],
+      init: "horizontal",
+      themeable: true,
+      apply: "_applyOrientation",
+      event: "changeOrientation"
+    },
+
+    /** Whether child buttons are visually joined with shared borders. */
+    attached: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyAttached",
+      event: "changeAttached"
+    },
+
+    /** Optional accessible label for the button group (`aria-label`). */
+    ariaLabel: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyAriaLabel"
+    }
+  },
+
+  members: {
+    _applyOrientation(value, old) {
+      this._setAttribute("data-orientation", value || "horizontal");
+      this._syncModifierState("orientation", value, old);
+    },
+
+    _applyAttached(value) {
+      this._setAttribute("data-attached", value ? "true" : "false");
+    },
+
+    _applyAriaLabel(value) {
+      this._setAttribute("aria-label", value || null);
     }
   }
 });
@@ -33750,6 +35625,7 @@ qx.Class.define("ville.ui.list.List", {
 
     this.__selectedItems = [];
     this.__activeIndex = -1;
+    this.__anchorIndex = -1;
 
     this.setItemAppearance("selectbox-item");
 
@@ -33831,7 +35707,8 @@ qx.Class.define("ville.ui.list.List", {
     /** Selection mode (`"single"`, `"multi"`, `"additive"`, `"one"`, `"none"`). */
     selectionMode: {
       check: ["single", "multi", "additive", "one", "none"],
-      init: "single"
+      init: "single",
+      apply: "_applySelectionMode"
     },
 
     /** Currently selected value (or array of values in `"multi"` mode). */
@@ -33858,6 +35735,9 @@ qx.Class.define("ville.ui.list.List", {
 
     /** @type {number} @private */
     __activeIndex: -1,
+
+    /** @type {number} @private */
+    __anchorIndex: -1,
 
     /** @type {boolean} @private */
     __syncingSelection: false,
@@ -33934,6 +35814,15 @@ qx.Class.define("ville.ui.list.List", {
       this.setItems(mapped);
     },
 
+    _applySelectionMode(value) {
+      const isMulti = value === "multi" || value === "additive";
+      this.getContentElement().setAttribute(
+        "aria-multiselectable",
+        isMulti ? "true" : null
+      );
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
     _syncDataViewDom() {
       const domEl = this._ensureDomElement();
       if (!domEl) return;
@@ -33944,6 +35833,12 @@ qx.Class.define("ville.ui.list.List", {
         showCheckmark: true,
         highlightQuery: this.getHighlightQuery() || this.getFilterText() || null
       });
+      const rows = domEl.querySelectorAll("[data-ville-index]");
+      for (let i = 0; i < rows.length; i++) {
+        const rowEl = /** @type {HTMLElement} */ (rows[i]);
+        const isSel = rowEl.getAttribute("data-selected") === "true";
+        rowEl.setAttribute("aria-selected", isSel ? "true" : "false");
+      }
     },
 
     _applyFilterText(value) {
@@ -33961,12 +35856,26 @@ qx.Class.define("ville.ui.list.List", {
       if (!rowEl) return;
 
       const idx = Number(rowEl.getAttribute("data-ville-index"));
-      const item = this.getItems()[idx];
+      const items = this.getItems();
+      const item = items[idx];
       if (!item || !item.getEnabled()) return;
 
       this.__activeIndex = idx;
       const mode = this.getSelectionMode();
-      if (mode === "additive" || (mode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey))) {
+      const isMulti = mode === "multi" || mode === "additive";
+
+      if (isMulti && nativeEvt.shiftKey && this.__anchorIndex >= 0) {
+        const lo = Math.min(this.__anchorIndex, idx);
+        const hi = Math.max(this.__anchorIndex, idx);
+        const range = [];
+        for (let i = lo; i <= hi; i++) {
+          if (items[i] && items[i].getEnabled()) {
+            range.push(items[i]);
+          }
+        }
+        this.setSelection(range);
+      } else if (mode === "additive" || (mode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey))) {
+        this.__anchorIndex = idx;
         const next = this.__selectedItems.slice();
         const pos = next.indexOf(item);
         if (pos !== -1) {
@@ -33976,6 +35885,7 @@ qx.Class.define("ville.ui.list.List", {
         }
         this.setSelection(next);
       } else {
+        this.__anchorIndex = idx;
         this.setSelection([item]);
       }
 
@@ -33988,32 +35898,79 @@ qx.Class.define("ville.ui.list.List", {
 
     _onKeyDown(e) {
       if (!this.getEnabled() || this.getSelectionMode() === "none") return;
-      const key = typeof e.getKey === "function" ? e.getKey() : e.key;
-      if (key !== "ArrowDown" && key !== "ArrowUp") return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
 
-      if (typeof e.preventDefault === "function") {
-        e.preventDefault();
-      }
+      const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const items = this.getItems();
       if (items.length === 0) return;
 
-      const dir = key === "ArrowDown" ? 1 : -1;
-      let nextIdx =
-        this.__activeIndex >= 0
-          ? this.__activeIndex
-          : this.__selectedItems.length > 0
-          ? items.indexOf(this.__selectedItems[0])
-          : dir > 0
-          ? -1
-          : items.length;
+      if (key === "ArrowDown" || key === "ArrowUp") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const dir = key === "ArrowDown" ? 1 : -1;
+        let nextIdx =
+          this.__activeIndex >= 0
+            ? this.__activeIndex
+            : this.__selectedItems.length > 0
+            ? items.indexOf(this.__selectedItems[0])
+            : dir > 0
+            ? -1
+            : items.length;
 
-      for (let step = 0; step < items.length; step++) {
-        nextIdx = (nextIdx + dir + items.length) % items.length;
-        if (items[nextIdx].getEnabled()) {
-          this.__activeIndex = nextIdx;
-          this.setSelection([items[nextIdx]]);
-          break;
+        for (let step = 0; step < items.length; step++) {
+          nextIdx = (nextIdx + dir + items.length) % items.length;
+          if (items[nextIdx].getEnabled()) {
+            this.__activeIndex = nextIdx;
+            this.__anchorIndex = nextIdx;
+            this.setSelection([items[nextIdx]]);
+            break;
+          }
         }
+      } else if (key === "Home") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].getEnabled()) {
+            this.__activeIndex = i;
+            this.__anchorIndex = i;
+            this.setSelection([items[i]]);
+            break;
+          }
+        }
+      } else if (key === "End") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        for (let i = items.length - 1; i >= 0; i--) {
+          if (items[i].getEnabled()) {
+            this.__activeIndex = i;
+            this.__anchorIndex = i;
+            this.setSelection([items[i]]);
+            break;
+          }
+        }
+      } else if (key === "Enter" || key === " " || key === "Spacebar") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const idx = this.__activeIndex >= 0 ? this.__activeIndex : 0;
+        const item = items[idx];
+        if (!item || !item.getEnabled()) return;
+        this.__activeIndex = idx;
+        this.__anchorIndex = idx;
+        const mode = this.getSelectionMode();
+        if (mode === "multi" || mode === "additive") {
+          const next = this.__selectedItems.slice();
+          const pos = next.indexOf(item);
+          if (pos !== -1) {
+            next.splice(pos, 1);
+          } else {
+            next.push(item);
+          }
+          this.setSelection(next);
+        } else {
+          this.setSelection([item]);
+        }
+        this.fireDataEvent("itemClick", {
+          index: idx,
+          item,
+          value: item.getEffectiveValue()
+        });
       }
     },
 
@@ -34268,6 +36225,9 @@ qx.Class.define("ville.ui.form.CheckedList", {
      */
     _onKeyDown(e) {
       if (!this.getEnabled() || this.getSelectionMode() === "none") return;
+      const nativeEvt =
+        e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const items = this.getItems();
       if (items.length === 0) return;
@@ -35188,6 +37148,9 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
 
     _onKeyDown(e) {
       if (!this.isEnabled()) return;
+      const nativeEvt =
+        e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       if ((key === "ArrowDown" || key === "Enter" || key === " ") && !this.getOpened()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
@@ -35645,6 +37608,10 @@ qx.Class.define("ville.ui.form.ComboBox", {
      */
     _onKeyDown(e) {
       if (!this.isEnabled()) {
+        return;
+      }
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      if (nativeEvt?.isComposing || nativeEvt?.keyCode === 229) {
         return;
       }
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
@@ -36269,6 +38236,37 @@ qx.Class.define("ville.ui.form.core.Input", {
       check: "String",
       nullable: true,
       apply: "_applyAutoComplete"
+    },
+
+    /**
+     * Maximum allowed character length (`maxlength` HTML attribute).
+     */
+    maxLength: {
+      check: "Integer",
+      nullable: true,
+      init: null,
+      apply: "_applyMaxLength",
+      event: "changeMaxLength"
+    },
+
+    /**
+     * Whether `value` updates live on every keystroke (`input` event) or only on commit (`change` event).
+     */
+    liveUpdate: {
+      check: "Boolean",
+      init: true,
+      event: "changeLiveUpdate"
+    },
+
+    /**
+     * Custom validation message synced with native Constraint Validation (`setCustomValidity`).
+     */
+    invalidMessage: {
+      check: "String",
+      nullable: true,
+      init: "",
+      apply: "_applyInvalidMessage",
+      event: "changeInvalidMessage"
     }
   },
 
@@ -36329,6 +38327,12 @@ qx.Class.define("ville.ui.form.core.Input", {
      * @returns {boolean} `true` if valid.
      */
     checkValidity() {
+      const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
+        this.getInputElement().getDomElement()
+      );
+      if (domEl && typeof domEl.setCustomValidity === "function") {
+        domEl.setCustomValidity(this.getInvalidMessage() || "");
+      }
       const valid = this.getInputElement().checkValidity();
       valid ? this.removeState("invalid") : this.addState("invalid");
       return valid;
@@ -36340,6 +38344,12 @@ qx.Class.define("ville.ui.form.core.Input", {
      * @returns {boolean} `true` if valid.
      */
     reportValidity() {
+      const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
+        this.getInputElement().getDomElement()
+      );
+      if (domEl && typeof domEl.setCustomValidity === "function") {
+        domEl.setCustomValidity(this.getInvalidMessage() || "");
+      }
       const valid = this.getInputElement().reportValidity();
       valid ? this.removeState("invalid") : this.addState("invalid");
       return valid;
@@ -36473,6 +38483,35 @@ qx.Class.define("ville.ui.form.core.Input", {
       this._setAttribute("autocomplete", value);
     },
 
+    /**
+     * @param {number|null} value New `maxlength` attribute value.
+     * @protected
+     */
+    _applyMaxLength(value) {
+      this._setAttribute("maxlength", value != null ? String(value) : null);
+    },
+
+    /**
+     * Syncs `invalidMessage` to native `setCustomValidity` and updates the `"invalid"` state.
+     *
+     * @param {string|null} value New custom validation message.
+     * @protected
+     */
+    _applyInvalidMessage(value) {
+      const msg = value ? String(value) : "";
+      const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
+        this.getInputElement().getDomElement()
+      );
+      if (domEl && typeof domEl.setCustomValidity === "function") {
+        domEl.setCustomValidity(msg);
+      }
+      if (msg) {
+        this.addState("invalid");
+      } else if (!domEl || this.getInputElement().checkValidity()) {
+        this.removeState("invalid");
+      }
+    },
+
     /*
     ---------------------------------------------------------------------------
       NATIVE DOM EVENT HANDLERS
@@ -36515,11 +38554,13 @@ qx.Class.define("ville.ui.form.core.Input", {
         }
       }
 
-      this.__syncingFromDom = true;
-      try {
-        this.setValue(nextVal);
-      } finally {
-        this.__syncingFromDom = false;
+      if (this.getLiveUpdate()) {
+        this.__syncingFromDom = true;
+        try {
+          this.setValue(nextVal);
+        } finally {
+          this.__syncingFromDom = false;
+        }
       }
 
       if (this.hasState("invalid") && inputEl.checkValidity()) {
@@ -37108,6 +39149,119 @@ qx.Class.define("ville.ui.form.DateField", {
         popup.setOpened(value);
       }
     }
+  }
+});
+
+
+/* === ville.ui.form.FieldError (Standalone Transpiled) === */
+/**
+ * Path B Semantic Field Error (`ville.ui.form.FieldError` — `STRAT-FORM-01`, v1.0 Core Gap Batch).
+ *
+ * Accessible inline validation message (`<span role="alert" aria-live="polite">`) that
+ * automatically hides when empty and pairs cleanly with `ville.ui.form.Validator.bindField()`.
+ */
+qx.Class.define("ville.ui.form.FieldError", {
+  extend: ville.ui.core.Box,
+
+  statics: {
+    __nextId: 1
+  },
+
+  /**
+   * @param {string|null} [message=null] Initial validation error message.
+   */
+  construct(message = null) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "span");
+    this.addClass("ville-field-error");
+    const uid = `ville-field-error-${ville.ui.form.FieldError.__nextId++}`;
+    this.__errorId = uid;
+    this._setAttribute("id", uid);
+    this._setAttribute("role", "alert");
+    this._setAttribute("aria-live", "polite");
+
+    const textNode = new ville.html.Text("");
+    this.getContentElement().add(textNode);
+    this.__textNode = textNode;
+
+    this.setMessage(message != null ? String(message) : null);
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "fielderror"
+    },
+
+    /** Validation error text; `null` or `""` hides the alert cleanly. */
+    message: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMessage",
+      event: "changeMessage"
+    }
+  },
+
+  members: {
+    /** @type {string|null} @private */
+    __errorId: null,
+    /** @type {ville.html.Text|null} @private */
+    __textNode: null,
+    /** @type {ville.ui.core.Widget|null} @private */
+    __linkedField: null,
+
+    /** Returns the DOM `id` of this error element for `aria-describedby` linking. */
+    getErrorId() {
+      return this.__errorId;
+    },
+
+    /** Clears the current error message. */
+    clear() {
+      this.setMessage(null);
+    },
+
+    /**
+     * Associates this `FieldError` with a form control via `aria-describedby` and syncs
+     * `aria-invalid` whenever `message` changes.
+     *
+     * @param {ville.ui.core.Widget} field Form field widget.
+     * @returns {this}
+     */
+    linkTo(field) {
+      this.__linkedField = field || null;
+      if (field && typeof field.setAttribute === "function") {
+        field.setAttribute("aria-describedby", this.__errorId);
+        this._syncLinkedFieldInvalid(Boolean(this.getMessage()));
+      }
+      return this;
+    },
+
+    /** @protected */
+    _syncLinkedFieldInvalid(isInvalid) {
+      const field = this.__linkedField;
+      if (!field) return;
+      if (typeof field.setAttribute === "function") {
+        field.setAttribute("aria-invalid", isInvalid ? "true" : null);
+      }
+    },
+
+    _applyMessage(value) {
+      const text = value != null ? String(value).trim() : "";
+      const hasMsg = text.length > 0;
+      if (this.__textNode) {
+        this.__textNode.setText(text);
+      }
+      this._setAttribute("data-empty", hasMsg ? "false" : "true");
+      this.setStyle("display", hasMsg ? "inline-flex" : "none");
+      this._syncLinkedFieldInvalid(hasMsg);
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__textNode = null;
+    this.__linkedField = null;
   }
 });
 
@@ -41793,6 +43947,414 @@ qx.Class.define("ville.ui.form.RepeatButton", {
 });
 
 
+/* === ville.ui.form.SearchField (Standalone Transpiled) === */
+/**
+ * Path B Semantic Search Field (`ville.ui.form.SearchField` — v1.0 Core Gap Batch).
+ *
+ * Native `<input type="search">` wrapped with a leading search indicator, accessible clear
+ * button (`Escape`-to-clear), IME composition guard, and optional debounced `"search"` event.
+ */
+qx.Class.define("ville.ui.form.SearchField", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {string} [placeholder="Search..."] Placeholder text.
+   * @param {string} [value=""] Initial query value.
+   */
+  construct(placeholder = "Search...", value = "") {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "div");
+    this.addClass("ville-search-field");
+
+    const el = this.getContentElement();
+
+    const iconEl = new ville.html.Element("span", null, {
+      class: "ville-search-icon",
+      "aria-hidden": "true"
+    });
+    iconEl.add(new ville.html.Text("⌕"));
+
+    const inputEl = new ville.html.Element("input", null, {
+      type: "search",
+      class: "ville-search-input",
+      "aria-label": "Search",
+      placeholder: placeholder || "Search..."
+    });
+
+    const clearBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-search-clear",
+      "aria-label": "Clear search"
+    });
+    clearBtn.add(new ville.html.Text("×"));
+    clearBtn.setStyle("display", "none");
+
+    inputEl.addListener("input", (e) => {
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      if (nativeEvt && nativeEvt.isComposing) return;
+      const dom = inputEl.getDomElement();
+      const nextVal = dom ? dom.value : "";
+      this.setValue(nextVal);
+      this._scheduleSearch(nextVal);
+    });
+
+    inputEl.addListener("keydown", (e) => {
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      const key = nativeEvt?.key;
+      if (key === "Escape" && this.getClearable() && this.getValue()) {
+        this.clear();
+      } else if (key === "Enter") {
+        this._cancelDebounce();
+        this.fireDataEvent("search", this.getValue() || "");
+      }
+    });
+
+    clearBtn.addListener("click", () => {
+      if (this.isEnabled()) {
+        this.clear();
+        this.focus();
+      }
+    });
+
+    el.add(iconEl);
+    el.add(inputEl);
+    el.add(clearBtn);
+
+    this.__inputEl = inputEl;
+    this.__clearBtn = clearBtn;
+
+    this.initSize();
+    this.initClearable();
+    this.initDebounceMs();
+    this.setPlaceholder(placeholder || "Search...");
+    this.setValue(value != null ? String(value) : "");
+  },
+
+  events: {
+    /** Fired on Enter or after `debounceMs` following input changes. */
+    search: "qx.event.type.Data",
+
+    /** Fired when the user clears the search query. */
+    clear: "qx.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "searchfield"
+    },
+
+    /** Current search query text. */
+    value: {
+      check: "String",
+      init: "",
+      apply: "_applyValue",
+      event: "changeValue"
+    },
+
+    /** Placeholder text displayed when empty. */
+    placeholder: {
+      check: "String",
+      init: "Search...",
+      apply: "_applyPlaceholder"
+    },
+
+    /** Whether the clear (`×`) button and Escape-to-clear are active. */
+    clearable: {
+      check: "Boolean",
+      init: true,
+      apply: "_syncClearButton"
+    },
+
+    /** Optional debounce interval in ms for `"search"` event (0 = immediate). */
+    debounceMs: {
+      check: "Number",
+      init: 0
+    },
+
+    /** Control size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Accessible `aria-label` on the native `<input type="search">`. */
+    ariaLabel: {
+      check: "String",
+      init: "Search",
+      apply: "_applyAriaLabel"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element|null} @private */
+    __inputEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __clearBtn: null,
+    /** @type {ReturnType<typeof setTimeout>|null} @private */
+    __debounceTimer: null,
+
+    /** Clear the search input and emit `"clear"` and `"search"("")`. */
+    clear() {
+      this._cancelDebounce();
+      if (this.getValue() !== "") {
+        this.setValue("");
+      }
+      this.fireEvent("clear");
+      this.fireDataEvent("search", "");
+    },
+
+    /** Focus the underlying `<input type="search">` element. */
+    focus() {
+      const dom = this.__inputEl?.getDomElement?.();
+      if (dom && typeof dom.focus === "function") {
+        dom.focus();
+      }
+    },
+
+    /** @protected */
+    _cancelDebounce() {
+      if (this.__debounceTimer) {
+        clearTimeout(this.__debounceTimer);
+        this.__debounceTimer = null;
+      }
+    },
+
+    /** @protected */
+    _scheduleSearch(query) {
+      this._cancelDebounce();
+      const delay = Math.max(0, Number(this.getDebounceMs()) || 0);
+      if (delay === 0) {
+        this.fireDataEvent("search", query);
+      } else {
+        this.__debounceTimer = setTimeout(() => {
+          this.__debounceTimer = null;
+          this.fireDataEvent("search", query);
+        }, delay);
+      }
+    },
+
+    /** @protected */
+    _syncClearButton() {
+      if (!this.__clearBtn) return;
+      const show = Boolean(this.getClearable() && this.getValue());
+      this.__clearBtn.setStyle("display", show ? "inline-flex" : "none");
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyValue(value) {
+      const str = value != null ? String(value) : "";
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("value", str);
+        const dom = this.__inputEl.getDomElement();
+        if (dom && dom.value !== str) {
+          dom.value = str;
+        }
+      }
+      this._syncClearButton();
+    },
+
+    _applyPlaceholder(value) {
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("placeholder", value || "");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _applyAriaLabel(value) {
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("aria-label", value || "Search");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    }
+  },
+
+  destruct() {
+    this._cancelDebounce();
+    this.__inputEl = null;
+    this.__clearBtn = null;
+  }
+});
+
+
+/* === ville.ui.form.SegmentedControl (Standalone Transpiled) === */
+/**
+ * Path B Semantic Segmented Control (`ville.ui.form.SegmentedControl` — v1.0 Core Gap Batch).
+ *
+ * Accessible `role="radiogroup"` pill switcher with roving ArrowLeft/ArrowRight keyboard
+ * navigation and `role="radio"` / `aria-checked` state attributes.
+ */
+qx.Class.define("ville.ui.form.SegmentedControl", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {Array<string|{label: string, value: string, disabled?: boolean}>} [items=[]] Segment options.
+   * @param {string|null} [value=null] Initial selected value (defaults to first enabled item).
+   */
+  construct(items = [], value = null) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "div");
+    this.addClass("ville-segmented-control");
+    this._setAttribute("role", "radiogroup");
+    this._setAttribute("aria-label", "Options");
+
+    this.initSize();
+    this.initFullWidth();
+    this.setItems(Array.isArray(items) ? items : []);
+
+    if (value != null) {
+      this.setValue(String(value));
+    } else {
+      const normalized = this._normalizeItems(this.getItems());
+      const first = normalized.find((it) => !it.disabled);
+      if (first) {
+        this.setValue(first.value);
+      }
+    }
+    this._rebuild();
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "segmentedcontrol"
+    },
+
+    /** Array of segment strings or `{ label, value, disabled? }` descriptors. */
+    items: {
+      check: "Array",
+      init: [],
+      apply: "_rebuild",
+      event: "changeItems"
+    },
+
+    /** Currently selected segment value. */
+    value: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_rebuild",
+      event: "changeValue"
+    },
+
+    /** Control size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Expands segments equally to fill container width. */
+    fullWidth: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyFullWidth"
+    },
+
+    /** Accessible label (`aria-label`) for the radiogroup. */
+    ariaLabel: {
+      check: "String",
+      init: "Options",
+      apply: "_applyAriaLabel"
+    }
+  },
+
+  members: {
+    /** @protected */
+    _normalizeItems(items) {
+      return (items || []).map((item) =>
+        typeof item === "string"
+          ? { label: item, value: item, disabled: false }
+          : {
+              label: String(item.label ?? item.value ?? ""),
+              value: String(item.value ?? item.label ?? ""),
+              disabled: Boolean(item.disabled)
+            }
+      );
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyFullWidth(value) {
+      this._setAttribute("data-full-width", value ? "true" : null);
+    },
+
+    _applyAriaLabel(value) {
+      this._setAttribute("aria-label", value || "Options");
+    },
+
+    /** @protected */
+    _rebuild() {
+      const el = this.getContentElement();
+      el.removeAll();
+
+      const items = this._normalizeItems(this.getItems());
+      const current = this.getValue();
+      const enabledIndices = items
+        .map((it, i) => (it.disabled ? -1 : i))
+        .filter((i) => i >= 0);
+
+      items.forEach((item, idx) => {
+        const active = item.value === current;
+        const attrs = {
+          type: "button",
+          role: "radio",
+          class: "ville-segmented-item",
+          "aria-checked": active ? "true" : "false",
+          tabindex: active ? "0" : "-1"
+        };
+        if (active) attrs["data-active"] = "true";
+        if (item.disabled) attrs.disabled = "";
+
+        const btn = new ville.html.Element("button", null, attrs);
+        btn.add(new ville.html.Text(item.label));
+
+        if (!item.disabled) {
+          btn.addListener("click", () => {
+            if (this.isEnabled() && this.getValue() !== item.value) {
+              this.setValue(item.value);
+            }
+          });
+          btn.addListener("keydown", (e) => {
+            const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+            const key = nativeEvt?.key;
+            if (key !== "ArrowRight" && key !== "ArrowLeft") return;
+            if (nativeEvt && typeof nativeEvt.preventDefault === "function") {
+              nativeEvt.preventDefault();
+            }
+            const pos = enabledIndices.indexOf(idx);
+            if (pos < 0 || enabledIndices.length < 2) return;
+            const delta = key === "ArrowRight" ? 1 : -1;
+            const nextPos = (pos + delta + enabledIndices.length) % enabledIndices.length;
+            const nextItem = items[enabledIndices[nextPos]];
+            if (nextItem) {
+              this.setValue(nextItem.value);
+            }
+          });
+        }
+
+        el.add(btn);
+      });
+
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  }
+});
+
+
 /* === ville.ui.form.SelectBox (Standalone Transpiled) === */
 /**
  * Mode 3 / Path B Unified SelectBox Widget (`ville.ui.form.SelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
@@ -42350,6 +44912,10 @@ qx.Class.define("ville.ui.form.SelectBox", {
      */
     _onKeyDown(e) {
       if (!this.isEnabled()) {
+        return;
+      }
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      if (nativeEvt?.isComposing || nativeEvt?.keyCode === 229) {
         return;
       }
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
@@ -43586,6 +46152,89 @@ qx.Class.define("ville.ui.form.Validator", {
         if (typeof out === "string" && out.length > 0) return out;
       }
       return null;
+    },
+
+    /**
+     * Binds a form control to a `Validator` (or Standard Schema / function) and an
+     * optional `ville.ui.form.FieldError` widget (`STRAT-FORM-01`).
+     *
+     * Automatically validates on `changeValue` and syncs `FieldError.setMessage()`,
+     * `field.setValid()`, `field.setInvalidMessage()`, and `aria-invalid`.
+     *
+     * @param {Object} field Form widget with `getValue()` and `addListener()`.
+     * @param {ville.ui.form.Validator|Function|Object} validator Validator schema or function.
+     * @param {ville.ui.form.FieldError|null} [errorWidget=null] Optional inline error widget.
+     * @param {{validateOnChange?: boolean, context?: Object}} [options={}]
+     * @returns {{validate: Function, validateAsync: Function, dispose: Function}}
+     */
+    bindField(field, validator, errorWidget = null, options = {}) {
+      if (errorWidget && typeof errorWidget.linkTo === "function") {
+        errorWidget.linkTo(field);
+      }
+
+      const applyResult = (msg) => {
+        const invalid = Boolean(msg);
+        if (errorWidget && typeof errorWidget.setMessage === "function") {
+          errorWidget.setMessage(msg || null);
+        }
+        if (field) {
+          if (typeof field.setValid === "function") {
+            field.setValid(!invalid);
+          }
+          if (typeof field.setInvalidMessage === "function") {
+            field.setInvalidMessage(msg || "");
+          }
+          if (typeof field.setAttribute === "function") {
+            field.setAttribute("aria-invalid", invalid ? "true" : null);
+          }
+        }
+        return !invalid;
+      };
+
+      const readValue = () =>
+        field && typeof field.getValue === "function" ? field.getValue() : null;
+
+      const validate = () => {
+        const msg = ville.ui.form.Validator.runSync(
+          validator,
+          readValue(),
+          options.context
+        );
+        return applyResult(msg);
+      };
+
+      const validateAsync = async () => {
+        const msg = await ville.ui.form.Validator.runAsync(
+          validator,
+          readValue(),
+          options.context
+        );
+        return applyResult(msg);
+      };
+
+      let listenerId = null;
+      if (
+        options.validateOnChange !== false &&
+        field &&
+        typeof field.addListener === "function"
+      ) {
+        listenerId = field.addListener("changeValue", () => validate());
+      }
+
+      return {
+        validate,
+        validateAsync,
+        dispose() {
+          if (
+            listenerId &&
+            field &&
+            typeof field.removeListenerById === "function"
+          ) {
+            field.removeListenerById(listenerId);
+            listenerId = null;
+          }
+        }
+      };
     }
   },
 
@@ -44326,6 +46975,296 @@ qx.Class.define("ville.ui.icon.Default", {
 });
 
 
+/* === ville.ui.indicator.Badge (Standalone Transpiled) === */
+/**
+ * Path B Semantic Status / Count Badge (`ville.ui.indicator.Badge` — v1.0 Core Gap Batch).
+ *
+ * Non-interactive status, count, or dot indicator distinct from interactive `ville.ui.form.Tag`.
+ * Supports numeric `count` with `max` overflow formatting (e.g. `99+`), `dot` mode,
+ * severity color semantics, and filled/light/outline variants via 4-Tier `data-*` attributes.
+ */
+qx.Class.define("ville.ui.indicator.Badge", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {string|number|null} [labelOrCount=null] Badge text label or numeric count.
+   * @param {"neutral"|"info"|"success"|"warning"|"error"} [severity="neutral"] Semantic color tone.
+   */
+  construct(labelOrCount = null, severity = "neutral") {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "span");
+    this.addClass("ville-badge");
+
+    const textNode = new ville.html.Text("");
+    this.getContentElement().add(textNode);
+    this.__textNode = textNode;
+
+    this.initVariant();
+    this.initSize();
+    this.initDot();
+    this.initMax();
+    this.initShowZero();
+    this.setSeverity(severity || "neutral");
+
+    if (typeof labelOrCount === "number") {
+      this.setCount(labelOrCount);
+    } else if (labelOrCount != null) {
+      this.setLabel(String(labelOrCount));
+    } else {
+      this._syncDisplay();
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "badge"
+    },
+
+    /** Text label displayed inside the badge (takes precedence if `count` is `null`). */
+    label: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncDisplay",
+      event: "changeLabel"
+    },
+
+    /** Optional numeric counter; formatted with `max` overflow (e.g. `99+`). */
+    count: {
+      check: "Number",
+      nullable: true,
+      init: null,
+      apply: "_syncDisplay",
+      event: "changeCount"
+    },
+
+    /** Maximum numeric count before displaying `<max>+`. */
+    max: {
+      check: "Number",
+      init: 99,
+      apply: "_syncDisplay"
+    },
+
+    /** Whether a `count` of `0` remains visible (default `false` hides zero counts). */
+    showZero: {
+      check: "Boolean",
+      init: false,
+      apply: "_syncDisplay"
+    },
+
+    /** Compact circular dot mode (renders no text). */
+    dot: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyDot",
+      event: "changeDot"
+    },
+
+    /** Semantic severity tone (`"neutral"`, `"info"`, `"success"`, `"warning"`, `"error"`). */
+    severity: {
+      check: ["neutral", "info", "success", "warning", "error"],
+      init: "neutral",
+      themeable: true,
+      apply: "_applySeverity",
+      event: "changeSeverity"
+    },
+
+    /** Visual fill style (`"filled"`, `"light"`, `"outline"`). */
+    variant: {
+      check: ["filled", "light", "outline"],
+      init: "filled",
+      themeable: true,
+      apply: "_applyVariant",
+      event: "changeVariant"
+    },
+
+    /** Badge size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg"],
+      init: "sm",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Text|null} @private */
+    __textNode: null,
+
+    /** @protected */
+    _syncDisplay() {
+      if (!this.__textNode) return;
+      if (this.getDot()) {
+        this.__textNode.setText("");
+        this.setStyle("display", null);
+        ville.ui.core.Widget.scheduleFlush();
+        return;
+      }
+
+      const count = this.getCount();
+      if (count !== null && count !== undefined) {
+        if (count <= 0 && !this.getShowZero()) {
+          this.__textNode.setText("");
+          this.setStyle("display", "none");
+          ville.ui.core.Widget.scheduleFlush();
+          return;
+        }
+        const max = this.getMax();
+        const text = count > max ? `${max}+` : String(count);
+        this.__textNode.setText(text);
+        this.setStyle("display", null);
+        ville.ui.core.Widget.scheduleFlush();
+        return;
+      }
+
+      const label = this.getLabel();
+      this.__textNode.setText(label != null ? String(label) : "");
+      this.setStyle("display", null);
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyDot(value) {
+      this._setAttribute("data-dot", value ? "true" : null);
+      this._syncDisplay();
+    },
+
+    _applySeverity(value, old) {
+      this._setAttribute("data-severity", value || "neutral");
+      this._syncModifierState("severity", value, old);
+    },
+
+    _applyVariant(value, old) {
+      this._setAttribute("data-variant", value || "filled");
+      this._syncModifierState("variant", value, old);
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "sm");
+      this._syncModifierState("size", value, old);
+    }
+  },
+
+  destruct() {
+    this.__textNode = null;
+  }
+});
+
+
+/* === ville.ui.indicator.Loader (Standalone Transpiled) === */
+/**
+ * Path B Semantic Loading Indicator (`ville.ui.indicator.Loader` — v1.0 Core Gap Batch).
+ *
+ * Pure CSS loading indicator distinct from numeric `ville.ui.form.Spinner`.
+ * Uses semantic `role="status"`, `aria-live="polite"`, `aria-busy="true"`, a visually hidden
+ * accessible label, and respects `prefers-reduced-motion: reduce`.
+ */
+qx.Class.define("ville.ui.indicator.Loader", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {"xs"|"sm"|"md"|"lg"|"xl"} [size="md"] Loader size scale.
+   * @param {"ring"|"dots"|"bars"} [variant="ring"] Visual animation style.
+   * @param {string} [label="Loading..."] Accessible status text for screen readers.
+   */
+  construct(size = "md", variant = "ring", label = "Loading...") {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "span");
+    this.addClass("ville-loader");
+    this._setAttribute("role", "status");
+    this._setAttribute("aria-live", "polite");
+    this._setAttribute("aria-busy", "true");
+
+    const el = this.getContentElement();
+
+    const visualEl = new ville.html.Element("span", null, {
+      class: "ville-loader-visual",
+      "aria-hidden": "true"
+    });
+    for (let i = 0; i < 3; i++) {
+      visualEl.add(new ville.html.Element("span", null, { class: "ville-loader-part" }));
+    }
+
+    const srEl = new ville.html.Element("span", null, {
+      class: "ville-sr-only"
+    });
+    const srText = new ville.html.Text(label || "Loading...");
+    srEl.add(srText);
+
+    el.add(visualEl);
+    el.add(srEl);
+
+    this.__srText = srText;
+
+    this.setSize(size || "md");
+    this.setVariant(variant || "ring");
+    this.setLabel(label || "Loading...");
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "loader"
+    },
+
+    /** Loader size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Visual animation variant (`"ring"`, `"dots"`, `"bars"`). */
+    variant: {
+      check: ["ring", "dots", "bars"],
+      init: "ring",
+      themeable: true,
+      apply: "_applyVariant",
+      event: "changeVariant"
+    },
+
+    /** Accessible status label announced to assistive technologies. */
+    label: {
+      check: "String",
+      init: "Loading...",
+      apply: "_applyLabel",
+      event: "changeLabel"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Text|null} @private */
+    __srText: null,
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyVariant(value, old) {
+      this._setAttribute("data-variant", value || "ring");
+      this._syncModifierState("variant", value, old);
+    },
+
+    _applyLabel(value) {
+      const text = value != null && String(value).length > 0 ? String(value) : "Loading...";
+      this._setAttribute("aria-label", text);
+      if (this.__srText) {
+        this.__srText.setText(text);
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    }
+  },
+
+  destruct() {
+    this.__srText = null;
+  }
+});
+
+
 /* === ville.ui.indicator.Meter (Standalone Transpiled) === */
 /**
  * Mode 3 / Path B Semantic HTML5 `<meter>` Gauge Widget (`ville.ui.indicator.Meter` — `STRAT-CORE-06`).
@@ -44570,6 +47509,145 @@ qx.Class.define("ville.ui.indicator.ProgressBar", {
 
     _applyRadius(value, old) {
       this._syncModifierState("radius", value, old);
+    }
+  }
+});
+
+
+/* === ville.ui.indicator.Skeleton (Standalone Transpiled) === */
+/**
+ * Path B Semantic Skeleton Placeholder (`ville.ui.indicator.Skeleton` — v1.0 Core Gap Batch).
+ *
+ * Pure CSS shimmer placeholder (`aria-hidden="true"`, `prefers-reduced-motion: reduce` safe)
+ * supporting `"rect"`, `"text"` (single or multi-line stack), and `"circle"` shapes.
+ */
+qx.Class.define("ville.ui.indicator.Skeleton", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {"rect"|"text"|"circle"} [shape="rect"] Skeleton silhouette shape.
+   * @param {string|null} [width=null] Optional CSS width (e.g. `"100%"`, `"120px"`).
+   * @param {string|null} [height=null] Optional CSS height (e.g. `"1rem"`, `"48px"`).
+   */
+  construct(shape = "rect", width = null, height = null) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "div");
+    this.addClass("ville-skeleton");
+    this._setAttribute("aria-hidden", "true");
+
+    this.initRadius();
+    this.initAnimated();
+    this.initLines();
+    this.setShape(shape || "rect");
+
+    if (width != null) {
+      this.setWidth(String(width));
+    }
+    if (height != null) {
+      this.setHeight(String(height));
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "skeleton"
+    },
+
+    /** Placeholder shape (`"rect"`, `"text"`, `"circle"`). */
+    shape: {
+      check: ["rect", "text", "circle"],
+      init: "rect",
+      themeable: true,
+      apply: "_applyShape",
+      event: "changeShape"
+    },
+
+    /** Corner radius token (`"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, `"full"`). */
+    radius: {
+      check: ["none", "xs", "sm", "md", "lg", "full"],
+      init: "sm",
+      themeable: true,
+      apply: "_applyRadius",
+      event: "changeRadius"
+    },
+
+    /** Explicit CSS width override (e.g. `"100%"`, `"200px"`). */
+    width: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyWidth"
+    },
+
+    /** Explicit CSS height override (e.g. `"16px"`, `"120px"`). */
+    height: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyHeight"
+    },
+
+    /** Whether the shimmer animation is active (honors `prefers-reduced-motion`). */
+    animated: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyAnimated"
+    },
+
+    /** Number of text placeholder lines (effective when `shape === "text"` and `lines > 1`). */
+    lines: {
+      check: "Number",
+      init: 1,
+      apply: "_syncLines"
+    }
+  },
+
+  members: {
+    _applyShape(value, old) {
+      this._setAttribute("data-shape", value || "rect");
+      this._syncModifierState("shape", value, old);
+      this._syncLines();
+    },
+
+    _applyRadius(value, old) {
+      this._setAttribute("data-radius", value || "sm");
+      this._syncModifierState("radius", value, old);
+    },
+
+    _applyWidth(value) {
+      this.setStyle("width", value || null);
+    },
+
+    _applyHeight(value) {
+      this.setStyle("height", value || null);
+    },
+
+    _applyAnimated(value) {
+      this._setAttribute("data-animated", value ? "true" : "false");
+    },
+
+    /** @protected */
+    _syncLines() {
+      const el = this.getContentElement();
+      el.removeAll();
+      const shape = this.getShape();
+      const count = Math.max(1, Math.floor(Number(this.getLines()) || 1));
+      if (shape === "text" && count > 1) {
+        this._setAttribute("data-multiline", "true");
+        for (let i = 0; i < count; i++) {
+          const lineEl = new ville.html.Element("span", null, {
+            class: "ville-skeleton-line"
+          });
+          if (i === count - 1) {
+            lineEl.setStyle("width", "70%");
+          }
+          el.add(lineEl);
+        }
+      } else {
+        this._setAttribute("data-multiline", null);
+      }
+      ville.ui.core.Widget.scheduleFlush();
     }
   }
 });
@@ -47846,6 +50924,26 @@ qx.Class.define("ville.ui.navigation.Anchor", {
     },
 
     /**
+     * Property apply handler for `size`. Synchronizes both `"size-<value>"`
+     * widget state and the `data-size` attribute so all themes honor `setSize()`.
+     *
+     * @override
+     * @param {string|null} value New size token (`"xs"`–`"xl"`).
+     * @param {string|null} old Previous size token.
+     * @protected
+     */
+    _applySize(value, old) {
+      // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.Button.prototype._applySize.call(this) inside qx.Class.define
+      ville.ui.form.Button.prototype._applySize.call(this, value, old);
+      const el = this.getContentElement();
+      if (value) {
+        el.setAttribute("data-size", value);
+      } else {
+        el.removeAttribute("data-size");
+      }
+    },
+
+    /**
      * Property apply handler for `href`. Sets or removes the `href` attribute and
      * manages a single `click` `preventDefault()` listener without leaks.
      *
@@ -48458,6 +51556,498 @@ qx.Class.define("ville.ui.navigation.NavLink", {
 });
 
 
+/* === ville.ui.navigation.Pagination (Standalone Transpiled) === */
+/**
+ * Path B Semantic Pagination Control (`ville.ui.navigation.Pagination` — v1.0 Core Gap Batch).
+ *
+ * Accessible `<nav aria-label="Pagination"><ol>` control with smart ellipsis calculation,
+ * `aria-current="page"`, Prev/Next + optional First/Last controls, and zero external dependencies.
+ */
+qx.Class.define("ville.ui.navigation.Pagination", {
+  extend: ville.ui.core.Box,
+
+  statics: {
+    /**
+     * Compute the sequence of page numbers and `"dots"` ellipsis markers.
+     *
+     * @param {number} total Total page count (>= 1).
+     * @param {number} current Active 1-based page number.
+     * @param {number} [siblings=1] Pages shown on each side of `current`.
+     * @param {number} [boundaries=1] Pages always shown at start and end.
+     * @returns {Array<number|"dots">}
+     */
+    computeRange(total, current, siblings = 1, boundaries = 1) {
+      const safeTotal = Math.max(1, Math.floor(total || 1));
+      const safeCurrent = Math.max(1, Math.min(safeTotal, Math.floor(current || 1)));
+      const totalShown = siblings * 2 + 3 + boundaries * 2;
+      if (totalShown >= safeTotal) {
+        return Array.from({ length: safeTotal }, (_, i) => i + 1);
+      }
+
+      const leftSibling = Math.max(safeCurrent - siblings, boundaries + 1);
+      const rightSibling = Math.min(safeCurrent + siblings, safeTotal - boundaries);
+
+      const showLeftDots = leftSibling > boundaries + 2;
+      const showRightDots = rightSibling < safeTotal - boundaries - 1;
+
+      const range = (start, end) =>
+        Array.from({ length: Math.max(0, end - start + 1) }, (_, i) => start + i);
+
+      if (!showLeftDots && showRightDots) {
+        const leftCount = siblings * 2 + boundaries + 2;
+        return [
+          ...range(1, leftCount),
+          "dots",
+          ...range(safeTotal - boundaries + 1, safeTotal)
+        ];
+      }
+
+      if (showLeftDots && !showRightDots) {
+        const rightCount = siblings * 2 + boundaries + 2;
+        return [
+          ...range(1, boundaries),
+          "dots",
+          ...range(safeTotal - rightCount + 1, safeTotal)
+        ];
+      }
+
+      return [
+        ...range(1, boundaries),
+        "dots",
+        ...range(leftSibling, rightSibling),
+        "dots",
+        ...range(safeTotal - boundaries + 1, safeTotal)
+      ];
+    }
+  },
+
+  /**
+   * @param {number} [total=1] Total number of pages.
+   * @param {number} [value=1] Initial active 1-based page.
+   */
+  construct(total = 1, value = 1) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "nav");
+    this.addClass("ville-pagination");
+    this._setAttribute("aria-label", "Pagination");
+
+    const listEl = new ville.html.Element("ol", null, {
+      class: "ville-pagination-list"
+    });
+    this.getContentElement().add(listEl);
+    this.__listEl = listEl;
+
+    this.initSize();
+    this.initSiblings();
+    this.initBoundaries();
+    this.initShowEdges();
+    this.setTotal(Math.max(1, Math.floor(total || 1)));
+    this.setValue(Math.max(1, Math.min(this.getTotal(), Math.floor(value || 1))));
+    this._rebuild();
+  },
+
+  events: {
+    /** Fired whenever the user selects a new page (data = 1-based page number). */
+    pageChange: "qx.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "pagination"
+    },
+
+    /** Total number of pages (>= 1). */
+    total: {
+      check: "Number",
+      init: 1,
+      apply: "_applyTotal",
+      event: "changeTotal"
+    },
+
+    /** Current 1-based active page number. */
+    value: {
+      check: "Number",
+      init: 1,
+      apply: "_applyValue",
+      event: "changeValue"
+    },
+
+    /** Number of sibling page buttons on each side of the active page. */
+    siblings: {
+      check: "Number",
+      init: 1,
+      apply: "_rebuild"
+    },
+
+    /** Number of boundary page buttons always shown at the start and end. */
+    boundaries: {
+      check: "Number",
+      init: 1,
+      apply: "_rebuild"
+    },
+
+    /** Whether First («) and Last (») edge buttons are rendered. */
+    showEdges: {
+      check: "Boolean",
+      init: false,
+      apply: "_rebuild"
+    },
+
+    /** Control size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element|null} @private */
+    __listEl: null,
+
+    /** Navigate to the next page if available. */
+    next() {
+      if (this.getValue() < this.getTotal()) {
+        this._selectPage(this.getValue() + 1);
+      }
+    },
+
+    /** Navigate to the previous page if available. */
+    previous() {
+      if (this.getValue() > 1) {
+        this._selectPage(this.getValue() - 1);
+      }
+    },
+
+    /** Navigate to page 1. */
+    first() {
+      this._selectPage(1);
+    },
+
+    /** Navigate to the last page. */
+    last() {
+      this._selectPage(this.getTotal());
+    },
+
+    /** @protected */
+    _selectPage(page) {
+      const clamped = Math.max(1, Math.min(this.getTotal(), Math.floor(page)));
+      const prev = this.getValue();
+      if (clamped !== prev) {
+        this.setValue(clamped);
+        this.fireDataEvent("pageChange", clamped, prev);
+      }
+    },
+
+    _applyTotal(value) {
+      const safe = Math.max(1, Math.floor(value || 1));
+      if (this.getValue() > safe) {
+        this.setValue(safe);
+      }
+      this._rebuild();
+    },
+
+    _applyValue() {
+      this._rebuild();
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    /** @protected */
+    _makeItemButton(text, ariaLabel, disabled, active, onClick) {
+      const li = new ville.html.Element("li", null, {
+        class: "ville-pagination-item"
+      });
+      const attrs = {
+        type: "button",
+        class: "ville-pagination-btn",
+        "aria-label": ariaLabel
+      };
+      if (disabled) attrs.disabled = "";
+      if (active) {
+        attrs["aria-current"] = "page";
+        attrs["data-active"] = "true";
+      }
+      const btn = new ville.html.Element("button", null, attrs);
+      btn.add(new ville.html.Text(String(text)));
+      if (!disabled && typeof onClick === "function") {
+        btn.addListener("click", () => {
+          if (this.isEnabled()) onClick();
+        });
+      }
+      li.add(btn);
+      return li;
+    },
+
+    /** @protected */
+    _rebuild() {
+      if (!this.__listEl) return;
+      this.__listEl.removeAll();
+
+      const total = Math.max(1, Math.floor(this.getTotal() || 1));
+      const current = Math.max(1, Math.min(total, Math.floor(this.getValue() || 1)));
+
+      if (this.getShowEdges()) {
+        this.__listEl.add(
+          this._makeItemButton("«", "First page", current <= 1, false, () => this.first())
+        );
+      }
+
+      this.__listEl.add(
+        this._makeItemButton("‹", "Previous page", current <= 1, false, () => this.previous())
+      );
+
+      const range = ville.ui.navigation.Pagination.computeRange(
+        total,
+        current,
+        this.getSiblings(),
+        this.getBoundaries()
+      );
+
+      for (const token of range) {
+        if (token === "dots") {
+          const li = new ville.html.Element("li", null, {
+            class: "ville-pagination-item ville-pagination-dots",
+            "aria-hidden": "true"
+          });
+          li.add(new ville.html.Text("…"));
+          this.__listEl.add(li);
+        } else {
+          const pageNum = token;
+          this.__listEl.add(
+            this._makeItemButton(
+              pageNum,
+              `Page ${pageNum}`,
+              false,
+              pageNum === current,
+              () => this._selectPage(pageNum)
+            )
+          );
+        }
+      }
+
+      this.__listEl.add(
+        this._makeItemButton("›", "Next page", current >= total, false, () => this.next())
+      );
+
+      if (this.getShowEdges()) {
+        this.__listEl.add(
+          this._makeItemButton("»", "Last page", current >= total, false, () => this.last())
+        );
+      }
+
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__listEl = null;
+  }
+});
+
+
+/* === ville.ui.navigation.Stepper (Standalone Transpiled) === */
+/**
+ * Path B Semantic Stepper / Progress Indicator (`ville.ui.navigation.Stepper` — v1.0 Core Gap Batch).
+ *
+ * Semantic `<ol>` multi-step wizard and progress indicator with `aria-current="step"`,
+ * completed/active/pending/error states, horizontal or vertical orientation, and optional
+ * non-linear step click navigation.
+ */
+qx.Class.define("ville.ui.navigation.Stepper", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {Array<{label: string, description?: string, status?: "completed"|"active"|"pending"|"error"}>} [steps=[]] Step descriptors.
+   * @param {number} [active=0] Active 0-based step index.
+   */
+  construct(steps = [], active = 0) {
+    // @ts-ignore
+    ville.ui.core.Box.call(this, "ol");
+    this.addClass("ville-stepper");
+    this._setAttribute("aria-label", "Progress steps");
+
+    this.initOrientation();
+    this.initClickable();
+    this.setSteps(Array.isArray(steps) ? steps : []);
+    this.setActive(Math.max(0, Math.floor(active || 0)));
+    this._rebuild();
+  },
+
+  events: {
+    /** Fired when a clickable step is activated (data = `{ index, step }`). */
+    stepClick: "qx.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "stepper"
+    },
+
+    /** Array of step objects (`{ label, description?, status? }`). */
+    steps: {
+      check: "Array",
+      init: [],
+      apply: "_rebuild",
+      event: "changeSteps"
+    },
+
+    /** Zero-based index of the currently active step. */
+    active: {
+      check: "Number",
+      init: 0,
+      apply: "_rebuild",
+      event: "changeActive"
+    },
+
+    /** Layout axis (`"horizontal"` or `"vertical"`). */
+    orientation: {
+      check: ["horizontal", "vertical"],
+      init: "horizontal",
+      themeable: true,
+      apply: "_applyOrientation",
+      event: "changeOrientation"
+    },
+
+    /** Whether steps can be clicked directly to jump between steps. */
+    clickable: {
+      check: "Boolean",
+      init: false,
+      apply: "_rebuild",
+      event: "changeClickable"
+    }
+  },
+
+  members: {
+    /** Advance to the next step (clamped to `steps.length`). */
+    nextStep() {
+      const steps = this.getSteps() || [];
+      if (this.getActive() < steps.length) {
+        this.setActive(this.getActive() + 1);
+      }
+    },
+
+    /** Return to the previous step (clamped to `0`). */
+    prevStep() {
+      if (this.getActive() > 0) {
+        this.setActive(this.getActive() - 1);
+      }
+    },
+
+    /**
+     * Jump directly to a specific 0-based step index.
+     *
+     * @param {number} index Target 0-based step index.
+     */
+    goToStep(index) {
+      const steps = this.getSteps() || [];
+      const clamped = Math.max(0, Math.min(steps.length, Math.floor(index)));
+      this.setActive(clamped);
+    },
+
+    _applyOrientation(value, old) {
+      this._setAttribute("data-orientation", value || "horizontal");
+      this._syncModifierState("orientation", value, old);
+    },
+
+    /** @protected */
+    _rebuild() {
+      const el = this.getContentElement();
+      el.removeAll();
+
+      const steps = this.getSteps() || [];
+      const active = Math.max(0, Math.floor(this.getActive() || 0));
+      const clickable = this.getClickable();
+
+      steps.forEach((step, idx) => {
+        const status =
+          step && step.status
+            ? step.status
+            : idx < active
+              ? "completed"
+              : idx === active
+                ? "active"
+                : "pending";
+
+        const liAttrs = {
+          class: "ville-stepper-step",
+          "data-status": status
+        };
+        if (status === "active") {
+          liAttrs["aria-current"] = "step";
+        }
+        const li = new ville.html.Element("li", null, liAttrs);
+
+        const triggerTag = clickable ? "button" : "div";
+        const triggerAttrs = {
+          class: "ville-stepper-trigger"
+        };
+        if (clickable) {
+          triggerAttrs.type = "button";
+        }
+        const trigger = new ville.html.Element(triggerTag, null, triggerAttrs);
+
+        const indicator = new ville.html.Element("span", null, {
+          class: "ville-stepper-indicator",
+          "aria-hidden": "true"
+        });
+        indicator.add(new ville.html.Text(status === "completed" ? "✓" : String(idx + 1)));
+
+        const textWrap = new ville.html.Element("span", null, {
+          class: "ville-stepper-content"
+        });
+        const labelEl = new ville.html.Element("span", null, {
+          class: "ville-stepper-label"
+        });
+        labelEl.add(new ville.html.Text(step && step.label ? String(step.label) : `Step ${idx + 1}`));
+        textWrap.add(labelEl);
+
+        if (step && step.description) {
+          const descEl = new ville.html.Element("span", null, {
+            class: "ville-stepper-description"
+          });
+          descEl.add(new ville.html.Text(String(step.description)));
+          textWrap.add(descEl);
+        }
+
+        trigger.add(indicator);
+        trigger.add(textWrap);
+
+        if (clickable) {
+          trigger.addListener("click", () => {
+            if (this.isEnabled()) {
+              this.setActive(idx);
+              this.fireDataEvent("stepClick", { index: idx, step });
+            }
+          });
+        }
+
+        li.add(trigger);
+        if (idx < steps.length - 1) {
+          li.add(
+            new ville.html.Element("span", null, {
+              class: "ville-stepper-connector",
+              "aria-hidden": "true"
+            })
+          );
+        }
+
+        el.add(li);
+      });
+
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  }
+});
+
+
 /* === ville.ui.overlay.Affix (Standalone Transpiled) === */
 /**
  * 
@@ -48813,6 +52403,164 @@ qx.Class.define("ville.ui.overlay.Modal", {
 });
 
 
+/* === ville.ui.overlay.AlertDialog (Standalone Transpiled) === */
+/**
+ * Path B Semantic Confirmation Dialog (`ville.ui.overlay.AlertDialog` — v1.0 Core Gap Batch).
+ *
+ * Extends `ville.ui.overlay.Modal` on native `<dialog role="alertdialog" aria-modal="true">`
+ * with non-dismissible backdrop by default, structured message body, severity semantics,
+ * and dedicated Cancel / Confirm actions emitting `"confirm"` and `"cancel"` events.
+ */
+qx.Class.define("ville.ui.overlay.AlertDialog", {
+  extend: ville.ui.overlay.Modal,
+
+  /**
+   * @param {string|null} [caption="Confirm action"] Dialog heading.
+   * @param {string|null} [message=null] Confirmation body message.
+   * @param {"info"|"warning"|"danger"} [severity="warning"] Action severity tone.
+   */
+  construct(caption = "Confirm action", message = null, severity = "warning") {
+    // @ts-ignore
+    ville.ui.overlay.Modal.call(this, caption);
+
+    const el = this.getContentElement();
+    el.addClass("ville-alert-dialog");
+    el.setAttribute("role", "alertdialog");
+    el.setAttribute("aria-modal", "true");
+
+    this.setCloseOnClickOutside(false);
+    this.setShowCloseButton(false);
+    this.setSize("sm");
+
+    const msgLabel = new ville.ui.basic.Label(message != null ? String(message) : "");
+    msgLabel.addClass("ville-alert-dialog-message");
+    this.add(msgLabel);
+
+    const footer = new ville.ui.core.Box(new ville.ui.layout.HBox(8));
+    footer.addClass("ville-alert-dialog-actions");
+
+    const cancelBtn = new ville.ui.form.Button("Cancel");
+    cancelBtn.addListener("execute", () => this.cancel());
+
+    const confirmBtn = new ville.ui.form.Button("Confirm");
+    confirmBtn.addClass("ville-alert-dialog-confirm");
+    confirmBtn.addListener("execute", () => this.confirm());
+
+    footer.add(cancelBtn);
+    footer.add(confirmBtn);
+    this.add(footer);
+
+    this.__messageLabel = msgLabel;
+    this.__cancelBtn = cancelBtn;
+    this.__confirmBtn = confirmBtn;
+
+    this.initCancelLabel();
+    this.initConfirmLabel();
+    this.setSeverity(severity || "warning");
+    if (message != null) {
+      this.setMessage(String(message));
+    }
+  },
+
+  events: {
+    /** Fired when the user confirms the dialog action. */
+    confirm: "qx.event.type.Event",
+
+    /** Fired when the user cancels the dialog action. */
+    cancel: "qx.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "alertdialog"
+    },
+
+    /** Confirmation prompt body text. */
+    message: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMessage",
+      event: "changeMessage"
+    },
+
+    /** Text for the primary confirm button. */
+    confirmLabel: {
+      check: "String",
+      init: "Confirm",
+      apply: "_applyConfirmLabel"
+    },
+
+    /** Text for the secondary cancel button. */
+    cancelLabel: {
+      check: "String",
+      init: "Cancel",
+      apply: "_applyCancelLabel"
+    },
+
+    /** Visual severity tone (`"info"`, `"warning"`, `"danger"`). */
+    severity: {
+      check: ["info", "warning", "danger"],
+      init: "warning",
+      themeable: true,
+      apply: "_applySeverity",
+      event: "changeSeverity"
+    }
+  },
+
+  members: {
+    /** @type {ville.ui.basic.Label|null} @private */
+    __messageLabel: null,
+    /** @type {ville.ui.form.Button|null} @private */
+    __cancelBtn: null,
+    /** @type {ville.ui.form.Button|null} @private */
+    __confirmBtn: null,
+
+    /** Confirm the action, close the dialog with `"confirm"`, and emit `"confirm"`. */
+    confirm() {
+      this.close("confirm");
+      this.fireEvent("confirm");
+    },
+
+    /** Cancel the action, close the dialog with `"cancel"`, and emit `"cancel"`. */
+    cancel() {
+      this.close("cancel");
+      this.fireEvent("cancel");
+    },
+
+    _applyMessage(value) {
+      if (this.__messageLabel) {
+        this.__messageLabel.setValue(value != null ? String(value) : "");
+      }
+    },
+
+    _applyConfirmLabel(value) {
+      if (this.__confirmBtn) {
+        this.__confirmBtn.setLabel(value || "Confirm");
+      }
+    },
+
+    _applyCancelLabel(value) {
+      if (this.__cancelBtn) {
+        this.__cancelBtn.setLabel(value || "Cancel");
+      }
+    },
+
+    _applySeverity(value, old) {
+      this._setAttribute("data-severity", value || "warning");
+      this._syncModifierState("severity", value, old);
+    }
+  },
+
+  destruct() {
+    this.__messageLabel = null;
+    this.__cancelBtn = null;
+    this.__confirmBtn = null;
+  }
+});
+
+
 /* === ville.ui.overlay.Drawer (Standalone Transpiled) === */
 /**
  * Hero UI v3-Parity Top-Layer `<dialog>` Slide-Out Drawer (`ville.ui.overlay.Drawer`).
@@ -49105,6 +52853,520 @@ qx.Class.define("ville.ui.overlay.FloatingIndicator", {
     }
 
   });
+
+
+/* === ville.ui.overlay.LightBox (Standalone Transpiled) === */
+/**
+ * Path B Full-Screen & Contained Editorial Media LightBox (`ville.ui.overlay.LightBox`).
+ *
+ * Extends `ville.ui.overlay.Modal` on native HTML5 `<dialog>` in `#top-layer` with
+ * zero z-index hacks, native focus trapping, `Escape` dismissal, keyboard `ArrowLeft` /
+ * `ArrowRight` / `Home` / `End` navigation, and two layout modes:
+ *   - `"fullscreen"` (default): 100dvw × 100dvh edge-to-edge editorial hero lightbox
+ *     (top-right pill Close, bottom-left headline/copy/CTA over a dark gradient scrim,
+ *     bottom-right circular Prev/Next controls).
+ *   - `"contained"`: Centered rounded gallery modal (`92dvw × 88dvh`).
+ *
+ * Zero raw HTML string injection, 100% SSR-safe via `ville.html.Element` & `ville.html.Text`.
+ */
+qx.Class.define("ville.ui.overlay.LightBox", {
+  extend: ville.ui.overlay.Modal,
+
+  /**
+   * @param {Array<Object>} [slides=[]] Slide items:
+   *   `{ img, alt, kicker, title, description, credit, ctaLabel, ctaHref }`.
+   * @param {"fullscreen"|"contained"} [mode="fullscreen"] LightBox presentation mode.
+   */
+  construct(slides = [], mode = "fullscreen") {
+    // @ts-ignore
+    ville.ui.overlay.Modal.call(this, null);
+
+    const el = this.getContentElement();
+    el.addClass("ville-lightbox");
+    el.setAttribute("aria-roledescription", "lightbox");
+
+    // LightBox renders its own top-right pill Close & full-bleed stage
+    this.setShowCloseButton(false);
+    const defaultHeader = this.getChildControl("header", true);
+    if (defaultHeader) {
+      defaultHeader.exclude();
+    }
+    const defaultPane = this.getChildControl("pane", true);
+    if (defaultPane) {
+      defaultPane.addClass("ville-lightbox-pane");
+    }
+
+    this.__buildStage();
+
+    el.addListener("keydown", (e) => {
+      const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
+      const key = nativeEvt?.key;
+      if (key === "ArrowLeft") {
+        this.prev();
+      } else if (key === "ArrowRight") {
+        this.next();
+      } else if (key === "Home") {
+        this.goTo(0);
+      } else if (key === "End") {
+        const list = this.getSlides() || [];
+        if (list.length > 0) {
+          this.goTo(list.length - 1);
+        }
+      }
+    });
+
+    this.setMode(mode || "fullscreen");
+    this.initCloseLabel();
+    this.initShowCounter();
+    this.initShowDots();
+    if (Array.isArray(slides) && slides.length > 0) {
+      this.setSlides(slides);
+    } else {
+      this._renderSlide();
+    }
+  },
+
+  events: {
+    /** Fired when the active slide changes; data is `{ index, slide }`. */
+    slideChange: "qx.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "lightbox"
+    },
+
+    /** Array of slide objects `{ img, alt, kicker, title, description, credit, ctaLabel, ctaHref }`. */
+    slides: {
+      check: "Array",
+      init: null,
+      nullable: true,
+      apply: "_applySlides",
+      event: "changeSlides"
+    },
+
+    /** Zero-based index of the currently displayed slide. */
+    activeIndex: {
+      check: "Integer",
+      init: 0,
+      apply: "_applyActiveIndex",
+      event: "changeActiveIndex"
+    },
+
+    /** Presentation mode: `"fullscreen"` (100dvw × 100dvh hero) or `"contained"`. */
+    mode: {
+      check: ["fullscreen", "contained"],
+      init: "fullscreen",
+      themeable: true,
+      apply: "_applyMode",
+      event: "changeMode"
+    },
+
+    /** Whether Prev/Next wraps around at the ends of the slide list. */
+    loop: {
+      check: "Boolean",
+      init: true
+    },
+
+    /** Label displayed on the top-right pill close button. */
+    closeLabel: {
+      check: "String",
+      init: "Close",
+      apply: "_applyCloseLabel"
+    },
+
+    /** Whether to display the top-left `1 / N` slide counter badge. */
+    showCounter: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyShowCounter"
+    },
+
+    /** Whether to display clickable dot indicators in the bottom-right nav bar. */
+    showDots: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyShowDots"
+    }
+  },
+
+  members: {
+    __stageEl: null,
+    __imgEl: null,
+    __counterEl: null,
+    __counterText: null,
+    __closeBtnEl: null,
+    __closeBtnText: null,
+    __kickerEl: null,
+    __kickerText: null,
+    __titleEl: null,
+    __titleText: null,
+    __descEl: null,
+    __descText: null,
+    __creditEl: null,
+    __creditText: null,
+    __ctaEl: null,
+    __ctaText: null,
+    __dotsEl: null,
+    __prevBtnEl: null,
+    __nextBtnEl: null,
+
+    __buildStage() {
+      const stage = new ville.html.Element("div", null, {
+        class: "ville-lightbox-stage"
+      });
+
+      // Full-bleed background media + gradient scrim
+      const img = new ville.html.Element("img", null, {
+        class: "ville-lightbox-img",
+        alt: ""
+      });
+      stage.add(img);
+
+      const scrim = new ville.html.Element("div", null, {
+        class: "ville-lightbox-scrim",
+        "aria-hidden": "true"
+      });
+      stage.add(scrim);
+
+      // Top bar: slide counter (left) + white pill Close button (right)
+      const topbar = new ville.html.Element("div", null, {
+        class: "ville-lightbox-topbar"
+      });
+
+      const counter = new ville.html.Element("span", null, {
+        class: "ville-lightbox-counter",
+        "aria-live": "polite"
+      });
+      const counterText = new ville.html.Text("0 / 0");
+      counter.add(counterText);
+
+      const closeBtn = new ville.html.Element("button", null, {
+        type: "button",
+        class: "ville-lightbox-close",
+        "aria-label": "Close lightbox"
+      });
+      const closeBtnText = new ville.html.Text("Close");
+      closeBtn.add(closeBtnText);
+      closeBtn.addListener("click", () => this.close());
+
+      topbar.add(counter);
+      topbar.add(closeBtn);
+      stage.add(topbar);
+
+      // Bottom editorial overlay: copy + CTA (left) and dots + circular arrows (right)
+      const bottom = new ville.html.Element("div", null, {
+        class: "ville-lightbox-bottom"
+      });
+
+      const copy = new ville.html.Element("div", null, {
+        class: "ville-lightbox-copy"
+      });
+
+      const kicker = new ville.html.Element("div", null, {
+        class: "ville-lightbox-kicker"
+      });
+      const kickerText = new ville.html.Text("");
+      kicker.add(kickerText);
+
+      const title = new ville.html.Element("h2", null, {
+        class: "ville-lightbox-title"
+      });
+      const titleText = new ville.html.Text("");
+      title.add(titleText);
+
+      const desc = new ville.html.Element("p", null, {
+        class: "ville-lightbox-desc"
+      });
+      const descText = new ville.html.Text("");
+      desc.add(descText);
+
+      const credit = new ville.html.Element("p", null, {
+        class: "ville-lightbox-credit"
+      });
+      const creditText = new ville.html.Text("");
+      credit.add(creditText);
+
+      const cta = new ville.html.Element("a", null, {
+        class: "ville-lightbox-cta",
+        target: "_blank",
+        rel: "noopener"
+      });
+      const ctaText = new ville.html.Text("");
+      cta.add(ctaText);
+
+      copy.add(kicker);
+      copy.add(title);
+      copy.add(desc);
+      copy.add(credit);
+      copy.add(cta);
+
+      const controls = new ville.html.Element("div", null, {
+        class: "ville-lightbox-controls"
+      });
+
+      const dots = new ville.html.Element("div", null, {
+        class: "ville-lightbox-dots",
+        role: "tablist",
+        "aria-label": "Select slide"
+      });
+
+      const arrows = new ville.html.Element("div", null, {
+        class: "ville-lightbox-arrows"
+      });
+
+      const prevBtn = new ville.html.Element("button", null, {
+        type: "button",
+        class: "ville-lightbox-arrow",
+        "aria-label": "Previous slide"
+      });
+      prevBtn.add(new ville.html.Text("←"));
+      prevBtn.addListener("click", () => this.prev());
+
+      const nextBtn = new ville.html.Element("button", null, {
+        type: "button",
+        class: "ville-lightbox-arrow",
+        "aria-label": "Next slide"
+      });
+      nextBtn.add(new ville.html.Text("→"));
+      nextBtn.addListener("click", () => this.next());
+
+      arrows.add(prevBtn);
+      arrows.add(nextBtn);
+      controls.add(dots);
+      controls.add(arrows);
+      bottom.add(copy);
+      bottom.add(controls);
+      stage.add(bottom);
+
+      this.getChildControl("pane").getContentElement().add(stage);
+
+      this.__stageEl = stage;
+      this.__imgEl = img;
+      this.__counterEl = counter;
+      this.__counterText = counterText;
+      this.__closeBtnEl = closeBtn;
+      this.__closeBtnText = closeBtnText;
+      this.__kickerEl = kicker;
+      this.__kickerText = kickerText;
+      this.__titleEl = title;
+      this.__titleText = titleText;
+      this.__descEl = desc;
+      this.__descText = descText;
+      this.__creditEl = credit;
+      this.__creditText = creditText;
+      this.__ctaEl = cta;
+      this.__ctaText = ctaText;
+      this.__dotsEl = dots;
+      this.__prevBtnEl = prevBtn;
+      this.__nextBtnEl = nextBtn;
+    },
+
+    /** Returns the currently active slide object, or `null` if empty. */
+    getCurrentSlide() {
+      const list = this.getSlides();
+      if (!Array.isArray(list) || list.length === 0) {
+        return null;
+      }
+      const idx = Math.max(0, Math.min(this.getActiveIndex(), list.length - 1));
+      return list[idx] || null;
+    },
+
+    /** Advances to the next slide (wraps if `loop` is true). */
+    next() {
+      const list = this.getSlides();
+      if (!Array.isArray(list) || list.length <= 1) {
+        return;
+      }
+      const cur = this.getActiveIndex();
+      if (cur + 1 < list.length) {
+        this.setActiveIndex(cur + 1);
+      } else if (this.getLoop()) {
+        this.setActiveIndex(0);
+      }
+    },
+
+    /** Moves to the previous slide (wraps if `loop` is true). */
+    prev() {
+      const list = this.getSlides();
+      if (!Array.isArray(list) || list.length <= 1) {
+        return;
+      }
+      const cur = this.getActiveIndex();
+      if (cur - 1 >= 0) {
+        this.setActiveIndex(cur - 1);
+      } else if (this.getLoop()) {
+        this.setActiveIndex(list.length - 1);
+      }
+    },
+
+    /** Navigates directly to a specific zero-based slide index. */
+    goTo(index) {
+      const list = this.getSlides();
+      if (!Array.isArray(list) || list.length === 0) {
+        return;
+      }
+      const clamped = Math.max(0, Math.min(Number(index) || 0, list.length - 1));
+      this.setActiveIndex(clamped);
+    },
+
+    /** Opens the lightbox, optionally jumping directly to a slide index. */
+    openAt(index) {
+      if (index !== undefined && index !== null) {
+        this.goTo(index);
+      }
+      this.open();
+    },
+
+    _applySlides() {
+      this._rebuildDots();
+      const list = this.getSlides() || [];
+      if (this.getActiveIndex() >= list.length && list.length > 0) {
+        this.setActiveIndex(0);
+      } else {
+        this._renderSlide();
+      }
+    },
+
+    _applyActiveIndex(value) {
+      this._renderSlide();
+      const slide = this.getCurrentSlide();
+      if (slide) {
+        this.fireDataEvent("slideChange", { index: value, slide });
+      }
+    },
+
+    _applyMode(value, old) {
+      this._syncModifierState("mode", value, old);
+      const el = this.getContentElement();
+      if (el) {
+        el.setAttribute("data-mode", value || "fullscreen");
+      }
+    },
+
+    _applyCloseLabel(value) {
+      if (this.__closeBtnText) {
+        this.__closeBtnText.setText(value || "Close");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _applyShowCounter(value) {
+      if (this.__counterEl) {
+        this.__counterEl.setAttribute("data-hidden", value ? null : "true");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _applyShowDots(value) {
+      if (this.__dotsEl) {
+        this.__dotsEl.setAttribute("data-hidden", value ? null : "true");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _rebuildDots() {
+      if (!this.__dotsEl) {
+        return;
+      }
+      this.__dotsEl.removeAll();
+      const list = this.getSlides() || [];
+      list.forEach((slide, i) => {
+        const dot = new ville.html.Element("button", null, {
+          type: "button",
+          class: "ville-lightbox-dot",
+          role: "tab",
+          "aria-label": `Slide ${i + 1}${slide?.title ? `: ${slide.title}` : ""}`,
+          "aria-selected": String(i === this.getActiveIndex())
+        });
+        dot.addListener("click", () => this.goTo(i));
+        this.__dotsEl.add(dot);
+      });
+    },
+
+    _renderSlide() {
+      if (!this.__imgEl) {
+        return;
+      }
+      const list = this.getSlides() || [];
+      const total = list.length;
+      const idx = total > 0 ? Math.max(0, Math.min(this.getActiveIndex(), total - 1)) : 0;
+      const slide = total > 0 ? list[idx] : null;
+
+      if (slide) {
+        this.__imgEl.setAttribute("src", slide.img || "");
+        this.__imgEl.setAttribute("alt", slide.alt || slide.title || "");
+        this.__counterText.setText(`${idx + 1} / ${total}`);
+
+        this.__kickerText.setText(slide.kicker || "");
+        this.__kickerEl.setAttribute("data-empty", slide.kicker ? null : "true");
+
+        this.__titleText.setText(slide.title || "");
+        this.__titleEl.setAttribute("data-empty", slide.title ? null : "true");
+
+        const descStr = slide.description || slide.fact || "";
+        this.__descText.setText(descStr);
+        this.__descEl.setAttribute("data-empty", descStr ? null : "true");
+
+        this.__creditText.setText(slide.credit || "");
+        this.__creditEl.setAttribute("data-empty", slide.credit ? null : "true");
+
+        if (slide.ctaLabel && slide.ctaHref) {
+          this.__ctaText.setText(slide.ctaLabel);
+          this.__ctaEl.setAttribute("href", slide.ctaHref);
+          this.__ctaEl.setAttribute("data-empty", null);
+        } else {
+          this.__ctaText.setText("");
+          this.__ctaEl.removeAttribute("href");
+          this.__ctaEl.setAttribute("data-empty", "true");
+        }
+      } else {
+        this.__imgEl.setAttribute("src", "");
+        this.__imgEl.setAttribute("alt", "");
+        this.__counterText.setText("0 / 0");
+        this.__kickerText.setText("");
+        this.__titleText.setText("");
+        this.__descText.setText("");
+        this.__creditText.setText("");
+        this.__ctaText.setText("");
+        this.__ctaEl.setAttribute("data-empty", "true");
+      }
+
+      const dotChildren = this.__dotsEl.getChildren ? this.__dotsEl.getChildren() : [];
+      dotChildren.forEach((dot, i) => {
+        dot.setAttribute("aria-selected", String(i === idx));
+      });
+
+      const disableNav = total <= 1;
+      this.__prevBtnEl.setAttribute("disabled", disableNav ? "disabled" : null);
+      this.__nextBtnEl.setAttribute("disabled", disableNav ? "disabled" : null);
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__stageEl = null;
+    this.__imgEl = null;
+    this.__counterEl = null;
+    this.__counterText = null;
+    this.__closeBtnEl = null;
+    this.__closeBtnText = null;
+    this.__kickerEl = null;
+    this.__kickerText = null;
+    this.__titleEl = null;
+    this.__titleText = null;
+    this.__descEl = null;
+    this.__descText = null;
+    this.__creditEl = null;
+    this.__creditText = null;
+    this.__ctaEl = null;
+    this.__ctaText = null;
+    this.__dotsEl = null;
+    this.__prevBtnEl = null;
+    this.__nextBtnEl = null;
+  }
+});
 
 
 /* === ville.ui.overlay.Notification (Standalone Transpiled) === */
@@ -50770,6 +55032,87 @@ qx.Class.define("ville.ui.root.Application", {
    */
   destruct() {
     this.__doc = null;
+  }
+});
+
+
+/* === ville.ui.root.Inline (Standalone Transpiled) === */
+/**
+ * Inline root widget for embedding Mode 3 (`ville.ui.*`) widgets into any existing
+ * host DOM element (Strangler-Fig migrations, Laravel Blade templates, or partial-page
+ * mounts without taking over `document.body` or `#ville-app`).
+ *
+ * Replaces `qx.ui.root.Inline` with a lightweight Path B wrapper around `ville.html.Root`.
+ *
+ * @example
+ * const root = new ville.ui.root.Inline(document.getElementById("sidebar-widget"));
+ * root.add(new ville.ui.form.Button("Save"));
+ */
+qx.Class.define("ville.ui.root.Inline", {
+  extend: ville.ui.root.Abstract,
+
+  /**
+   * Creates a new inline root bound to a caller-supplied DOM element (or ID/CSS selector).
+   *
+   * @param {HTMLElement|string} el Host DOM element, element ID, or CSS selector.
+   */
+  construct(el) {
+    this.__hostEl = el;
+
+    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.root.Abstract.call(this) inside qx.Class.define
+    ville.ui.root.Abstract.call(this);
+
+    // Eagerly materialize and bind the ville.html.Root element
+    this.getContentElement();
+  },
+
+  members: {
+    /** @type {HTMLElement|string|null} @private */
+    __hostEl: null,
+
+    /**
+     * Resolves the caller-supplied host DOM element and binds a `ville.html.Root` to it.
+     *
+     * @this {ville.ui.root.Inline}
+     * @returns {ville.html.Root} Root HTML element wrapper.
+     * @protected
+     */
+    _createContentElement() {
+      let elem = this.__hostEl;
+      if (typeof elem === "string" && typeof document !== "undefined") {
+        elem = document.getElementById(elem) || document.querySelector(elem);
+      }
+
+      if (!elem || typeof elem !== "object") {
+        throw new Error(
+          `ville.ui.root.Inline: Unable to resolve host DOM element (${String(this.__hostEl)}).`
+        );
+      }
+
+      const root = new ville.html.Root(/** @type {HTMLElement} */ (elem));
+      root.connectObject(this);
+
+      ville.html.Element.flush();
+
+      return root;
+    },
+
+    /**
+     * Disposes the inline root widget and clears Ville-managed children without
+     * removing the host container element from the page.
+     *
+     * @this {ville.ui.root.Inline}
+     */
+    destroy() {
+      if (this.isDisposed()) {
+        return;
+      }
+      ville.ui.root.Abstract.prototype.destroy.call(this);
+    }
+  },
+
+  destruct() {
+    this.__hostEl = null;
   }
 });
 
@@ -55384,6 +59727,7 @@ qx.Class.define("ville.ui.table.Table", {
     this.__columnAlignments = {};
     this.__hiddenColumns = new Set();
     this.__selectedRowIndices = new Set();
+    this.__anchorRowIndex = -1;
     this.__scrollTop = 0;
     this.__focusedCol = 0;
     this.__focusedRow = 0;
@@ -55432,7 +59776,10 @@ qx.Class.define("ville.ui.table.Table", {
     cellDbltap: "qx.event.type.Data",
 
     /** Fired when column visibility changes. Data: `{ columnIndex, visible }` */
-    columnVisibilityChanged: "qx.event.type.Data"
+    columnVisibilityChanged: "qx.event.type.Data",
+
+    /** Fired when a table row is right-clicked (`contextmenu`). Data: `{ rowIndex, colIndex, rowData, nativeEvent }` */
+    rowContextMenu: "qx.event.type.Data"
   },
 
   properties: {
@@ -55603,12 +59950,27 @@ qx.Class.define("ville.ui.table.Table", {
       init: true
     },
 
+    /** Optional callback `(rowData, rowIndex) => string|null` returning extra CSS class(es) for each `<tr>`. */
+    rowClassCallback: {
+      check: "Function",
+      nullable: true,
+      init: null,
+      apply: "_scheduleTableRender"
+    },
+
     /** Live search substring highlighted across visible cells via `CSS.highlights`. */
     highlightQuery: {
       check: "String",
       nullable: true,
       init: null,
       apply: "_applyHighlightQuery"
+    },
+
+    /** Optional `ville.ui.menu.Menu` automatically opened on row right-click (`contextmenu`). */
+    contextMenu: {
+      nullable: true,
+      init: null,
+      event: "changeContextMenu"
     }
   },
 
@@ -55711,6 +60073,7 @@ qx.Class.define("ville.ui.table.Table", {
           });
           tblEl.addListener("click", this._onTableClick, this);
           tblEl.addListener("dblclick", this._onTableDblClick, this);
+          tblEl.addListener("contextmenu", this._onTableContextMenu, this);
           tblEl.addListener("keydown", this._onTableKeyDown, this);
           tblEl.addListener("pointerdown", this._onHeaderResizePointerDown, this);
           break;
@@ -55826,6 +60189,10 @@ qx.Class.define("ville.ui.table.Table", {
     _applySelectionMode(value) {
       if (this.__selectionModel) {
         this.__selectionModel.setSelectionMode(value);
+      }
+      const tblWidget = this.getChildControl("table-el", true);
+      if (tblWidget) {
+        tblWidget.setAttribute("aria-multiselectable", value === "multi" ? "true" : null);
       }
     },
 
@@ -56277,6 +60644,21 @@ qx.Class.define("ville.ui.table.Table", {
     },
 
     /**
+     * Selects all rows in the current table model (Finder `Cmd/Ctrl+A` parity).
+     */
+    selectAll() {
+      const model = this.getTableModel();
+      if (!model || this.getSelectionMode() === "none") return;
+      const rowCount = model.getRowCount();
+      const all = [];
+      for (let i = 0; i < rowCount; i++) {
+        all.push(i);
+      }
+      this.setSelectedRowIndices(all);
+      this.fireDataEvent("changeSelection", this.getSelectedRowIndices());
+    },
+
+    /**
      * Clears the current row selection.
      */
     resetSelection() {
@@ -56334,6 +60716,10 @@ qx.Class.define("ville.ui.table.Table", {
       const isCompact = Boolean(this.getCompact());
       this._setAttribute("data-compact", flagBool(isCompact));
       tableWidget.setAttribute("data-compact", flagBool(isCompact));
+      tableWidget.setAttribute(
+        "aria-multiselectable",
+        this.getSelectionMode() === "multi" ? "true" : null
+      );
 
       const totalCols = model.getColumnCount();
       const tcm = this.getTableColumnModel();
@@ -56610,6 +60996,7 @@ qx.Class.define("ville.ui.table.Table", {
           );
         }
 
+        const rowClassCb = this.getRowClassCallback();
         for (let r = startRow; r < endRow; r++) {
           const isSelected = this.__selectedRowIndices.has(r);
           const rowLoaded =
@@ -56623,9 +61010,20 @@ qx.Class.define("ville.ui.table.Table", {
           const cvStyle = useTier2
             ? `height:${rowH}px;`
             : `content-visibility:auto;contain-intrinsic-size:auto ${rowH}px;`;
+          let extraRowCls = "";
+          if (typeof rowClassCb === "function" && rowLoaded) {
+            const rowDataForCls =
+              typeof model.getRowDataAsMap === "function"
+                ? model.getRowDataAsMap(r)
+                : model.getRowData(r);
+            const cbRes = rowClassCb(rowDataForCls, r);
+            if (cbRes) {
+              extraRowCls = " " + escape(String(cbRes).trim());
+            }
+          }
 
           parts.push(
-            `<tr class="${trCls}" data-row-index="${r}" tabindex="0"${rowBorderAttr}${hoverAttr}${stripedAttr}${selAttr}${loadingAttr} style="${cvStyle}">`
+            `<tr class="${trCls}${extraRowCls}" data-row-index="${r}" tabindex="0"${rowBorderAttr}${hoverAttr}${stripedAttr}${selAttr}${loadingAttr} style="${cvStyle}">`
           );
 
           for (let v = 0; v < visibleCols.length; v++) {
@@ -56866,13 +61264,22 @@ qx.Class.define("ville.ui.table.Table", {
 
       const selMode = this.getSelectionMode();
       if (selMode !== "none") {
-        if (selMode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey)) {
+        if (selMode === "multi" && nativeEvt.shiftKey && this.__anchorRowIndex >= 0) {
+          const lo = Math.min(this.__anchorRowIndex, rowIdx);
+          const hi = Math.max(this.__anchorRowIndex, rowIdx);
+          this.__selectedRowIndices.clear();
+          for (let i = lo; i <= hi; i++) {
+            this.__selectedRowIndices.add(i);
+          }
+        } else if (selMode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey)) {
+          this.__anchorRowIndex = rowIdx;
           if (this.__selectedRowIndices.has(rowIdx)) {
             this.__selectedRowIndices.delete(rowIdx);
           } else {
             this.__selectedRowIndices.add(rowIdx);
           }
         } else {
+          this.__anchorRowIndex = rowIdx;
           this.__selectedRowIndices.clear();
           this.__selectedRowIndices.add(rowIdx);
         }
@@ -56889,6 +61296,55 @@ qx.Class.define("ville.ui.table.Table", {
           selectedIndices: selIndices
         });
         this.fireDataEvent("changeSelection", selIndices);
+      }
+    },
+
+    _onTableContextMenu(e) {
+      if (!this.getEnabled()) return;
+      const model = this.getTableModel();
+      if (!model) return;
+
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      if (!target || typeof target.closest !== "function") return;
+
+      const tr = target.closest("tr[data-row-index]");
+      if (!tr) return;
+      const td = target.closest("td[data-col-index]");
+
+      const rowIdx = Number(tr.getAttribute("data-row-index"));
+      const colIdx = td ? Number(td.getAttribute("data-col-index")) : -1;
+      const rowData =
+        typeof model.getRowDataAsMap === "function"
+          ? model.getRowDataAsMap(rowIdx)
+          : model.getRowData(rowIdx);
+
+      if (this.getSelectionMode() !== "none" && !this.__selectedRowIndices.has(rowIdx)) {
+        this.setSelectedRowIndices([rowIdx]);
+      }
+
+      this.fireDataEvent("rowContextMenu", {
+        rowIndex: rowIdx,
+        colIndex: colIdx,
+        rowData,
+        nativeEvent: nativeEvt
+      });
+
+      const menu = this.getContextMenu();
+      if (menu) {
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") {
+          nativeEvt.preventDefault();
+        }
+        const x = nativeEvt && typeof nativeEvt.clientX === "number" ? nativeEvt.clientX : 0;
+        const y = nativeEvt && typeof nativeEvt.clientY === "number" ? nativeEvt.clientY : 0;
+        if (typeof menu.openAtPoint === "function") {
+          menu.openAtPoint({ left: x, top: y });
+        } else if (typeof menu.placeToPoint === "function" && typeof menu.show === "function") {
+          menu.placeToPoint({ left: x, top: y });
+          menu.show();
+        } else if (typeof menu.open === "function") {
+          menu.open();
+        }
       }
     },
 
@@ -57045,6 +61501,23 @@ qx.Class.define("ville.ui.table.Table", {
 
       const rowIdx = Number(tr.getAttribute("data-row-index"));
       const rowCount = model.getRowCount();
+
+      if (
+        (nativeEvt.metaKey || nativeEvt.ctrlKey) &&
+        String(key).toLowerCase() === "a" &&
+        this.getSelectionMode() === "multi"
+      ) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+        this.selectAll();
+        return;
+      }
+
+      if (key === "Escape" && this.__selectedRowIndices.size > 0) {
+        this.resetSelection();
+        this.fireDataEvent("changeSelection", []);
+        return;
+      }
 
       if (key === "ArrowDown" || key === "ArrowUp") {
         if (typeof e.preventDefault === "function") e.preventDefault();
@@ -59300,7 +63773,7 @@ qx.Class.define("ville.ui.toolbar.SplitButton", {
  */
 qx.Class.define("ville.ui.tree.Tree", {
   extend: ville.ui.core.Widget,
-  implement: [ville.ui.core.ISingleSelection],
+  implement: [ville.ui.core.ISingleSelection, ville.ui.core.IMultiSelection],
 
   /**
    * @param {ville.ui.tree.TreeFolder|Array<Object>|null} [rootOrItems=null] Optional initial root folder or items array.
@@ -59310,7 +63783,8 @@ qx.Class.define("ville.ui.tree.Tree", {
     ville.ui.core.Widget.call(this);
 
     this.__nodeByHash = new Map();
-    this.__selectedNode = null;
+    this.__selectedNodes = [];
+    this.__anchorNode = null;
 
     const el = this.getContentElement();
     el.setAttributes({
@@ -59372,6 +63846,14 @@ qx.Class.define("ville.ui.tree.Tree", {
       event: "changeValue"
     },
 
+    /** Selection mode (`"single"`, `"multi"`, `"additive"`, `"one"`). */
+    selectionMode: {
+      check: ["single", "multi", "additive", "one"],
+      init: "single",
+      apply: "_applySelectionMode",
+      event: "changeSelectionMode"
+    },
+
     /** Live search substring highlighted across visible tree labels via `CSS.highlights`. */
     highlightQuery: {
       check: "String",
@@ -59385,8 +63867,11 @@ qx.Class.define("ville.ui.tree.Tree", {
     /** @type {Map<string, ville.ui.tree.TreeFolder>} @private */
     __nodeByHash: null,
 
+    /** @type {ville.ui.tree.TreeFolder[]} @private */
+    __selectedNodes: null,
+
     /** @type {ville.ui.tree.TreeFolder|null} @private */
-    __selectedNode: null,
+    __anchorNode: null,
 
     /** @type {boolean} @private */
     __renderScheduled: false,
@@ -59545,7 +64030,7 @@ qx.Class.define("ville.ui.tree.Tree", {
 
         const isFolder = node.isFolder();
         const isOpen = isFolder && node.getOpen();
-        const isSelected = this.__selectedNode === node;
+        const isSelected = this.__selectedNodes.includes(node);
         const children = node.getChildren();
 
         const chevronGlyphKey = isFolder
@@ -59641,6 +64126,18 @@ qx.Class.define("ville.ui.tree.Tree", {
       ville.ui.core.MDataView.applyCssHighlight(domEl, value);
     },
 
+    _applySelectionMode(value) {
+      const isMulti = value === "multi" || value === "additive";
+      this.getContentElement().setAttribute(
+        "aria-multiselectable",
+        isMulti ? "true" : null
+      );
+      if (!isMulti && this.__selectedNodes && this.__selectedNodes.length > 1) {
+        this.setSelection([this.__selectedNodes[0]]);
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
     _onTreeClick(e) {
       if (!this.getEnabled()) return;
       const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
@@ -59655,11 +64152,37 @@ qx.Class.define("ville.ui.tree.Tree", {
       const node = this.__nodeByHash.get(hash);
       if (!node) return;
 
-      if (node.isFolder() && node.hasChildren()) {
+      const mode = this.getSelectionMode();
+      const isMulti = mode === "multi" || mode === "additive";
+
+      if (node.isFolder() && node.hasChildren() && !nativeEvt.shiftKey && !nativeEvt.ctrlKey && !nativeEvt.metaKey) {
         node.setOpen(!node.getOpen());
       }
 
-      this.setSelection([node]);
+      if (isMulti && nativeEvt.shiftKey && this.__anchorNode) {
+        const visibleNodes = Array.from(this.__nodeByHash.values());
+        const startIdx = visibleNodes.indexOf(this.__anchorNode);
+        const endIdx = visibleNodes.indexOf(node);
+        if (startIdx !== -1 && endIdx !== -1) {
+          const lo = Math.min(startIdx, endIdx);
+          const hi = Math.max(startIdx, endIdx);
+          this.setSelection(visibleNodes.slice(lo, hi + 1));
+        } else {
+          this.__anchorNode = node;
+          this.setSelection([node]);
+        }
+      } else if (mode === "additive" || (mode === "multi" && (nativeEvt.metaKey || nativeEvt.ctrlKey))) {
+        this.__anchorNode = node;
+        if (this.isSelected(node)) {
+          this.removeFromSelection(node);
+        } else {
+          this.addToSelection(node);
+        }
+      } else {
+        this.__anchorNode = node;
+        this.setSelection([node]);
+      }
+
       this.fireDataEvent("nodeClick", {
         node,
         value: node.getEffectiveValue(),
@@ -59669,18 +64192,28 @@ qx.Class.define("ville.ui.tree.Tree", {
 
     _onKeyDown(e) {
       if (!this.getEnabled()) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
+
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const visibleNodes = Array.from(this.__nodeByHash.values());
       if (visibleNodes.length === 0) return;
 
-      const node = this.__selectedNode || visibleNodes[0];
+      const node =
+        (this.__anchorNode && visibleNodes.includes(this.__anchorNode)
+          ? this.__anchorNode
+          : null) ||
+        this.__selectedNodes[0] ||
+        visibleNodes[0];
 
       if (key === "ArrowRight" && node.isFolder()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
         if (!node.getOpen()) {
           node.setOpen(true);
         } else if (node.hasChildren()) {
-          this.setSelection([node.getChildren()[0]]);
+          const firstChild = node.getChildren()[0];
+          this.__anchorNode = firstChild;
+          this.setSelection([firstChild]);
         }
       } else if (key === "ArrowLeft" && node.isFolder() && node.getOpen()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
@@ -59693,28 +64226,79 @@ qx.Class.define("ville.ui.tree.Tree", {
             ? Math.min(visibleNodes.length - 1, idx + 1)
             : Math.max(0, idx - 1);
         if (visibleNodes[nextIdx]) {
+          this.__anchorNode = visibleNodes[nextIdx];
           this.setSelection([visibleNodes[nextIdx]]);
         }
+      } else if (key === "Home") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        this.__anchorNode = visibleNodes[0];
+        this.setSelection([visibleNodes[0]]);
+      } else if (key === "End") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const last = visibleNodes[visibleNodes.length - 1];
+        this.__anchorNode = last;
+        this.setSelection([last]);
+      } else if (key === "Enter") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (node.isFolder() && node.hasChildren()) {
+          node.setOpen(!node.getOpen());
+        }
+        this.fireDataEvent("nodeClick", {
+          node,
+          value: node.getEffectiveValue(),
+          open: node.getOpen()
+        });
+      } else if (key === " " || key === "Spacebar") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        const mode = this.getSelectionMode();
+        if (mode === "multi" || mode === "additive") {
+          if (this.isSelected(node)) {
+            this.removeFromSelection(node);
+          } else {
+            this.addToSelection(node);
+          }
+        } else {
+          this.__anchorNode = node;
+          this.setSelection([node]);
+        }
+        this.fireDataEvent("nodeClick", {
+          node,
+          value: node.getEffectiveValue(),
+          open: node.getOpen()
+        });
       }
     },
 
     // ------------------------------------------------------------------------
-    // ISingleSelection Implementation
+    // ISingleSelection & IMultiSelection Implementation
     // ------------------------------------------------------------------------
 
     getSelection() {
-      return this.__selectedNode ? [this.__selectedNode] : [];
+      return this.__selectedNodes ? this.__selectedNodes.slice() : [];
     },
 
     setSelection(items) {
-      const next = Array.isArray(items) && items.length > 0 ? items[0] : null;
-      const old = this.__selectedNode;
-      if (old === next) return;
+      const resolved = [];
+      if (Array.isArray(items)) {
+        for (const item of items) {
+          if (item && !resolved.includes(item)) {
+            resolved.push(item);
+          }
+        }
+      }
 
-      this.__selectedNode = next;
-      this.setValue(next ? next.getEffectiveValue() : null);
+      const mode = this.getSelectionMode();
+      const finalList =
+        mode === "multi" || mode === "additive" ? resolved : resolved.slice(0, 1);
+
+      const old = this.__selectedNodes ? this.__selectedNodes.slice() : [];
+      if (qx.lang.Array.equals(old, finalList)) return;
+
+      this.__selectedNodes = finalList;
+      const first = finalList[0] || null;
+      this.setValue(first ? first.getEffectiveValue() : null);
       this._scheduleTreeRender();
-      this.fireDataEvent("changeSelection", next ? [next] : [], old ? [old] : []);
+      this.fireDataEvent("changeSelection", finalList.slice(), old);
     },
 
     resetSelection() {
@@ -59722,15 +64306,46 @@ qx.Class.define("ville.ui.tree.Tree", {
     },
 
     isSelected(item) {
-      return this.__selectedNode === item;
+      return Boolean(this.__selectedNodes && this.__selectedNodes.includes(item));
     },
 
     isSelectionEmpty() {
-      return this.__selectedNode === null;
+      return !this.__selectedNodes || this.__selectedNodes.length === 0;
     },
 
     getSelectables() {
       return Array.from(this.__nodeByHash.values());
+    },
+
+    selectAll() {
+      const mode = this.getSelectionMode();
+      if (mode === "multi" || mode === "additive") {
+        this.setSelection(this.getSelectables());
+      }
+    },
+
+    addToSelection(item) {
+      if (!item) return;
+      const mode = this.getSelectionMode();
+      if (mode === "multi" || mode === "additive") {
+        const current = this.getSelection();
+        if (!current.includes(item)) {
+          current.push(item);
+          this.setSelection(current);
+        }
+      } else {
+        this.setSelection([item]);
+      }
+    },
+
+    removeFromSelection(item) {
+      if (!item) return;
+      const current = this.getSelection();
+      const idx = current.indexOf(item);
+      if (idx !== -1) {
+        current.splice(idx, 1);
+        this.setSelection(current);
+      }
     }
   },
 
@@ -59740,7 +64355,8 @@ qx.Class.define("ville.ui.tree.Tree", {
       root.removeListenerById(this.__rootListenerId);
     }
     this.__nodeByHash = null;
-    this.__selectedNode = null;
+    this.__selectedNodes = null;
+    this.__anchorNode = null;
   }
 });
 

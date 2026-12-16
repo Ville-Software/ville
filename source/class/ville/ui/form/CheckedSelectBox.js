@@ -700,6 +700,9 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
 
     _onKeyDown(e) {
       if (!this.isEnabled()) return;
+      const nativeEvt =
+        e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       if ((key === "ArrowDown" || key === "Enter" || key === " ") && !this.getOpened()) {
         if (typeof e.preventDefault === "function") e.preventDefault();

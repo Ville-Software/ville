@@ -143,6 +143,89 @@ qx.Class.define("ville.ui.form.Validator", {
         if (typeof out === "string" && out.length > 0) return out;
       }
       return null;
+    },
+
+    /**
+     * Binds a form control to a `Validator` (or Standard Schema / function) and an
+     * optional `ville.ui.form.FieldError` widget (`STRAT-FORM-01`).
+     *
+     * Automatically validates on `changeValue` and syncs `FieldError.setMessage()`,
+     * `field.setValid()`, `field.setInvalidMessage()`, and `aria-invalid`.
+     *
+     * @param {Object} field Form widget with `getValue()` and `addListener()`.
+     * @param {ville.ui.form.Validator|Function|Object} validator Validator schema or function.
+     * @param {ville.ui.form.FieldError|null} [errorWidget=null] Optional inline error widget.
+     * @param {{validateOnChange?: boolean, context?: Object}} [options={}]
+     * @returns {{validate: Function, validateAsync: Function, dispose: Function}}
+     */
+    bindField(field, validator, errorWidget = null, options = {}) {
+      if (errorWidget && typeof errorWidget.linkTo === "function") {
+        errorWidget.linkTo(field);
+      }
+
+      const applyResult = (msg) => {
+        const invalid = Boolean(msg);
+        if (errorWidget && typeof errorWidget.setMessage === "function") {
+          errorWidget.setMessage(msg || null);
+        }
+        if (field) {
+          if (typeof field.setValid === "function") {
+            field.setValid(!invalid);
+          }
+          if (typeof field.setInvalidMessage === "function") {
+            field.setInvalidMessage(msg || "");
+          }
+          if (typeof field.setAttribute === "function") {
+            field.setAttribute("aria-invalid", invalid ? "true" : null);
+          }
+        }
+        return !invalid;
+      };
+
+      const readValue = () =>
+        field && typeof field.getValue === "function" ? field.getValue() : null;
+
+      const validate = () => {
+        const msg = ville.ui.form.Validator.runSync(
+          validator,
+          readValue(),
+          options.context
+        );
+        return applyResult(msg);
+      };
+
+      const validateAsync = async () => {
+        const msg = await ville.ui.form.Validator.runAsync(
+          validator,
+          readValue(),
+          options.context
+        );
+        return applyResult(msg);
+      };
+
+      let listenerId = null;
+      if (
+        options.validateOnChange !== false &&
+        field &&
+        typeof field.addListener === "function"
+      ) {
+        listenerId = field.addListener("changeValue", () => validate());
+      }
+
+      return {
+        validate,
+        validateAsync,
+        dispose() {
+          if (
+            listenerId &&
+            field &&
+            typeof field.removeListenerById === "function"
+          ) {
+            field.removeListenerById(listenerId);
+            listenerId = null;
+          }
+        }
+      };
     }
   },
 

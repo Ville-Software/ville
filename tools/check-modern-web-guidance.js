@@ -45,9 +45,11 @@ function invokeLegacyScan(cwd) {
 }
 
 function parseFindingsCount(output) {
-  const m = output.match(/Found\s+(\d+)\s+modernization\s+opportunit(?:y|ies)/i);
-  if (m) return Number.parseInt(m[1], 10);
-  if (/No modernization opportunities found/i.test(output)) return 0;
+  const mFindings = output.match(/\b(\d+)\s+findings?\s+from\s+\d+\s+qualified\s+guides?/i);
+  if (mFindings) return Number.parseInt(mFindings[1], 10);
+  const mFound = output.match(/Found\s+(\d+)\s+modernization\s+opportunit(?:y|ies)/i);
+  if (mFound) return Number.parseInt(mFound[1], 10);
+  if (/No modernization opportunities found|\b0\s+findings?\b/i.test(output)) return 0;
   return null;
 }
 
@@ -76,12 +78,12 @@ function runModernWebGuidanceCheck(targetDir = process.cwd(), options = {}) {
     return { skipped: false, findings: 0, ok: true, output: stdout };
   }
 
-  const countLabel = count !== null ? `${count} finding(s)` : "non-compliant findings";
-  const border = "!".repeat(74);
+  const countLabel = count !== null ? `${count} finding(s)` : "findings (unparsed count)";
+  const border = "-".repeat(74);
   console.warn(`\n${border}`);
-  console.warn(`🚨 URGENT WARNING — MODERN WEB GUIDANCE (${repoLabel}): ${countLabel} detected!`);
+  console.warn(`⚠️  [Modern Web Guidance] (${repoLabel}): ${countLabel} to review.`);
   console.warn(`Modern Web Guidance 1.0 is a standing Ville UI base standard.`);
-  console.warn(`Review each finding against its Keep/Drop criteria and fix before release.`);
+  console.warn(`Review each finding against its Keep/Drop criteria before release.`);
   console.warn(`${border}`);
   if (stdout) console.warn(stdout);
   console.warn(`${border}\n`);

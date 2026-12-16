@@ -161,6 +161,9 @@ qx.Class.define("ville.ui.form.CheckedList", {
      */
     _onKeyDown(e) {
       if (!this.getEnabled() || this.getSelectionMode() === "none") return;
+      const nativeEvt =
+        e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      if (nativeEvt && (nativeEvt.isComposing || nativeEvt.keyCode === 229)) return;
       const key = typeof e.getKey === "function" ? e.getKey() : e.key;
       const items = this.getItems();
       if (items.length === 0) return;

@@ -992,6 +992,111 @@ qx.Theme.define("ville.theme.clean.Appearance", {
           cssUtilityClass: "ui-TreeItem ui-TreeItem--leaf"
         };
       }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Alert ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Avatar ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Badge ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Loader ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Skeleton ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Card ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Pagination ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Stepper ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Dialog ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
+        };
+      }
     }
   }
 });

@@ -982,6 +982,111 @@ qx.Theme.define("ville.theme.carbon.Appearance", {
           cssUtilityClass: "cds--tree-node cds--tree-leaf-node"
         };
       }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "cds--inline-notification ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "cds--tag ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "cds--inline-loading ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "cds--skeleton__text ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "cds--tile ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "cds--pagination ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "cds--progress ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "cds--modal-container ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
+        };
+      }
     }
   }
 });

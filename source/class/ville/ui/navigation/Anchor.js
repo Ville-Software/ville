@@ -120,6 +120,26 @@ qx.Class.define("ville.ui.navigation.Anchor", {
     },
 
     /**
+     * Property apply handler for `size`. Synchronizes both `"size-<value>"`
+     * widget state and the `data-size` attribute so all themes honor `setSize()`.
+     *
+     * @override
+     * @param {string|null} value New size token (`"xs"`–`"xl"`).
+     * @param {string|null} old Previous size token.
+     * @protected
+     */
+    _applySize(value, old) {
+      // @ts-ignore - @qooxdoo/compiler transforms super._applySize() inside qx.Class.define
+      super._applySize(value, old);
+      const el = this.getContentElement();
+      if (value) {
+        el.setAttribute("data-size", value);
+      } else {
+        el.removeAttribute("data-size");
+      }
+    },
+
+    /**
      * Property apply handler for `href`. Sets or removes the `href` attribute and
      * manages a single `click` `preventDefault()` listener without leaks.
      *

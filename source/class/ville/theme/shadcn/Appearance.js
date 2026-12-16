@@ -906,6 +906,111 @@ qx.Theme.define("ville.theme.shadcn.Appearance", {
           cssUtilityClass: "ville-overlay"
         };
       }
+    },
+    alert: {
+      style() {
+        return {
+          cssUtilityClass: "ville-alert"
+        };
+      }
+    },
+    avatar: {
+      style() {
+        return {
+          cssUtilityClass: "ville-avatar"
+        };
+      }
+    },
+    badge: {
+      style() {
+        return {
+          cssUtilityClass: "ville-badge"
+        };
+      }
+    },
+    loader: {
+      style() {
+        return {
+          cssUtilityClass: "ville-loader"
+        };
+      }
+    },
+    skeleton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-skeleton"
+        };
+      }
+    },
+    card: {
+      style() {
+        return {
+          cssUtilityClass: "ville-card"
+        };
+      }
+    },
+    pagination: {
+      style() {
+        return {
+          cssUtilityClass: "ville-pagination"
+        };
+      }
+    },
+    stepper: {
+      style() {
+        return {
+          cssUtilityClass: "ville-stepper"
+        };
+      }
+    },
+    alertdialog: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-alert-dialog"
+        };
+      }
+    },
+    buttongroup: {
+      style() {
+        return {
+          cssUtilityClass: "ville-button-group"
+        };
+      }
+    },
+    emptystate: {
+      style() {
+        return {
+          cssUtilityClass: "ville-empty-state"
+        };
+      }
+    },
+    searchfield: {
+      style() {
+        return {
+          cssUtilityClass: "ville-search-field"
+        };
+      }
+    },
+    segmentedcontrol: {
+      style() {
+        return {
+          cssUtilityClass: "ville-segmented-control"
+        };
+      }
+    },
+    lightbox: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    fielderror: {
+      style() {
+        return {
+          cssUtilityClass: "ville-field-error"
+        };
+      }
     }
   }
 });

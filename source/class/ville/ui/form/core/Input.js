@@ -157,6 +157,37 @@ qx.Class.define("ville.ui.form.core.Input", {
       check: "String",
       nullable: true,
       apply: "_applyAutoComplete"
+    },
+
+    /**
+     * Maximum allowed character length (`maxlength` HTML attribute).
+     */
+    maxLength: {
+      check: "Integer",
+      nullable: true,
+      init: null,
+      apply: "_applyMaxLength",
+      event: "changeMaxLength"
+    },
+
+    /**
+     * Whether `value` updates live on every keystroke (`input` event) or only on commit (`change` event).
+     */
+    liveUpdate: {
+      check: "Boolean",
+      init: true,
+      event: "changeLiveUpdate"
+    },
+
+    /**
+     * Custom validation message synced with native Constraint Validation (`setCustomValidity`).
+     */
+    invalidMessage: {
+      check: "String",
+      nullable: true,
+      init: "",
+      apply: "_applyInvalidMessage",
+      event: "changeInvalidMessage"
     }
   },
 
@@ -217,6 +248,12 @@ qx.Class.define("ville.ui.form.core.Input", {
      * @returns {boolean} `true` if valid.
      */
     checkValidity() {
+      const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
+        this.getInputElement().getDomElement()
+      );
+      if (domEl && typeof domEl.setCustomValidity === "function") {
+        domEl.setCustomValidity(this.getInvalidMessage() || "");
+      }
       const valid = this.getInputElement().checkValidity();
       valid ? this.removeState("invalid") : this.addState("invalid");
       return valid;
@@ -228,6 +265,12 @@ qx.Class.define("ville.ui.form.core.Input", {
      * @returns {boolean} `true` if valid.
      */
     reportValidity() {
+      const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
+        this.getInputElement().getDomElement()
+      );
+      if (domEl && typeof domEl.setCustomValidity === "function") {
+        domEl.setCustomValidity(this.getInvalidMessage() || "");
+      }
       const valid = this.getInputElement().reportValidity();
       valid ? this.removeState("invalid") : this.addState("invalid");
       return valid;
@@ -361,6 +404,35 @@ qx.Class.define("ville.ui.form.core.Input", {
       this._setAttribute("autocomplete", value);
     },
 
+    /**
+     * @param {number|null} value New `maxlength` attribute value.
+     * @protected
+     */
+    _applyMaxLength(value) {
+      this._setAttribute("maxlength", value != null ? String(value) : null);
+    },
+
+    /**
+     * Syncs `invalidMessage` to native `setCustomValidity` and updates the `"invalid"` state.
+     *
+     * @param {string|null} value New custom validation message.
+     * @protected
+     */
+    _applyInvalidMessage(value) {
+      const msg = value ? String(value) : "";
+      const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
+        this.getInputElement().getDomElement()
+      );
+      if (domEl && typeof domEl.setCustomValidity === "function") {
+        domEl.setCustomValidity(msg);
+      }
+      if (msg) {
+        this.addState("invalid");
+      } else if (!domEl || this.getInputElement().checkValidity()) {
+        this.removeState("invalid");
+      }
+    },
+
     /*
     ---------------------------------------------------------------------------
       NATIVE DOM EVENT HANDLERS
@@ -403,11 +475,13 @@ qx.Class.define("ville.ui.form.core.Input", {
         }
       }
 
-      this.__syncingFromDom = true;
-      try {
-        this.setValue(nextVal);
-      } finally {
-        this.__syncingFromDom = false;
+      if (this.getLiveUpdate()) {
+        this.__syncingFromDom = true;
+        try {
+          this.setValue(nextVal);
+        } finally {
+          this.__syncingFromDom = false;
+        }
       }
 
       if (this.hasState("invalid") && inputEl.checkValidity()) {
