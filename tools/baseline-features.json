@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "targetBaselineYear": 2025,
+  "policyNote": "Core @villeui/core features must be Baseline <= targetBaselineYear (Widely or Newly Available). Newer Baseline or Limited Availability features require an explicit approvedException entry with a verified runtime or CSS progressive-enhancement fallback.",
+  "adopted": [
+    { "id": "dialog", "category": "HTML & DOM", "usage": "ville.ui.overlay.Modal, Window, Drawer" },
+    { "id": "popover", "category": "HTML & DOM", "usage": "ville.ui.menu.Menu, Popover, ToolTip, SelectBox" },
+    { "id": "invoker-commands", "category": "HTML & DOM", "usage": "Declarative commandfor/command wiring on AbstractButton, Modal, Popup" },
+    { "id": "inert", "category": "HTML & DOM", "usage": "Modal/drawer background inertness in Widget" },
+    { "id": "details", "category": "HTML & DOM", "usage": "Zero-JS Accordion & disclosure primitives" },
+    { "id": "details-name", "category": "HTML & DOM", "usage": "Exclusive accordion groups via shared <details name>" },
+    { "id": "constraint-validation", "category": "HTML & DOM", "usage": "Native HTML5 form validation in ville.ui.form.*" },
+
+    { "id": "resize-observer", "category": "Web APIs", "usage": "Layout & responsive widget observation" },
+    { "id": "intersection-observer", "category": "Web APIs", "usage": "Lazy viewport visibility & virtualized data views" },
+    { "id": "web-animations", "category": "Web APIs", "usage": "WAAPI micro-interactions and transitions" },
+    { "id": "dedicated-workers", "category": "Web APIs", "usage": "ville.core.WorkerClient & DuckDB-WASM off-thread SQL" },
+    { "id": "aborting", "category": "Web APIs", "usage": "AbortController listener cleanup & request cancellation" },
+    { "id": "intl", "category": "Web APIs", "usage": "Locale-aware number/date formatting" },
+    { "id": "view-transitions", "category": "Web APIs", "usage": "Guarded document.startViewTransition in TabView" },
+
+    { "id": "flexbox", "category": "CSS", "usage": "HGroup, VStack, Flex layouts" },
+    { "id": "grid", "category": "CSS", "usage": "SimpleGrid & dashboard layouts" },
+    { "id": "subgrid", "category": "CSS", "usage": "Aligned multi-track card & table shells" },
+    { "id": "cascade-layers", "category": "CSS", "usage": "3-Layer CSS architecture (@layer mechanics, vendor, overrides)" },
+    { "id": "container-queries", "category": "CSS", "usage": "Component-scoped responsive shells" },
+    { "id": "has", "category": "CSS", "usage": "Tier 0 native state selectors (e.g. :has(:checked))" },
+    { "id": "custom-properties", "category": "CSS", "usage": "Cross-theme design tokens across 8 CSS vendors" },
+    { "id": "color-scheme", "category": "CSS", "usage": "System-aware light/dark native controls" },
+    { "id": "light-dark", "category": "CSS", "usage": "Single-declaration dual-mode tokens" },
+    { "id": "color-mix", "category": "CSS", "usage": "Dynamic hover, tint, and semantic surface mixes" },
+    { "id": "oklab", "category": "CSS", "usage": "Perceptually uniform OKLCH palettes (ville, shadcn)" },
+    { "id": "backdrop", "category": "CSS", "usage": "Native <dialog> and #top-layer ::backdrop styling" },
+    { "id": "focus-visible", "category": "CSS", "usage": "Keyboard-only focus rings across all interactive widgets" },
+    { "id": "prefers-reduced-motion", "category": "CSS", "usage": "Accessibility motion-reduction mechanics" },
+    { "id": "prefers-color-scheme", "category": "CSS", "usage": "OS dark/light preference detection" },
+    { "id": "viewport-unit-variants", "category": "CSS", "usage": "100dvh / dvw mobile-safe AppShell & PWA viewports" },
+    { "id": "starting-style", "category": "CSS", "usage": "Discrete entry transitions for #top-layer popovers & dialogs" },
+    { "id": "transition-behavior", "category": "CSS", "usage": "allow-discrete transitions for display/overlay open-close" },
+    { "id": "scrollbar-gutter", "category": "CSS", "usage": "Layout-shift-free scrollable panes and data views" },
+    { "id": "scroll-snap", "category": "CSS", "usage": "Smooth scroll-snapping galleries and strips" }
+  ],
+  "approvedExceptions": [
+    {
+      "id": "trusted-types",
+      "policyId": "STRAT-SEC-01",
+      "reason": "Enterprise CSP require-trusted-types-for 'script' compliance; zero runtime deps.",
+      "fallback": "ville.core.TrustedTypes feature-detects globalThis.trustedTypes and passes strings through safely on pre-2026 browsers.",
+      "guardCheck": {
+        "file": "source/resource/ville/core/ville-kernel.js",
+        "pattern": "trustedTypes\\.createPolicy"
+      }
+    },
+    {
+      "id": "anchor-positioning",
+      "policyId": "STRAT-OVERLAY-02",
+      "reason": "Zero-JS CSS tether for popovers/menus with automatic fallback on unsupported browsers.",
+      "fallback": "MPlacement.updatePlacement() probes CSS.supports('anchor-name', ...) and falls back to getBoundingClientRect() viewport coordinates.",
+      "guardCheck": {
+        "file": "source/class/ville/ui/core/MPlacement.js",
+        "pattern": "CSS\\.supports\\(\"anchor-name\""
+      }
+    },
+    {
+      "id": "customizable-select",
+      "policyId": "STRAT-FORM-05",
+      "reason": "Progressive visual enhancement for native <select> option styling.",
+      "fallback": "Scoped strictly inside @supports (appearance: base-select); falls back cleanly to standard OS <select>.",
+      "guardCheck": {
+        "file": "source/resource/ville/css/mechanics/dialog.css",
+        "pattern": "@supports \\(appearance: base-select\\)"
+      }
+    }
+  ],
+  "watchlist": [
+    { "id": "field-sizing", "usage": "Auto-growing <textarea> and intrinsic-width inputs without JS resize listeners" },
+    { "id": "hidden-until-found", "usage": "Browser Ctrl+F auto-expansion inside collapsed accordions and tabs" },
+    { "id": "closewatcher", "usage": "Unified Escape & Android back-gesture dismissal for non-dialog overlays" },
+    { "id": "sanitizer", "usage": "Native Element.setHTML() Sanitizer API alongside Trusted Types" },
+    { "id": "dialog-closedby", "usage": "Declarative <dialog closedby=\"any\"> light-dismiss without JS backdrop handlers" }
+  ]
+}

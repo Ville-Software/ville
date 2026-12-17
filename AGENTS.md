@@ -38,7 +38,8 @@ Run before marking any widget or core change complete:
 ```bash
 npm run build:core
 npm run audit:risk
+npm run audit:baseline
 npm run audit:budgets
 npm run test:kernel
 ```
-> `npm run audit:risk` runs `tools/check-ville-risk.js`, which enforces all 4 pillars including **Pillar 2 (Zero Legacy Leaks)** across `source/class/ville` and `compile.json`. `npm run audit:budgets` enforces Gear 1 & Gear 2 gzipped bundle budgets and zero cross-contamination (`NativeElement`, `DuckDBService`, unused themes). Run `npm run test:v1` for the full first-iteration + kernel + bundle budget verification suite.
+> `npm run audit:risk` runs `tools/check-ville-risk.js`, which enforces all 4 pillars including **Pillar 2 (Zero Legacy Leaks)** across `source/class/ville` and `compile.json`. `npm run audit:baseline` runs `tools/check-baseline.js` against the local W3C WebDX `web-features` dataset to enforce the Baseline `<= 2025` ceiling and verify fallback guards for approved exceptions (`tools/baseline-features.json`). `npm run audit:budgets` enforces Gear 1 & Gear 2 gzipped bundle budgets and zero cross-contamination (`NativeElement`, `DuckDBService`, unused themes). Run `npm run test:v1` for the full first-iteration + kernel + bundle budget + Baseline verification suite.

@@ -26,6 +26,8 @@
     "tools/ville-own.js",
     "tools/ville-icons.js",
     "tools/check-ville-risk.js",
+    "tools/check-baseline.js",
+    "tools/baseline-features.json",
     "tools/build-ssg-site.js",
     "tools/test-kernel-contracts.js",
     "Manifest.json"
@@ -88,6 +90,7 @@
     "./own": "./tools/ville-own.js",
     "./icons": "./tools/ville-icons.js",
     "./risk": "./tools/check-ville-risk.js",
+    "./baseline": "./tools/check-baseline.js",
     "./budgets": "./tools/check-bundle-budgets.js",
     "./test-kernel": "./tools/test-kernel-contracts.js",
     "./package.json": "./package.json"
@@ -95,10 +98,11 @@
   "scripts": {
     "build:core": "node tools/build-core-package.js",
     "build:ssg": "node tools/build-ssg-site.js",
-    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/check-bundle-budgets.js",
-    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/check-bundle-budgets.js",
+    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/check-bundle-budgets.js && node tools/check-baseline.js",
+    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/check-bundle-budgets.js && node tools/check-baseline.js",
     "test:kernel": "node tools/test-kernel-contracts.js",
     "audit:risk": "node tools/check-ville-risk.js",
+    "audit:baseline": "node tools/check-baseline.js",
     "audit:budgets": "node tools/check-bundle-budgets.js",
     "icons:gen": "node tools/ville-icons.js",
     "migrate:analyze": "node tools/ville-migrate.js --analyze",
@@ -106,6 +110,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
-    "lightningcss": "^1.30.2"
+    "lightningcss": "^1.30.2",
+    "web-features": "^3.50.0"
   }
 }
