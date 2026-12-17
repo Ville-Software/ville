@@ -21,7 +21,7 @@ qx.Class.define("ville.ui.form.Spinner", {
    */
   construct(min, value, max) {
     // @ts-ignore
-    super("number");
+    this.base(arguments, "number");
 
     if (min !== undefined && min !== null) {
       this.setMinimum(min);
@@ -110,7 +110,7 @@ qx.Class.define("ville.ui.form.Spinner", {
         value === null || value === undefined || value === ""
           ? null
           : Number(value);
-      super._applyValue(num !== null && !Number.isNaN(num) ? String(num) : "");
+      this.base(arguments, num !== null && !Number.isNaN(num) ? String(num) : "");
     },
 
     _applyMinimum(value) {

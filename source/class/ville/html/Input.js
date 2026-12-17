@@ -106,8 +106,7 @@ qx.Class.define("ville.html.Input", {
     const isInputTag = type !== "textarea" && type !== "select";
     const nodeName = isInputTag ? "input" : type;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(nodeName, styles, attributes);
+    this.base(arguments, nodeName, styles, attributes);
 
     this.__type = type;
 
@@ -206,7 +205,7 @@ qx.Class.define("ville.html.Input", {
      * @protected
      */
     _copyData(fromMarkup) {
-      super._copyData(fromMarkup);
+      this.base(arguments, fromMarkup);
 
       const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
         this._domNode

@@ -7,7 +7,7 @@ qx.Class.define("ville.ui.overlay.Affix", {
 
     construct(component) {
 
-        super(component);
+        this.base(arguments, component);
 
     },
 

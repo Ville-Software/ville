@@ -9,7 +9,7 @@ qx.Class.define("ville.ui.style.Style", {
    * @param {boolean|null} [blocking] If `true`, sets `blocking="render"`.
    */
   construct(blocking) {
-    super();
+    this.base(arguments);
 
     if (blocking !== undefined) {
       this.setBlocking(blocking);

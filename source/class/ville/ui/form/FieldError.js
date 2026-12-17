@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.form.FieldError", {
    */
   construct(message = null) {
     // @ts-ignore
-    super("span");
+    this.base(arguments, "span");
     this.addClass("ville-field-error");
     const uid = `ville-field-error-${ville.ui.form.FieldError.__nextId++}`;
     this.__errorId = uid;

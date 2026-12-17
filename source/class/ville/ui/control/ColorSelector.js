@@ -22,7 +22,7 @@ qx.Class.define("ville.ui.control.ColorSelector", {
    */
   construct(value = "#228be6") {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.setGap("xs");
     this._createChildControl("color-input");
@@ -115,7 +115,7 @@ qx.Class.define("ville.ui.control.ColorSelector", {
           break;
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     _applyValue(value) {

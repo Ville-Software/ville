@@ -14,7 +14,7 @@ qx.Class.define("ville.data.controller.Object", {
    */
   construct(model = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__targets = [];
     if (model != null) {

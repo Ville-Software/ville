@@ -21,7 +21,7 @@ qx.Class.define("ville.ui.overlay.LightBox", {
    */
   construct(slides = [], mode = "fullscreen") {
     // @ts-ignore
-    super(null);
+    this.base(arguments, null);
 
     const el = this.getContentElement();
     el.addClass("ville-lightbox");

@@ -221,8 +221,7 @@ qx.Class.define("ville.ui.core.Widget", {
    * @param {string|Object} [existingDomIdOrProps] Optional ID of an existing DOM element to hydrate, or an initial property bag (`{ variant: "filled" }`).
    */
   construct(existingDomIdOrProps) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     this.__children = [];
     this.__states = {};
@@ -667,7 +666,7 @@ qx.Class.define("ville.ui.core.Widget", {
         this.__enableAppearObserver();
       }
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return super.addListener(type, listener, self, capture);
+        return this.base(arguments, type, listener, self, capture);
       }
       return this.getContentElement().addListener(type, listener, self, capture);
     },
@@ -684,7 +683,7 @@ qx.Class.define("ville.ui.core.Widget", {
      */
     removeListener(type, listener, self, capture) {
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return super.removeListener(type, listener, self, capture);
+        return this.base(arguments, type, listener, self, capture);
       }
       return this.getContentElement().removeListener(type, listener, self, capture);
     },
@@ -698,7 +697,7 @@ qx.Class.define("ville.ui.core.Widget", {
      */
     hasListener(type, capture) {
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return super.hasListener(type, capture);
+        return this.base(arguments, type, capture);
       }
       const el = this.getContentElement();
       return el ? el.hasListener(type, capture) : false;

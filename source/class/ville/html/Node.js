@@ -278,8 +278,7 @@ qx.Class.define("ville.html.Node", {
    * @param {string} nodeName Tag name for elements (e.g., `"div"`) or `"#text"` for text nodes.
    */
   construct(nodeName) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
     this._nodeName = nodeName;
   },
 
@@ -945,7 +944,7 @@ qx.Class.define("ville.html.Node", {
       }
 
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return super.addListener(type, listener, self, capture);
+        return this.base(arguments, type, listener, self, capture);
       }
 
       if (!this.__listeners) {
@@ -1001,7 +1000,7 @@ qx.Class.define("ville.html.Node", {
       }
 
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        super.removeListener(type, listener, self, capture);
+        this.base(arguments, type, listener, self, capture);
         return this;
       }
 
@@ -1053,7 +1052,7 @@ qx.Class.define("ville.html.Node", {
         return this;
       }
 
-      super.removeListenerById(id);
+      this.base(arguments, id);
       return this;
     },
 
@@ -1069,7 +1068,7 @@ qx.Class.define("ville.html.Node", {
         return false;
       }
 
-      if (qx.Class.supportsEvent(this.constructor, type) && super.hasListener(type, capture)) {
+      if (qx.Class.supportsEvent(this.constructor, type) && this.base(arguments, type, capture)) {
         return true;
       }
 

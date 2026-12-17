@@ -5,7 +5,7 @@ qx.Class.define("ville.ui.toolbar.Separator", {
   extend: ville.ui.core.Divider,
 
   construct() {
-    super();
+    this.base(arguments);
     this.setOrientation("vertical");
   },
 

@@ -33,8 +33,7 @@ qx.Class.define("ville.ui.navigation.Anchor", {
 
     this.__componentTag = tag;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(label);
+    this.base(arguments, label);
 
     if (tag === "button") {
       this.getContentElement().setAttribute("type", "button");
@@ -130,7 +129,7 @@ qx.Class.define("ville.ui.navigation.Anchor", {
      */
     _applySize(value, old) {
       // @ts-ignore - @qooxdoo/compiler transforms super._applySize() inside qx.Class.define
-      super._applySize(value, old);
+      this.base(arguments, value, old);
       const el = this.getContentElement();
       if (value) {
         el.setAttribute("data-size", value);

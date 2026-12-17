@@ -20,8 +20,7 @@ qx.Class.define("ville.ui.layout.VStack", {
     const isOpts = align != null && typeof align === "object";
     const resolvedComponent = isOpts ? align.component : component;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(resolvedComponent);
+    this.base(arguments, resolvedComponent);
 
     if (isOpts) {
       if (align.align != null) this.setAlign(align.align);

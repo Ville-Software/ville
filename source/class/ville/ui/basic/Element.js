@@ -12,6 +12,6 @@ qx.Class.define("ville.ui.basic.Element", {
         
         //this._contentElementTag = component ?? "div";
         
-        super();
+        this.base(arguments);
     }
   });

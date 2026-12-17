@@ -13,7 +13,7 @@ qx.Class.define("ville.ui.splitpane.Splitter", {
     const layout = new ville.ui.layout.HBox();
     layout.setAlignX("center");
     layout.setAlignY("middle");
-    super(layout);
+    this.base(arguments, layout);
 
     this.setAllowGrowX(false);
     this.setAllowGrowY(true);
@@ -40,7 +40,7 @@ qx.Class.define("ville.ui.splitpane.Splitter", {
           this._add(control);
           break;
       }
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     }
   }
 });

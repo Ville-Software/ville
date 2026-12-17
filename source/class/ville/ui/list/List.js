@@ -30,7 +30,7 @@ qx.Class.define("ville.ui.list.List", {
    */
   construct(modelOrItems = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__selectedItems = [];
     this.__activeIndex = -1;

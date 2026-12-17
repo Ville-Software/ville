@@ -13,7 +13,7 @@ qx.Class.define("ville.ui.tree.TreeFile", {
    */
   construct(label = "", icon = "FILE", model = null) {
     // @ts-ignore
-    super(label, icon, model);
+    this.base(arguments, label, icon, model);
   },
 
   properties: {

@@ -15,7 +15,7 @@ qx.Class.define("ville.ui.indicator.ProgressBar", {
    */
   construct(value = 0, maximum = 100) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.initSize();
     this.initRadius();

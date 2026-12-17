@@ -23,8 +23,7 @@ qx.Class.define("ville.ui.navigation.NavLink", {
   construct(label, href = null, icon = null, component = "button") {
     this.__componentTag = href != null && !component ? "a" : component || "button";
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(label, icon);
+    this.base(arguments, label, icon);
 
     this.setIconSize(16);
     this.initVariant();

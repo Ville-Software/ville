@@ -5,13 +5,23 @@
   "author": "Chris Eskew",
   "license": "MIT",
   "main": "./dist/index.cjs",
-  "module": "./dist/index.mjs",
+  "module": "./dist/esm/index.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "./dist/**/*.css",
+    "./dist/index.mjs",
+    "./dist/index.min.mjs",
+    "./dist/kernel.mjs",
+    "./dist/kernel.min.mjs",
+    "./dist/esm/kernel.js"
+  ],
   "files": [
     "dist",
     "source/class/ville",
     "source/resource/ville",
     "tools/build-core-package.js",
+    "tools/vite-plugin-villeui.js",
+    "tools/check-bundle-budgets.js",
     "tools/ville-migrate.js",
     "tools/ville-own.js",
     "tools/ville-icons.js",
@@ -23,15 +33,27 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/esm/index.js"
+    },
+    "./full": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.min.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.min.mjs"
+    },
+    "./full/dev": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs",
       "default": "./dist/index.mjs"
     },
     "./kernel": {
       "types": "./dist/kernel.d.ts",
-      "import": "./dist/kernel.mjs",
+      "import": "./dist/esm/kernel.js",
       "require": "./dist/kernel.cjs",
-      "default": "./dist/kernel.mjs"
+      "default": "./dist/esm/kernel.js"
     },
     "./ssr": {
       "types": "./dist/ssr.d.ts",
@@ -45,28 +67,45 @@
       "require": "./dist/nativescript.cjs",
       "default": "./dist/nativescript.mjs"
     },
+    "./ui/*": {
+      "import": "./dist/esm/ui/*.js",
+      "default": "./dist/esm/ui/*.js"
+    },
+    "./esm/*": {
+      "import": "./dist/esm/*.js",
+      "default": "./dist/esm/*.js"
+    },
+    "./esm/manifest.json": "./dist/esm/manifest.json",
     "./css": "./dist/villeui.css",
-    "./themes/*": "./dist/themes/*",
+    "./themes/*.css": "./dist/themes/*.css",
+    "./themes/*": {
+      "import": "./dist/esm/themes/*.js",
+      "default": "./dist/esm/themes/*.js"
+    },
+    "./vite": "./tools/vite-plugin-villeui.js",
     "./ssg": "./tools/build-ssg-site.js",
     "./migrate": "./tools/ville-migrate.js",
     "./own": "./tools/ville-own.js",
     "./icons": "./tools/ville-icons.js",
     "./risk": "./tools/check-ville-risk.js",
+    "./budgets": "./tools/check-bundle-budgets.js",
     "./test-kernel": "./tools/test-kernel-contracts.js",
     "./package.json": "./package.json"
   },
   "scripts": {
     "build:core": "node tools/build-core-package.js",
     "build:ssg": "node tools/build-ssg-site.js",
-    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js",
-    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js",
+    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/check-bundle-budgets.js",
+    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/check-bundle-budgets.js",
     "test:kernel": "node tools/test-kernel-contracts.js",
     "audit:risk": "node tools/check-ville-risk.js",
+    "audit:budgets": "node tools/check-bundle-budgets.js",
     "icons:gen": "node tools/ville-icons.js",
     "migrate:analyze": "node tools/ville-migrate.js --analyze",
     "own": "node tools/ville-own.js"
   },
   "devDependencies": {
+    "esbuild": "^0.25.0",
     "lightningcss": "^1.30.2"
   }
 }

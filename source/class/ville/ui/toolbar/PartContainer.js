@@ -5,7 +5,7 @@ qx.Class.define("ville.ui.toolbar.PartContainer", {
   extend: ville.ui.core.Box,
 
   construct() {
-    super(new ville.ui.layout.HBox());
+    this.base(arguments, new ville.ui.layout.HBox());
     this.setAlignY("middle");
   },
 

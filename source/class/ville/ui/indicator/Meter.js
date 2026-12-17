@@ -15,7 +15,7 @@ qx.Class.define("ville.ui.indicator.Meter", {
    */
   construct(value = 0, min = 0, max = 100) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.setMinimum(min);
     this.setMaximum(max);

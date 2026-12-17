@@ -15,7 +15,7 @@ qx.Class.define("ville.ui.feedback.Alert", {
    */
   construct(title = null, message = null, severity = "info") {
     // @ts-ignore
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-alert");
 
     const el = this.getContentElement();

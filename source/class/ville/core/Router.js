@@ -28,7 +28,7 @@ qx.Class.define("ville.core.Router", {
   extend: qx.core.Object,
 
   construct() {
-    super();
+    this.base(arguments);
     this.__routes = [];
     this.__started = false;
     this.__suppressInternalNavigate = false;

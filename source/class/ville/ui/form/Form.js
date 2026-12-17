@@ -9,7 +9,7 @@ qx.Class.define("ville.ui.form.Form", {
   extend: qx.core.Object,
 
   construct() {
-    super();
+    this.base(arguments);
 
     this.__groups = [];
     this._buttons = [];

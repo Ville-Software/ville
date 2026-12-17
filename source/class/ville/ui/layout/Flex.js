@@ -8,8 +8,7 @@ qx.Class.define("ville.ui.layout.Flex", {
    * @param {string} [component="div"] Root HTML tag name.
    */
   construct(component) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(component);
+    this.base(arguments, component);
   },
 
   properties: {

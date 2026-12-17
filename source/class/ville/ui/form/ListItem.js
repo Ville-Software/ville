@@ -21,7 +21,7 @@ qx.Class.define("ville.ui.form.ListItem", {
    */
   construct(label, icon, model) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     if (label !== undefined && label !== null) {
       this.setLabel(String(label));

@@ -13,7 +13,7 @@ qx.Class.define("ville.ui.form.ButtonGroup", {
    */
   construct(orientation = "horizontal", attached = true) {
     // @ts-ignore
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-button-group");
     this._setAttribute("role", "group");
 

@@ -27,7 +27,7 @@ qx.Class.define("ville.ui.form.Label", {
    * @param {string|null} [htmlFor] Optional target input `id` for the `for` attribute.
    */
   construct(text, htmlFor) {
-    super("label");
+    this.base(arguments, "label");
 
     this.initSize();
 

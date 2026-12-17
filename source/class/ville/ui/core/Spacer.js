@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.core.Spacer", {
    */
   construct(width = null, height = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this._setAttribute("aria-hidden", "true");
     if (width !== null) {

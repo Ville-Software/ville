@@ -27,7 +27,7 @@ qx.Class.define("ville.ui.form.PinInput", {
    * @param {{ type?: "number"|"alphanumeric", mask?: boolean, placeholder?: string }} [options]
    */
   construct(length = 6, options = {}) {
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-pin-input");
     this.setAttribute("role", "group");
     this.setAttribute("aria-label", "Verification code");
@@ -137,7 +137,7 @@ qx.Class.define("ville.ui.form.PinInput", {
     },
 
     _applyDomId(value) {
-      super._applyDomId(value);
+      this.base(arguments, value);
       this._syncCellIdentifiers();
     },
 

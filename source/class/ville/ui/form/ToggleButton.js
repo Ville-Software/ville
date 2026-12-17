@@ -19,8 +19,7 @@ qx.Class.define("ville.ui.form.ToggleButton", {
    * @param {boolean} [value=false] Initial toggle state.
    */
   construct(label, icon, value = false) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(label, icon);
+    this.base(arguments, label, icon);
 
     if (value !== undefined) {
       this.setValue(Boolean(value));
@@ -94,7 +93,7 @@ qx.Class.define("ville.ui.form.ToggleButton", {
         return;
       }
       this.toggleValue();
-      super._onClick(e);
+      this.base(arguments, e);
     }
   }
 });

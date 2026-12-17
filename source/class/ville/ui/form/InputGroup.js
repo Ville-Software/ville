@@ -27,7 +27,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
    * @param {{ variant?: "primary"|"secondary"|"default"|"filled", prefix?: ville.ui.core.Widget|string|null, suffix?: ville.ui.core.Widget|string|null, showPasswordToggle?: boolean }} [options]
    */
   construct(inputWidget = null, options = {}) {
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-input-group");
 
     const opts = options || {};
@@ -131,7 +131,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
         }
         return this.__input.getDomId();
       }
-      return super.getDomId();
+      return this.base(arguments);
     },
 
     /**
@@ -147,7 +147,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
         this.__input.setDomId(value);
         return;
       }
-      super._applyDomId(value);
+      this.base(arguments, value);
     },
 
     _applyVariant(value, old) {

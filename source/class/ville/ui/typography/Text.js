@@ -41,7 +41,7 @@ qx.Class.define("ville.ui.typography.Text", {
       this.__componentTag = component;
     }
 
-    super();
+    this.base(arguments);
 
     if (component === "span") {
       this.setSpan(true);

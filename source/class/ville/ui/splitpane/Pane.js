@@ -19,7 +19,7 @@ qx.Class.define("ville.ui.splitpane.Pane", {
    */
   construct(orientation) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__children = [];
     this.__flexValues = [1, 1];
@@ -92,7 +92,7 @@ qx.Class.define("ville.ui.splitpane.Pane", {
           break;
       }
 
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _wireSplitterPointerCapture(splitter) {

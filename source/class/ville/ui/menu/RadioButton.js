@@ -21,7 +21,7 @@ qx.Class.define("ville.ui.menu.RadioButton", {
    */
   construct(label, menu, value = false) {
     // @ts-ignore
-    super(label, null, null, menu);
+    this.base(arguments, label, null, null, menu);
 
     this.setAriaRole("menuitemradio");
     this.getContentElement().setAttribute("aria-checked", "false");

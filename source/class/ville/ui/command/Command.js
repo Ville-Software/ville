@@ -95,8 +95,7 @@ qx.Class.define("ville.ui.command.Command", {
    *   (e.g., `"Alt+F1"`, `"Control+C"`, `"Control+Alt+Delete"`).
    */
   construct(shortcut) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     this.__modifiers = {
       Control: false,

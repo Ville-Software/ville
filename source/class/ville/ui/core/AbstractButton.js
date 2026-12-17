@@ -26,8 +26,7 @@ qx.Class.define("ville.ui.core.AbstractButton", {
    * @param {ville.ui.command.Command|null} [command] Optional command instance bound via `ville.ui.core.MExecutable`.
    */
   construct(label, icon, command) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     if (label != null) {
       this.setLabel(label);

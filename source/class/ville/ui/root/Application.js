@@ -20,8 +20,7 @@ qx.Class.define("ville.ui.root.Application", {
   construct(doc) {
     this.__doc = doc;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     // Eagerly materialize and bind the ville.html.Root element
     this.getContentElement();
@@ -71,7 +70,7 @@ qx.Class.define("ville.ui.root.Application", {
       if (domEl) {
         domEl.remove();
       }
-      super.destroy();
+      this.base(arguments);
     }
   },
 

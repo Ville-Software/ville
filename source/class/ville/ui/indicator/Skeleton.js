@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.indicator.Skeleton", {
    */
   construct(shape = "rect", width = null, height = null) {
     // @ts-ignore
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-skeleton");
     this._setAttribute("aria-hidden", "true");
 

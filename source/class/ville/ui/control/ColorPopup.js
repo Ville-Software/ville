@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.control.ColorPopup", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this._createChildControl("colorselector");
   },
@@ -92,7 +92,7 @@ qx.Class.define("ville.ui.control.ColorPopup", {
           break;
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     _applyValue(value) {

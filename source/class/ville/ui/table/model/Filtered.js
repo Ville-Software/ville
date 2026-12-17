@@ -10,7 +10,7 @@ qx.Class.define("ville.ui.table.model.Filtered", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.__rules = [];
   },
 

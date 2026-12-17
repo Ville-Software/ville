@@ -26,7 +26,7 @@ qx.Class.define("ville.ui.overlay.Drawer", {
    */
   construct(caption = null, placement = "right") {
     // @ts-ignore
-    super(caption);
+    this.base(arguments, caption);
 
     const el = this.getContentElement();
     el.removeClass("ville-modal");
@@ -151,7 +151,7 @@ qx.Class.define("ville.ui.overlay.Drawer", {
           break;
         }
       }
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     /**

@@ -22,8 +22,7 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
    * @param {ville.ui.form.Form} form The form instance to render.
    */
   construct(form) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("stretch", null, null, "form");
+    this.base(arguments, "stretch", null, null, "form");
 
     this.setGap("md");
     this.setAttribute("novalidate", "novalidate");

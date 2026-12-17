@@ -28,7 +28,7 @@ qx.Class.define("ville.ui.form.ComboBox", {
    */
   construct(items, value) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__activeIndex = -1;
     this.__selectedItem = null;
@@ -263,7 +263,7 @@ qx.Class.define("ville.ui.form.ComboBox", {
         }
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**

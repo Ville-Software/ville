@@ -25,7 +25,7 @@ qx.Class.define("ville.ui.overlay.Sheet", {
    */
   construct(caption = null, snapPoints = null) {
     // @ts-ignore
-    super(caption, "bottom");
+    this.base(arguments, caption, "bottom");
 
     const el = this.getContentElement();
     el.addClass("ville-sheet");
@@ -136,7 +136,7 @@ qx.Class.define("ville.ui.overlay.Sheet", {
         this.setActiveSnapIndex(0);
         this._syncSnapDimension();
       }
-      super._applyOpened(value);
+      this.base(arguments, value);
     },
 
     /**

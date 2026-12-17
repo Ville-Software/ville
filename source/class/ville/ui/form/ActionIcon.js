@@ -18,8 +18,7 @@ qx.Class.define("ville.ui.form.ActionIcon", {
    * @param {ville.ui.command.Command|null} [command] Optional bound command.
    */
   construct(icon, variant, command) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(null, icon, command);
+    this.base(arguments, null, icon, command);
 
     this.initShow();
     if (variant) {

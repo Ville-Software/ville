@@ -17,8 +17,7 @@ qx.Class.define("ville.ui.form.PasswordField", {
    * @param {string|null} [placeholder] Optional placeholder text.
    */
   construct(value = "", placeholder = null) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("password", value, placeholder);
+    this.base(arguments, "password", value, placeholder);
     this.setAutoComplete("current-password");
   },
 

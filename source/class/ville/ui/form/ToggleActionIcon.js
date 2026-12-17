@@ -19,8 +19,7 @@ qx.Class.define("ville.ui.form.ToggleActionIcon", {
    * @param {"default"|"filled"|"light"|"outline"|"subtle"|"transparent"|"white"} [variant="default"] Visual variant.
    */
   construct(trueIcon, falseIcon, variant) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(null, falseIcon || trueIcon, false);
+    this.base(arguments, null, falseIcon || trueIcon, false);
 
     this.initShow();
 
@@ -78,7 +77,7 @@ qx.Class.define("ville.ui.form.ToggleActionIcon", {
      * @protected
      */
     _applyValue(value, old) {
-      super._applyValue(value, old);
+      this.base(arguments, value, old);
       this.__syncActiveIcon();
     },
 

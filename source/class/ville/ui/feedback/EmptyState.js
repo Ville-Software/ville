@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.feedback.EmptyState", {
    */
   construct(title = "No data", description = null, icon = null) {
     // @ts-ignore
-    super("section");
+    this.base(arguments, "section");
     this.addClass("ville-empty-state");
     this._setAttribute("role", "status");
 

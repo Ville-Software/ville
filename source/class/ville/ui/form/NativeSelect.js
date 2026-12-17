@@ -23,7 +23,7 @@ qx.Class.define("ville.ui.form.NativeSelect", {
    */
   construct(items, value) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__items = [];
 

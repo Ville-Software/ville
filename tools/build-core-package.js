@@ -16,10 +16,16 @@
 const fs = require("fs");
 const path = require("path");
 const { runModernWebGuidanceCheck } = require("./check-modern-web-guidance.js");
+const { stripCommentsAndStrings } = require("./vite-plugin-villeui.js");
 
 let lightningcss = null;
 try {
   lightningcss = require("lightningcss");
+} catch (_) {}
+
+let esbuild = null;
+try {
+  esbuild = require("esbuild");
 } catch (_) {}
 
 const VENDORS = ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean"];
@@ -70,10 +76,15 @@ const NAMED_EXPORT_MAP = {
   Flow: "ville.ui.layout.Flow",
   Grow: "ville.ui.layout.Grow",
 
-  // Typography & Basic
+  // Typography, Basic, Container & Feedback
   Label: "ville.ui.basic.Label",
   Image: "ville.ui.basic.Image",
   Icon: "ville.ui.basic.Icon",
+  Avatar: "ville.ui.basic.Avatar",
+  Card: "ville.ui.container.Card",
+  Alert: "ville.ui.feedback.Alert",
+  EmptyState: "ville.ui.feedback.EmptyState",
+  InlineRoot: "ville.ui.root.Inline",
   Title: "ville.ui.typography.Title",
   Text: "ville.ui.typography.Text",
   Typography: "ville.ui.typography.Typography",
@@ -83,7 +94,9 @@ const NAMED_EXPORT_MAP = {
   FormLabel: "ville.ui.form.Label",
   SingleFormRenderer: "ville.ui.form.renderer.Single",
   FieldSet: "ville.ui.form.FieldSet",
+  FieldError: "ville.ui.form.FieldError",
   Button: "ville.ui.form.Button",
+  ButtonGroup: "ville.ui.form.ButtonGroup",
   ToggleButton: "ville.ui.form.ToggleButton",
   ActionIcon: "ville.ui.form.ActionIcon",
   ToggleActionIcon: "ville.ui.form.ToggleActionIcon",
@@ -91,6 +104,8 @@ const NAMED_EXPORT_MAP = {
   SplitButton: "ville.ui.form.SplitButton",
   InputGroup: "ville.ui.form.InputGroup",
   TextField: "ville.ui.form.TextField",
+  SearchField: "ville.ui.form.SearchField",
+  SegmentedControl: "ville.ui.form.SegmentedControl",
   PasswordField: "ville.ui.form.PasswordField",
   PinInput: "ville.ui.form.PinInput",
   TextArea: "ville.ui.form.TextArea",
@@ -112,11 +127,13 @@ const NAMED_EXPORT_MAP = {
   ListItem: "ville.ui.form.ListItem",
   Tag: "ville.ui.form.Tag",
 
-  // Navigation, Menus, Tabs, Disclosures & Overlays
+  // Navigation, Menus, Tabs, Disclosures, Overlays & Indicators
   Anchor: "ville.ui.navigation.Anchor",
   Breadcrumbs: "ville.ui.navigation.Breadcrumbs",
   Burger: "ville.ui.navigation.Burger",
   NavLink: "ville.ui.navigation.NavLink",
+  Pagination: "ville.ui.navigation.Pagination",
+  Stepper: "ville.ui.navigation.Stepper",
   Menu: "ville.ui.menu.Menu",
   ToolBar: "ville.ui.toolbar.ToolBar",
   TabView: "ville.ui.tabview.TabView",
@@ -124,12 +141,17 @@ const NAMED_EXPORT_MAP = {
   Disclosure: "ville.ui.disclosure.Disclosure",
   Accordion: "ville.ui.disclosure.Accordion",
   Modal: "ville.ui.overlay.Modal",
+  AlertDialog: "ville.ui.overlay.AlertDialog",
+  LightBox: "ville.ui.overlay.LightBox",
   Window: "ville.ui.overlay.Window",
   Drawer: "ville.ui.overlay.Drawer",
   Sheet: "ville.ui.overlay.Sheet",
   Popup: "ville.ui.overlay.Popup",
   ToolTip: "ville.ui.overlay.ToolTip",
   Notification: "ville.ui.overlay.Notification",
+  Badge: "ville.ui.indicator.Badge",
+  Loader: "ville.ui.indicator.Loader",
+  Skeleton: "ville.ui.indicator.Skeleton",
   ProgressBar: "ville.ui.indicator.ProgressBar",
   Meter: "ville.ui.indicator.Meter",
 
@@ -496,25 +518,16 @@ function buildCorePackage() {
     "utf8"
   );
 
-  // 2. Full @villeui/core Library (`dist/index.mjs` & `dist/index.cjs` & `dist/index.d.ts`)
+  // 2. Full @villeui/core Library (`dist/index.mjs`, `dist/index.min.mjs`, `dist/index.cjs` & `dist/index.d.ts`)
+  //    All 257 source files in `source/class/ville/**` are pure browser-valid ES2025 JS (0 transpilation).
+  const rawSourceMap = new Map();
   const classChunks = [];
   for (const clsName of orderedClasses) {
-    const transpiledFile = path.join(transpiledDir, clsName.replace(/\./g, "/") + ".js");
     const rawSourceFile = path.join(sourceClassDir, clsName.replace(/\./g, "/") + ".js");
-    const useRaw =
-      !fs.existsSync(transpiledFile) ||
-      (fs.existsSync(rawSourceFile) &&
-        fs.statSync(rawSourceFile).mtimeMs > fs.statSync(transpiledFile).mtimeMs);
-
-    if (!useRaw && fs.existsSync(transpiledFile)) {
-      const src = fs
-        .readFileSync(transpiledFile, "utf8")
-        .replace(/\/\/# sourceMappingURL=.*$/gm, "");
-      classChunks.push(`/* === ${clsName} === */\n${src}`);
-    } else if (fs.existsSync(rawSourceFile)) {
+    if (fs.existsSync(rawSourceFile)) {
       const rawSrc = fs.readFileSync(rawSourceFile, "utf8");
-      const transpiledSrc = transpileRawVilleSource(rawSrc);
-      classChunks.push(`/* === ${clsName} (Standalone Transpiled) === */\n${transpiledSrc}`);
+      rawSourceMap.set(clsName, rawSrc);
+      classChunks.push(`/* === ${clsName} === */\n${rawSrc}`);
     }
   }
 
@@ -535,7 +548,7 @@ function buildCorePackage() {
 
   const makeCoreBody = (preamble) =>
     [
-      `/* @villeui/core v${pkgVersion} — ${orderedClasses.length} Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */`,
+      `/* @villeui/core v${pkgVersion} — ${orderedClasses.length} Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */`,
       preamble,
       ...classChunks,
       `const __ville = globalThis.ville;`,
@@ -557,6 +570,182 @@ function buildCorePackage() {
       `export default ville;`,
       ``
     ].join("\n"),
+    "utf8"
+  );
+
+  // 2b. Gear 1 Minified Drop-In Bundles + Source Maps (`dist/index.min.mjs`, `dist/kernel.min.mjs`)
+  const emitMinifiedEsm = (srcFile, outFile) => {
+    if (!esbuild) return false;
+    const res = esbuild.buildSync({
+      entryPoints: [srcFile],
+      outfile: outFile,
+      bundle: false,
+      minify: true,
+      sourcemap: true,
+      format: "esm",
+      target: "es2022",
+      legalComments: "none"
+    });
+    return res && (!res.errors || res.errors.length === 0);
+  };
+  const minifiedOk =
+    emitMinifiedEsm(path.join(distDir, "index.mjs"), path.join(distDir, "index.min.mjs")) &&
+    emitMinifiedEsm(path.join(distDir, "kernel.mjs"), path.join(distDir, "kernel.min.mjs"));
+
+  // 2c. Gear 2 Modular Tree-Shakeable ESM Tree (`dist/esm/**`)
+  const esmDir = path.join(distDir, "esm");
+  fs.rmSync(esmDir, { recursive: true, force: true });
+  fs.mkdirSync(esmDir, { recursive: true });
+
+  // Emit dist/esm/package.json with { "type": "module" } to avoid Node CJS-vs-ESM reparsing warnings
+  fs.writeFileSync(path.join(esmDir, "package.json"), JSON.stringify({ type: "module" }, null, 2) + "\n", "utf8");
+
+  // Idempotent kernel ESM module
+  const esmKernelSrc = [
+    `/* @villeui/core/kernel v${pkgVersion} — Idempotent Tree-Shakeable ESM Kernel */`,
+    `if (!globalThis.ville || !globalThis.ville.Class) {`,
+    kernelPreambleEsm,
+    `}`,
+    `globalThis.qx.$$keep = globalThis.qx.$$keep || function () {};`,
+    `export const ville = globalThis.ville;`,
+    `export const qx = globalThis.qx;`,
+    `export default ville;`,
+    ``
+  ].join("\n");
+  fs.writeFileSync(path.join(esmDir, "kernel.js"), esmKernelSrc, "utf8");
+
+  const classSet = new Set(orderedClasses);
+  const SOFT_OPTIONAL_DEPS = new Set(["ville.native.Element"]);
+  const CYCLE_BREAK_EDGES = {
+    "ville.html.Node": new Set(["ville.html.Element", "ville.html.Text"]),
+    "ville.html.Text": new Set(["ville.html.Element"])
+  };
+  const EXTRA_REQUIRED_DEPS = {
+    "ville.html.Element": ["ville.html.Text"]
+  };
+
+  function classNameToEsmRel(clsName) {
+    // ville.ui.form.Button -> ui/form/Button.js
+    return clsName.replace(/^ville\./, "").replace(/\./g, "/") + ".js";
+  }
+
+  function extractEsmDeps(clsName, rawSrc) {
+    const stripped = stripCommentsAndStrings(rawSrc);
+    const deps = new Set(EXTRA_REQUIRED_DEPS[clsName] || []);
+    const refRe = /\b(?:ville|qx)\.[a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+)+/g;
+    let m;
+    while ((m = refRe.exec(stripped)) !== null) {
+      let cand = m[0];
+      if (cand.startsWith("qx.")) cand = "ville." + cand.slice(3);
+      const parts = cand.split(".");
+      while (parts.length >= 2) {
+        const joined = parts.join(".");
+        if (
+          classSet.has(joined) &&
+          joined !== clsName &&
+          !SOFT_OPTIONAL_DEPS.has(joined) &&
+          !(CYCLE_BREAK_EDGES[clsName] && CYCLE_BREAK_EDGES[clsName].has(joined))
+        ) {
+          deps.add(joined);
+          break;
+        }
+        parts.pop();
+      }
+    }
+    return Array.from(deps).sort();
+  }
+
+  const esmManifest = {};
+  for (const clsName of orderedClasses) {
+    const rawSrc = rawSourceMap.get(clsName);
+    if (!rawSrc) continue;
+    const relPath = classNameToEsmRel(clsName);
+    esmManifest[clsName] = relPath;
+    const outPath = path.join(esmDir, relPath);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+
+    const fromDir = path.posix.dirname(relPath);
+    const toRel = (targetRel) => {
+      let r = path.posix.relative(fromDir, targetRel);
+      if (!r.startsWith(".")) r = "./" + r;
+      return r;
+    };
+
+    const depClasses = extractEsmDeps(clsName, rawSrc);
+    const shortName = clsName.split(".").pop();
+    const safeExportName = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(shortName) ? shortName : "DefaultExport";
+
+    const importLines = [`import { ville, qx } from "${toRel("kernel.js")}";`];
+    const depIdents = [];
+    depClasses.forEach((depCls, idx) => {
+      const ident = `__dep_${idx}`;
+      depIdents.push(ident);
+      importLines.push(`import ${ident} from "${toRel(classNameToEsmRel(depCls))}";`);
+    });
+
+    const keepDepsLine = depIdents.length > 0 ? `  qx.$$keep(${depIdents.join(", ")});\n` : "";
+    const resolvedExpr = getPathExpr(clsName);
+    const modSrc = [
+      ...importLines,
+      ``,
+      `export const ${safeExportName} = /*#__PURE__*/ (() => {`,
+      keepDepsLine + `  if (!${resolvedExpr}) {`,
+      rawSrc,
+      `  }`,
+      `  return ${resolvedExpr};`,
+      `})();`,
+      `export default ${safeExportName};`,
+      ``
+    ].join("\n");
+
+    fs.writeFileSync(outPath, modSrc, "utf8");
+  }
+
+  // Per-theme convenience ESM barrels (`dist/esm/themes/<vendor>.js`)
+  fs.mkdirSync(path.join(esmDir, "themes"), { recursive: true });
+  for (const vendor of VENDORS) {
+    const themeCls = `ville.theme.${vendor}.Theme`;
+    const appCls = `ville.theme.${vendor}.Appearance`;
+    if (classSet.has(themeCls)) {
+      const lines = [
+        `export { Theme, default } from "../theme/${vendor}/Theme.js";`
+      ];
+      if (classSet.has(appCls)) {
+        lines.push(`export { Appearance } from "../theme/${vendor}/Appearance.js";`);
+      }
+      if (vendor === "clean") {
+        if (classSet.has("ville.theme.clean.Classic")) {
+          lines.push(`export { Classic } from "../theme/clean/Classic.js";`);
+        }
+        if (classSet.has("ville.theme.clean.Raised")) {
+          lines.push(`export { Raised } from "../theme/clean/Raised.js";`);
+        }
+      }
+      fs.writeFileSync(path.join(esmDir, "themes", `${vendor}.js`), lines.join("\n") + "\n", "utf8");
+    }
+  }
+
+  // Tree-shakeable root ESM barrel (`dist/esm/index.js`)
+  const barrelLines = [
+    `/* @villeui/core v${pkgVersion} — Modular Tree-Shakeable ESM Entrypoint */`,
+    `export { ville, qx, default } from "./kernel.js";`
+  ];
+  for (const [exportName, dotPath] of Object.entries(NAMED_EXPORT_MAP)) {
+    if (!classSet.has(dotPath)) continue;
+    const shortName = dotPath.split(".").pop();
+    const relMod = "./" + classNameToEsmRel(dotPath);
+    if (shortName === exportName) {
+      barrelLines.push(`export { ${shortName} } from "${relMod}";`);
+    } else {
+      barrelLines.push(`export { ${shortName} as ${exportName} } from "${relMod}";`);
+    }
+  }
+  fs.writeFileSync(path.join(esmDir, "index.js"), barrelLines.join("\n") + "\n", "utf8");
+
+  // Machine-readable ESM manifest for `@villeui/core/vite`
+  fs.writeFileSync(
+    path.join(esmDir, "manifest.json"),
+    JSON.stringify({ version: pkgVersion, totalClasses: Object.keys(esmManifest).length, classes: esmManifest }, null, 2) + "\n",
     "utf8"
   );
 
@@ -677,7 +866,7 @@ function buildCorePackage() {
   const emittedThemes = buildStandaloneThemeCss(cwd, distDir);
 
   console.log(
-    `✅ [@villeui/core v${pkgVersion}] Built dist/{index,kernel,ssr,nativescript}.{mjs,cjs,d.ts} (${orderedClasses.length} Path B classes, 0 qx.* files)`
+    `✅ [@villeui/core v${pkgVersion}] Built dist/{index,kernel,ssr,nativescript}.{mjs,cjs,d.ts} + Gear 1 minified (${minifiedOk ? "esbuild + sourcemaps" : "unminified"}) + Gear 2 dist/esm/** (${orderedClasses.length} modular Path B classes, 0 qx.* files)`
   );
   console.log(
     `✅ [@villeui/core v${pkgVersion}] Built dist/villeui.css & ${emittedThemes.length} standalone vendor stylesheets (${emittedThemes.join(", ")})`

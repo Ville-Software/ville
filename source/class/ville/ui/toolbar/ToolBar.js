@@ -8,7 +8,7 @@ qx.Class.define("ville.ui.toolbar.ToolBar", {
   extend: ville.ui.core.Box,
 
   construct() {
-    super(new ville.ui.layout.HBox());
+    this.base(arguments, new ville.ui.layout.HBox());
 
     this.setAttribute("role", "toolbar");
     this.setAlignY("middle");

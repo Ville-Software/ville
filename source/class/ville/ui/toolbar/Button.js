@@ -5,7 +5,7 @@ qx.Class.define("ville.ui.toolbar.Button", {
   extend: ville.ui.form.Button,
 
   construct(label, icon, command) {
-    super(label, icon, command);
+    this.base(arguments, label, icon, command);
   },
 
   properties: {

@@ -13,8 +13,7 @@ qx.Class.define("ville.ui.form.MenuButton", {
    * @param {ville.ui.menu.Menu|null} [menu] Attached `ville.ui.menu.Menu` popover.
    */
   construct(label, icon, menu) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(label, icon, null);
+    this.base(arguments, label, icon, null);
 
     if (menu != null) {
       this.setMenu(menu);

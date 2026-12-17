@@ -20,7 +20,7 @@ qx.Class.define("ville.ui.table.SimpleTable", {
    */
   construct(columns, rows) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__columns = [];
     this.__rows = [];

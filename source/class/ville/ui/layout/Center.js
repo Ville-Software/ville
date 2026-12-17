@@ -7,7 +7,7 @@ qx.Class.define("ville.ui.layout.Center", {
 
     construct(component) {
 
-        super(component);
+        this.base(arguments, component);
 
     },
 

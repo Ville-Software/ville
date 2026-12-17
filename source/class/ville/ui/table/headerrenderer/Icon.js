@@ -10,7 +10,7 @@ qx.Class.define("ville.ui.table.headerrenderer.Icon", {
    */
   construct(iconUrl = "", toolTip = "") {
     // @ts-ignore
-    super();
+    this.base(arguments);
     if (iconUrl) {
       this.setIconUrl(iconUrl);
     }

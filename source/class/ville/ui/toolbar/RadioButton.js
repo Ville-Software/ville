@@ -34,7 +34,7 @@ qx.Class.define("ville.ui.toolbar.RadioButton", {
     },
 
     _applyValue(value, old) {
-      super._applyValue(value, old);
+      this.base(arguments, value, old);
       if (value) {
         const grp = this.getGroup();
         if (grp) {

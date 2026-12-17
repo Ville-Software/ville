@@ -20,8 +20,7 @@ qx.Class.define("ville.ui.navigation.Burger", {
    * @param {"xs"|"sm"|"md"|"lg"|"xl"} [size="md"] Burger button size scale.
    */
   construct(opened = false, size = "md") {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(null, null, opened);
+    this.base(arguments, null, null, opened);
 
     this.setAriaState("label", "Toggle navigation");
     this.setAriaState("expanded", opened ? "true" : "false");
@@ -77,7 +76,7 @@ qx.Class.define("ville.ui.navigation.Burger", {
      * @protected
      */
     _applyValue(value, old) {
-      super._applyValue(value, old);
+      this.base(arguments, value, old);
       const isOpen = Boolean(value);
       if (isOpen) {
         this.addState("opened");

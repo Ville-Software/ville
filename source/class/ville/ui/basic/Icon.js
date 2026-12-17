@@ -28,8 +28,7 @@ qx.Class.define("ville.ui.basic.Icon", {
     this.__initialSize = size;
     this.__useSprite = Boolean(useSprite);
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     if (name != null) {
       this.setName(name);

@@ -5,7 +5,7 @@ qx.Class.define("ville.ui.toolbar.CheckBox", {
   extend: ville.ui.form.ToggleButton,
 
   construct(label, icon) {
-    super(label, icon);
+    this.base(arguments, label, icon);
   },
 
   properties: {

@@ -36,7 +36,7 @@ qx.Class.define("ville.data.DuckDBService", {
   extend: qx.core.Object,
 
   construct() {
-    super();
+    this.base(arguments);
     this.__initPromise = null;
     this.__dataset = null;
   },

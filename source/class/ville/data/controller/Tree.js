@@ -20,7 +20,7 @@ qx.Class.define("ville.data.controller.Tree", {
    */
   construct(model = null, target = null, childPath = null, labelPath = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__nodeBindings = [];
     this.__childListeners = [];

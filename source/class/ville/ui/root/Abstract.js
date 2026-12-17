@@ -15,8 +15,7 @@ qx.Class.define("ville.ui.root.Abstract", {
    * Initializes the abstract root widget.
    */
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
   },
 
   properties: {

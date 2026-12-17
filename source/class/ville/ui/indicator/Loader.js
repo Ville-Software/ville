@@ -15,7 +15,7 @@ qx.Class.define("ville.ui.indicator.Loader", {
    */
   construct(size = "md", variant = "ring", label = "Loading...") {
     // @ts-ignore
-    super("span");
+    this.base(arguments, "span");
     this.addClass("ville-loader");
     this._setAttribute("role", "status");
     this._setAttribute("aria-live", "polite");

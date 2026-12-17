@@ -25,7 +25,7 @@ qx.Class.define("ville.data.marshal.Json", {
    */
   construct(delegate) {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.__delegate = delegate || null;
   },
 

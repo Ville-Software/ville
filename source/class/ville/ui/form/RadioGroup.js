@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.form.RadioGroup", {
    * @param varargs {ville.ui.form.IRadioItem...} Optional items to add initially
    */
   construct(...items) {
-    super();
+    this.base(arguments);
 
     this.__items = [];
     if (items.length > 0) {

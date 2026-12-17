@@ -8,7 +8,7 @@ qx.Class.define("ville.ui.form.Switch", {
   extend: ville.ui.form.CheckBox,
 
   construct(label) {
-    super(label);
+    this.base(arguments, label);
     if (this._inputEl) {
       this._inputEl.setAttribute("role", "switch");
     }

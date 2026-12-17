@@ -38,7 +38,7 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
    */
   construct(items, checkedValues) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.addClass("ville-checked-selectbox");
     this.__activeTags = [];
@@ -379,7 +379,7 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
         }
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /*

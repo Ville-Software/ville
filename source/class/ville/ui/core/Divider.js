@@ -17,7 +17,7 @@ qx.Class.define("ville.ui.core.Divider", {
    * @param {string|null} [label] Optional divider label text.
    */
   construct(label) {
-    super();
+    this.base(arguments);
 
     this.setAriaRole("separator");
 
@@ -140,7 +140,7 @@ qx.Class.define("ville.ui.core.Divider", {
         }
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**

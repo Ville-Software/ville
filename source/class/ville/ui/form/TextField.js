@@ -17,8 +17,7 @@ qx.Class.define("ville.ui.form.TextField", {
    * @param {string|null} [placeholder] Optional placeholder text.
    */
   construct(value = "", placeholder = null) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("text", value, placeholder);
+    this.base(arguments, "text", value, placeholder);
   },
 
   properties: {

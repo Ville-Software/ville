@@ -17,7 +17,8 @@ Before migrating a Qooxdoo v7 application, review how Ville UI (`@villeui/core` 
 | **Data Views (`Table`, `List`, `Tree`)** | Multi-pane `TableScroller` / `TableClipper` / `TablePane` / `VirtualList` widget pooling (~45 classes) | **Two-Tier Semantic Data Views (`ville.ui.table.Table`, `MDataView`)**: Tier 1 CSS `content-visibility: auto` ($<250$ rows) + Tier 2 Windowed `<tbody>` ($100,000+$ rows) + W3C `CSS.highlights` | Retains 100% of `ITableModel` / `ville.ui.table.model.Simple` ergonomics while rendering real `<table>` markup with zero-DOM-mutation search highlighting. |
 | **Client-Side Routing** | `qx.bom.History` (IE-era `#hash`-only string state) | **Dual-Engine `ville.core.Router` (`STRAT-EXC-02`)**: W3C **Navigation API** (`window.navigation`) with automatic HTML5 **History API** fallback | Clean pathname URLs (`/dashboard`, `/ranges/:id`) with zero `#`, native `URLPattern` parameter extraction, and automatic `AbortSignal` transition cancellation. |
 | **Network, JSON Marshaling & Off-Thread Compute** | `qx.io.request.Xhr` + runtime-compiled `qx.data.marshal.Json` classes on the main thread | **`ville.data.store.Fetch`** (`fetch()` + `AbortController`) + ES6 `Proxy` **`ville.data.marshal.Json`** + **`ville.core.WorkerClient`** & **`ville.data.DuckDBService`** (`STRAT-CORE-12`) | Zero runtime class-generation overhead; heavy sorting, filtering, Parquet ingestion, and SQL joins run off-thread in Web Workers / WebAssembly. |
-| **Theming & Design Systems** | JS-driven `Color.js`, `Decoration.js`, `Font.js`, `Appearance.js` inline style maps | **3-Layer CSS Bundle (`ville-build.js` + `lightningcss`)** with **7 Locked 1.0 Themes** (`ville` Hero UI flagship, `fluent`, `mantine`, `shadcn`, `obsidian`, `carbon`, `mui`) | Instant zero-FOUC CSS variable & `data-*` attribute theming; live runtime vendor-theme and dark/light color-scheme switching. |
+| **Theming & Design Systems** | JS-driven `Color.js`, `Decoration.js`, `Font.js`, `Appearance.js` inline style maps | **3-Layer CSS Bundle (`lightningcss`) + Per-Theme ESM (`@villeui/core/themes/*`)** with **8 Locked 1.0 Themes** (`ville`, `fluent`, `mantine`, `shadcn`, `obsidian`, `carbon`, `mui`, `clean`) | Instant zero-FOUC CSS variable & `data-*` attribute theming; Vite bundles only the active theme you import. |
+| **Build & SDLC Integration** | Proprietary `@qooxdoo/compiler` build step | **Two-Gear Zero-Compiler ES2025**: Gear 1 drop-in `@villeui/core/full` (`164 KB gzip`) OR Gear 2 Vite/Rolldown/Turbopack tree-shakeable ESM + `@villeui/core/vite` (`33–69 KB gzip`) | Keep zero-`import` Qooxdoo `qx.Class.define` source files while letting standard Vite/Rolldown handle tree-shaking, HMR, source maps, and dynamic `import()` route splitting. |
 
 ---
 
@@ -53,9 +54,10 @@ Before migrating a Qooxdoo v7 application, review how Ville UI (`@villeui/core` 
    - **Pass 1 (Data & Routing)**: `qx.data.store.Json` $\rightarrow$ `ville.data.store.Fetch`; `qx.bom.History` $\rightarrow$ `ville.core.Router`.
    - **Pass 2 (Leaf Controls & Forms)**: `qx.ui.form.*` $\rightarrow$ `ville.ui.form.*`; `qx.ui.basic.*` $\rightarrow$ `ville.ui.basic.*` / `ville.ui.typography.*`.
    - **Pass 3 (Containers, Tables & Overlays)**: `qx.ui.container.Composite` $\rightarrow$ `ville.ui.core.Box`; `qx.ui.table.Table` $\rightarrow$ `ville.ui.table.Table`; `qx.ui.window.Window` $\rightarrow$ `ville.ui.overlay.Modal`.
-4. Verify zero legacy leaks:
+4. Verify zero legacy leaks and bundle budgets:
    ```bash
-   node check-ville-leaks.js
+   npm run audit:risk
+   npm run audit:budgets
    ```
 
 ### Track 2 — Air-Gapped / Manual CLI Analysis (`tools/ville-migrate.js`)

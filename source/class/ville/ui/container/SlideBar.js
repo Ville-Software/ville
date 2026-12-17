@@ -18,7 +18,7 @@ qx.Class.define("ville.ui.container.SlideBar", {
    */
   construct(orientation) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this._createChildControl("button-backward");
     this._createChildControl("content");
@@ -120,7 +120,7 @@ qx.Class.define("ville.ui.container.SlideBar", {
           break;
       }
 
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _applyOrientation(value, old) {

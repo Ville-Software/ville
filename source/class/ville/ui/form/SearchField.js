@@ -13,7 +13,7 @@ qx.Class.define("ville.ui.form.SearchField", {
    */
   construct(placeholder = "Search...", value = "") {
     // @ts-ignore
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-search-field");
 
     const el = this.getContentElement();

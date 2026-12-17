@@ -22,7 +22,7 @@ qx.Class.define("ville.ui.navigation.Breadcrumbs", {
    */
   construct(items = null, separator = ">") {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__items = [];
     this.setAttribute("aria-label", "Breadcrumb");

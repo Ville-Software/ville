@@ -38,7 +38,7 @@ qx.Class.define("ville.ui.typography.Typography", {
       this.__contentElementTag = component;
     }
 
-    super();
+    this.base(arguments);
     this.addClass("ville-typography");
 
     if (html) {

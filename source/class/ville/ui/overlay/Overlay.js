@@ -7,7 +7,7 @@ qx.Class.define("ville.ui.overlay.Overlay", {
 
     construct(component) {
 
-        super(component);
+        this.base(arguments, component);
 
     },
 

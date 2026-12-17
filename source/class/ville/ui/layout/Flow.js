@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.layout.Flow", {
    */
   construct(spacingX = 0, spacingY = 0, alignX = "left") {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     if (spacingX) {
       this.setSpacingX(spacingX);

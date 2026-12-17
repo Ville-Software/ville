@@ -20,8 +20,7 @@ qx.Class.define("ville.html.Element", {
    * @param {Object<string, string|number|boolean|null>|null} [attributes=null] Optional initial HTML attributes.
    */
   construct(tagName, styles, attributes) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(tagName || "div");
+    this.base(arguments, tagName || "div");
 
     this.__styleValues = styles ? Object.assign({}, styles) : null;
     this.__attribValues = attributes ? Object.assign({}, attributes) : null;

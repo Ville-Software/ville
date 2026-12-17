@@ -34,7 +34,7 @@ qx.Class.define("ville.ui.basic.Label", {
       this.__contentElementTag = component;
     }
 
-    super();
+    this.base(arguments);
 
     if (text != null) {
       this.setValue(text);

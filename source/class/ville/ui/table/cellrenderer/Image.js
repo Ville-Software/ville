@@ -6,7 +6,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Image", {
 
   construct(width = 16, height = 16) {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.__imageWidth = width;
     this.__imageHeight = height;
   },

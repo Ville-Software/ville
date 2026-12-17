@@ -20,7 +20,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
    */
   construct(date) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     const parsedInit = this._coerceDate(date);
     const initial = parsedInit || new Date();
@@ -324,7 +324,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
         }
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**

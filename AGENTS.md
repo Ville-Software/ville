@@ -3,7 +3,9 @@
 > Portable, LLM-agnostic operating instructions for any AI coding agent (Gemini, Google Antigravity, Claude, Codex, Cursor, etc.) working in `Ville-Software/ville`.
 
 ## 1. Core Architectural Invariants (Non-Negotiable)
-- **Pure Path B ES2025 `.js` + JSDoc:** Zero `.ts` source files, zero `@qooxdoo/framework` or `@qooxdoo/compiler` runtime dependencies, zero Browserify/CommonJS, zero legacy polyfills.
+- **Pure Path B ES2025 `.js` + JSDoc (Zero-Compiler, Two-Gear Delivery):** Zero `.ts` source files, zero `@qooxdoo/framework` or `@qooxdoo/compiler` runtime dependencies, zero Browserify/CommonJS, zero legacy polyfills, zero object-literal `super()` transpiling (`source/class/ville/**` uses native strict-mode `this.base(arguments, ...)` and passes `node --check` 100% natively).
+  - **Gear 1 (Zero-Build Drop-In):** Minified CDN / `<script type="module">` bundle (`@villeui/core/full` → `dist/index.min.mjs`, `dist/kernel.min.mjs`, `dist/themes/*.css`) for prototypes, static HTML, and Strangler-Fig embeds (`ville.ui.root.Inline`).
+  - **Gear 2 (Bundler-Native Enterprise Production):** Modular tree-shakeable ESM (`@villeui/core` → `dist/esm/index.js`, subpath exports `./ui/*`, `./themes/*`) plus `@villeui/core/vite` (`tools/vite-plugin-villeui.js`) for ambient zero-`import` QxDX + automatic Vite/Rolldown tree-shaking.
 - **5 Founding Tenets:**
   - **T1 Browser-Native First:** Native CSS (Flexbox, Grid, Custom Properties, `@layer`, `:has()`, `:checked`, `:popover-open`, `@starting-style`, Anchor Positioning) and Baseline 2025 Web APIs (`<dialog>`, Popover API, Constraint Validation, `ResizeObserver`, `IntersectionObserver`, WAAPI, Web Workers, native ESM).
   - **T2 Semantic HTML First & Flat DOM:** Return the most specific HTML5 tag directly from `_createContentElement()` with zero wrapper `<div>` soup.
@@ -35,6 +37,7 @@ Run before marking any widget or core change complete:
 ```bash
 npm run build:core
 npm run audit:risk
+npm run audit:budgets
 npm run test:kernel
 ```
-> `npm run audit:risk` runs `tools/check-ville-risk.js`, which enforces all 4 pillars including **Pillar 2 (Zero Legacy Leaks)** across `source/class/ville` and `compile.json`. Run `npm run test:v1` for the full first-iteration + kernel verification suite.
+> `npm run audit:risk` runs `tools/check-ville-risk.js`, which enforces all 4 pillars including **Pillar 2 (Zero Legacy Leaks)** across `source/class/ville` and `compile.json`. `npm run audit:budgets` enforces Gear 1 & Gear 2 gzipped bundle budgets and zero cross-contamination (`NativeElement`, `DuckDBService`, unused themes). Run `npm run test:v1` for the full first-iteration + kernel + bundle budget verification suite.

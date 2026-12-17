@@ -34,7 +34,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
    */
   construct(items, value) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__selectedItem = null;
     this.__activeIndex = -1;
@@ -271,7 +271,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
         }
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /*

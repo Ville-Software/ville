@@ -5,7 +5,7 @@ qx.Class.define("ville.ui.toolbar.MenuBar", {
   extend: ville.ui.toolbar.ToolBar,
 
   construct() {
-    super();
+    this.base(arguments);
     this.setAttribute("role", "menubar");
   },
 

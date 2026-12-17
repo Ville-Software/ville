@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.form.Tag", {
    */
   construct(label = "", icon = null, model = null) {
     // @ts-ignore
-    super("span");
+    this.base(arguments, "span");
     this.addClass("ville-tag");
 
     const el = this.getContentElement();

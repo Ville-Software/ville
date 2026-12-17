@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.layout.Dock", {
    */
   construct(spacingY = 0, spacingX = 0) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     if (spacingY) {
       this.setSpacingY(spacingY);

@@ -9,7 +9,7 @@ qx.Class.define("ville.ui.toolbar.Part", {
   include: [ville.ui.core.MRemoteChildrenHandling],
 
   construct() {
-    super(new ville.ui.layout.HBox());
+    this.base(arguments, new ville.ui.layout.HBox());
     this.setAlignY("middle");
 
     this._createChildControl("handle");
@@ -61,7 +61,7 @@ qx.Class.define("ville.ui.toolbar.Part", {
           break;
       }
 
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _applySpacing(value) {

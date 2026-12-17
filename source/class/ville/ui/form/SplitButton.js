@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.form.SplitButton", {
    * @param command {ville.ui.command.Command?null} Optional command for the primary button
    */
   construct(label, icon, menu, command) {
-    super(new ville.ui.layout.HBox(0));
+    this.base(arguments, new ville.ui.layout.HBox(0));
 
     this._createChildControl("button");
     this._createChildControl("arrow");
@@ -104,7 +104,7 @@ qx.Class.define("ville.ui.form.SplitButton", {
           break;
       }
 
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _applyLabel(value) {

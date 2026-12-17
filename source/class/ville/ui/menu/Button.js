@@ -20,8 +20,7 @@ qx.Class.define("ville.ui.menu.Button", {
    * @param {string|Object|ville.html.Element|null} [arrow="CHEVRON_RIGHT"] Optional right arrow icon for submenus.
    */
   construct(label, icon, command, menu, arrow) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(label, icon, command);
+    this.base(arguments, label, icon, command);
 
     const contentEl = this.getContentElement();
     contentEl.setAttribute("id", "menu-item-" + this.toHashCode());

@@ -29,7 +29,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
     this._syncingChecked = false;
 
     // @ts-ignore
-    super(null);
+    this.base(arguments, null);
 
     this.addClass("ville-checkedlist");
     this.setSelectionMode("additive");

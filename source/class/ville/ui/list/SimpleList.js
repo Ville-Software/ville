@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.list.SimpleList", {
    */
   construct(items) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__items = [];
 

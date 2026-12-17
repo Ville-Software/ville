@@ -20,7 +20,7 @@ qx.Class.define("ville.ui.overlay.Modal", {
   ],
 
   construct(caption, icon) {
-    super();
+    this.base(arguments);
 
     const appRoot = qx.core.Init.getApplication?.()?.getRoot?.();
     if (appRoot) {
@@ -217,7 +217,7 @@ qx.Class.define("ville.ui.overlay.Modal", {
           this._add(control, { flex: 1 });
           break;
       }
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _ensureInDocument() {

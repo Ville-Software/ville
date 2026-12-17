@@ -9,7 +9,7 @@ qx.Class.define("ville.ui.container.Stack", {
   implement: [ville.ui.core.ISingleSelection],
 
   construct() {
-    super();
+    this.base(arguments);
 
     this._setLayout(new ville.ui.layout.Grow());
     this.__selected = null;

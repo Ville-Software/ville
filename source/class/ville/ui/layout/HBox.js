@@ -17,7 +17,7 @@ qx.Class.define("ville.ui.layout.HBox", {
    */
   construct(spacing = 0, alignX = "left") {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     if (spacing) {
       this.setSpacing(spacing);

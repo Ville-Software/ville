@@ -360,7 +360,7 @@ qx.Class.define("ville.native.Element", {
    * @param {string} [tagName="div"] Semantic HTML tag name requested by the widget.
    */
   construct(tagName = "div") {
-    super();
+    this.base(arguments);
     this.__tagName = String(tagName || "div").toLowerCase();
     this.__classes = {};
     this.__styles = {};

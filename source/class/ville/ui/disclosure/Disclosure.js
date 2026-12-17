@@ -18,7 +18,7 @@ qx.Class.define("ville.ui.disclosure.Disclosure", {
    * @param {boolean} [open=false] Whether the disclosure starts expanded.
    */
   construct(title = "", subtitle = null, open = false) {
-    super("details");
+    this.base(arguments, "details");
     this.addClass("ville-disclosure");
 
     this.__summaryEl = new ville.ui.core.Box("summary");

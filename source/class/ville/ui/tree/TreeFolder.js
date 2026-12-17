@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.tree.TreeFolder", {
    */
   construct(label = "", icon = "FOLDER", model = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__children = [];
     if (label != null) {

@@ -19,7 +19,7 @@ qx.Class.define("ville.ui.tabview.Page", {
    * @param layout {ville.ui.layout.Abstract?null} Optional layout for the page panel
    */
   construct(label, icon, layout) {
-    super(layout || new ville.ui.layout.VBox());
+    this.base(arguments, layout || new ville.ui.layout.VBox());
 
     this.setAttribute("role", "tabpanel");
 
@@ -98,7 +98,7 @@ qx.Class.define("ville.ui.tabview.Page", {
 
   members: {
     _applyStates(states, Value, isAdd) {
-      super._applyStates(states, Value, isAdd);
+      this.base(arguments, states, Value, isAdd);
       const button = this.getChildControl("button", true);
       if (button) {
         if (isAdd) {
@@ -131,7 +131,7 @@ qx.Class.define("ville.ui.tabview.Page", {
         }
       }
 
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _applyLabel(value) {
@@ -152,7 +152,7 @@ qx.Class.define("ville.ui.tabview.Page", {
     },
 
     _applyEnabled(value, old) {
-      super._applyEnabled(value, old);
+      this.base(arguments, value, old);
       const btn = this.getChildControl("button", true);
       if (btn) {
         if (value === null) {

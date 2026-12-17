@@ -34,7 +34,7 @@ qx.Class.define("ville.data.store.Fetch", {
    */
   construct(url = null, delegateOrMethod = null, requestInit) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     const isMethodStr = typeof delegateOrMethod === "string";
     const delegate = isMethodStr ? null : delegateOrMethod;

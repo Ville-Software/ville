@@ -68,7 +68,7 @@ qx.Class.define("ville.ui.navigation.Pagination", {
    */
   construct(total = 1, value = 1) {
     // @ts-ignore
-    super("nav");
+    this.base(arguments, "nav");
     this.addClass("ville-pagination");
     this._setAttribute("aria-label", "Pagination");
 

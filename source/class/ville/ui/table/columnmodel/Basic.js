@@ -10,7 +10,7 @@ qx.Class.define("ville.ui.table.columnmodel.Basic", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.__columnDataArr = [];
     this.__overallColumnArr = [];
     this.__visibleColumnArr = [];

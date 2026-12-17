@@ -36,7 +36,7 @@ qx.Class.define("ville.ui.application.Standalone", {
         // Hook for optional Mantine-specific application initialization
       }
 
-      super.main();
+      this.base(arguments);
     },
 
     /**

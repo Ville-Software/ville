@@ -37,7 +37,7 @@ qx.Class.define("ville.io.Transport", {
    * @param {{ autoReconnect?: boolean, autoFallback?: boolean, preferEngine?: "auto"|"webtransport"|"websocket", webTransportOptions?: Object, protocols?: string|string[] }} [options={}]
    */
   construct(url = null, options = {}) {
-    super();
+    this.base(arguments);
 
     const opts = options || {};
     this.__encoder =

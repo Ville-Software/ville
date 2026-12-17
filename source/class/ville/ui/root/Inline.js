@@ -20,8 +20,7 @@ qx.Class.define("ville.ui.root.Inline", {
   construct(el) {
     this.__hostEl = el;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     // Eagerly materialize and bind the ville.html.Root element
     this.getContentElement();
@@ -68,7 +67,7 @@ qx.Class.define("ville.ui.root.Inline", {
       if (this.isDisposed()) {
         return;
       }
-      super.destroy();
+      this.base(arguments);
     }
   },
 

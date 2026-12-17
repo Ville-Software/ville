@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
   implement: [ville.ui.form.IForm],
 
   construct(layout) {
-    super();
+    this.base(arguments);
 
     this.__items = [];
     this.__groupName = `ville-radiogroup-${this.toHashCode()}`;
@@ -73,7 +73,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
 
     // Override Box#add to register radio buttons and synchronize their shared `name`
     add(child, options) {
-      super.add(child, options);
+      this.base(arguments, child, options);
       if (child && !this.__items.includes(child)) {
         this.__items.push(child);
         if (typeof child.setName === "function") {
@@ -97,7 +97,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
       if (this.__selectedItem === child) {
         this.__selectedItem = null;
       }
-      return super.remove(child);
+      return this.base(arguments, child);
     },
 
     removeAll() {
@@ -105,7 +105,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
         this.__items.length = 0;
       }
       this.__selectedItem = null;
-      return super.removeAll();
+      return this.base(arguments);
     },
 
     _onBubbledChange() {

@@ -15,6 +15,6 @@ qx.Class.define("ville.ui.container.Composite", {
    */
   construct(layout, props) {
     // @ts-ignore
-    super(layout, props);
+    this.base(arguments, layout, props);
   }
 });

@@ -19,7 +19,7 @@ qx.Class.define("ville.ui.container.Card", {
    */
   construct(title = null, subtitle = null, variant = "outlined") {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.addClass("ville-card");
 
     this.getChildControl("header");
@@ -143,7 +143,7 @@ qx.Class.define("ville.ui.container.Card", {
           this._add(control);
           break;
       }
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     /**

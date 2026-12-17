@@ -19,8 +19,7 @@ qx.Class.define("ville.ui.layout.HGroup", {
     const isOpts = justify != null && typeof justify === "object";
     const resolvedComponent = isOpts ? justify.component : component;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(resolvedComponent);
+    this.base(arguments, resolvedComponent);
 
     if (isOpts) {
       if (justify.justify != null) this.setJustify(justify.justify);

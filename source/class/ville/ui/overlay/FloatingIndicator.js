@@ -7,7 +7,7 @@ qx.Class.define("ville.ui.overlay.FloatingIndicator", {
 
     construct(component) {
 
-        super(component);
+        this.base(arguments, component);
 
     },
 

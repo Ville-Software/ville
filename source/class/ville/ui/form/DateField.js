@@ -25,7 +25,7 @@ qx.Class.define("ville.ui.form.DateField", {
    */
   construct(value) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.addClass("ville-datefield");
     this.initVariant();
@@ -275,7 +275,7 @@ qx.Class.define("ville.ui.form.DateField", {
         }
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**

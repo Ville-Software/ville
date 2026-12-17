@@ -13,8 +13,7 @@ qx.Class.define("ville.ui.menu.Menu", {
   extend: ville.ui.core.Box,
 
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     const app = qx.core.Init.getApplication();
     const root = app && typeof app.getRoot === "function" ? app.getRoot() : null;

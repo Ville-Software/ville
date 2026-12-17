@@ -31,7 +31,7 @@ qx.Class.define("ville.ui.table.model.Remote", {
    */
   construct(config = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__columnNameArr = [];
     this.__columnIdArr = [];

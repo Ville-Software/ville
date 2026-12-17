@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.layout.Grid", {
    */
   construct(spacingX = 0, spacingY = 0) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__colConfig = {};
     this.__rowConfig = {};

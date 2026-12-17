@@ -19,7 +19,7 @@ qx.Class.define("ville.ui.disclosure.Accordion", {
    * @param {boolean} [multiple=false] Whether multiple panels can stay open simultaneously.
    */
   construct(variant = "splitted", multiple = false) {
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-accordion");
     this.__groupId = "ville-acc-" + this.toHashCode();
     this.__items = [];

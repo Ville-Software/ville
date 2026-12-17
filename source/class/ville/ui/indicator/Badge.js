@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.indicator.Badge", {
    */
   construct(labelOrCount = null, severity = "neutral") {
     // @ts-ignore
-    super("span");
+    this.base(arguments, "span");
     this.addClass("ville-badge");
 
     const textNode = new ville.html.Text("");

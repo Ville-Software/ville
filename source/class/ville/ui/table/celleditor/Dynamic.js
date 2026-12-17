@@ -7,7 +7,7 @@ qx.Class.define("ville.ui.table.celleditor.Dynamic", {
 
   construct(cellEditorFactoryFunction = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.__editorToFactoryMap = new WeakMap();
     if (cellEditorFactoryFunction) {
       this.setCellEditorFactoryFunction(cellEditorFactoryFunction);

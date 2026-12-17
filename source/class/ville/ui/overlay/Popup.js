@@ -13,7 +13,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
   include: [ville.ui.core.MPlacement],
 
   construct(layout) {
-    super();
+    this.base(arguments);
     if (layout) {
       this._setLayout(layout);
     }
@@ -126,7 +126,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
 
     // Override Widget#show / hide to route through the top-layer Popover API
     show() {
-      super.show();
+      this.base(arguments);
       this.open();
     },
 

@@ -22,7 +22,7 @@ qx.Class.define("ville.ui.tree.Tree", {
    */
   construct(rootOrItems = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__nodeByHash = new Map();
     this.__selectedNodes = [];

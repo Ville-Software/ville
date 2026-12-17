@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.menu.CheckBox", {
    */
   construct(label, menu, value = false) {
     // @ts-ignore
-    super(label, null, null, menu);
+    this.base(arguments, label, null, null, menu);
 
     this.setAriaRole("menuitemcheckbox");
     this.getContentElement().setAttribute("aria-checked", "false");

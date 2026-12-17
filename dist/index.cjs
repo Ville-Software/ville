@@ -1,4 +1,4 @@
-/* @villeui/core v1.0.0 — 257 Pure Path B Classes (0 qx.* files, Side-Effect-Safe ESM/CJS) */
+/* @villeui/core v1.0.0 — 257 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
 
 /* @villeui/core/kernel v1.0.0 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -3126,7 +3126,7 @@
 })();
 
 
-/* === ville.core.Router (Standalone Transpiled) === */
+/* === ville.core.Router === */
 /**
  * First-Class Client-Side Router (`ville.core.Router` — `STRAT-EXC-02`).
  *
@@ -3157,7 +3157,7 @@ qx.Class.define("ville.core.Router", {
   extend: qx.core.Object,
 
   construct() {
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__routes = [];
     this.__started = false;
     this.__suppressInternalNavigate = false;
@@ -3818,7 +3818,7 @@ qx.Class.define("ville.core.Router", {
 });
 
 
-/* === ville.core.WorkerClient (Standalone Transpiled) === */
+/* === ville.core.WorkerClient === */
 /**
  * Off-Thread Web Worker & `BroadcastChannel` Concurrency Client (`ville.core.WorkerClient` — `STRAT-CORE-07`, `STRAT-CORE-06`).
  *
@@ -3937,7 +3937,7 @@ qx.Class.define("ville.core.WorkerClient", {
    */
   construct(scriptUrl = null, options = {}) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__pending = new Map();
     this.__nextRequestId = 1;
@@ -4204,7 +4204,7 @@ qx.Class.define("ville.core.WorkerClient", {
 });
 
 
-/* === ville.data.controller.Form (Standalone Transpiled) === */
+/* === ville.data.controller.Form === */
 /**
  * Two-way reactive Form-to-Model controller (`ville.data.controller.Form` — `STRAT-CORE-09` #2).
  *
@@ -4222,7 +4222,7 @@ qx.Class.define("ville.data.controller.Form", {
    */
   construct(model = null, target = null, selfUpdate = false) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__bindingOptions = {};
     this.__bindings = [];
@@ -4429,7 +4429,7 @@ qx.Class.define("ville.data.controller.Form", {
 });
 
 
-/* === ville.data.controller.List (Standalone Transpiled) === */
+/* === ville.data.controller.List === */
 /**
  * Observable Array-to-List/SelectBox/ComboBox data controller (`ville.data.controller.List` — `STRAT-CORE-09`).
  *
@@ -4451,7 +4451,7 @@ qx.Class.define("ville.data.controller.List", {
    */
   construct(model = null, target = null, labelPath = null) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__itemBindings = [];
     this.__createdItems = [];
@@ -4948,7 +4948,7 @@ qx.Class.define("ville.data.controller.List", {
 });
 
 
-/* === ville.data.controller.Object (Standalone Transpiled) === */
+/* === ville.data.controller.Object === */
 /**
  * Reactive single-object multi-target data controller (`ville.data.controller.Object` — `STRAT-CORE-09`).
  *
@@ -4965,7 +4965,7 @@ qx.Class.define("ville.data.controller.Object", {
    */
   construct(model = null) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__targets = [];
     if (model != null) {
@@ -5167,7 +5167,7 @@ qx.Class.define("ville.data.controller.Object", {
 });
 
 
-/* === ville.data.controller.Tree (Standalone Transpiled) === */
+/* === ville.data.controller.Tree === */
 /**
  * Hierarchical Model-to-Tree data controller (`ville.data.controller.Tree` — `STRAT-CORE-09`).
  *
@@ -5190,7 +5190,7 @@ qx.Class.define("ville.data.controller.Tree", {
    */
   construct(model = null, target = null, childPath = null, labelPath = null) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__nodeBindings = [];
     this.__childListeners = [];
@@ -5711,7 +5711,7 @@ qx.Class.define("ville.data.controller.Tree", {
 });
 
 
-/* === ville.data.DuckDBService (Standalone Transpiled) === */
+/* === ville.data.DuckDBService === */
 /**
  * DuckDB-WASM Off-Thread Analytical SQL Engine (`ville.data.DuckDBService` — `STRAT-CORE-12`).
  *
@@ -5750,7 +5750,7 @@ qx.Class.define("ville.data.DuckDBService", {
   extend: qx.core.Object,
 
   construct() {
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__initPromise = null;
     this.__dataset = null;
   },
@@ -6428,7 +6428,7 @@ qx.Class.define("ville.data.DuckDBService", {
 });
 
 
-/* === ville.data.marshal.Json (Standalone Transpiled) === */
+/* === ville.data.marshal.Json === */
 /**
  * ES2025 `Proxy`-backed reactive JSON marshaler (`ville.data.marshal.Json` — `STRAT-CORE-09` #2).
  *
@@ -6456,7 +6456,7 @@ qx.Class.define("ville.data.marshal.Json", {
    */
   construct(delegate) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__delegate = delegate || null;
   },
 
@@ -6763,7 +6763,7 @@ qx.Class.define("ville.data.marshal.Json", {
 });
 
 
-/* === ville.data.store.Fetch (Standalone Transpiled) === */
+/* === ville.data.store.Fetch === */
 /**
  * Browser-native `fetch()` + `AbortController` full-verb reactive HTTP/JSON store
  * (`ville.data.store.Fetch` — `STRAT-CORE-09` #7 & `STRAT-QX7-01` Tier 1).
@@ -6800,7 +6800,7 @@ qx.Class.define("ville.data.store.Fetch", {
    */
   construct(url = null, delegateOrMethod = null, requestInit) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     const isMethodStr = typeof delegateOrMethod === "string";
     const delegate = isMethodStr ? null : delegateOrMethod;
@@ -7625,7 +7625,7 @@ qx.Class.define("ville.data.store.Fetch", {
 });
 
 
-/* === ville.html.Node (Standalone Transpiled) === */
+/* === ville.html.Node === */
 /**
  * Mode 3 virtual DOM base node (`ville.html.Node`) wrapping a browser DOM `Node`
  * (`HTMLElement`, `SVGElement`, or `Text`).
@@ -7906,8 +7906,7 @@ qx.Class.define("ville.html.Node", {
    * @param {string} nodeName Tag name for elements (e.g., `"div"`) or `"#text"` for text nodes.
    */
   construct(nodeName) {
-    // @ts-ignore - @qooxdoo/compiler transforms qx.core.Object.call(this) inside qx.Class.define
-    qx.core.Object.call(this);
+    this.base(arguments);
     this._nodeName = nodeName;
   },
 
@@ -8573,7 +8572,7 @@ qx.Class.define("ville.html.Node", {
       }
 
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return qx.core.Object.prototype.addListener.call(this, type, listener, self, capture);
+        return this.base(arguments, type, listener, self, capture);
       }
 
       if (!this.__listeners) {
@@ -8629,7 +8628,7 @@ qx.Class.define("ville.html.Node", {
       }
 
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        qx.core.Object.prototype.removeListener.call(this, type, listener, self, capture);
+        this.base(arguments, type, listener, self, capture);
         return this;
       }
 
@@ -8681,7 +8680,7 @@ qx.Class.define("ville.html.Node", {
         return this;
       }
 
-      qx.core.Object.prototype.removeListenerById.call(this, id);
+      this.base(arguments, id);
       return this;
     },
 
@@ -8697,7 +8696,7 @@ qx.Class.define("ville.html.Node", {
         return false;
       }
 
-      if (qx.Class.supportsEvent(this.constructor, type) && qx.core.Object.prototype.hasListener.call(this, type, capture)) {
+      if (qx.Class.supportsEvent(this.constructor, type) && this.base(arguments, type, capture)) {
         return true;
       }
 
@@ -8752,7 +8751,7 @@ qx.Class.define("ville.html.Node", {
 });
 
 
-/* === ville.html.Element (Standalone Transpiled) === */
+/* === ville.html.Element === */
 /**
  * Mode 3 virtual DOM element (`ville.html.Element`) wrapping a browser `HTMLElement`
  * or `SVGElement` with buffered attribute, class, inline style, and child flushing.
@@ -8775,8 +8774,7 @@ qx.Class.define("ville.html.Element", {
    * @param {Object<string, string|number|boolean|null>|null} [attributes=null] Optional initial HTML attributes.
    */
   construct(tagName, styles, attributes) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.html.Node.call(this) inside qx.Class.define
-    ville.html.Node.call(this, tagName || "div");
+    this.base(arguments, tagName || "div");
 
     this.__styleValues = styles ? Object.assign({}, styles) : null;
     this.__attribValues = attributes ? Object.assign({}, attributes) : null;
@@ -9458,7 +9456,7 @@ qx.Class.define("ville.html.Element", {
 });
 
 
-/* === ville.html.Input (Standalone Transpiled) === */
+/* === ville.html.Input === */
 /**
  * Mode 3 virtual DOM wrapper (`ville.html.Input`) for all 22 HTML `<input>` types
  * as well as `<textarea>` and `<select>`.
@@ -9567,8 +9565,7 @@ qx.Class.define("ville.html.Input", {
     const isInputTag = type !== "textarea" && type !== "select";
     const nodeName = isInputTag ? "input" : type;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.html.Element.call(this) inside qx.Class.define
-    ville.html.Element.call(this, nodeName, styles, attributes);
+    this.base(arguments, nodeName, styles, attributes);
 
     this.__type = type;
 
@@ -9667,7 +9664,7 @@ qx.Class.define("ville.html.Input", {
      * @protected
      */
     _copyData(fromMarkup) {
-      ville.html.Element.prototype._copyData.call(this, fromMarkup);
+      this.base(arguments, fromMarkup);
 
       const domEl = /** @type {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement|null} */ (
         this._domNode
@@ -9799,7 +9796,7 @@ qx.Class.define("ville.html.Input", {
 });
 
 
-/* === ville.html.Root (Standalone Transpiled) === */
+/* === ville.html.Root === */
 /**
  * Mode 3 root virtual DOM element (`ville.html.Root`) wrapping an existing
  * live root `HTMLElement` (e.g., `<div id="ville-app">`).
@@ -9815,8 +9812,7 @@ qx.Class.define("ville.html.Root", {
    * @param {HTMLElement} [elem] Live root DOM element to wrap.
    */
   construct(elem) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.html.Element.call(this) inside qx.Class.define
-    ville.html.Element.call(this, "div");
+    this.base(arguments, "div");
     this.setRoot(true);
 
     if (elem) {
@@ -9826,7 +9822,7 @@ qx.Class.define("ville.html.Root", {
 });
 
 
-/* === ville.html.Serializer (Standalone Transpiled) === */
+/* === ville.html.Serializer === */
 /**
  * Zero-DOM-global HTML5 & SVG Serializer (`ville.html.Serializer`) for Node.js SSR,
  * Laravel 13 + Inertia v3 Server-Side Rendering, and Static Site Generation (SSG).
@@ -10156,7 +10152,7 @@ qx.Class.define("ville.html.Serializer", {
 });
 
 
-/* === ville.html.Text (Standalone Transpiled) === */
+/* === ville.html.Text === */
 /**
  * Mode 3 virtual DOM text node (`ville.html.Text`) wrapping a browser `Text` node
  * (`document.createTextNode`).
@@ -10172,8 +10168,7 @@ qx.Class.define("ville.html.Text", {
    * @param {string} [text=""] Initial plain-text value (never interpreted as HTML).
    */
   construct(text) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.html.Node.call(this) inside qx.Class.define
-    ville.html.Node.call(this, "#text");
+    this.base(arguments, "#text");
     this.__text = text != null ? String(text) : "";
   },
 
@@ -10255,7 +10250,7 @@ qx.Class.define("ville.html.Text", {
 });
 
 
-/* === ville.native.Element (Standalone Transpiled) === */
+/* === ville.native.Element === */
 /**
  * Layer C2 NativeScript View Bridge (`ville.native.Element` — `STRAT-NATIVE-01` / `ATTN-09`).
  *
@@ -10618,7 +10613,7 @@ qx.Class.define("ville.native.Element", {
    * @param {string} [tagName="div"] Semantic HTML tag name requested by the widget.
    */
   construct(tagName = "div") {
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__tagName = String(tagName || "div").toLowerCase();
     this.__classes = {};
     this.__styles = {};
@@ -11193,7 +11188,7 @@ qx.Class.define("ville.native.Element", {
 });
 
 
-/* === ville.theme.ville.Appearance (Standalone Transpiled) === */
+/* === ville.theme.ville.Appearance === */
 /**
  * Ville UI Signature Default Appearance Theme (`ville.theme.ville.Appearance` — `STRAT-CSS-06`).
  *
@@ -12229,7 +12224,7 @@ qx.Theme.define("ville.theme.ville.Appearance", {
 });
 
 
-/* === ville.theme.carbon.Appearance (Standalone Transpiled) === */
+/* === ville.theme.carbon.Appearance === */
 /**
  * IBM Carbon v11 Complete 65-Widget Appearance Theme (`ville.theme.carbon.Appearance` — `ATTN-03`).
  *
@@ -13324,7 +13319,7 @@ qx.Theme.define("ville.theme.carbon.Appearance", {
 });
 
 
-/* === ville.theme.carbon.Theme (Standalone Transpiled) === */
+/* === ville.theme.carbon.Theme === */
 /**
  * IBM Carbon v11 Meta Theme (`ville.theme.carbon.Theme`).
  *
@@ -13343,7 +13338,7 @@ qx.Theme.define("ville.theme.carbon.Theme", {
 });
 
 
-/* === ville.theme.clean.Appearance (Standalone Transpiled) === */
+/* === ville.theme.clean.Appearance === */
 /**
  * ville.Clean Complete 65-Widget Appearance Theme (`ville.theme.clean.Appearance`).
  *
@@ -14448,7 +14443,7 @@ qx.Theme.define("ville.theme.clean.Appearance", {
 });
 
 
-/* === ville.theme.clean.Classic (Standalone Transpiled) === */
+/* === ville.theme.clean.Classic === */
 /**
  * ville.Clean Meta Theme — Classic Variant (`ville.theme.clean.Classic`).
  *
@@ -14464,7 +14459,7 @@ qx.Theme.define("ville.theme.clean.Classic", {
 });
 
 
-/* === ville.theme.clean.Raised (Standalone Transpiled) === */
+/* === ville.theme.clean.Raised === */
 /**
  * ville.Clean Meta Theme — Raised Variant (`ville.theme.clean.Raised`).
  *
@@ -14480,7 +14475,7 @@ qx.Theme.define("ville.theme.clean.Raised", {
 });
 
 
-/* === ville.theme.clean.Theme (Standalone Transpiled) === */
+/* === ville.theme.clean.Theme === */
 /**
  * ville.Clean Meta Theme — Default Variant (`ville.theme.clean.Theme`).
  *
@@ -14496,7 +14491,7 @@ qx.Theme.define("ville.theme.clean.Theme", {
 });
 
 
-/* === ville.theme.fluent.Appearance (Standalone Transpiled) === */
+/* === ville.theme.fluent.Appearance === */
 /**
  * Microsoft Fluent 2 Complete 65-Widget Appearance Theme (`ville.theme.fluent.Appearance` — `ATTN-03`).
  *
@@ -15603,7 +15598,7 @@ qx.Theme.define("ville.theme.fluent.Appearance", {
 });
 
 
-/* === ville.theme.fluent.Theme (Standalone Transpiled) === */
+/* === ville.theme.fluent.Theme === */
 /**
  * Microsoft Fluent 2 Meta Theme (`ville.theme.fluent.Theme`).
  *
@@ -15620,7 +15615,7 @@ qx.Theme.define("ville.theme.fluent.Theme", {
 });
 
 
-/* === ville.theme.mantine.Appearance (Standalone Transpiled) === */
+/* === ville.theme.mantine.Appearance === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -17800,7 +17795,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
 });
 
 
-/* === ville.theme.mantine.Font (Standalone Transpiled) === */
+/* === ville.theme.mantine.Font === */
 /**
  * The simple qooxdoo font theme.
  *
@@ -17885,7 +17880,7 @@ qx.Theme.define("ville.theme.mantine.Font", {
 });
 
 
-/* === ville.theme.mantine.Theme (Standalone Transpiled) === */
+/* === ville.theme.mantine.Theme === */
 qx.Theme.define("ville.theme.mantine.Theme",
 {  
   title: "Mantine",
@@ -17896,7 +17891,7 @@ qx.Theme.define("ville.theme.mantine.Theme",
   }
 });
 
-/* === ville.theme.mui.Appearance (Standalone Transpiled) === */
+/* === ville.theme.mui.Appearance === */
 /**
  * Material UI v9 Complete 65-Widget Appearance Theme (`ville.theme.mui.Appearance` — `ATTN-03`).
  *
@@ -19026,7 +19021,7 @@ qx.Theme.define("ville.theme.mui.Appearance", {
 });
 
 
-/* === ville.theme.mui.Theme (Standalone Transpiled) === */
+/* === ville.theme.mui.Theme === */
 /**
  * Material UI v9 Meta Theme (`ville.theme.mui.Theme`).
  *
@@ -19045,7 +19040,7 @@ qx.Theme.define("ville.theme.mui.Theme", {
 });
 
 
-/* === ville.theme.obsidian.Appearance (Standalone Transpiled) === */
+/* === ville.theme.obsidian.Appearance === */
 /**
  * Obsidian Vendor Appearance Theme (`ville.theme.obsidian.Appearance` — `STRAT-CSS-06`).
  *
@@ -20056,7 +20051,7 @@ qx.Theme.define("ville.theme.obsidian.Appearance", {
 });
 
 
-/* === ville.theme.obsidian.Theme (Standalone Transpiled) === */
+/* === ville.theme.obsidian.Theme === */
 /**
  * Obsidian Vendor Meta Theme (`ville.theme.obsidian.Theme` — `STRAT-CSS-06`).
  */
@@ -20069,7 +20064,7 @@ qx.Theme.define("ville.theme.obsidian.Theme", {
 });
 
 
-/* === ville.theme.shadcn.Appearance (Standalone Transpiled) === */
+/* === ville.theme.shadcn.Appearance === */
 /**
  * shadcn/ui Vendor Appearance Theme (`ville.theme.shadcn.Appearance` — `STRAT-CSS-06`).
  *
@@ -21088,7 +21083,7 @@ qx.Theme.define("ville.theme.shadcn.Appearance", {
 });
 
 
-/* === ville.theme.shadcn.Theme (Standalone Transpiled) === */
+/* === ville.theme.shadcn.Theme === */
 /**
  * shadcn/ui Vendor Meta Theme (`ville.theme.shadcn.Theme` — `STRAT-CSS-06`).
  */
@@ -21101,7 +21096,7 @@ qx.Theme.define("ville.theme.shadcn.Theme", {
 });
 
 
-/* === ville.theme.ville.Theme (Standalone Transpiled) === */
+/* === ville.theme.ville.Theme === */
 /**
  * Ville UI Signature Default Meta Theme (`ville.theme.ville.Theme` — `STRAT-CSS-06`).
  *
@@ -21118,7 +21113,7 @@ qx.Theme.define("ville.theme.ville.Theme", {
 });
 
 
-/* === ville.ui.theme.manager.Meta (Standalone Transpiled) === */
+/* === ville.ui.theme.manager.Meta === */
 /**
  * Manager for Ville UI meta themes, live 7-Theme (`ville`, `mantine`, `obsidian`, `shadcn`, `fluent`, `carbon`, `mui`)
  * hot-swapping, and unified light/dark color-scheme switching
@@ -21398,7 +21393,7 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
 });
 
 
-/* === ville.locale.MTranslation (Standalone Transpiled) === */
+/* === ville.locale.MTranslation === */
 /**
  * Browser-native `Intl`-backed localization mixin (`ville.locale.MTranslation` — `STRAT-BUILD-01`).
  *
@@ -21704,7 +21699,7 @@ qx.Mixin.define("ville.locale.MTranslation", {
 });
 
 
-/* === ville.ui.core.Widget (Standalone Transpiled) === */
+/* === ville.ui.core.Widget === */
 /**
  * Structured DOM mutation payload returned by Mode 3 Appearance themes for the
  * `cssStates` themeable property.
@@ -21928,8 +21923,7 @@ qx.Class.define("ville.ui.core.Widget", {
    * @param {string|Object} [existingDomIdOrProps] Optional ID of an existing DOM element to hydrate, or an initial property bag (`{ variant: "filled" }`).
    */
   construct(existingDomIdOrProps) {
-    // @ts-ignore - @qooxdoo/compiler transforms qx.core.Object.call(this) inside qx.Class.define
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__children = [];
     this.__states = {};
@@ -22374,7 +22368,7 @@ qx.Class.define("ville.ui.core.Widget", {
         this.__enableAppearObserver();
       }
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return qx.core.Object.prototype.addListener.call(this, type, listener, self, capture);
+        return this.base(arguments, type, listener, self, capture);
       }
       return this.getContentElement().addListener(type, listener, self, capture);
     },
@@ -22391,7 +22385,7 @@ qx.Class.define("ville.ui.core.Widget", {
      */
     removeListener(type, listener, self, capture) {
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return qx.core.Object.prototype.removeListener.call(this, type, listener, self, capture);
+        return this.base(arguments, type, listener, self, capture);
       }
       return this.getContentElement().removeListener(type, listener, self, capture);
     },
@@ -22405,7 +22399,7 @@ qx.Class.define("ville.ui.core.Widget", {
      */
     hasListener(type, capture) {
       if (qx.Class.supportsEvent(this.constructor, type)) {
-        return qx.core.Object.prototype.hasListener.call(this, type, capture);
+        return this.base(arguments, type, capture);
       }
       const el = this.getContentElement();
       return el ? el.hasListener(type, capture) : false;
@@ -24148,7 +24142,7 @@ qx.Class.define("ville.ui.core.Widget", {
 });
 
 
-/* === ville.ui.core.MExecutable (Standalone Transpiled) === */
+/* === ville.ui.core.MExecutable === */
 /**
  * Mode 3 executable mixin (`ville.ui.core.MExecutable`) included by interactive
  * action widgets such as `ville.ui.core.AbstractButton`, `ville.ui.form.Button`,
@@ -24377,7 +24371,7 @@ qx.Mixin.define("ville.ui.core.MExecutable", {
 });
 
 
-/* === ville.ui.form.IExecutable (Standalone Transpiled) === */
+/* === ville.ui.form.IExecutable === */
 /**
  * Mode 3 form interface (`ville.ui.form.IExecutable`) for executable widgets
  * (such as `ville.ui.core.AbstractButton`, `ville.ui.form.Button`, and
@@ -24420,7 +24414,7 @@ qx.Interface.define("ville.ui.form.IExecutable", {
 });
 
 
-/* === ville.ui.core.AbstractButton (Standalone Transpiled) === */
+/* === ville.ui.core.AbstractButton === */
 /**
  * Abstract semantic `<button type="button">` base class (`ville.ui.core.AbstractButton`)
  * for interactive button controls (`ville.ui.form.Button`, `ville.ui.form.MenuButton`,
@@ -24449,8 +24443,7 @@ qx.Class.define("ville.ui.core.AbstractButton", {
    * @param {ville.ui.command.Command|null} [command] Optional command instance bound via `ville.ui.core.MExecutable`.
    */
   construct(label, icon, command) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Widget.call(this) inside qx.Class.define
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     if (label != null) {
       this.setLabel(label);
@@ -24888,7 +24881,7 @@ qx.Class.define("ville.ui.core.AbstractButton", {
 });
 
 
-/* === ville.ui.core.MChildrenHandling (Standalone Transpiled) === */
+/* === ville.ui.core.MChildrenHandling === */
 /**
  * Exposes public child-widget management methods (`add`, `addAt`, `addBefore`,
  * `addAfter`, `remove`, `removeAt`, `removeAll`, `getChildren`, `hasChildren`,
@@ -25037,7 +25030,7 @@ qx.Mixin.define("ville.ui.core.MChildrenHandling", {
 });
 
 
-/* === ville.ui.core.MLayoutHandling (Standalone Transpiled) === */
+/* === ville.ui.core.MLayoutHandling === */
 /**
  * Exposes public `setLayout(layout)` and `getLayout()` methods on container widgets
  * (`ville.ui.core.Box`, `ville.ui.container.Composite` — `STRAT-LAYOUT-01`).
@@ -25069,7 +25062,7 @@ qx.Mixin.define("ville.ui.core.MLayoutHandling", {
 });
 
 
-/* === ville.ui.core.Box (Standalone Transpiled) === */
+/* === ville.ui.core.Box === */
 /**
  * Fundamental container widget (`ville.ui.core.Box`) wrapping any semantic HTML
  * container tag (`"div"`, `"header"`, `"main"`, `"nav"`, `"section"`, `"article"`,
@@ -25111,7 +25104,7 @@ qx.Class.define("ville.ui.core.Box", {
     }
 
     // @ts-ignore
-    ville.ui.core.Widget.call(this, initialProps);
+    this.base(arguments, initialProps);
 
     if (initialLayout) {
       this.setLayout(initialLayout);
@@ -25135,7 +25128,7 @@ qx.Class.define("ville.ui.core.Box", {
 });
 
 
-/* === ville.ui.core.Divider (Standalone Transpiled) === */
+/* === ville.ui.core.Divider === */
 /**
  * Mode 3 CSS-driven Divider widget (`ville.ui.core.Divider`) that renders a
  * horizontal or vertical separator with an optional centered, left-, or
@@ -25155,7 +25148,7 @@ qx.Class.define("ville.ui.core.Divider", {
    * @param {string|null} [label] Optional divider label text.
    */
   construct(label) {
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.setAriaRole("separator");
 
@@ -25278,7 +25271,7 @@ qx.Class.define("ville.ui.core.Divider", {
         }
       }
 
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**
@@ -25377,7 +25370,7 @@ qx.Class.define("ville.ui.core.Divider", {
 });
 
 
-/* === ville.ui.core.ISingleSelection (Standalone Transpiled) === */
+/* === ville.ui.core.ISingleSelection === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -25483,7 +25476,7 @@ qx.Interface.define("ville.ui.core.ISingleSelection", {
 });
 
 
-/* === ville.ui.core.IMultiSelection (Standalone Transpiled) === */
+/* === ville.ui.core.IMultiSelection === */
 /**
  * Each object, which should support multi selection has to
  * implement this interface.
@@ -25514,7 +25507,7 @@ qx.Interface.define("ville.ui.core.IMultiSelection", {
 });
 
 
-/* === ville.ui.core.ISingleSelectionProvider (Standalone Transpiled) === */
+/* === ville.ui.core.ISingleSelectionProvider === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -25563,7 +25556,7 @@ qx.Interface.define("ville.ui.core.ISingleSelectionProvider", {
 });
 
 
-/* === ville.ui.core.MContentPadding (Standalone Transpiled) === */
+/* === ville.ui.core.MContentPadding === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -25718,7 +25711,7 @@ qx.Mixin.define("ville.ui.core.MContentPadding", {
 });
 
 
-/* === ville.ui.core.MDataView (Standalone Transpiled) === */
+/* === ville.ui.core.MDataView === */
 /**
  * Unified Non-Virtual Data View Mixin (`ville.ui.core.MDataView` — `STRAT-WIDGET-08`, `STRAT-CORE-06`).
  *
@@ -26492,7 +26485,7 @@ qx.Mixin.define("ville.ui.core.MDataView", {
 });
 
 
-/* === ville.ui.core.MMovable (Standalone Transpiled) === */
+/* === ville.ui.core.MMovable === */
 /**
  * Provides pointer-capture move behavior to any `ville.ui.core.Widget` (`STRAT-LAYOUT-01`).
  *
@@ -26803,7 +26796,7 @@ qx.Mixin.define("ville.ui.core.MMovable", {
 });
 
 
-/* === ville.ui.core.MNativeOverflow (Standalone Transpiled) === */
+/* === ville.ui.core.MNativeOverflow === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -26881,7 +26874,7 @@ qx.Mixin.define("ville.ui.core.MNativeOverflow", {
 });
 
 
-/* === ville.ui.core.MPlacement (Standalone Transpiled) === */
+/* === ville.ui.core.MPlacement === */
 /**
  * Path B Native Placement Mixin (`STRAT-CORE-09` & `STRAT-EVENT-02`).
  *
@@ -27069,7 +27062,7 @@ qx.Mixin.define("ville.ui.core.MPlacement", {
 });
 
 
-/* === ville.ui.core.MRemoteChildrenHandling (Standalone Transpiled) === */
+/* === ville.ui.core.MRemoteChildrenHandling === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -27257,7 +27250,7 @@ qx.Mixin.define("ville.ui.core.MRemoteChildrenHandling", {
 });
 
 
-/* === ville.ui.core.MRemoteLayoutHandling (Standalone Transpiled) === */
+/* === ville.ui.core.MRemoteLayoutHandling === */
 /**
  * Redirects `setLayout(layout)` and `getLayout()` calls to the inner child
  * container returned by `this.getChildrenContainer()` (e.g. `Window`, `Card`,
@@ -27297,7 +27290,7 @@ qx.Mixin.define("ville.ui.core.MRemoteLayoutHandling", {
 });
 
 
-/* === ville.ui.core.MResizable (Standalone Transpiled) === */
+/* === ville.ui.core.MResizable === */
 /**
  * Provides pointer-capture edge and corner resizing behavior to any `ville.ui.core.Widget` (`STRAT-LAYOUT-01`).
  *
@@ -27770,7 +27763,7 @@ qx.Mixin.define("ville.ui.core.MResizable", {
 });
 
 
-/* === ville.ui.core.MScrollShadow (Standalone Transpiled) === */
+/* === ville.ui.core.MScrollShadow === */
 /**
  * Hero UI-inspired `ScrollShadow` Mixin (`ville.ui.core.MScrollShadow`).
  *
@@ -28024,7 +28017,7 @@ qx.Mixin.define("ville.ui.core.MScrollShadow", {
 });
 
 
-/* === ville.ui.core.Paper (Standalone Transpiled) === */
+/* === ville.ui.core.Paper === */
 /**
  * Paper
  * Paper is the most basic ui component. 
@@ -28038,7 +28031,7 @@ qx.Class.define("ville.ui.core.Paper", {
         if (component != null)
             this._contentElementTag = component;
         
-        ville.ui.core.Box.call(this);
+        this.base(arguments);
 
     },
 
@@ -28055,7 +28048,7 @@ qx.Class.define("ville.ui.core.Paper", {
   });
 
 
-/* === ville.ui.core.Spacer (Standalone Transpiled) === */
+/* === ville.ui.core.Spacer === */
 /**
  * A Spacer is a lightweight empty widget used inside layouts (`HBox`, `VBox`, `Grid`, `ToolBar`)
  * to occupy flexible or fixed empty space.
@@ -28069,7 +28062,7 @@ qx.Class.define("ville.ui.core.Spacer", {
    */
   construct(width = null, height = null) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this._setAttribute("aria-hidden", "true");
     if (width !== null) {
@@ -28082,7 +28075,7 @@ qx.Class.define("ville.ui.core.Spacer", {
 });
 
 
-/* === ville.dom.XPath (Standalone Transpiled) === */
+/* === ville.dom.XPath === */
 /* ************************************************************************
 
    Ville Software — Ville UI (Vui)
@@ -28254,7 +28247,7 @@ qx.Class.define("ville.dom.XPath", {
 });
 
 
-/* === ville.io.Transport (Standalone Transpiled) === */
+/* === ville.io.Transport === */
 /**
  * First-Class 2-Tier Real-Time Transport Client (`ville.io.Transport` — `STRAT-EXC-03`).
  *
@@ -28294,7 +28287,7 @@ qx.Class.define("ville.io.Transport", {
    * @param {{ autoReconnect?: boolean, autoFallback?: boolean, preferEngine?: "auto"|"webtransport"|"websocket", webTransportOptions?: Object, protocols?: string|string[] }} [options={}]
    */
   construct(url = null, options = {}) {
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     const opts = options || {};
     this.__encoder =
@@ -29102,7 +29095,7 @@ qx.Class.define("ville.io.Transport", {
 });
 
 
-/* === ville.locale.Manager (Standalone Transpiled) === */
+/* === ville.locale.Manager === */
 /**
  * Zero-CLDR `Intl`-backed Localization Manager Singleton (`ville.locale.Manager` / `qx.locale.Manager` — `STRAT-BUILD-01`).
  *
@@ -29120,7 +29113,7 @@ qx.Class.define("ville.locale.Manager", {
 
   construct() {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     const activeLocale = ville.locale.MTranslation.getLocale() || "en-US";
     this.initLocale();
@@ -29324,7 +29317,7 @@ qx.Class.define("ville.locale.Manager", {
 });
 
 
-/* === ville.ui.application.AbstractGui (Standalone Transpiled) === */
+/* === ville.ui.application.AbstractGui === */
 /**
  * Mode 3 abstract base class for GUI applications (`ville.ui.application.AbstractGui`),
  * decoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and classic Qooxdoo
@@ -29507,7 +29500,7 @@ qx.Class.define("ville.ui.application.AbstractGui", {
 });
 
 
-/* === ville.ui.application.Standalone (Standalone Transpiled) === */
+/* === ville.ui.application.Standalone === */
 /**
  * Concrete Mode 3 standalone application base class (`ville.ui.application.Standalone`).
  *
@@ -29520,7 +29513,7 @@ qx.Class.define("ville.ui.application.AbstractGui", {
  *   extend: ville.ui.application.Standalone,
  *   members: {
  *     main() {
- *       ville.ui.application.AbstractGui.prototype.main.call(this);
+ *       super.main();
  *       const btn = new ville.ui.form.Button("Hello Mode 3");
  *       this.getRoot().add(btn);
  *     }
@@ -29537,7 +29530,7 @@ qx.Class.define("ville.ui.application.Standalone", {
   members: {
     /**
      * Initializes Mode 3 runtime environment rules and delegates root
-     * creation to `ville.ui.application.AbstractGui.prototype.main.call(this)`.
+     * creation to `super.main()`.
      *
      * @this {ville.ui.application.Standalone}
      */
@@ -29546,7 +29539,7 @@ qx.Class.define("ville.ui.application.Standalone", {
         // Hook for optional Mantine-specific application initialization
       }
 
-      ville.ui.application.AbstractGui.prototype.main.call(this);
+      this.base(arguments);
     },
 
     /**
@@ -29577,7 +29570,7 @@ qx.Class.define("ville.ui.application.Standalone", {
 });
 
 
-/* === ville.ui.basic.Avatar (Standalone Transpiled) === */
+/* === ville.ui.basic.Avatar === */
 /**
  * Path B Semantic Avatar Primitive (`ville.ui.basic.Avatar` — v1.0 Core Gap Batch).
  *
@@ -29611,7 +29604,7 @@ qx.Class.define("ville.ui.basic.Avatar", {
    */
   construct(name = null, src = null, size = "md") {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "span");
+    this.base(arguments, "span");
     this.addClass("ville-avatar");
     this._setAttribute("role", "img");
 
@@ -29828,7 +29821,7 @@ qx.Class.define("ville.ui.basic.Avatar", {
 });
 
 
-/* === ville.ui.basic.Element (Standalone Transpiled) === */
+/* === ville.ui.basic.Element === */
 /**
  * Used as a base component or as a replacement for HTML elements
  * 
@@ -29843,12 +29836,12 @@ qx.Class.define("ville.ui.basic.Element", {
         
         //this._contentElementTag = component ?? "div";
         
-        ville.ui.core.Widget.call(this);
+        this.base(arguments);
     }
   });
 
 
-/* === ville.ui.basic.Icon (Standalone Transpiled) === */
+/* === ville.ui.basic.Icon === */
 /**
  * Lightweight standalone Icon widget (`ville.ui.basic.Icon`) for placing a
  * non-interactive decorative icon directly inside a layout container (`HGroup`,
@@ -29879,8 +29872,7 @@ qx.Class.define("ville.ui.basic.Icon", {
     this.__initialSize = size;
     this.__useSprite = Boolean(useSprite);
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Widget.call(this) inside qx.Class.define
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     if (name != null) {
       this.setName(name);
@@ -30005,7 +29997,7 @@ qx.Class.define("ville.ui.basic.Icon", {
 });
 
 
-/* === ville.ui.basic.Image (Standalone Transpiled) === */
+/* === ville.ui.basic.Image === */
 /**
  * Mode 3 CSS-driven Image widget (`ville.ui.basic.Image`) rendering a native
  * `<img>` element without `qx.io.ImageLoader` or `qx.util.AliasManager`.
@@ -30030,8 +30022,7 @@ qx.Class.define("ville.ui.basic.Image", {
    * @param {number|string|null} [height] Optional height (integer pixels or CSS length string such as `"32px"`).
    */
   construct(source, alt, width, height) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Widget.call(this) inside qx.Class.define
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.initLoading();
     this.initDecoding();
@@ -30446,7 +30437,7 @@ qx.Class.define("ville.ui.basic.Image", {
 });
 
 
-/* === ville.ui.form.IField (Standalone Transpiled) === */
+/* === ville.ui.form.IField === */
 /**
  * Mode 3 field interface (`ville.ui.form.IField`) specifying the value contract
  * for form and display widgets.
@@ -30486,7 +30477,7 @@ qx.Interface.define("ville.ui.form.IField", {
 });
 
 
-/* === ville.ui.form.IStringForm (Standalone Transpiled) === */
+/* === ville.ui.form.IStringForm === */
 /**
  * Mode 3 form interface (`ville.ui.form.IStringForm`) for widgets whose primary
  * value is a string (such as `ville.ui.basic.Label` and `ville.ui.form.Label`).
@@ -30528,7 +30519,7 @@ qx.Interface.define("ville.ui.form.IStringForm", {
 });
 
 
-/* === ville.ui.basic.Label (Standalone Transpiled) === */
+/* === ville.ui.basic.Label === */
 /**
  * Mode 3 CSS-driven Label widget (`ville.ui.basic.Label`).
  *
@@ -30565,7 +30556,7 @@ qx.Class.define("ville.ui.basic.Label", {
       this.__contentElementTag = component;
     }
 
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     if (text != null) {
       this.setValue(text);
@@ -30696,7 +30687,7 @@ qx.Class.define("ville.ui.basic.Label", {
 });
 
 
-/* === ville.ui.command.Command (Standalone Transpiled) === */
+/* === ville.ui.command.Command === */
 /**
  * Mode 3 UI command abstraction (`ville.ui.command.Command`) that binds global
  * keyboard shortcuts (via native `window.addEventListener("keydown", ...)` and
@@ -30794,8 +30785,7 @@ qx.Class.define("ville.ui.command.Command", {
    *   (e.g., `"Alt+F1"`, `"Control+C"`, `"Control+Alt+Delete"`).
    */
   construct(shortcut) {
-    // @ts-ignore - @qooxdoo/compiler transforms qx.core.Object.call(this) inside qx.Class.define
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__modifiers = {
       Control: false,
@@ -31191,7 +31181,7 @@ qx.Class.define("ville.ui.command.Command", {
 });
 
 
-/* === ville.ui.command.Group (Standalone Transpiled) === */
+/* === ville.ui.command.Group === */
 /**
  * Keyed registry for grouping related `ville.ui.command.Command` instances so
  * their `active` state can be toggled collectively (`STRAT-CORE-09`).
@@ -31206,8 +31196,7 @@ qx.Class.define("ville.ui.command.Group", {
   extend: qx.core.Object,
 
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms qx.core.Object.call(this) inside qx.Class.define
-    qx.core.Object.call(this);
+    this.base(arguments);
     this._cmds = {};
   },
 
@@ -31322,7 +31311,7 @@ qx.Class.define("ville.ui.command.Group", {
 });
 
 
-/* === ville.ui.command.GroupManager (Standalone Transpiled) === */
+/* === ville.ui.command.GroupManager === */
 /**
  * Coordinator for mutually exclusive `ville.ui.command.Group` instances (`STRAT-CORE-09`).
  *
@@ -31334,8 +31323,7 @@ qx.Class.define("ville.ui.command.GroupManager", {
   extend: qx.core.Object,
 
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms qx.core.Object.call(this) inside qx.Class.define
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__groups = [];
   },
 
@@ -31497,7 +31485,7 @@ qx.Class.define("ville.ui.command.GroupManager", {
 });
 
 
-/* === ville.ui.container.Card (Standalone Transpiled) === */
+/* === ville.ui.container.Card === */
 /**
  * Path B Semantic Card Container (`ville.ui.container.Card` — v1.0 Core Gap Batch).
  *
@@ -31519,7 +31507,7 @@ qx.Class.define("ville.ui.container.Card", {
    */
   construct(title = null, subtitle = null, variant = "outlined") {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
     this.addClass("ville-card");
 
     this.getChildControl("header");
@@ -31643,7 +31631,7 @@ qx.Class.define("ville.ui.container.Card", {
           this._add(control);
           break;
       }
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     /**
@@ -31764,7 +31752,7 @@ qx.Class.define("ville.ui.container.Card", {
 });
 
 
-/* === ville.ui.container.Composite (Standalone Transpiled) === */
+/* === ville.ui.container.Composite === */
 /**
  * Qooxdoo-compatible generic layout container (`ville.ui.container.Composite` — `STRAT-LAYOUT-01`).
  *
@@ -31782,12 +31770,12 @@ qx.Class.define("ville.ui.container.Composite", {
    */
   construct(layout, props) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, layout, props);
+    this.base(arguments, layout, props);
   }
 });
 
 
-/* === ville.ui.container.Resizer (Standalone Transpiled) === */
+/* === ville.ui.container.Resizer === */
 /**
  * The Resizer is a resizable container widget built on `ville.ui.core.Box`
  * and `ville.ui.core.MResizable`.
@@ -31805,7 +31793,7 @@ qx.Class.define("ville.ui.container.Resizer", {
 });
 
 
-/* === ville.ui.container.Scroll (Standalone Transpiled) === */
+/* === ville.ui.container.Scroll === */
 /**
  * Native CSS overflow scroll container with Baseline 2025 `scrollend` support.
  *
@@ -31822,7 +31810,7 @@ qx.Class.define("ville.ui.container.Scroll", {
    */
   construct(content) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, new ville.ui.layout.Grow());
+    this.base(arguments, new ville.ui.layout.Grow());
 
     this._initOverflow();
     this._wireScrollEvents();
@@ -32040,7 +32028,7 @@ qx.Class.define("ville.ui.container.Scroll", {
 });
 
 
-/* === ville.ui.container.SlideBar (Standalone Transpiled) === */
+/* === ville.ui.container.SlideBar === */
 /**
  * Container which provides an overflow scroll viewport and optional
  * forward/backward step buttons when content overflows the available space.
@@ -32061,7 +32049,7 @@ qx.Class.define("ville.ui.container.SlideBar", {
    */
   construct(orientation) {
     // @ts-ignore
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     this._createChildControl("button-backward");
     this._createChildControl("content");
@@ -32163,7 +32151,7 @@ qx.Class.define("ville.ui.container.SlideBar", {
           break;
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _applyOrientation(value, old) {
@@ -32269,7 +32257,7 @@ qx.Class.define("ville.ui.container.SlideBar", {
 });
 
 
-/* === ville.ui.container.Stack (Standalone Transpiled) === */
+/* === ville.ui.container.Stack === */
 /**
  * The stack container shows only one of its child widgets at a time.
  * All other children are hidden using `visibility: "excluded"`.
@@ -32281,7 +32269,7 @@ qx.Class.define("ville.ui.container.Stack", {
   implement: [ville.ui.core.ISingleSelection],
 
   construct() {
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     this._setLayout(new ville.ui.layout.Grow());
     this.__selected = null;
@@ -32426,7 +32414,7 @@ qx.Class.define("ville.ui.container.Stack", {
 });
 
 
-/* === ville.ui.overlay.Popup (Standalone Transpiled) === */
+/* === ville.ui.overlay.Popup === */
 /**
  * Path B Top-Layer Popover Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
@@ -32442,7 +32430,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
   include: [ville.ui.core.MPlacement],
 
   construct(layout) {
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
     if (layout) {
       this._setLayout(layout);
     }
@@ -32555,7 +32543,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
 
     // Override Widget#show / hide to route through the top-layer Popover API
     show() {
-      ville.ui.core.Box.prototype.show.call(this);
+      this.base(arguments);
       this.open();
     },
 
@@ -32608,7 +32596,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
 });
 
 
-/* === ville.ui.form.MForm (Standalone Transpiled) === */
+/* === ville.ui.form.MForm === */
 /**
  * Path B Mixin handling the `valid`, `required`, `invalidMessage`, and
  * `requiredInvalidMessage` properties for form widgets (`STRAT-FORM-01`).
@@ -32673,7 +32661,7 @@ qx.Mixin.define("ville.ui.form.MForm", {
 });
 
 
-/* === ville.ui.form.IColorForm (Standalone Transpiled) === */
+/* === ville.ui.form.IColorForm === */
 /**
  * Form interface for all form widgets which have a color string as their
  * primary data type like a colorchooser.
@@ -32711,7 +32699,7 @@ qx.Interface.define("ville.ui.form.IColorForm", {
 });
 
 
-/* === ville.ui.form.IForm (Standalone Transpiled) === */
+/* === ville.ui.form.IForm === */
 /**
  * Form interface for all form widgets. It includes the API for enabled,
  * required and valid states.
@@ -32858,7 +32846,7 @@ qx.Interface.define("ville.ui.form.IForm", {
 });
 
 
-/* === ville.ui.control.ColorPopup (Standalone Transpiled) === */
+/* === ville.ui.control.ColorPopup === */
 /**
  * Mode 3 / Path B Top-Layer ColorPopup Control (`ville.ui.control.ColorPopup` — `STRAT-WIDGET-06`).
  *
@@ -32877,7 +32865,7 @@ qx.Class.define("ville.ui.control.ColorPopup", {
 
   construct() {
     // @ts-ignore
-    ville.ui.overlay.Popup.call(this);
+    this.base(arguments);
 
     this._createChildControl("colorselector");
   },
@@ -32953,7 +32941,7 @@ qx.Class.define("ville.ui.control.ColorPopup", {
           break;
       }
 
-      return control || ville.ui.overlay.Popup.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     _applyValue(value) {
@@ -32977,7 +32965,7 @@ qx.Class.define("ville.ui.control.ColorPopup", {
 });
 
 
-/* === ville.ui.layout.HGroup (Standalone Transpiled) === */
+/* === ville.ui.layout.HGroup === */
 /**
  * Mode 3 horizontal flex group container (`ville.ui.layout.HGroup`).
  *
@@ -32999,8 +32987,7 @@ qx.Class.define("ville.ui.layout.HGroup", {
     const isOpts = justify != null && typeof justify === "object";
     const resolvedComponent = isOpts ? justify.component : component;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, resolvedComponent);
+    this.base(arguments, resolvedComponent);
 
     if (isOpts) {
       if (justify.justify != null) this.setJustify(justify.justify);
@@ -33146,7 +33133,7 @@ qx.Class.define("ville.ui.layout.HGroup", {
 });
 
 
-/* === ville.ui.control.ColorSelector (Standalone Transpiled) === */
+/* === ville.ui.control.ColorSelector === */
 /**
  * Mode 3 / Path B ColorSelector & ColorPopup Controls (`ville.ui.control.ColorSelector` & `ColorPopup` — `STRAT-WIDGET-06`).
  *
@@ -33171,7 +33158,7 @@ qx.Class.define("ville.ui.control.ColorSelector", {
    */
   construct(value = "#228be6") {
     // @ts-ignore
-    ville.ui.layout.HGroup.call(this);
+    this.base(arguments);
 
     this.setGap("xs");
     this._createChildControl("color-input");
@@ -33264,7 +33251,7 @@ qx.Class.define("ville.ui.control.ColorSelector", {
           break;
       }
 
-      return control || ville.ui.layout.HGroup.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     _applyValue(value) {
@@ -33308,7 +33295,7 @@ qx.Class.define("ville.ui.control.ColorSelector", {
 });
 
 
-/* === ville.ui.form.IDateForm (Standalone Transpiled) === */
+/* === ville.ui.form.IDateForm === */
 /**
  * Form interface for all form widgets which have date as their primary
  * data type like datechooser's.
@@ -33347,7 +33334,7 @@ qx.Interface.define("ville.ui.form.IDateForm", {
 });
 
 
-/* === ville.ui.control.DateChooser (Standalone Transpiled) === */
+/* === ville.ui.control.DateChooser === */
 /**
  * Mode 3 / Path B Standalone & Popover Calendar Control (`ville.ui.control.DateChooser` — `STRAT-WIDGET-06`).
  *
@@ -33370,7 +33357,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
    */
   construct(date) {
     // @ts-ignore
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     const parsedInit = this._coerceDate(date);
     const initial = parsedInit || new Date();
@@ -33674,7 +33661,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
         }
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**
@@ -33927,7 +33914,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
 });
 
 
-/* === ville.ui.disclosure.Accordion (Standalone Transpiled) === */
+/* === ville.ui.disclosure.Accordion === */
 /**
  * Hero UI `DisclosureGroup` / Accordion Container (`ville.ui.disclosure.Accordion`).
  *
@@ -33949,7 +33936,7 @@ qx.Class.define("ville.ui.disclosure.Accordion", {
    * @param {boolean} [multiple=false] Whether multiple panels can stay open simultaneously.
    */
   construct(variant = "splitted", multiple = false) {
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-accordion");
     this.__groupId = "ville-acc-" + this.toHashCode();
     this.__items = [];
@@ -34046,7 +34033,7 @@ qx.Class.define("ville.ui.disclosure.Accordion", {
 });
 
 
-/* === ville.ui.disclosure.Disclosure (Standalone Transpiled) === */
+/* === ville.ui.disclosure.Disclosure === */
 /**
  * Native HTML5 `<details>` + `<summary>` Disclosure Item (`ville.ui.disclosure.Disclosure`).
  *
@@ -34067,7 +34054,7 @@ qx.Class.define("ville.ui.disclosure.Disclosure", {
    * @param {boolean} [open=false] Whether the disclosure starts expanded.
    */
   construct(title = "", subtitle = null, open = false) {
-    ville.ui.core.Box.call(this, "details");
+    this.base(arguments, "details");
     this.addClass("ville-disclosure");
 
     this.__summaryEl = new ville.ui.core.Box("summary");
@@ -34231,7 +34218,7 @@ qx.Class.define("ville.ui.disclosure.Disclosure", {
 });
 
 
-/* === ville.ui.feedback.Alert (Standalone Transpiled) === */
+/* === ville.ui.feedback.Alert === */
 /**
  * Path B Semantic Inline Alert Banner (`ville.ui.feedback.Alert` — v1.0 Core Gap Batch).
  *
@@ -34249,7 +34236,7 @@ qx.Class.define("ville.ui.feedback.Alert", {
    */
   construct(title = null, message = null, severity = "info") {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-alert");
 
     const el = this.getContentElement();
@@ -34490,7 +34477,7 @@ qx.Class.define("ville.ui.feedback.Alert", {
 });
 
 
-/* === ville.ui.feedback.EmptyState (Standalone Transpiled) === */
+/* === ville.ui.feedback.EmptyState === */
 /**
  * Path B Semantic Empty State (`ville.ui.feedback.EmptyState` — v1.0 Core Gap Batch).
  *
@@ -34507,7 +34494,7 @@ qx.Class.define("ville.ui.feedback.EmptyState", {
    */
   construct(title = "No data", description = null, icon = null) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "section");
+    this.base(arguments, "section");
     this.addClass("ville-empty-state");
     this._setAttribute("role", "status");
 
@@ -34675,7 +34662,7 @@ qx.Class.define("ville.ui.feedback.EmptyState", {
 });
 
 
-/* === ville.ui.form.Button (Standalone Transpiled) === */
+/* === ville.ui.form.Button === */
 /**
  * Mode 3 standard action Button (`ville.ui.form.Button`).
  *
@@ -34697,8 +34684,7 @@ qx.Class.define("ville.ui.form.Button", {
    */
   construct(label, icon, command) {
     const isVariantShorthand = typeof command === "string";
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.AbstractButton.call(this) inside qx.Class.define
-    ville.ui.core.AbstractButton.call(this, label, icon, isVariantShorthand ? null : command);
+    this.base(arguments, label, icon, isVariantShorthand ? null : command);
     if (isVariantShorthand) {
       this.setVariant(command);
     }
@@ -34879,7 +34865,7 @@ qx.Class.define("ville.ui.form.Button", {
 });
 
 
-/* === ville.ui.form.ActionIcon (Standalone Transpiled) === */
+/* === ville.ui.form.ActionIcon === */
 /**
  * Mode 3 Icon-Only Action Button (`ville.ui.form.ActionIcon` — `STRAT-WIDGET-03`, `STRAT-WIDGET-07`).
  *
@@ -34900,8 +34886,7 @@ qx.Class.define("ville.ui.form.ActionIcon", {
    * @param {ville.ui.command.Command|null} [command] Optional bound command.
    */
   construct(icon, variant, command) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.Button.call(this) inside qx.Class.define
-    ville.ui.form.Button.call(this, null, icon, command);
+    this.base(arguments, null, icon, command);
 
     this.initShow();
     if (variant) {
@@ -34939,7 +34924,7 @@ qx.Class.define("ville.ui.form.ActionIcon", {
 });
 
 
-/* === ville.ui.form.ButtonGroup (Standalone Transpiled) === */
+/* === ville.ui.form.ButtonGroup === */
 /**
  * Path B Semantic Button Group (`ville.ui.form.ButtonGroup` — v1.0 Core Gap Batch).
  *
@@ -34955,7 +34940,7 @@ qx.Class.define("ville.ui.form.ButtonGroup", {
    */
   construct(orientation = "horizontal", attached = true) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-button-group");
     this._setAttribute("role", "group");
 
@@ -35012,7 +34997,7 @@ qx.Class.define("ville.ui.form.ButtonGroup", {
 });
 
 
-/* === ville.ui.form.MModelProperty (Standalone Transpiled) === */
+/* === ville.ui.form.MModelProperty === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -35069,7 +35054,7 @@ qx.Mixin.define("ville.ui.form.MModelProperty", {
 });
 
 
-/* === ville.ui.form.IBooleanForm (Standalone Transpiled) === */
+/* === ville.ui.form.IBooleanForm === */
 /**
  * Form interface for all form widgets which have boolean as their primary
  * data type like a checkbox or switch.
@@ -35108,7 +35093,7 @@ qx.Interface.define("ville.ui.form.IBooleanForm", {
 });
 
 
-/* === ville.ui.form.IModel (Standalone Transpiled) === */
+/* === ville.ui.form.IModel === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -35172,7 +35157,7 @@ qx.Interface.define("ville.ui.form.IModel", {
 });
 
 
-/* === ville.ui.form.CheckBox (Standalone Transpiled) === */
+/* === ville.ui.form.CheckBox === */
 /**
  * Path B Semantic Checkbox Widget (`STRAT-STATE-02` & `STRAT-WIDGET-03`).
  *
@@ -35194,7 +35179,7 @@ qx.Class.define("ville.ui.form.CheckBox", {
   ],
 
   construct(label) {
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     const rootEl = this.getContentElement();
 
@@ -35337,7 +35322,7 @@ qx.Class.define("ville.ui.form.CheckBox", {
     },
 
     _applyEnabled(value) {
-      ville.ui.core.Widget.prototype._applyEnabled.call(this, value);
+      this.base(arguments, value);
       if (this._inputEl) {
         if (value) {
           this._inputEl.removeAttribute("disabled");
@@ -35425,7 +35410,7 @@ qx.Class.define("ville.ui.form.CheckBox", {
 });
 
 
-/* === ville.ui.form.MModelSelection (Standalone Transpiled) === */
+/* === ville.ui.form.MModelSelection === */
 /**
  * Path B Model Selection Mixin (`ville.ui.form.MModelSelection` — `STRAT-CORE-09`).
  *
@@ -35564,7 +35549,7 @@ qx.Mixin.define("ville.ui.form.MModelSelection", {
 });
 
 
-/* === ville.ui.form.IModelSelection (Standalone Transpiled) === */
+/* === ville.ui.form.IModelSelection === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -35614,7 +35599,7 @@ qx.Interface.define("ville.ui.form.IModelSelection", {
 });
 
 
-/* === ville.ui.list.List (Standalone Transpiled) === */
+/* === ville.ui.list.List === */
 /**
  * Ville UI's `QxLayout`-Style Take on `qx.ui.list.List` (`ville.ui.list.List` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -35647,7 +35632,7 @@ qx.Class.define("ville.ui.list.List", {
    */
   construct(modelOrItems = null) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__selectedItems = [];
     this.__activeIndex = -1;
@@ -36087,7 +36072,7 @@ qx.Class.define("ville.ui.list.List", {
 });
 
 
-/* === ville.ui.form.CheckedList (Standalone Transpiled) === */
+/* === ville.ui.form.CheckedList === */
 /**
  * Mode 3 / Path B Checkable Multi-Select List (`ville.ui.form.CheckedList` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -36119,7 +36104,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
     this._syncingChecked = false;
 
     // @ts-ignore
-    ville.ui.list.List.call(this, null);
+    this.base(arguments, null);
 
     this.addClass("ville-checkedlist");
     this.setSelectionMode("additive");
@@ -36471,7 +36456,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
 });
 
 
-/* === ville.ui.form.CheckedSelectBox (Standalone Transpiled) === */
+/* === ville.ui.form.CheckedSelectBox === */
 /**
  * Mode 3 / Path B Multi-Select CheckedSelectBox (`ville.ui.form.CheckedSelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -36512,7 +36497,7 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
    */
   construct(items, checkedValues) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.addClass("ville-checked-selectbox");
     this.__activeTags = [];
@@ -36853,7 +36838,7 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
         }
       }
 
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /*
@@ -37282,7 +37267,7 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
 });
 
 
-/* === ville.ui.form.ComboBox (Standalone Transpiled) === */
+/* === ville.ui.form.ComboBox === */
 /**
  * Mode 3 / Path B Unified ComboBox Widget (`ville.ui.form.ComboBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -37313,7 +37298,7 @@ qx.Class.define("ville.ui.form.ComboBox", {
    */
   construct(items, value) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__activeIndex = -1;
     this.__selectedItem = null;
@@ -37548,7 +37533,7 @@ qx.Class.define("ville.ui.form.ComboBox", {
         }
       }
 
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**
@@ -37771,7 +37756,7 @@ qx.Class.define("ville.ui.form.ComboBox", {
 });
 
 
-/* === ville.ui.form.MInputMask (Standalone Transpiled) === */
+/* === ville.ui.form.MInputMask === */
 /**
  * Zero-dependency Input Masking Mixin (`ville.ui.form.MInputMask` — `STRAT-FORM-MASK`).
  *
@@ -38102,7 +38087,7 @@ qx.Mixin.define("ville.ui.form.MInputMask", {
 });
 
 
-/* === ville.ui.form.core.Input (Standalone Transpiled) === */
+/* === ville.ui.form.core.Input === */
 /**
  * Mode 3 semantic base form input widget (`ville.ui.form.core.Input`).
  *
@@ -38127,8 +38112,7 @@ qx.Class.define("ville.ui.form.core.Input", {
   construct(type = "text", value, placeholder) {
     this.__initialType = type;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Widget.call(this) inside qx.Class.define
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.initVariant();
     this.initSize();
@@ -38410,7 +38394,7 @@ qx.Class.define("ville.ui.form.core.Input", {
      * @protected
      */
     _applyEnabled(value) {
-      ville.ui.core.Widget.prototype._applyEnabled.call(this, value);
+      this.base(arguments, value);
       this._setAttribute("disabled", value ? null : "disabled");
     },
 
@@ -38653,7 +38637,7 @@ qx.Class.define("ville.ui.form.core.Input", {
 });
 
 
-/* === ville.ui.form.DateField (Standalone Transpiled) === */
+/* === ville.ui.form.DateField === */
 /**
  * Mode 3 / Path B Popover-Backed DateField Widget (`ville.ui.form.DateField` — `STRAT-WIDGET-06`).
  *
@@ -38681,7 +38665,7 @@ qx.Class.define("ville.ui.form.DateField", {
    */
   construct(value) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.addClass("ville-datefield");
     this.initVariant();
@@ -38931,7 +38915,7 @@ qx.Class.define("ville.ui.form.DateField", {
         }
       }
 
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /**
@@ -39179,7 +39163,7 @@ qx.Class.define("ville.ui.form.DateField", {
 });
 
 
-/* === ville.ui.form.FieldError (Standalone Transpiled) === */
+/* === ville.ui.form.FieldError === */
 /**
  * Path B Semantic Field Error (`ville.ui.form.FieldError` — `STRAT-FORM-01`, v1.0 Core Gap Batch).
  *
@@ -39198,7 +39182,7 @@ qx.Class.define("ville.ui.form.FieldError", {
    */
   construct(message = null) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "span");
+    this.base(arguments, "span");
     this.addClass("ville-field-error");
     const uid = `ville-field-error-${ville.ui.form.FieldError.__nextId++}`;
     this.__errorId = uid;
@@ -39292,7 +39276,7 @@ qx.Class.define("ville.ui.form.FieldError", {
 });
 
 
-/* === ville.ui.form.FieldSet (Standalone Transpiled) === */
+/* === ville.ui.form.FieldSet === */
 /**
  * Mode 3 / Path B Semantic `<fieldset>` Container Widget (`ville.ui.form.FieldSet` — `STRAT-CORE-09`).
  *
@@ -39383,8 +39367,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
    * @param {"text"|"checkbox"|"radio"} [legendMode="text"] Optional legend control mode.
    */
   construct(legend, legendMode) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, "fieldset");
+    this.base(arguments, "fieldset");
 
     this.initVariant();
 
@@ -39687,7 +39670,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
      * @protected
      */
     _applyEnabled(value) {
-      ville.ui.core.Box.prototype._applyEnabled.call(this, value);
+      this.base(arguments, value);
       this._syncFieldSetDisabledState();
     },
 
@@ -39807,7 +39790,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
           break;
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     }
   },
 
@@ -39821,7 +39804,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
 });
 
 
-/* === ville.ui.form.FileSelectorButton (Standalone Transpiled) === */
+/* === ville.ui.form.FileSelectorButton === */
 /**
  * A file selector button backed by a native `<input type="file">` element.
  */
@@ -39835,7 +39818,7 @@ qx.Class.define("ville.ui.form.FileSelectorButton", {
    */
   construct(label, icon, command) {
     // @ts-ignore
-    ville.ui.form.Button.call(this, label, icon, command);
+    this.base(arguments, label, icon, command);
 
     const fileInputEl = (this.__fileInputEl = new ville.html.Element(
       "input",
@@ -39931,7 +39914,7 @@ qx.Class.define("ville.ui.form.FileSelectorButton", {
 });
 
 
-/* === ville.ui.form.FileUpload (Standalone Transpiled) === */
+/* === ville.ui.form.FileUpload === */
 /**
  * Drag-and-Drop + File Selector Upload Widget (`ville.ui.form.FileUpload`).
  *
@@ -39952,7 +39935,7 @@ qx.Class.define("ville.ui.form.FileUpload", {
     label = "Drop dataset file (.json or .csv) here, or click to browse",
     accept = ".json,.csv,application/json,text/csv"
   ) {
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-file-upload");
     this.setTabIndex(0);
     this.setAttribute("role", "button");
@@ -40049,7 +40032,7 @@ qx.Class.define("ville.ui.form.FileUpload", {
 });
 
 
-/* === ville.ui.form.Form (Standalone Transpiled) === */
+/* === ville.ui.form.Form === */
 /**
  * Path B Form Manager (`STRAT-FORM-01`, `STRAT-FORM-02`, `STRAT-FORM-03`).
  *
@@ -40061,7 +40044,7 @@ qx.Class.define("ville.ui.form.Form", {
   extend: qx.core.Object,
 
   construct() {
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__groups = [];
     this._buttons = [];
@@ -40587,7 +40570,7 @@ qx.Class.define("ville.ui.form.Form", {
 });
 
 
-/* === ville.ui.form.HoverButton (Standalone Transpiled) === */
+/* === ville.ui.form.HoverButton === */
 /**
  * A HoverButton fires the `"execute"` event repeatedly while the pointer
  * hovers over the button.
@@ -40601,7 +40584,7 @@ qx.Class.define("ville.ui.form.HoverButton", {
    */
   construct(label, icon) {
     // @ts-ignore
-    ville.ui.form.Button.call(this, label, icon);
+    this.base(arguments, label, icon);
 
     const el = this.getContentElement();
     if (el) {
@@ -40668,7 +40651,7 @@ qx.Class.define("ville.ui.form.HoverButton", {
 });
 
 
-/* === ville.ui.form.IArrayForm (Standalone Transpiled) === */
+/* === ville.ui.form.IArrayForm === */
 /**
  * Form interface for all form widgets which have arrays as their primary data type.
  */
@@ -40705,7 +40688,7 @@ qx.Interface.define("ville.ui.form.IArrayForm", {
 });
 
 
-/* === ville.ui.form.IFormRenderer (Standalone Transpiled) === */
+/* === ville.ui.form.IFormRenderer === */
 /**
  * This interface defines the necessary features a form renderer should have.
  * Keep in mind that all renderers have to be widgets.
@@ -40739,7 +40722,7 @@ qx.Interface.define("ville.ui.form.IFormRenderer", {
 });
 
 
-/* === ville.ui.form.IListItem (Standalone Transpiled) === */
+/* === ville.ui.form.IListItem === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -40812,7 +40795,7 @@ qx.Interface.define("ville.ui.form.IListItem", {
 });
 
 
-/* === ville.ui.form.IModelForm (Standalone Transpiled) === */
+/* === ville.ui.form.IModelForm === */
 /**
  * Form interface for all form widgets which have a model object as their primary data type.
  */
@@ -40849,7 +40832,7 @@ qx.Interface.define("ville.ui.form.IModelForm", {
 });
 
 
-/* === ville.ui.form.InputGroup (Standalone Transpiled) === */
+/* === ville.ui.form.InputGroup === */
 /**
  * Hero UI-inspired `InputGroup` composite form control (`ville.ui.form.InputGroup`).
  *
@@ -40879,7 +40862,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
    * @param {{ variant?: "primary"|"secondary"|"default"|"filled", prefix?: ville.ui.core.Widget|string|null, suffix?: ville.ui.core.Widget|string|null, showPasswordToggle?: boolean }} [options]
    */
   construct(inputWidget = null, options = {}) {
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-input-group");
 
     const opts = options || {};
@@ -40983,7 +40966,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
         }
         return this.__input.getDomId();
       }
-      return ville.ui.core.Box.prototype.getDomId.call(this);
+      return this.base(arguments);
     },
 
     /**
@@ -40999,7 +40982,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
         this.__input.setDomId(value);
         return;
       }
-      ville.ui.core.Box.prototype._applyDomId.call(this, value);
+      this.base(arguments, value);
     },
 
     _applyVariant(value, old) {
@@ -41269,7 +41252,7 @@ qx.Class.define("ville.ui.form.InputGroup", {
 });
 
 
-/* === ville.ui.form.INumberForm (Standalone Transpiled) === */
+/* === ville.ui.form.INumberForm === */
 /**
  * Form interface for all form widgets which use a numeric value as their
  * primary data type like a spinner.
@@ -41307,7 +41290,7 @@ qx.Interface.define("ville.ui.form.INumberForm", {
 });
 
 
-/* === ville.ui.form.IRadioItem (Standalone Transpiled) === */
+/* === ville.ui.form.IRadioItem === */
 /**
  * Interface for radio-selectable items (`RadioButton`, `TabButton`,
  * `toolbar.RadioButton`, `menu.RadioButton`) managed by `ville.ui.form.RadioGroup`.
@@ -41354,7 +41337,7 @@ qx.Interface.define("ville.ui.form.IRadioItem", {
 });
 
 
-/* === ville.ui.form.IRange (Standalone Transpiled) === */
+/* === ville.ui.form.IRange === */
 /* ************************************************************************
 
    qooxdoo - the new era of web development
@@ -41476,7 +41459,7 @@ qx.Interface.define("ville.ui.form.IRange", {
 });
 
 
-/* === ville.ui.form.Label (Standalone Transpiled) === */
+/* === ville.ui.form.Label === */
 /**
  * Mode 3 CSS-driven form `<label>` container widget (`ville.ui.form.Label`).
  *
@@ -41506,7 +41489,7 @@ qx.Class.define("ville.ui.form.Label", {
    * @param {string|null} [htmlFor] Optional target input `id` for the `for` attribute.
    */
   construct(text, htmlFor) {
-    ville.ui.core.Box.call(this, "label");
+    this.base(arguments, "label");
 
     this.initSize();
 
@@ -41729,7 +41712,7 @@ qx.Class.define("ville.ui.form.Label", {
 });
 
 
-/* === ville.ui.form.List (Standalone Transpiled) === */
+/* === ville.ui.form.List === */
 /**
  * Unified `ville.ui.form.List` alias extending `{ville.ui.list.List}` (`STRAT-WIDGET-08`).
  *
@@ -41741,7 +41724,7 @@ qx.Class.define("ville.ui.form.List", {
 });
 
 
-/* === ville.ui.form.ListItem (Standalone Transpiled) === */
+/* === ville.ui.form.ListItem === */
 /**
  * Lightweight, non-DOM option/item descriptor for Ville UI data views
  * (`SelectBox`, `ComboBox`, `List`, `CheckedList` — `STRAT-WIDGET-08`).
@@ -41765,7 +41748,7 @@ qx.Class.define("ville.ui.form.ListItem", {
    */
   construct(label, icon, model) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     if (label !== undefined && label !== null) {
       this.setLabel(String(label));
@@ -41842,7 +41825,7 @@ qx.Class.define("ville.ui.form.ListItem", {
 });
 
 
-/* === ville.ui.form.MenuButton (Standalone Transpiled) === */
+/* === ville.ui.form.MenuButton === */
 /**
  * Mode 3 Menu Opener Button (`ville.ui.form.MenuButton`) that declaratively controls
  * a `ville.ui.menu.Menu` popover via the native HTML `popovertarget` attribute.
@@ -41858,8 +41841,7 @@ qx.Class.define("ville.ui.form.MenuButton", {
    * @param {ville.ui.menu.Menu|null} [menu] Attached `ville.ui.menu.Menu` popover.
    */
   construct(label, icon, menu) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.Button.call(this) inside qx.Class.define
-    ville.ui.form.Button.call(this, label, icon, null);
+    this.base(arguments, label, icon, null);
 
     if (menu != null) {
       this.setMenu(menu);
@@ -41971,7 +41953,7 @@ qx.Class.define("ville.ui.form.MenuButton", {
 });
 
 
-/* === ville.ui.form.NativeSelect (Standalone Transpiled) === */
+/* === ville.ui.form.NativeSelect === */
 /**
  * Pure Semantic HTML5 `<select>` Control (`ville.ui.form.NativeSelect` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).
  *
@@ -41997,7 +41979,7 @@ qx.Class.define("ville.ui.form.NativeSelect", {
    */
   construct(items, value) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__items = [];
 
@@ -42320,7 +42302,7 @@ qx.Class.define("ville.ui.form.NativeSelect", {
     },
 
     _applyEnabled(value) {
-      ville.ui.core.Widget.prototype._applyEnabled.call(this, value);
+      super._applyEnabled(value);
       this._setAttribute("disabled", !value);
     }
   },
@@ -42331,7 +42313,7 @@ qx.Class.define("ville.ui.form.NativeSelect", {
 });
 
 
-/* === ville.ui.form.PasswordField (Standalone Transpiled) === */
+/* === ville.ui.form.PasswordField === */
 /**
  * Mode 3 PasswordField widget (`ville.ui.form.PasswordField`) rendering a single
  * semantic `<input type="password">` element via `ville.ui.form.core.Input`.
@@ -42351,8 +42333,7 @@ qx.Class.define("ville.ui.form.PasswordField", {
    * @param {string|null} [placeholder] Optional placeholder text.
    */
   construct(value = "", placeholder = null) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.core.Input.call(this) inside qx.Class.define
-    ville.ui.form.core.Input.call(this, "password", value, placeholder);
+    this.base(arguments, "password", value, placeholder);
     this.setAutoComplete("current-password");
   },
 
@@ -42368,7 +42349,7 @@ qx.Class.define("ville.ui.form.PasswordField", {
 });
 
 
-/* === ville.ui.form.PinInput (Standalone Transpiled) === */
+/* === ville.ui.form.PinInput === */
 /**
  * Segmented OTP / TOTP PIN Input Widget (`ville.ui.form.PinInput`).
  *
@@ -42398,7 +42379,7 @@ qx.Class.define("ville.ui.form.PinInput", {
    * @param {{ type?: "number"|"alphanumeric", mask?: boolean, placeholder?: string }} [options]
    */
   construct(length = 6, options = {}) {
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-pin-input");
     this.setAttribute("role", "group");
     this.setAttribute("aria-label", "Verification code");
@@ -42508,7 +42489,7 @@ qx.Class.define("ville.ui.form.PinInput", {
     },
 
     _applyDomId(value) {
-      ville.ui.core.Box.prototype._applyDomId.call(this, value);
+      this.base(arguments, value);
       this._syncCellIdentifiers();
     },
 
@@ -42776,7 +42757,7 @@ qx.Class.define("ville.ui.form.PinInput", {
 });
 
 
-/* === ville.ui.form.RadioButton (Standalone Transpiled) === */
+/* === ville.ui.form.RadioButton === */
 /**
  * Path B Semantic Radio Button Widget (`STRAT-STATE-02` & `STRAT-FORM-04`).
  *
@@ -42789,7 +42770,7 @@ qx.Class.define("ville.ui.form.RadioButton", {
   extend: ville.ui.form.CheckBox,
 
   construct(label, model) {
-    ville.ui.form.CheckBox.call(this, label);
+    this.base(arguments, label);
     if (model !== undefined) {
       this.setModel(model);
     }
@@ -42825,7 +42806,7 @@ qx.Class.define("ville.ui.form.RadioButton", {
 });
 
 
-/* === ville.ui.form.RadioButtonGroup (Standalone Transpiled) === */
+/* === ville.ui.form.RadioButtonGroup === */
 /**
  * Path B Semantic Radio Button Group (`STRAT-FORM-04` & `STRAT-CORE-09`).
  *
@@ -42844,7 +42825,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
   implement: [ville.ui.form.IForm],
 
   construct(layout) {
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     this.__items = [];
     this.__groupName = `ville-radiogroup-${this.toHashCode()}`;
@@ -42901,7 +42882,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
 
     // Override Box#add to register radio buttons and synchronize their shared `name`
     add(child, options) {
-      ville.ui.core.Box.prototype.add.call(this, child, options);
+      this.base(arguments, child, options);
       if (child && !this.__items.includes(child)) {
         this.__items.push(child);
         if (typeof child.setName === "function") {
@@ -42925,7 +42906,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
       if (this.__selectedItem === child) {
         this.__selectedItem = null;
       }
-      return ville.ui.core.Box.prototype.remove.call(this, child);
+      return this.base(arguments, child);
     },
 
     removeAll() {
@@ -42933,7 +42914,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
         this.__items.length = 0;
       }
       this.__selectedItem = null;
-      return ville.ui.core.Box.prototype.removeAll.call(this);
+      return this.base(arguments);
     },
 
     _onBubbledChange() {
@@ -43067,7 +43048,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
 });
 
 
-/* === ville.ui.form.RadioGroup (Standalone Transpiled) === */
+/* === ville.ui.form.RadioGroup === */
 /**
  * Lightweight non-DOM radio group manager (`ville.ui.form.RadioGroup`)
  * managing single-selection state across `{ville.ui.form.IRadioItem}` instances
@@ -43081,7 +43062,7 @@ qx.Class.define("ville.ui.form.RadioGroup", {
    * @param varargs {ville.ui.form.IRadioItem...} Optional items to add initially
    */
   construct(...items) {
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__items = [];
     if (items.length > 0) {
@@ -43300,7 +43281,7 @@ qx.Class.define("ville.ui.form.RadioGroup", {
 });
 
 
-/* === ville.ui.layout.VStack (Standalone Transpiled) === */
+/* === ville.ui.layout.VStack === */
 /**
  * Mode 3 vertical flex stack container (`ville.ui.layout.VStack`).
  *
@@ -43323,8 +43304,7 @@ qx.Class.define("ville.ui.layout.VStack", {
     const isOpts = align != null && typeof align === "object";
     const resolvedComponent = isOpts ? align.component : component;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, resolvedComponent);
+    this.base(arguments, resolvedComponent);
 
     if (isOpts) {
       if (align.align != null) this.setAlign(align.align);
@@ -43431,7 +43411,7 @@ qx.Class.define("ville.ui.layout.VStack", {
 });
 
 
-/* === ville.ui.form.renderer.Abstract (Standalone Transpiled) === */
+/* === ville.ui.form.renderer.Abstract === */
 /**
  * Canonical Abstract Form Renderer for {@link ville.ui.form.Form}
  * (`ville.ui.form.renderer.Abstract` — `STRAT-FORM-02`, `STRAT-FORM-03`).
@@ -43456,8 +43436,7 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
    * @param {ville.ui.form.Form} form The form instance to render.
    */
   construct(form) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.layout.VStack.call(this) inside qx.Class.define
-    ville.ui.layout.VStack.call(this, "stretch", null, null, "form");
+    this.base(arguments, "stretch", null, null, "form");
 
     this.setGap("md");
     this.setAttribute("novalidate", "novalidate");
@@ -43706,7 +43685,7 @@ qx.Class.define("ville.ui.form.renderer.Abstract", {
 });
 
 
-/* === ville.ui.form.renderer.AbstractVStackRenderer (Standalone Transpiled) === */
+/* === ville.ui.form.renderer.AbstractVStackRenderer === */
 /**
  * Compatibility subclass alias for {@link ville.ui.form.renderer.Abstract}.
  */
@@ -43716,7 +43695,7 @@ qx.Class.define("ville.ui.form.renderer.AbstractVStackRenderer", {
 });
 
 
-/* === ville.ui.form.renderer.Single (Standalone Transpiled) === */
+/* === ville.ui.form.renderer.Single === */
 /**
  * Canonical Single-Column Semantic Form Renderer (`ville.ui.form.renderer.Single`).
  *
@@ -43741,8 +43720,7 @@ qx.Class.define("ville.ui.form.renderer.Single", {
    * @param {{ gap?: "xs"|"sm"|"md"|"lg"|"xl", buttonAlign?: "start"|"end"|"stretch", autocompleteUsername?: string|null }} [options]
    */
   construct(form, options = null) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.renderer.Abstract.call(this) inside qx.Class.define
-    ville.ui.form.renderer.Abstract.call(this, form);
+    this.base(arguments, form);
 
     this.addClass("ville-form-single");
 
@@ -43795,7 +43773,7 @@ qx.Class.define("ville.ui.form.renderer.Single", {
       this._actionsContainer = null;
       this._usernameField = null;
       this._syncAutocompleteUsername(this.getAutocompleteUsername());
-      ville.ui.form.renderer.Abstract.prototype._render.call(this);
+      this.base(arguments);
     },
 
     /**
@@ -43895,7 +43873,7 @@ qx.Class.define("ville.ui.form.renderer.Single", {
 });
 
 
-/* === ville.ui.form.RepeatButton (Standalone Transpiled) === */
+/* === ville.ui.form.RepeatButton === */
 /**
  * A RepeatButton fires the `"execute"` event repeatedly while the pointer
  * remains pressed down on the button.
@@ -43909,7 +43887,7 @@ qx.Class.define("ville.ui.form.RepeatButton", {
    */
   construct(label, icon) {
     // @ts-ignore
-    ville.ui.form.Button.call(this, label, icon);
+    this.base(arguments, label, icon);
 
     const el = this.getContentElement();
     if (el) {
@@ -43973,7 +43951,7 @@ qx.Class.define("ville.ui.form.RepeatButton", {
 });
 
 
-/* === ville.ui.form.SearchField (Standalone Transpiled) === */
+/* === ville.ui.form.SearchField === */
 /**
  * Path B Semantic Search Field (`ville.ui.form.SearchField` — v1.0 Core Gap Batch).
  *
@@ -43989,7 +43967,7 @@ qx.Class.define("ville.ui.form.SearchField", {
    */
   construct(placeholder = "Search...", value = "") {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-search-field");
 
     const el = this.getContentElement();
@@ -44211,7 +44189,7 @@ qx.Class.define("ville.ui.form.SearchField", {
 });
 
 
-/* === ville.ui.form.SegmentedControl (Standalone Transpiled) === */
+/* === ville.ui.form.SegmentedControl === */
 /**
  * Path B Semantic Segmented Control (`ville.ui.form.SegmentedControl` — v1.0 Core Gap Batch).
  *
@@ -44227,7 +44205,7 @@ qx.Class.define("ville.ui.form.SegmentedControl", {
    */
   construct(items = [], value = null) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-segmented-control");
     this._setAttribute("role", "radiogroup");
     this._setAttribute("aria-label", "Options");
@@ -44381,7 +44359,7 @@ qx.Class.define("ville.ui.form.SegmentedControl", {
 });
 
 
-/* === ville.ui.form.SelectBox (Standalone Transpiled) === */
+/* === ville.ui.form.SelectBox === */
 /**
  * Mode 3 / Path B Unified SelectBox Widget (`ville.ui.form.SelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -44418,7 +44396,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
    */
   construct(items, value) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__selectedItem = null;
     this.__activeIndex = -1;
@@ -44655,7 +44633,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
         }
       }
 
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id, hash);
+      return control || this.base(arguments, id, hash);
     },
 
     /*
@@ -45060,7 +45038,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
 });
 
 
-/* === ville.ui.form.Slider (Standalone Transpiled) === */
+/* === ville.ui.form.Slider === */
 /**
  * Mode 3 / Path B Range Slider Widget (`ville.ui.form.Slider` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).
  *
@@ -45084,7 +45062,7 @@ qx.Class.define("ville.ui.form.Slider", {
    */
   construct(minOrOrientation = "horizontal", value, max) {
     // @ts-ignore
-    ville.ui.form.core.Input.call(this, "range");
+    this.base(arguments, "range");
 
     if (typeof minOrOrientation === "number") {
       this.setMinimum(minOrOrientation);
@@ -45162,7 +45140,7 @@ qx.Class.define("ville.ui.form.Slider", {
         value === null || value === undefined || value === ""
           ? this.getMinimum()
           : Number(value);
-      ville.ui.form.core.Input.prototype._applyValue.call(this, !Number.isNaN(num) ? String(num) : "0");
+      this.base(arguments, !Number.isNaN(num) ? String(num) : "0");
     },
 
     _applyOrientation(value, old) {
@@ -45185,7 +45163,7 @@ qx.Class.define("ville.ui.form.Slider", {
 });
 
 
-/* === ville.ui.form.Spinner (Standalone Transpiled) === */
+/* === ville.ui.form.Spinner === */
 /**
  * Mode 3 / Path B Number Input / Spinner Widget (`ville.ui.form.Spinner` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).
  *
@@ -45209,7 +45187,7 @@ qx.Class.define("ville.ui.form.Spinner", {
    */
   construct(min, value, max) {
     // @ts-ignore
-    ville.ui.form.core.Input.call(this, "number");
+    this.base(arguments, "number");
 
     if (min !== undefined && min !== null) {
       this.setMinimum(min);
@@ -45298,7 +45276,7 @@ qx.Class.define("ville.ui.form.Spinner", {
         value === null || value === undefined || value === ""
           ? null
           : Number(value);
-      ville.ui.form.core.Input.prototype._applyValue.call(this, num !== null && !Number.isNaN(num) ? String(num) : "");
+      this.base(arguments, num !== null && !Number.isNaN(num) ? String(num) : "");
     },
 
     _applyMinimum(value) {
@@ -45316,7 +45294,7 @@ qx.Class.define("ville.ui.form.Spinner", {
 });
 
 
-/* === ville.ui.form.SplitButton (Standalone Transpiled) === */
+/* === ville.ui.form.SplitButton === */
 /**
  * A SplitButton combines a primary action button and a dropdown arrow button
  * that opens an attached `{ville.ui.menu.Menu}`.
@@ -45335,7 +45313,7 @@ qx.Class.define("ville.ui.form.SplitButton", {
    * @param command {ville.ui.command.Command?null} Optional command for the primary button
    */
   construct(label, icon, menu, command) {
-    ville.ui.core.Box.call(this, new ville.ui.layout.HBox(0));
+    this.base(arguments, new ville.ui.layout.HBox(0));
 
     this._createChildControl("button");
     this._createChildControl("arrow");
@@ -45423,7 +45401,7 @@ qx.Class.define("ville.ui.form.SplitButton", {
           break;
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _applyLabel(value) {
@@ -45459,7 +45437,7 @@ qx.Class.define("ville.ui.form.SplitButton", {
 });
 
 
-/* === ville.ui.form.Switch (Standalone Transpiled) === */
+/* === ville.ui.form.Switch === */
 /**
  * Path B Semantic Switch / Toggle Control (`STRAT-STATE-02` & `STRAT-WIDGET-03`).
  *
@@ -45470,7 +45448,7 @@ qx.Class.define("ville.ui.form.Switch", {
   extend: ville.ui.form.CheckBox,
 
   construct(label) {
-    ville.ui.form.CheckBox.call(this, label);
+    this.base(arguments, label);
     if (this._inputEl) {
       this._inputEl.setAttribute("role", "switch");
     }
@@ -45525,7 +45503,7 @@ qx.Class.define("ville.ui.form.Switch", {
 });
 
 
-/* === ville.ui.form.Tag (Standalone Transpiled) === */
+/* === ville.ui.form.Tag === */
 /**
  * Path B Semantic Pill/Chip Tag Widget (`ville.ui.form.Tag` — `STRAT-CORE-09`).
  *
@@ -45544,7 +45522,7 @@ qx.Class.define("ville.ui.form.Tag", {
    */
   construct(label = "", icon = null, model = null) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "span");
+    this.base(arguments, "span");
     this.addClass("ville-tag");
 
     const el = this.getContentElement();
@@ -45696,7 +45674,7 @@ qx.Class.define("ville.ui.form.Tag", {
 });
 
 
-/* === ville.ui.form.TextArea (Standalone Transpiled) === */
+/* === ville.ui.form.TextArea === */
 /**
  * Path B Semantic `<textarea>` Widget (`STRAT-FORM-01` & `STRAT-WIDGET-03`).
  *
@@ -45708,7 +45686,7 @@ qx.Class.define("ville.ui.form.TextArea", {
   extend: ville.ui.form.core.Input,
 
   construct(value) {
-    ville.ui.form.core.Input.call(this, "textarea");
+    this.base(arguments, "textarea");
     if (value !== undefined && value !== null) {
       this.setValue(String(value));
     }
@@ -45791,7 +45769,7 @@ qx.Class.define("ville.ui.form.TextArea", {
 });
 
 
-/* === ville.ui.form.TextField (Standalone Transpiled) === */
+/* === ville.ui.form.TextField === */
 /**
  * Mode 3 TextField widget (`ville.ui.form.TextField`) rendering a single
  * semantic `<input type="text">` element via `ville.ui.form.core.Input`.
@@ -45811,8 +45789,7 @@ qx.Class.define("ville.ui.form.TextField", {
    * @param {string|null} [placeholder] Optional placeholder text.
    */
   construct(value = "", placeholder = null) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.core.Input.call(this) inside qx.Class.define
-    ville.ui.form.core.Input.call(this, "text", value, placeholder);
+    this.base(arguments, "text", value, placeholder);
   },
 
   properties: {
@@ -45827,7 +45804,7 @@ qx.Class.define("ville.ui.form.TextField", {
 });
 
 
-/* === ville.ui.form.ToggleButton (Standalone Transpiled) === */
+/* === ville.ui.form.ToggleButton === */
 /**
  * Mode 3 Toggle Button (`ville.ui.form.ToggleButton` — `STRAT-WIDGET-03`).
  *
@@ -45849,8 +45826,7 @@ qx.Class.define("ville.ui.form.ToggleButton", {
    * @param {boolean} [value=false] Initial toggle state.
    */
   construct(label, icon, value = false) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.Button.call(this) inside qx.Class.define
-    ville.ui.form.Button.call(this, label, icon);
+    this.base(arguments, label, icon);
 
     if (value !== undefined) {
       this.setValue(Boolean(value));
@@ -45924,13 +45900,13 @@ qx.Class.define("ville.ui.form.ToggleButton", {
         return;
       }
       this.toggleValue();
-      ville.ui.form.Button.prototype._onClick.call(this, e);
+      this.base(arguments, e);
     }
   }
 });
 
 
-/* === ville.ui.form.ToggleActionIcon (Standalone Transpiled) === */
+/* === ville.ui.form.ToggleActionIcon === */
 /**
  * Mode 3 Icon-Only Toggle Button (`ville.ui.form.ToggleActionIcon` — `STRAT-WIDGET-03`, `STRAT-WIDGET-07`).
  *
@@ -45952,8 +45928,7 @@ qx.Class.define("ville.ui.form.ToggleActionIcon", {
    * @param {"default"|"filled"|"light"|"outline"|"subtle"|"transparent"|"white"} [variant="default"] Visual variant.
    */
   construct(trueIcon, falseIcon, variant) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.ToggleButton.call(this) inside qx.Class.define
-    ville.ui.form.ToggleButton.call(this, null, falseIcon || trueIcon, false);
+    this.base(arguments, null, falseIcon || trueIcon, false);
 
     this.initShow();
 
@@ -46011,7 +45986,7 @@ qx.Class.define("ville.ui.form.ToggleActionIcon", {
      * @protected
      */
     _applyValue(value, old) {
-      ville.ui.form.ToggleButton.prototype._applyValue.call(this, value, old);
+      this.base(arguments, value, old);
       this.__syncActiveIcon();
     },
 
@@ -46032,7 +46007,7 @@ qx.Class.define("ville.ui.form.ToggleActionIcon", {
 });
 
 
-/* === ville.ui.form.Validator (Standalone Transpiled) === */
+/* === ville.ui.form.Validator === */
 /**
  * Path B Composable Sync/Async Schema Validator (`STRAT-FORM-01`).
  *
@@ -46046,7 +46021,7 @@ qx.Class.define("ville.ui.form.Validator", {
   extend: qx.core.Object,
 
   construct(rules = []) {
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__rules = Array.isArray(rules) ? rules.slice() : [];
   },
 
@@ -46351,7 +46326,7 @@ qx.Class.define("ville.ui.form.Validator", {
 });
 
 
-/* === ville.ui.icon.Default (Standalone Transpiled) === */
+/* === ville.ui.icon.Default === */
 /**
  * Native SVG & Iconify CSS Icon Factory and Built-In Widget Glyph Registry
  * (`ville.ui.icon.Default`).
@@ -47001,7 +46976,7 @@ qx.Class.define("ville.ui.icon.Default", {
 });
 
 
-/* === ville.ui.indicator.Badge (Standalone Transpiled) === */
+/* === ville.ui.indicator.Badge === */
 /**
  * Path B Semantic Status / Count Badge (`ville.ui.indicator.Badge` — v1.0 Core Gap Batch).
  *
@@ -47018,7 +46993,7 @@ qx.Class.define("ville.ui.indicator.Badge", {
    */
   construct(labelOrCount = null, severity = "neutral") {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "span");
+    this.base(arguments, "span");
     this.addClass("ville-badge");
 
     const textNode = new ville.html.Text("");
@@ -47178,7 +47153,7 @@ qx.Class.define("ville.ui.indicator.Badge", {
 });
 
 
-/* === ville.ui.indicator.Loader (Standalone Transpiled) === */
+/* === ville.ui.indicator.Loader === */
 /**
  * Path B Semantic Loading Indicator (`ville.ui.indicator.Loader` — v1.0 Core Gap Batch).
  *
@@ -47196,7 +47171,7 @@ qx.Class.define("ville.ui.indicator.Loader", {
    */
   construct(size = "md", variant = "ring", label = "Loading...") {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "span");
+    this.base(arguments, "span");
     this.addClass("ville-loader");
     this._setAttribute("role", "status");
     this._setAttribute("aria-live", "polite");
@@ -47291,7 +47266,7 @@ qx.Class.define("ville.ui.indicator.Loader", {
 });
 
 
-/* === ville.ui.indicator.Meter (Standalone Transpiled) === */
+/* === ville.ui.indicator.Meter === */
 /**
  * Mode 3 / Path B Semantic HTML5 `<meter>` Gauge Widget (`ville.ui.indicator.Meter` — `STRAT-CORE-06`).
  *
@@ -47309,7 +47284,7 @@ qx.Class.define("ville.ui.indicator.Meter", {
    */
   construct(value = 0, min = 0, max = 100) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.setMinimum(min);
     this.setMaximum(max);
@@ -47406,7 +47381,7 @@ qx.Class.define("ville.ui.indicator.Meter", {
 });
 
 
-/* === ville.ui.indicator.ProgressBar (Standalone Transpiled) === */
+/* === ville.ui.indicator.ProgressBar === */
 /**
  * Mode 3 / Path B Semantic HTML5 `<progress>` Widget (`ville.ui.indicator.ProgressBar` — `STRAT-CORE-06`).
  *
@@ -47424,7 +47399,7 @@ qx.Class.define("ville.ui.indicator.ProgressBar", {
    */
   construct(value = 0, maximum = 100) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.initSize();
     this.initRadius();
@@ -47540,7 +47515,7 @@ qx.Class.define("ville.ui.indicator.ProgressBar", {
 });
 
 
-/* === ville.ui.indicator.Skeleton (Standalone Transpiled) === */
+/* === ville.ui.indicator.Skeleton === */
 /**
  * Path B Semantic Skeleton Placeholder (`ville.ui.indicator.Skeleton` — v1.0 Core Gap Batch).
  *
@@ -47557,7 +47532,7 @@ qx.Class.define("ville.ui.indicator.Skeleton", {
    */
   construct(shape = "rect", width = null, height = null) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
     this.addClass("ville-skeleton");
     this._setAttribute("aria-hidden", "true");
 
@@ -47679,7 +47654,7 @@ qx.Class.define("ville.ui.indicator.Skeleton", {
 });
 
 
-/* === ville.ui.layout.Abstract (Standalone Transpiled) === */
+/* === ville.ui.layout.Abstract === */
 /**
  * Base class for all Standards-Backed `QxLayout` managers (`ville.ui.layout.Abstract` — `STRAT-LAYOUT-01`).
  *
@@ -47940,7 +47915,7 @@ qx.Class.define("ville.ui.layout.Abstract", {
 });
 
 
-/* === ville.ui.layout.AppShell (Standalone Transpiled) === */
+/* === ville.ui.layout.AppShell === */
 /**
  * First-class AppShell layout container (`ville.ui.layout.AppShell` — `STRAT-WIDGET-01`).
  *
@@ -47960,8 +47935,7 @@ qx.Class.define("ville.ui.layout.AppShell", {
    * @param {Object} [options] Optional initial property map (`{ mode: "fixed", withBorder: true }`).
    */
   construct(options) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, "div");
+    this.base(arguments, "div");
 
     this.initMode();
     this.initWithBorder();
@@ -48088,7 +48062,7 @@ qx.Class.define("ville.ui.layout.AppShell", {
           this._add(control);
           break;
       }
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     /**
@@ -48139,7 +48113,7 @@ qx.Class.define("ville.ui.layout.AppShell", {
 });
 
 
-/* === ville.ui.layout.Canvas (Standalone Transpiled) === */
+/* === ville.ui.layout.Canvas === */
 /**
  * Standards-Backed Canvas / Freeform Positioned Layout (`ville.ui.layout.Canvas` — `STRAT-LAYOUT-01`).
  *
@@ -48194,7 +48168,7 @@ qx.Class.define("ville.ui.layout.Canvas", {
 });
 
 
-/* === ville.ui.layout.Center (Standalone Transpiled) === */
+/* === ville.ui.layout.Center === */
 /**
  * Center
  * 
@@ -48204,7 +48178,7 @@ qx.Class.define("ville.ui.layout.Center", {
 
     construct(component) {
 
-        ville.ui.core.Box.call(this, component);
+        this.base(arguments, component);
 
     },
 
@@ -48241,7 +48215,7 @@ qx.Class.define("ville.ui.layout.Center", {
   });
 
 
-/* === ville.ui.layout.Container (Standalone Transpiled) === */
+/* === ville.ui.layout.Container === */
 /**
  * Mode 3 Container layout (`ville.ui.layout.Container`).
  */
@@ -48252,8 +48226,7 @@ qx.Class.define("ville.ui.layout.Container", {
    * @param {string} [component="div"] Root HTML tag name.
    */
   construct(component) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, component);
+    this.base(arguments, component);
   },
 
   properties: {
@@ -48297,7 +48270,7 @@ qx.Class.define("ville.ui.layout.Container", {
 });
 
 
-/* === ville.ui.layout.Dock (Standalone Transpiled) === */
+/* === ville.ui.layout.Dock === */
 /**
  * Standards-Backed Dock Layout (`ville.ui.layout.Dock` — `STRAT-LAYOUT-01`).
  *
@@ -48314,7 +48287,7 @@ qx.Class.define("ville.ui.layout.Dock", {
    */
   construct(spacingY = 0, spacingX = 0) {
     // @ts-ignore
-    ville.ui.layout.Abstract.call(this);
+    this.base(arguments);
 
     if (spacingY) {
       this.setSpacingY(spacingY);
@@ -48419,7 +48392,7 @@ qx.Class.define("ville.ui.layout.Dock", {
 });
 
 
-/* === ville.ui.layout.Flex (Standalone Transpiled) === */
+/* === ville.ui.layout.Flex === */
 /**
  * Mode 3 Flex container (`ville.ui.layout.Flex`).
  */
@@ -48430,8 +48403,7 @@ qx.Class.define("ville.ui.layout.Flex", {
    * @param {string} [component="div"] Root HTML tag name.
    */
   construct(component) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, component);
+    this.base(arguments, component);
   },
 
   properties: {
@@ -48443,7 +48415,7 @@ qx.Class.define("ville.ui.layout.Flex", {
 });
 
 
-/* === ville.ui.layout.Flow (Standalone Transpiled) === */
+/* === ville.ui.layout.Flow === */
 /**
  * Standards-Backed Wrapping Flow Layout (`ville.ui.layout.Flow` — `STRAT-LAYOUT-01`).
  *
@@ -48460,7 +48432,7 @@ qx.Class.define("ville.ui.layout.Flow", {
    */
   construct(spacingX = 0, spacingY = 0, alignX = "left") {
     // @ts-ignore
-    ville.ui.layout.Abstract.call(this);
+    this.base(arguments);
 
     if (spacingX) {
       this.setSpacingX(spacingX);
@@ -48569,7 +48541,7 @@ qx.Class.define("ville.ui.layout.Flow", {
 });
 
 
-/* === ville.ui.layout.Grid (Standalone Transpiled) === */
+/* === ville.ui.layout.Grid === */
 /**
  * Standards-Backed 2D Grid Layout (`ville.ui.layout.Grid` — `STRAT-LAYOUT-01`).
  *
@@ -48588,7 +48560,7 @@ qx.Class.define("ville.ui.layout.Grid", {
    */
   construct(spacingX = 0, spacingY = 0) {
     // @ts-ignore
-    ville.ui.layout.Abstract.call(this);
+    this.base(arguments);
 
     this.__colConfig = {};
     this.__rowConfig = {};
@@ -48962,7 +48934,7 @@ qx.Class.define("ville.ui.layout.Grid", {
 });
 
 
-/* === ville.ui.layout.Grow (Standalone Transpiled) === */
+/* === ville.ui.layout.Grow === */
 /**
  * Standards-Backed Auto-Stretch Grow Layout (`ville.ui.layout.Grow` — `STRAT-LAYOUT-01`).
  *
@@ -49006,7 +48978,7 @@ qx.Class.define("ville.ui.layout.Grow", {
 });
 
 
-/* === ville.ui.layout.HBox (Standalone Transpiled) === */
+/* === ville.ui.layout.HBox === */
 /**
  * Standards-Backed Horizontal Box Layout (`ville.ui.layout.HBox` — `STRAT-LAYOUT-01`).
  *
@@ -49026,7 +48998,7 @@ qx.Class.define("ville.ui.layout.HBox", {
    */
   construct(spacing = 0, alignX = "left") {
     // @ts-ignore
-    ville.ui.layout.Abstract.call(this);
+    this.base(arguments);
 
     if (spacing) {
       this.setSpacing(spacing);
@@ -49156,7 +49128,7 @@ qx.Class.define("ville.ui.layout.HBox", {
 });
 
 
-/* === ville.ui.layout.SimpleGrid (Standalone Transpiled) === */
+/* === ville.ui.layout.SimpleGrid === */
 /**
  * Mode 3 SimpleGrid layout (`ville.ui.layout.SimpleGrid`).
  */
@@ -49167,8 +49139,7 @@ qx.Class.define("ville.ui.layout.SimpleGrid", {
    * @param {string} [component="div"] Root HTML tag name.
    */
   construct(component) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this, component);
+    this.base(arguments, component);
   },
 
   properties: {
@@ -49180,7 +49151,7 @@ qx.Class.define("ville.ui.layout.SimpleGrid", {
 });
 
 
-/* === ville.ui.layout.VBox (Standalone Transpiled) === */
+/* === ville.ui.layout.VBox === */
 /**
  * Standards-Backed Vertical Box Layout (`ville.ui.layout.VBox` — `STRAT-LAYOUT-01`).
  *
@@ -49197,7 +49168,7 @@ qx.Class.define("ville.ui.layout.VBox", {
    */
   construct(spacing = 0, alignY = "top") {
     // @ts-ignore
-    ville.ui.layout.Abstract.call(this);
+    this.base(arguments);
 
     if (spacing) {
       this.setSpacing(spacing);
@@ -49325,7 +49296,7 @@ qx.Class.define("ville.ui.layout.VBox", {
 });
 
 
-/* === ville.ui.list.SimpleList (Standalone Transpiled) === */
+/* === ville.ui.list.SimpleList === */
 /**
  * Pure Semantic HTML5 `<ul>` / `<ol>` List Widget (`ville.ui.list.SimpleList` — `STRAT-WIDGET-08`).
  *
@@ -49344,7 +49315,7 @@ qx.Class.define("ville.ui.list.SimpleList", {
    */
   construct(items) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__items = [];
 
@@ -49586,7 +49557,7 @@ qx.Class.define("ville.ui.list.SimpleList", {
 });
 
 
-/* === ville.ui.menu.Button (Standalone Transpiled) === */
+/* === ville.ui.menu.Button === */
 /**
  * Mode 3 Menu Item Button (`ville.ui.menu.Button`) rendered as `<button role="menuitem">`
  * inside a `ville.ui.menu.Menu` popover.
@@ -49609,8 +49580,7 @@ qx.Class.define("ville.ui.menu.Button", {
    * @param {string|Object|ville.html.Element|null} [arrow="CHEVRON_RIGHT"] Optional right arrow icon for submenus.
    */
   construct(label, icon, command, menu, arrow) {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.AbstractButton.call(this) inside qx.Class.define
-    ville.ui.core.AbstractButton.call(this, label, icon, command);
+    this.base(arguments, label, icon, command);
 
     const contentEl = this.getContentElement();
     contentEl.setAttribute("id", "menu-item-" + this.toHashCode());
@@ -49945,7 +49915,7 @@ qx.Class.define("ville.ui.menu.Button", {
 });
 
 
-/* === ville.ui.menu.CheckBox (Standalone Transpiled) === */
+/* === ville.ui.menu.CheckBox === */
 /**
  * Mode 3 / Path B Checkable Menu Item (`ville.ui.menu.CheckBox` — `STRAT-CORE-09`).
  *
@@ -49964,7 +49934,7 @@ qx.Class.define("ville.ui.menu.CheckBox", {
    */
   construct(label, menu, value = false) {
     // @ts-ignore
-    ville.ui.menu.Button.call(this, label, null, null, menu);
+    this.base(arguments, label, null, null, menu);
 
     this.setAriaRole("menuitemcheckbox");
     this.getContentElement().setAttribute("aria-checked", "false");
@@ -50012,7 +49982,7 @@ qx.Class.define("ville.ui.menu.CheckBox", {
 });
 
 
-/* === ville.ui.menu.Menu (Standalone Transpiled) === */
+/* === ville.ui.menu.Menu === */
 /**
  * Mode 3 Menu widget (`ville.ui.menu.Menu`) backed by the native HTML Popover API
  * (`popover="auto"`).
@@ -50028,8 +49998,7 @@ qx.Class.define("ville.ui.menu.Menu", {
   extend: ville.ui.core.Box,
 
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Box.call(this) inside qx.Class.define
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     const app = qx.core.Init.getApplication();
     const root = app && typeof app.getRoot === "function" ? app.getRoot() : null;
@@ -50714,7 +50683,7 @@ qx.Class.define("ville.ui.menu.Menu", {
 });
 
 
-/* === ville.ui.menu.RadioButton (Standalone Transpiled) === */
+/* === ville.ui.menu.RadioButton === */
 /**
  * Mode 3 / Path B Radio Menu Item (`ville.ui.menu.RadioButton` — `STRAT-CORE-09`).
  *
@@ -50738,7 +50707,7 @@ qx.Class.define("ville.ui.menu.RadioButton", {
    */
   construct(label, menu, value = false) {
     // @ts-ignore
-    ville.ui.menu.Button.call(this, label, null, null, menu);
+    this.base(arguments, label, null, null, menu);
 
     this.setAriaRole("menuitemradio");
     this.getContentElement().setAttribute("aria-checked", "false");
@@ -50808,7 +50777,7 @@ qx.Class.define("ville.ui.menu.RadioButton", {
 });
 
 
-/* === ville.ui.menu.Separator (Standalone Transpiled) === */
+/* === ville.ui.menu.Separator === */
 /**
  * Path B Menu Separator (`STRAT-WIDGET-03`).
  *
@@ -50827,7 +50796,7 @@ qx.Class.define("ville.ui.menu.Separator", {
 });
 
 
-/* === ville.ui.navigation.Anchor (Standalone Transpiled) === */
+/* === ville.ui.navigation.Anchor === */
 /**
  * Mode 3 CSS-driven Anchor widget (`ville.ui.navigation.Anchor`).
  *
@@ -50863,8 +50832,7 @@ qx.Class.define("ville.ui.navigation.Anchor", {
 
     this.__componentTag = tag;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.Button.call(this) inside qx.Class.define
-    ville.ui.form.Button.call(this, label);
+    this.base(arguments, label);
 
     if (tag === "button") {
       this.getContentElement().setAttribute("type", "button");
@@ -50959,8 +50927,8 @@ qx.Class.define("ville.ui.navigation.Anchor", {
      * @protected
      */
     _applySize(value, old) {
-      // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.Button.prototype._applySize.call(this) inside qx.Class.define
-      ville.ui.form.Button.prototype._applySize.call(this, value, old);
+      // @ts-ignore - @qooxdoo/compiler transforms super._applySize() inside qx.Class.define
+      this.base(arguments, value, old);
       const el = this.getContentElement();
       if (value) {
         el.setAttribute("data-size", value);
@@ -51019,7 +50987,7 @@ qx.Class.define("ville.ui.navigation.Anchor", {
 });
 
 
-/* === ville.ui.navigation.Breadcrumbs (Standalone Transpiled) === */
+/* === ville.ui.navigation.Breadcrumbs === */
 /**
  * Semantic WAI-ARIA Breadcrumb Trail (`ville.ui.navigation.Breadcrumbs` — `STRAT-WIDGET-09`).
  *
@@ -51044,7 +51012,7 @@ qx.Class.define("ville.ui.navigation.Breadcrumbs", {
    */
   construct(items = null, separator = ">") {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__items = [];
     this.setAttribute("aria-label", "Breadcrumb");
@@ -51217,7 +51185,7 @@ qx.Class.define("ville.ui.navigation.Breadcrumbs", {
 });
 
 
-/* === ville.ui.navigation.Burger (Standalone Transpiled) === */
+/* === ville.ui.navigation.Burger === */
 /**
  * Mode 3 Hamburger Menu Toggle Button (`ville.ui.navigation.Burger` — `STRAT-WIDGET-03`).
  *
@@ -51240,8 +51208,7 @@ qx.Class.define("ville.ui.navigation.Burger", {
    * @param {"xs"|"sm"|"md"|"lg"|"xl"} [size="md"] Burger button size scale.
    */
   construct(opened = false, size = "md") {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.form.ToggleButton.call(this) inside qx.Class.define
-    ville.ui.form.ToggleButton.call(this, null, null, opened);
+    this.base(arguments, null, null, opened);
 
     this.setAriaState("label", "Toggle navigation");
     this.setAriaState("expanded", opened ? "true" : "false");
@@ -51297,7 +51264,7 @@ qx.Class.define("ville.ui.navigation.Burger", {
      * @protected
      */
     _applyValue(value, old) {
-      ville.ui.form.ToggleButton.prototype._applyValue.call(this, value, old);
+      this.base(arguments, value, old);
       const isOpen = Boolean(value);
       if (isOpen) {
         this.addState("opened");
@@ -51330,7 +51297,7 @@ qx.Class.define("ville.ui.navigation.Burger", {
 });
 
 
-/* === ville.ui.navigation.NavLink (Standalone Transpiled) === */
+/* === ville.ui.navigation.NavLink === */
 /**
  * Mode 3 Navigation Link (`ville.ui.navigation.NavLink` — `STRAT-WIDGET-03`).
  *
@@ -51356,8 +51323,7 @@ qx.Class.define("ville.ui.navigation.NavLink", {
   construct(label, href = null, icon = null, component = "button") {
     this.__componentTag = href != null && !component ? "a" : component || "button";
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.AbstractButton.call(this) inside qx.Class.define
-    ville.ui.core.AbstractButton.call(this, label, icon);
+    this.base(arguments, label, icon);
 
     this.setIconSize(16);
     this.initVariant();
@@ -51582,7 +51548,7 @@ qx.Class.define("ville.ui.navigation.NavLink", {
 });
 
 
-/* === ville.ui.navigation.Pagination (Standalone Transpiled) === */
+/* === ville.ui.navigation.Pagination === */
 /**
  * Path B Semantic Pagination Control (`ville.ui.navigation.Pagination` — v1.0 Core Gap Batch).
  *
@@ -51653,7 +51619,7 @@ qx.Class.define("ville.ui.navigation.Pagination", {
    */
   construct(total = 1, value = 1) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "nav");
+    this.base(arguments, "nav");
     this.addClass("ville-pagination");
     this._setAttribute("aria-label", "Pagination");
 
@@ -51878,7 +51844,7 @@ qx.Class.define("ville.ui.navigation.Pagination", {
 });
 
 
-/* === ville.ui.navigation.Stepper (Standalone Transpiled) === */
+/* === ville.ui.navigation.Stepper === */
 /**
  * Path B Semantic Stepper / Progress Indicator (`ville.ui.navigation.Stepper` — v1.0 Core Gap Batch).
  *
@@ -51895,7 +51861,7 @@ qx.Class.define("ville.ui.navigation.Stepper", {
    */
   construct(steps = [], active = 0) {
     // @ts-ignore
-    ville.ui.core.Box.call(this, "ol");
+    this.base(arguments, "ol");
     this.addClass("ville-stepper");
     this._setAttribute("aria-label", "Progress steps");
 
@@ -52074,7 +52040,7 @@ qx.Class.define("ville.ui.navigation.Stepper", {
 });
 
 
-/* === ville.ui.overlay.Affix (Standalone Transpiled) === */
+/* === ville.ui.overlay.Affix === */
 /**
  * 
  */
@@ -52084,7 +52050,7 @@ qx.Class.define("ville.ui.overlay.Affix", {
 
     construct(component) {
 
-        ville.ui.core.Box.call(this, component);
+        this.base(arguments, component);
 
     },
 
@@ -52101,7 +52067,7 @@ qx.Class.define("ville.ui.overlay.Affix", {
   });
 
 
-/* === ville.ui.overlay.Modal (Standalone Transpiled) === */
+/* === ville.ui.overlay.Modal === */
 /**
  * Path B Top-Layer Semantic `<dialog>` Modal Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
@@ -52124,7 +52090,7 @@ qx.Class.define("ville.ui.overlay.Modal", {
   ],
 
   construct(caption, icon) {
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     const appRoot = qx.core.Init.getApplication?.()?.getRoot?.();
     if (appRoot) {
@@ -52321,7 +52287,7 @@ qx.Class.define("ville.ui.overlay.Modal", {
           this._add(control, { flex: 1 });
           break;
       }
-      return control || ville.ui.core.Widget.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _ensureInDocument() {
@@ -52429,7 +52395,7 @@ qx.Class.define("ville.ui.overlay.Modal", {
 });
 
 
-/* === ville.ui.overlay.AlertDialog (Standalone Transpiled) === */
+/* === ville.ui.overlay.AlertDialog === */
 /**
  * Path B Semantic Confirmation Dialog (`ville.ui.overlay.AlertDialog` — v1.0 Core Gap Batch).
  *
@@ -52447,7 +52413,7 @@ qx.Class.define("ville.ui.overlay.AlertDialog", {
    */
   construct(caption = "Confirm action", message = null, severity = "warning") {
     // @ts-ignore
-    ville.ui.overlay.Modal.call(this, caption);
+    this.base(arguments, caption);
 
     const el = this.getContentElement();
     el.addClass("ville-alert-dialog");
@@ -52587,7 +52553,7 @@ qx.Class.define("ville.ui.overlay.AlertDialog", {
 });
 
 
-/* === ville.ui.overlay.Drawer (Standalone Transpiled) === */
+/* === ville.ui.overlay.Drawer === */
 /**
  * Hero UI v3-Parity Top-Layer `<dialog>` Slide-Out Drawer (`ville.ui.overlay.Drawer`).
  *
@@ -52616,7 +52582,7 @@ qx.Class.define("ville.ui.overlay.Drawer", {
    */
   construct(caption = null, placement = "right") {
     // @ts-ignore
-    ville.ui.overlay.Modal.call(this, caption);
+    this.base(arguments, caption);
 
     const el = this.getContentElement();
     el.removeClass("ville-modal");
@@ -52741,7 +52707,7 @@ qx.Class.define("ville.ui.overlay.Drawer", {
           break;
         }
       }
-      return control || ville.ui.overlay.Modal.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     /**
@@ -52854,7 +52820,7 @@ qx.Class.define("ville.ui.overlay.Drawer", {
 });
 
 
-/* === ville.ui.overlay.FloatingIndicator (Standalone Transpiled) === */
+/* === ville.ui.overlay.FloatingIndicator === */
 /**
  * 
  */
@@ -52864,7 +52830,7 @@ qx.Class.define("ville.ui.overlay.FloatingIndicator", {
 
     construct(component) {
 
-        ville.ui.core.Box.call(this, component);
+        this.base(arguments, component);
 
     },
 
@@ -52881,7 +52847,7 @@ qx.Class.define("ville.ui.overlay.FloatingIndicator", {
   });
 
 
-/* === ville.ui.overlay.LightBox (Standalone Transpiled) === */
+/* === ville.ui.overlay.LightBox === */
 /**
  * Path B Full-Screen & Contained Editorial Media LightBox (`ville.ui.overlay.LightBox`).
  *
@@ -52905,7 +52871,7 @@ qx.Class.define("ville.ui.overlay.LightBox", {
    */
   construct(slides = [], mode = "fullscreen") {
     // @ts-ignore
-    ville.ui.overlay.Modal.call(this, null);
+    this.base(arguments, null);
 
     const el = this.getContentElement();
     el.addClass("ville-lightbox");
@@ -53395,7 +53361,7 @@ qx.Class.define("ville.ui.overlay.LightBox", {
 });
 
 
-/* === ville.ui.overlay.Notification (Standalone Transpiled) === */
+/* === ville.ui.overlay.Notification === */
 /**
  * Hero UI v3-Parity Top-Layer Toast Notification Manager (`ville.ui.overlay.Notification`).
  *
@@ -54291,7 +54257,7 @@ qx.Class.define("ville.ui.overlay.Notification", {
 });
 
 
-/* === ville.ui.overlay.Overlay (Standalone Transpiled) === */
+/* === ville.ui.overlay.Overlay === */
 /**
  * Overlay
  */
@@ -54301,7 +54267,7 @@ qx.Class.define("ville.ui.overlay.Overlay", {
 
     construct(component) {
 
-        ville.ui.core.Box.call(this, component);
+        this.base(arguments, component);
 
     },
 
@@ -54318,7 +54284,7 @@ qx.Class.define("ville.ui.overlay.Overlay", {
   });
 
 
-/* === ville.ui.overlay.Sheet (Standalone Transpiled) === */
+/* === ville.ui.overlay.Sheet === */
 /**
  * Hero UI v3.2.7-Parity Swipeable Top-Layer `<dialog>` Sheet (`ville.ui.overlay.Sheet`).
  *
@@ -54346,7 +54312,7 @@ qx.Class.define("ville.ui.overlay.Sheet", {
    */
   construct(caption = null, snapPoints = null) {
     // @ts-ignore
-    ville.ui.overlay.Drawer.call(this, caption, "bottom");
+    this.base(arguments, caption, "bottom");
 
     const el = this.getContentElement();
     el.addClass("ville-sheet");
@@ -54457,7 +54423,7 @@ qx.Class.define("ville.ui.overlay.Sheet", {
         this.setActiveSnapIndex(0);
         this._syncSnapDimension();
       }
-      ville.ui.overlay.Drawer.prototype._applyOpened.call(this, value);
+      this.base(arguments, value);
     },
 
     /**
@@ -54655,7 +54621,7 @@ qx.Class.define("ville.ui.overlay.Sheet", {
 });
 
 
-/* === ville.ui.overlay.ToolTip (Standalone Transpiled) === */
+/* === ville.ui.overlay.ToolTip === */
 /**
  * Path B Top-Layer Tooltip Widget (`STRAT-EVENT-02` & `STRAT-WIDGET-03`).
  *
@@ -54667,7 +54633,7 @@ qx.Class.define("ville.ui.overlay.ToolTip", {
   extend: ville.ui.overlay.Popup,
 
   construct(label, icon) {
-    ville.ui.overlay.Popup.call(this);
+    this.base(arguments);
 
     this._labelEl = new ville.html.Text("span");
     this.getContentElement().add(this._labelEl);
@@ -54813,7 +54779,7 @@ qx.Class.define("ville.ui.overlay.ToolTip", {
 });
 
 
-/* === ville.ui.overlay.Window (Standalone Transpiled) === */
+/* === ville.ui.overlay.Window === */
 /**
  * Path B Modeless / Floating Semantic `<dialog>` Window Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).
  *
@@ -54826,7 +54792,7 @@ qx.Class.define("ville.ui.overlay.Window", {
   include: [ville.ui.core.MMovable, ville.ui.core.MResizable],
 
   construct(caption, icon) {
-    ville.ui.overlay.Modal.call(this, caption, icon);
+    this.base(arguments, caption, icon);
 
     const el = this.getContentElement();
     el.removeClass("ville-modal");
@@ -54895,7 +54861,7 @@ qx.Class.define("ville.ui.overlay.Window", {
     // Override Modal#_applyOpened to support non-modal `dialog.show()` when `modal: false`
     _applyOpened(value) {
       if (this.getModal()) {
-        ville.ui.overlay.Modal.prototype._applyOpened.call(this, value);
+        this.base(arguments, value);
         return;
       }
       const domEl = this._ensureInDocument();
@@ -54922,7 +54888,7 @@ qx.Class.define("ville.ui.overlay.Window", {
 });
 
 
-/* === ville.ui.root.Abstract (Standalone Transpiled) === */
+/* === ville.ui.root.Abstract === */
 /**
  * Abstract shared base class for Mode 3 root widgets (`ville.ui.root.*`).
  *
@@ -54940,8 +54906,7 @@ qx.Class.define("ville.ui.root.Abstract", {
    * Initializes the abstract root widget.
    */
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.core.Widget.call(this) inside qx.Class.define
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
   },
 
   properties: {
@@ -54975,7 +54940,7 @@ qx.Class.define("ville.ui.root.Abstract", {
 });
 
 
-/* === ville.ui.root.Application (Standalone Transpiled) === */
+/* === ville.ui.root.Application === */
 /**
  * Root application widget for Mode 3 (`ville.ui.*`) standalone applications.
  *
@@ -54998,8 +54963,7 @@ qx.Class.define("ville.ui.root.Application", {
   construct(doc) {
     this.__doc = doc;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.root.Abstract.call(this) inside qx.Class.define
-    ville.ui.root.Abstract.call(this);
+    this.base(arguments);
 
     // Eagerly materialize and bind the ville.html.Root element
     this.getContentElement();
@@ -55049,7 +55013,7 @@ qx.Class.define("ville.ui.root.Application", {
       if (domEl) {
         domEl.remove();
       }
-      ville.ui.root.Abstract.prototype.destroy.call(this);
+      this.base(arguments);
     }
   },
 
@@ -55062,7 +55026,7 @@ qx.Class.define("ville.ui.root.Application", {
 });
 
 
-/* === ville.ui.root.Inline (Standalone Transpiled) === */
+/* === ville.ui.root.Inline === */
 /**
  * Inline root widget for embedding Mode 3 (`ville.ui.*`) widgets into any existing
  * host DOM element (Strangler-Fig migrations, Laravel Blade templates, or partial-page
@@ -55085,8 +55049,7 @@ qx.Class.define("ville.ui.root.Inline", {
   construct(el) {
     this.__hostEl = el;
 
-    // @ts-ignore - @qooxdoo/compiler transforms ville.ui.root.Abstract.call(this) inside qx.Class.define
-    ville.ui.root.Abstract.call(this);
+    this.base(arguments);
 
     // Eagerly materialize and bind the ville.html.Root element
     this.getContentElement();
@@ -55133,7 +55096,7 @@ qx.Class.define("ville.ui.root.Inline", {
       if (this.isDisposed()) {
         return;
       }
-      ville.ui.root.Abstract.prototype.destroy.call(this);
+      this.base(arguments);
     }
   },
 
@@ -55143,7 +55106,7 @@ qx.Class.define("ville.ui.root.Inline", {
 });
 
 
-/* === ville.ui.splitpane.Pane (Standalone Transpiled) === */
+/* === ville.ui.splitpane.Pane === */
 /**
  * A SplitPane divides an area into two resizable regions separated by a draggable splitter bar.
  *
@@ -55165,7 +55128,7 @@ qx.Class.define("ville.ui.splitpane.Pane", {
    */
   construct(orientation) {
     // @ts-ignore
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     this.__children = [];
     this.__flexValues = [1, 1];
@@ -55238,7 +55201,7 @@ qx.Class.define("ville.ui.splitpane.Pane", {
           break;
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _wireSplitterPointerCapture(splitter) {
@@ -55464,7 +55427,7 @@ qx.Class.define("ville.ui.splitpane.Pane", {
 });
 
 
-/* === ville.ui.splitpane.Slider (Standalone Transpiled) === */
+/* === ville.ui.splitpane.Slider === */
 /**
  * Ghost slider indicator used when `{ville.ui.splitpane.Pane}` is dragged in non-live mode.
  */
@@ -55490,7 +55453,7 @@ qx.Class.define("ville.ui.splitpane.Slider", {
 });
 
 
-/* === ville.ui.splitpane.Splitter (Standalone Transpiled) === */
+/* === ville.ui.splitpane.Splitter === */
 /**
  * The Splitter is the interactive draggable divider bar between two panes inside a `{ville.ui.splitpane.Pane}`.
  *
@@ -55506,7 +55469,7 @@ qx.Class.define("ville.ui.splitpane.Splitter", {
     const layout = new ville.ui.layout.HBox();
     layout.setAlignX("center");
     layout.setAlignY("middle");
-    ville.ui.core.Box.call(this, layout);
+    this.base(arguments, layout);
 
     this.setAllowGrowX(false);
     this.setAllowGrowY(true);
@@ -55533,13 +55496,13 @@ qx.Class.define("ville.ui.splitpane.Splitter", {
           this._add(control);
           break;
       }
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     }
   }
 });
 
 
-/* === ville.ui.style.Style (Standalone Transpiled) === */
+/* === ville.ui.style.Style === */
 /**
  * Mode 3 `<style>` widget (`ville.ui.style.Style`) for injecting CSS custom
  * properties and scoped rules into the document without `innerHTML`.
@@ -55551,7 +55514,7 @@ qx.Class.define("ville.ui.style.Style", {
    * @param {boolean|null} [blocking] If `true`, sets `blocking="render"`.
    */
   construct(blocking) {
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     if (blocking !== undefined) {
       this.setBlocking(blocking);
@@ -55657,7 +55620,7 @@ qx.Class.define("ville.ui.style.Style", {
 });
 
 
-/* === ville.ui.table.ICellEditorFactory (Standalone Transpiled) === */
+/* === ville.ui.table.ICellEditorFactory === */
 /**
  * Cell Editor Factory Interface (`ville.ui.table.ICellEditorFactory` / `qx.ui.table.ICellEditorFactory`).
  *
@@ -55672,7 +55635,7 @@ qx.Interface.define("ville.ui.table.ICellEditorFactory", {
 });
 
 
-/* === ville.ui.table.celleditor.AbstractField (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.AbstractField === */
 /**
  * Abstract TextField-Based Table Cell Editor Factory (`ville.ui.table.celleditor.AbstractField` / `qx.ui.table.celleditor.AbstractField`).
  */
@@ -55723,7 +55686,7 @@ qx.Class.define("ville.ui.table.celleditor.AbstractField", {
 });
 
 
-/* === ville.ui.table.celleditor.CheckBox (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.CheckBox === */
 /**
  * CheckBox Table Cell Editor Factory (`ville.ui.table.celleditor.CheckBox` / `qx.ui.table.celleditor.CheckBox`).
  */
@@ -55749,7 +55712,7 @@ qx.Class.define("ville.ui.table.celleditor.CheckBox", {
 });
 
 
-/* === ville.ui.table.celleditor.ComboBox (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.ComboBox === */
 /**
  * ComboBox Table Cell Editor Factory (`ville.ui.table.celleditor.ComboBox` / `qx.ui.table.celleditor.ComboBox`).
  */
@@ -55810,7 +55773,7 @@ qx.Class.define("ville.ui.table.celleditor.ComboBox", {
 });
 
 
-/* === ville.ui.table.celleditor.Dynamic (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.Dynamic === */
 /**
  * Dynamic Per-Cell Table Cell Editor Factory (`ville.ui.table.celleditor.Dynamic` / `qx.ui.table.celleditor.Dynamic`).
  */
@@ -55820,7 +55783,7 @@ qx.Class.define("ville.ui.table.celleditor.Dynamic", {
 
   construct(cellEditorFactoryFunction = null) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__editorToFactoryMap = new WeakMap();
     if (cellEditorFactoryFunction) {
       this.setCellEditorFactoryFunction(cellEditorFactoryFunction);
@@ -55863,7 +55826,7 @@ qx.Class.define("ville.ui.table.celleditor.Dynamic", {
 });
 
 
-/* === ville.ui.table.celleditor.PasswordField (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.PasswordField === */
 /**
  * PasswordField Table Cell Editor Factory (`ville.ui.table.celleditor.PasswordField` / `qx.ui.table.celleditor.PasswordField`).
  */
@@ -55878,7 +55841,7 @@ qx.Class.define("ville.ui.table.celleditor.PasswordField", {
 });
 
 
-/* === ville.ui.table.celleditor.SelectBox (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.SelectBox === */
 /**
  * SelectBox Table Cell Editor Factory (`ville.ui.table.celleditor.SelectBox` / `qx.ui.table.celleditor.SelectBox`).
  */
@@ -55947,7 +55910,7 @@ qx.Class.define("ville.ui.table.celleditor.SelectBox", {
 });
 
 
-/* === ville.ui.table.celleditor.TextField (Standalone Transpiled) === */
+/* === ville.ui.table.celleditor.TextField === */
 /**
  * TextField Table Cell Editor Factory (`ville.ui.table.celleditor.TextField` / `qx.ui.table.celleditor.TextField`).
  */
@@ -55962,7 +55925,7 @@ qx.Class.define("ville.ui.table.celleditor.TextField", {
 });
 
 
-/* === ville.ui.table.ICellRenderer (Standalone Transpiled) === */
+/* === ville.ui.table.ICellRenderer === */
 /**
  * Cell Renderer Interface (`ville.ui.table.ICellRenderer` / `qx.ui.table.ICellRenderer`).
  *
@@ -55977,7 +55940,7 @@ qx.Interface.define("ville.ui.table.ICellRenderer", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Abstract (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Abstract === */
 /**
  * Abstract Table Data Cell Renderer (`ville.ui.table.cellrenderer.Abstract` / `qx.ui.table.cellrenderer.Abstract`).
  *
@@ -56046,7 +56009,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Abstract", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Boolean (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Boolean === */
 /**
  * Boolean Table Data Cell Renderer (`ville.ui.table.cellrenderer.Boolean` / `qx.ui.table.cellrenderer.Boolean`).
  *
@@ -56089,7 +56052,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Boolean", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Default (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Default === */
 /**
  * Default Table Data Cell Renderer (`ville.ui.table.cellrenderer.Default` / `qx.ui.table.cellrenderer.Default`).
  */
@@ -56163,7 +56126,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Default", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Conditional (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Conditional === */
 /**
  * Conditional Styling Table Data Cell Renderer (`ville.ui.table.cellrenderer.Conditional` / `qx.ui.table.cellrenderer.Conditional`).
  *
@@ -56184,7 +56147,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Conditional", {
    */
   construct(align = "", color = "", style = "", weight = "") {
     // @ts-ignore
-    ville.ui.table.cellrenderer.Default.call(this);
+    this.base(arguments);
     this.conditions = [];
     this.__defaultAlign = align || null;
     this.__defaultColor = color || null;
@@ -56348,7 +56311,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Conditional", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Date (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Date === */
 /**
  * Date Table Data Cell Renderer (`ville.ui.table.cellrenderer.Date` / `qx.ui.table.cellrenderer.Date`).
  *
@@ -56390,7 +56353,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Date", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Dynamic (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Dynamic === */
 /**
  * Dynamic Per-Row/Per-Cell Table Cell Renderer (`ville.ui.table.cellrenderer.Dynamic` / `qx.ui.table.cellrenderer.Dynamic`).
  */
@@ -56399,7 +56362,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Dynamic", {
 
   construct(cellRendererFactoryFunction = null) {
     // @ts-ignore
-    ville.ui.table.cellrenderer.Default.call(this);
+    this.base(arguments);
     if (cellRendererFactoryFunction) {
       this.setCellRendererFactoryFunction(cellRendererFactoryFunction);
     }
@@ -56450,7 +56413,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Dynamic", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Html (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Html === */
 /**
  * Raw HTML Table Data Cell Renderer (`ville.ui.table.cellrenderer.Html` / `qx.ui.table.cellrenderer.Html`).
  */
@@ -56465,7 +56428,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Html", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Image (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Image === */
 /**
  * Image / Icon Table Data Cell Renderer (`ville.ui.table.cellrenderer.Image` / `qx.ui.table.cellrenderer.Image`).
  */
@@ -56474,7 +56437,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Image", {
 
   construct(width = 16, height = 16) {
     // @ts-ignore
-    ville.ui.table.cellrenderer.Abstract.call(this);
+    this.base(arguments);
     this.__imageWidth = width;
     this.__imageHeight = height;
   },
@@ -56528,7 +56491,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Image", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Number (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Number === */
 /**
  * Number Table Data Cell Renderer (`ville.ui.table.cellrenderer.Number` / `qx.ui.table.cellrenderer.Number`).
  *
@@ -56567,7 +56530,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Number", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Password (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Password === */
 /**
  * Password Table Data Cell Renderer (`ville.ui.table.cellrenderer.Password` / `qx.ui.table.cellrenderer.Password`).
  */
@@ -56584,7 +56547,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Password", {
 });
 
 
-/* === ville.ui.table.cellrenderer.Replace (Standalone Transpiled) === */
+/* === ville.ui.table.cellrenderer.Replace === */
 /**
  * Value-Replacing Table Data Cell Renderer (`ville.ui.table.cellrenderer.Replace` / `qx.ui.table.cellrenderer.Replace`).
  */
@@ -56628,7 +56591,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Replace", {
 });
 
 
-/* === ville.ui.table.columnmodel.Basic (Standalone Transpiled) === */
+/* === ville.ui.table.columnmodel.Basic === */
 /**
  * Basic Table Column Model (`ville.ui.table.columnmodel.Basic` / `qx.ui.table.columnmodel.Basic`).
  *
@@ -56641,7 +56604,7 @@ qx.Class.define("ville.ui.table.columnmodel.Basic", {
 
   construct() {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__columnDataArr = [];
     this.__overallColumnArr = [];
     this.__visibleColumnArr = [];
@@ -56903,7 +56866,7 @@ qx.Class.define("ville.ui.table.columnmodel.Basic", {
 });
 
 
-/* === ville.ui.table.columnmodel.Resize (Standalone Transpiled) === */
+/* === ville.ui.table.columnmodel.Resize === */
 /**
  * Resize Table Column Model (`ville.ui.table.columnmodel.Resize` / `qx.ui.table.columnmodel.Resize`).
  *
@@ -56916,7 +56879,7 @@ qx.Class.define("ville.ui.table.columnmodel.Resize", {
 
   construct() {
     // @ts-ignore
-    ville.ui.table.columnmodel.Basic.call(this);
+    this.base(arguments);
     const defaultBehavior = new ville.ui.table.columnmodel.resizebehavior.Default();
     this.setBehavior(defaultBehavior);
   },
@@ -56954,7 +56917,7 @@ qx.Class.define("ville.ui.table.columnmodel.Resize", {
 });
 
 
-/* === ville.ui.table.columnmodel.resizebehavior.Abstract (Standalone Transpiled) === */
+/* === ville.ui.table.columnmodel.resizebehavior.Abstract === */
 /**
  * Abstract Column Resize Behavior (`ville.ui.table.columnmodel.resizebehavior.Abstract`).
  */
@@ -56971,7 +56934,7 @@ qx.Class.define("ville.ui.table.columnmodel.resizebehavior.Abstract", {
 });
 
 
-/* === ville.ui.table.columnmodel.resizebehavior.Default (Standalone Transpiled) === */
+/* === ville.ui.table.columnmodel.resizebehavior.Default === */
 /**
  * Default Column Resize Behavior (`ville.ui.table.columnmodel.resizebehavior.Default` / `qx.ui.table.columnmodel.resizebehavior.Default`).
  *
@@ -56984,7 +56947,7 @@ qx.Class.define("ville.ui.table.columnmodel.resizebehavior.Default", {
 
   construct() {
     // @ts-ignore
-    ville.ui.table.columnmodel.resizebehavior.Abstract.call(this);
+    this.base(arguments);
     this.__colConfigs = {};
     this.__tableColumnModel = null;
   },
@@ -57083,7 +57046,7 @@ qx.Class.define("ville.ui.table.columnmodel.resizebehavior.Default", {
 });
 
 
-/* === ville.ui.table.IHeaderRenderer (Standalone Transpiled) === */
+/* === ville.ui.table.IHeaderRenderer === */
 /**
  * Header Cell Renderer Interface (`ville.ui.table.IHeaderRenderer` / `qx.ui.table.IHeaderRenderer`).
  */
@@ -57094,7 +57057,7 @@ qx.Interface.define("ville.ui.table.IHeaderRenderer", {
 });
 
 
-/* === ville.ui.table.headerrenderer.Default (Standalone Transpiled) === */
+/* === ville.ui.table.headerrenderer.Default === */
 /**
  * Default Table Header Cell Renderer (`ville.ui.table.headerrenderer.Default` / `qx.ui.table.headerrenderer.Default`).
  */
@@ -57132,7 +57095,7 @@ qx.Class.define("ville.ui.table.headerrenderer.Default", {
 });
 
 
-/* === ville.ui.table.headerrenderer.Icon (Standalone Transpiled) === */
+/* === ville.ui.table.headerrenderer.Icon === */
 /**
  * Icon Table Header Cell Renderer (`ville.ui.table.headerrenderer.Icon` / `qx.ui.table.headerrenderer.Icon`).
  */
@@ -57145,7 +57108,7 @@ qx.Class.define("ville.ui.table.headerrenderer.Icon", {
    */
   construct(iconUrl = "", toolTip = "") {
     // @ts-ignore
-    ville.ui.table.headerrenderer.Default.call(this);
+    this.base(arguments);
     if (iconUrl) {
       this.setIconUrl(iconUrl);
     }
@@ -57196,7 +57159,7 @@ qx.Class.define("ville.ui.table.headerrenderer.Icon", {
 });
 
 
-/* === ville.ui.table.ITableModel (Standalone Transpiled) === */
+/* === ville.ui.table.ITableModel === */
 /**
  * Table Model Interface (`ville.ui.table.ITableModel` — `STRAT-CORE-09`, `STRAT-WIDGET-08`).
  *
@@ -57235,7 +57198,7 @@ qx.Interface.define("ville.ui.table.ITableModel", {
 });
 
 
-/* === ville.ui.table.model.Simple (Standalone Transpiled) === */
+/* === ville.ui.table.model.Simple === */
 /**
  * Ville UI's `QxLayout`-Style Take on `qx.ui.table.model.Simple` (`ville.ui.table.model.Simple` — `STRAT-CORE-09`, `STRAT-CORE-07`, `STRAT-WIDGET-08`).
  *
@@ -57259,7 +57222,7 @@ qx.Class.define("ville.ui.table.model.Simple", {
 
   construct() {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__columnNameArr = [];
     this.__columnIdArr = [];
@@ -57806,7 +57769,7 @@ qx.Class.define("ville.ui.table.model.Simple", {
 });
 
 
-/* === ville.ui.table.model.Filtered (Standalone Transpiled) === */
+/* === ville.ui.table.model.Filtered === */
 /**
  * Qooxdoo compatibility subclass for `ville.ui.table.model.Filtered`.
  *
@@ -57819,7 +57782,7 @@ qx.Class.define("ville.ui.table.model.Filtered", {
 
   construct() {
     // @ts-ignore
-    ville.ui.table.model.Simple.call(this);
+    this.base(arguments);
     this.__rules = [];
   },
 
@@ -57873,7 +57836,7 @@ qx.Class.define("ville.ui.table.model.Filtered", {
 });
 
 
-/* === ville.ui.table.model.Remote (Standalone Transpiled) === */
+/* === ville.ui.table.model.Remote === */
 /**
  * Path B Block-Caching Remote Table Model (`ville.ui.table.model.Remote` — `STRAT-CORE-09`, `STRAT-WIDGET-08`).
  *
@@ -57907,7 +57870,7 @@ qx.Class.define("ville.ui.table.model.Remote", {
    */
   construct(config = null) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__columnNameArr = [];
     this.__columnIdArr = [];
@@ -58852,7 +58815,7 @@ qx.Class.define("ville.ui.table.model.Remote", {
 });
 
 
-/* === ville.ui.table.selection.Model (Standalone Transpiled) === */
+/* === ville.ui.table.selection.Model === */
 /**
  * Table Row Selection Model (`ville.ui.table.selection.Model` / `qx.ui.table.selection.Model`).
  *
@@ -58866,7 +58829,7 @@ qx.Class.define("ville.ui.table.selection.Model", {
 
   construct() {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
     this.__selectedSet = new Set();
     this.__anchorIndex = -1;
     this.__leadIndex = -1;
@@ -59099,7 +59062,7 @@ qx.Class.define("ville.ui.table.selection.Model", {
 });
 
 
-/* === ville.ui.table.SimpleTable (Standalone Transpiled) === */
+/* === ville.ui.table.SimpleTable === */
 /**
  * Pure Semantic HTML5 `<table>` Widget (`ville.ui.table.SimpleTable` — `STRAT-WIDGET-05`, `STRAT-WIDGET-08`).
  *
@@ -59122,7 +59085,7 @@ qx.Class.define("ville.ui.table.SimpleTable", {
    */
   construct(columns, rows) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__columns = [];
     this.__rows = [];
@@ -59706,7 +59669,7 @@ qx.Class.define("ville.ui.table.SimpleTable", {
 });
 
 
-/* === ville.ui.table.Table (Standalone Transpiled) === */
+/* === ville.ui.table.Table === */
 /**
  * Ville UI's `QxLayout`-Style Take on `qx.ui.table.Table` (`ville.ui.table.Table` — `STRAT-WIDGET-08`, `STRAT-CORE-07`, `STRAT-CORE-09`).
  *
@@ -61608,7 +61571,7 @@ function flagBool(v) {
 }
 
 
-/* === ville.ui.tabview.Page (Standalone Transpiled) === */
+/* === ville.ui.tabview.Page === */
 /**
  * A page represents both the tab button on the bar and the panel widget shown
  * in the content pane of a `{ville.ui.tabview.TabView}`.
@@ -61630,7 +61593,7 @@ qx.Class.define("ville.ui.tabview.Page", {
    * @param layout {ville.ui.layout.Abstract?null} Optional layout for the page panel
    */
   construct(label, icon, layout) {
-    ville.ui.core.Box.call(this, layout || new ville.ui.layout.VBox());
+    this.base(arguments, layout || new ville.ui.layout.VBox());
 
     this.setAttribute("role", "tabpanel");
 
@@ -61709,7 +61672,7 @@ qx.Class.define("ville.ui.tabview.Page", {
 
   members: {
     _applyStates(states, Value, isAdd) {
-      ville.ui.core.Box.prototype._applyStates.call(this, states, Value, isAdd);
+      this.base(arguments, states, Value, isAdd);
       const button = this.getChildControl("button", true);
       if (button) {
         if (isAdd) {
@@ -61742,7 +61705,7 @@ qx.Class.define("ville.ui.tabview.Page", {
         }
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _applyLabel(value) {
@@ -61763,7 +61726,7 @@ qx.Class.define("ville.ui.tabview.Page", {
     },
 
     _applyEnabled(value, old) {
-      ville.ui.core.Box.prototype._applyEnabled.call(this, value, old);
+      this.base(arguments, value, old);
       const btn = this.getChildControl("button", true);
       if (btn) {
         if (value === null) {
@@ -61790,7 +61753,7 @@ qx.Class.define("ville.ui.tabview.Page", {
 });
 
 
-/* === ville.ui.tabview.ScrollingPage (Standalone Transpiled) === */
+/* === ville.ui.tabview.ScrollingPage === */
 /**
  * Extension of `{ville.ui.tabview.Page}` that enables native vertical overflow scrolling
  * on the tab panel content.
@@ -61799,7 +61762,7 @@ qx.Class.define("ville.ui.tabview.ScrollingPage", {
   extend: ville.ui.tabview.Page,
 
   construct(label, icon) {
-    ville.ui.tabview.Page.call(this, label, icon);
+    this.base(arguments, label, icon);
     this.setStyles({
       overflowY: "auto",
       overflowX: "hidden"
@@ -61808,7 +61771,7 @@ qx.Class.define("ville.ui.tabview.ScrollingPage", {
 });
 
 
-/* === ville.ui.tabview.TabButton (Standalone Transpiled) === */
+/* === ville.ui.tabview.TabButton === */
 /**
  * A TabButton is the clickable button sitting on the `ville.ui.tabview.TabView` bar.
  *
@@ -61826,7 +61789,7 @@ qx.Class.define("ville.ui.tabview.TabButton", {
    */
   construct(label, icon) {
     // @ts-ignore
-    ville.ui.core.AbstractButton.call(this, label, icon);
+    this.base(arguments, label, icon);
 
     this.setAttribute("role", "tab");
     this.setAttribute("aria-selected", "false");
@@ -62034,7 +61997,7 @@ qx.Class.define("ville.ui.tabview.TabButton", {
 });
 
 
-/* === ville.ui.tabview.TabButtonRaw (Standalone Transpiled) === */
+/* === ville.ui.tabview.TabButtonRaw === */
 /**
  * Backward-compatibility alias for `{ville.ui.tabview.TabButton}` (zero `qx.ui.*`).
  */
@@ -62043,7 +62006,7 @@ qx.Class.define("ville.ui.tabview.TabButtonRaw", {
 });
 
 
-/* === ville.ui.tabview.TabView (Standalone Transpiled) === */
+/* === ville.ui.tabview.TabView === */
 /**
  * A TabView is a multi-page view where only one page is visible at a time,
  * switchable via the tab buttons in the tab bar.
@@ -62079,7 +62042,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
    * @param variant {String?"default"} Initial tab variant (`"default"`, `"primary"`, `"secondary"`, `"outline"`, `"pills"`)
    */
   construct(barPosition, variant) {
-    ville.ui.core.Box.call(this);
+    this.base(arguments);
 
     this.__barPositionToState = {
       top: "barTop",
@@ -62378,7 +62341,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
           break;
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _updateScrollButtonIcons(horizontal) {
@@ -63161,7 +63124,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
 });
 
 
-/* === ville.ui.toolbar.Button (Standalone Transpiled) === */
+/* === ville.ui.toolbar.Button === */
 /**
  * Toolbar buttons are specialized `{ville.ui.form.Button}` instances styled for `{ville.ui.toolbar.ToolBar}`.
  */
@@ -63169,7 +63132,7 @@ qx.Class.define("ville.ui.toolbar.Button", {
   extend: ville.ui.form.Button,
 
   construct(label, icon, command) {
-    ville.ui.form.Button.call(this, label, icon, command);
+    this.base(arguments, label, icon, command);
   },
 
   properties: {
@@ -63191,7 +63154,7 @@ qx.Class.define("ville.ui.toolbar.Button", {
 });
 
 
-/* === ville.ui.toolbar.CheckBox (Standalone Transpiled) === */
+/* === ville.ui.toolbar.CheckBox === */
 /**
  * A toggle button inside a `{ville.ui.toolbar.ToolBar}`.
  */
@@ -63199,7 +63162,7 @@ qx.Class.define("ville.ui.toolbar.CheckBox", {
   extend: ville.ui.form.ToggleButton,
 
   construct(label, icon) {
-    ville.ui.form.ToggleButton.call(this, label, icon);
+    this.base(arguments, label, icon);
   },
 
   properties: {
@@ -63221,7 +63184,7 @@ qx.Class.define("ville.ui.toolbar.CheckBox", {
 });
 
 
-/* === ville.ui.toolbar.FileSelectorButton (Standalone Transpiled) === */
+/* === ville.ui.toolbar.FileSelectorButton === */
 /**
  * A toolbar-aware file selector button backed by a native `<input type="file">` element.
  */
@@ -63247,7 +63210,7 @@ qx.Class.define("ville.ui.toolbar.FileSelectorButton", {
 });
 
 
-/* === ville.ui.toolbar.ToolBar (Standalone Transpiled) === */
+/* === ville.ui.toolbar.ToolBar === */
 /**
  * The ToolBar is the main part of the toolbar widget set.
  *
@@ -63258,7 +63221,7 @@ qx.Class.define("ville.ui.toolbar.ToolBar", {
   extend: ville.ui.core.Box,
 
   construct() {
-    ville.ui.core.Box.call(this, new ville.ui.layout.HBox());
+    this.base(arguments, new ville.ui.layout.HBox());
 
     this.setAttribute("role", "toolbar");
     this.setAlignY("middle");
@@ -63453,7 +63416,7 @@ qx.Class.define("ville.ui.toolbar.ToolBar", {
 });
 
 
-/* === ville.ui.toolbar.MenuBar (Standalone Transpiled) === */
+/* === ville.ui.toolbar.MenuBar === */
 /**
  * A MenuBar is a specialized `{ville.ui.toolbar.ToolBar}` with `role="menubar"`.
  */
@@ -63461,7 +63424,7 @@ qx.Class.define("ville.ui.toolbar.MenuBar", {
   extend: ville.ui.toolbar.ToolBar,
 
   construct() {
-    ville.ui.toolbar.ToolBar.call(this);
+    this.base(arguments);
     this.setAttribute("role", "menubar");
   },
 
@@ -63474,7 +63437,7 @@ qx.Class.define("ville.ui.toolbar.MenuBar", {
 });
 
 
-/* === ville.ui.toolbar.MenuButton (Standalone Transpiled) === */
+/* === ville.ui.toolbar.MenuButton === */
 /**
  * A toolbar button that opens an attached `{ville.ui.menu.Menu}`.
  */
@@ -63507,7 +63470,7 @@ qx.Class.define("ville.ui.toolbar.MenuButton", {
 });
 
 
-/* === ville.ui.toolbar.MenuBarButton (Standalone Transpiled) === */
+/* === ville.ui.toolbar.MenuBarButton === */
 /**
  * A MenuBar button inside a `{ville.ui.toolbar.MenuBar}`.
  */
@@ -63528,7 +63491,7 @@ qx.Class.define("ville.ui.toolbar.MenuBarButton", {
 });
 
 
-/* === ville.ui.toolbar.Part (Standalone Transpiled) === */
+/* === ville.ui.toolbar.Part === */
 /**
  * A part is a logical subdivision of a toolbar that groups logically related buttons.
  *
@@ -63540,7 +63503,7 @@ qx.Class.define("ville.ui.toolbar.Part", {
   include: [ville.ui.core.MRemoteChildrenHandling],
 
   construct() {
-    ville.ui.core.Box.call(this, new ville.ui.layout.HBox());
+    this.base(arguments, new ville.ui.layout.HBox());
     this.setAlignY("middle");
 
     this._createChildControl("handle");
@@ -63592,7 +63555,7 @@ qx.Class.define("ville.ui.toolbar.Part", {
           break;
       }
 
-      return control || ville.ui.core.Box.prototype._createChildControlImpl.call(this, id);
+      return control || this.base(arguments, id);
     },
 
     _applySpacing(value) {
@@ -63632,7 +63595,7 @@ qx.Class.define("ville.ui.toolbar.Part", {
 });
 
 
-/* === ville.ui.toolbar.PartContainer (Standalone Transpiled) === */
+/* === ville.ui.toolbar.PartContainer === */
 /**
  * The container used by `{ville.ui.toolbar.Part}` to store the actual toolbar buttons.
  */
@@ -63640,7 +63603,7 @@ qx.Class.define("ville.ui.toolbar.PartContainer", {
   extend: ville.ui.core.Box,
 
   construct() {
-    ville.ui.core.Box.call(this, new ville.ui.layout.HBox());
+    this.base(arguments, new ville.ui.layout.HBox());
     this.setAlignY("middle");
   },
 
@@ -63675,7 +63638,7 @@ qx.Class.define("ville.ui.toolbar.PartContainer", {
 });
 
 
-/* === ville.ui.toolbar.RadioButton (Standalone Transpiled) === */
+/* === ville.ui.toolbar.RadioButton === */
 /**
  * Radio buttons are used to manage a single selection among multiple toolbar buttons.
  */
@@ -63712,7 +63675,7 @@ qx.Class.define("ville.ui.toolbar.RadioButton", {
     },
 
     _applyValue(value, old) {
-      ville.ui.toolbar.CheckBox.prototype._applyValue.call(this, value, old);
+      this.base(arguments, value, old);
       if (value) {
         const grp = this.getGroup();
         if (grp) {
@@ -63733,7 +63696,7 @@ qx.Class.define("ville.ui.toolbar.RadioButton", {
 });
 
 
-/* === ville.ui.toolbar.Separator (Standalone Transpiled) === */
+/* === ville.ui.toolbar.Separator === */
 /**
  * A Separator used as a visual divider between items in a `{ville.ui.toolbar.ToolBar}`.
  */
@@ -63741,7 +63704,7 @@ qx.Class.define("ville.ui.toolbar.Separator", {
   extend: ville.ui.core.Divider,
 
   construct() {
-    ville.ui.core.Divider.call(this);
+    this.base(arguments);
     this.setOrientation("vertical");
   },
 
@@ -63754,7 +63717,7 @@ qx.Class.define("ville.ui.toolbar.Separator", {
 });
 
 
-/* === ville.ui.toolbar.SplitButton (Standalone Transpiled) === */
+/* === ville.ui.toolbar.SplitButton === */
 /**
  * A two-part toolbar button consisting of an action button and an arrow dropdown button
  * that opens an attached `{ville.ui.menu.Menu}`.
@@ -63781,7 +63744,7 @@ qx.Class.define("ville.ui.toolbar.SplitButton", {
 });
 
 
-/* === ville.ui.tree.Tree (Standalone Transpiled) === */
+/* === ville.ui.tree.Tree === */
 /**
  * Ville UI's `QxLayout`-Style Take on `qx.ui.tree.Tree` (`ville.ui.tree.Tree` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -63806,7 +63769,7 @@ qx.Class.define("ville.ui.tree.Tree", {
    */
   construct(rootOrItems = null) {
     // @ts-ignore
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     this.__nodeByHash = new Map();
     this.__selectedNodes = [];
@@ -64387,7 +64350,7 @@ qx.Class.define("ville.ui.tree.Tree", {
 });
 
 
-/* === ville.ui.tree.TreeFolder (Standalone Transpiled) === */
+/* === ville.ui.tree.TreeFolder === */
 /**
  * Lightweight, non-DOM tree folder descriptor (`ville.ui.tree.TreeFolder` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -64406,7 +64369,7 @@ qx.Class.define("ville.ui.tree.TreeFolder", {
    */
   construct(label = "", icon = "FOLDER", model = null) {
     // @ts-ignore
-    qx.core.Object.call(this);
+    this.base(arguments);
 
     this.__children = [];
     if (label != null) {
@@ -64576,7 +64539,7 @@ qx.Class.define("ville.ui.tree.TreeFolder", {
 });
 
 
-/* === ville.ui.tree.TreeFile (Standalone Transpiled) === */
+/* === ville.ui.tree.TreeFile === */
 /**
  * Lightweight, non-DOM tree leaf file descriptor (`ville.ui.tree.TreeFile` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
  *
@@ -64592,7 +64555,7 @@ qx.Class.define("ville.ui.tree.TreeFile", {
    */
   construct(label = "", icon = "FILE", model = null) {
     // @ts-ignore
-    ville.ui.tree.TreeFolder.call(this, label, icon, model);
+    this.base(arguments, label, icon, model);
   },
 
   properties: {
@@ -64614,7 +64577,7 @@ qx.Class.define("ville.ui.tree.TreeFile", {
 });
 
 
-/* === ville.ui.typography.Text (Standalone Transpiled) === */
+/* === ville.ui.typography.Text === */
 /**
  * Gradient configuration object for `ville.ui.typography.Text` when `variant="gradient"`.
  *
@@ -64658,7 +64621,7 @@ qx.Class.define("ville.ui.typography.Text", {
       this.__componentTag = component;
     }
 
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     if (component === "span") {
       this.setSpan(true);
@@ -64962,7 +64925,7 @@ qx.Class.define("ville.ui.typography.Text", {
 });
 
 
-/* === ville.ui.typography.Title (Standalone Transpiled) === */
+/* === ville.ui.typography.Title === */
 /**
  * Mode 3 CSS-driven Title widget (`ville.ui.typography.Title`) that renders
  * semantic `<h1>`–`<h6>` heading elements with safe `ville.html.Text` content
@@ -64981,7 +64944,7 @@ qx.Class.define("ville.ui.typography.Title", {
    * @param {string|qx.locale.LocalizedString|null} [text] Heading text content.
    */
   construct(order, text) {
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
 
     let resolvedOrder = order;
     let resolvedText = text;
@@ -65106,7 +65069,7 @@ qx.Class.define("ville.ui.typography.Title", {
 });
 
 
-/* === ville.ui.typography.Typography (Standalone Transpiled) === */
+/* === ville.ui.typography.Typography === */
 /**
  * Rich HTML / Prose Typography Container (`ville.ui.typography.Typography`).
  *
@@ -65147,7 +65110,7 @@ qx.Class.define("ville.ui.typography.Typography", {
       this.__contentElementTag = component;
     }
 
-    ville.ui.core.Widget.call(this);
+    this.base(arguments);
     this.addClass("ville-typography");
 
     if (html) {
@@ -65292,6 +65255,16 @@ const Image = globalThis.ville?.ui?.basic?.Image;
 
 const Icon = globalThis.ville?.ui?.basic?.Icon;
 
+const Avatar = globalThis.ville?.ui?.basic?.Avatar;
+
+const Card = globalThis.ville?.ui?.container?.Card;
+
+const Alert = globalThis.ville?.ui?.feedback?.Alert;
+
+const EmptyState = globalThis.ville?.ui?.feedback?.EmptyState;
+
+const InlineRoot = globalThis.ville?.ui?.root?.Inline;
+
 const Title = globalThis.ville?.ui?.typography?.Title;
 
 const Text = globalThis.ville?.ui?.typography?.Text;
@@ -65306,7 +65279,11 @@ const SingleFormRenderer = globalThis.ville?.ui?.form?.renderer?.Single;
 
 const FieldSet = globalThis.ville?.ui?.form?.FieldSet;
 
+const FieldError = globalThis.ville?.ui?.form?.FieldError;
+
 const Button = globalThis.ville?.ui?.form?.Button;
+
+const ButtonGroup = globalThis.ville?.ui?.form?.ButtonGroup;
 
 const ToggleButton = globalThis.ville?.ui?.form?.ToggleButton;
 
@@ -65321,6 +65298,10 @@ const SplitButton = globalThis.ville?.ui?.form?.SplitButton;
 const InputGroup = globalThis.ville?.ui?.form?.InputGroup;
 
 const TextField = globalThis.ville?.ui?.form?.TextField;
+
+const SearchField = globalThis.ville?.ui?.form?.SearchField;
+
+const SegmentedControl = globalThis.ville?.ui?.form?.SegmentedControl;
 
 const PasswordField = globalThis.ville?.ui?.form?.PasswordField;
 
@@ -65370,6 +65351,10 @@ const Burger = globalThis.ville?.ui?.navigation?.Burger;
 
 const NavLink = globalThis.ville?.ui?.navigation?.NavLink;
 
+const Pagination = globalThis.ville?.ui?.navigation?.Pagination;
+
+const Stepper = globalThis.ville?.ui?.navigation?.Stepper;
+
 const Menu = globalThis.ville?.ui?.menu?.Menu;
 
 const ToolBar = globalThis.ville?.ui?.toolbar?.ToolBar;
@@ -65384,6 +65369,10 @@ const Accordion = globalThis.ville?.ui?.disclosure?.Accordion;
 
 const Modal = globalThis.ville?.ui?.overlay?.Modal;
 
+const AlertDialog = globalThis.ville?.ui?.overlay?.AlertDialog;
+
+const LightBox = globalThis.ville?.ui?.overlay?.LightBox;
+
 const Window = globalThis.ville?.ui?.overlay?.Window;
 
 const Drawer = globalThis.ville?.ui?.overlay?.Drawer;
@@ -65395,6 +65384,12 @@ const Popup = globalThis.ville?.ui?.overlay?.Popup;
 const ToolTip = globalThis.ville?.ui?.overlay?.ToolTip;
 
 const Notification = globalThis.ville?.ui?.overlay?.Notification;
+
+const Badge = globalThis.ville?.ui?.indicator?.Badge;
+
+const Loader = globalThis.ville?.ui?.indicator?.Loader;
+
+const Skeleton = globalThis.ville?.ui?.indicator?.Skeleton;
 
 const ProgressBar = globalThis.ville?.ui?.indicator?.ProgressBar;
 
@@ -65426,4 +65421,4 @@ const BasicColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Basic;
 
 const ResizeColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Resize;
 
-module.exports = { ville: __ville, qx: __qx, default: __ville, Router, WorkerClient, PartLoader, Transport, DataArray, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, Label, Image, Icon, Title, Text, Typography, Form, FormLabel, SingleFormRenderer, FieldSet, Button, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, Window, Drawer, Sheet, Popup, ToolTip, Notification, ProgressBar, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
+module.exports = { ville: __ville, qx: __qx, default: __ville, Router, WorkerClient, PartLoader, Transport, DataArray, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, Label, Image, Icon, Avatar, Card, Alert, EmptyState, InlineRoot, Title, Text, Typography, Form, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };

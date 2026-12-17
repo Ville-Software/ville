@@ -19,7 +19,7 @@ qx.Class.define("ville.data.controller.List", {
    */
   construct(model = null, target = null, labelPath = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__itemBindings = [];
     this.__createdItems = [];

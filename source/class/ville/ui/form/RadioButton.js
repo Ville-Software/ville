@@ -10,7 +10,7 @@ qx.Class.define("ville.ui.form.RadioButton", {
   extend: ville.ui.form.CheckBox,
 
   construct(label, model) {
-    super(label);
+    this.base(arguments, label);
     if (model !== undefined) {
       this.setModel(model);
     }

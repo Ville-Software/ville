@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.core.Paper", {
         if (component != null)
             this._contentElementTag = component;
         
-        super();
+        this.base(arguments);
 
     },
 

@@ -13,8 +13,7 @@ qx.Class.define("ville.html.Text", {
    * @param {string} [text=""] Initial plain-text value (never interpreted as HTML).
    */
   construct(text) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("#text");
+    this.base(arguments, "#text");
     this.__text = text != null ? String(text) : "";
   },
 

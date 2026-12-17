@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.layout.VBox", {
    */
   construct(spacing = 0, alignY = "top") {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     if (spacing) {
       this.setSpacing(spacing);

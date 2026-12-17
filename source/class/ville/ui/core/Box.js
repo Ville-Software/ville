@@ -39,7 +39,7 @@ qx.Class.define("ville.ui.core.Box", {
     }
 
     // @ts-ignore
-    super(initialProps);
+    this.base(arguments, initialProps);
 
     if (initialLayout) {
       this.setLayout(initialLayout);

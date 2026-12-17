@@ -15,7 +15,7 @@ qx.Class.define("ville.ui.tabview.TabButton", {
    */
   construct(label, icon) {
     // @ts-ignore
-    super(label, icon);
+    this.base(arguments, label, icon);
 
     this.setAttribute("role", "tab");
     this.setAttribute("aria-selected", "false");

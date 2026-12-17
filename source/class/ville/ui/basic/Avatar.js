@@ -31,7 +31,7 @@ qx.Class.define("ville.ui.basic.Avatar", {
    */
   construct(name = null, src = null, size = "md") {
     // @ts-ignore
-    super("span");
+    this.base(arguments, "span");
     this.addClass("ville-avatar");
     this._setAttribute("role", "img");
 

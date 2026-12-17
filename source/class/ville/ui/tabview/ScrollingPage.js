@@ -6,7 +6,7 @@ qx.Class.define("ville.ui.tabview.ScrollingPage", {
   extend: ville.ui.tabview.Page,
 
   construct(label, icon) {
-    super(label, icon);
+    this.base(arguments, label, icon);
     this.setStyles({
       overflowY: "auto",
       overflowX: "hidden"

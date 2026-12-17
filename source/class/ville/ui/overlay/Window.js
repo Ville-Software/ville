@@ -10,7 +10,7 @@ qx.Class.define("ville.ui.overlay.Window", {
   include: [ville.ui.core.MMovable, ville.ui.core.MResizable],
 
   construct(caption, icon) {
-    super(caption, icon);
+    this.base(arguments, caption, icon);
 
     const el = this.getContentElement();
     el.removeClass("ville-modal");
@@ -79,7 +79,7 @@ qx.Class.define("ville.ui.overlay.Window", {
     // Override Modal#_applyOpened to support non-modal `dialog.show()` when `modal: false`
     _applyOpened(value) {
       if (this.getModal()) {
-        super._applyOpened(value);
+        this.base(arguments, value);
         return;
       }
       const domEl = this._ensureInDocument();

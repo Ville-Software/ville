@@ -10,7 +10,7 @@ qx.Class.define("ville.ui.table.columnmodel.Resize", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
     const defaultBehavior = new ville.ui.table.columnmodel.resizebehavior.Default();
     this.setBehavior(defaultBehavior);
   },

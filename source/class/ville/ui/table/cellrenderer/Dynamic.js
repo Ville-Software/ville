@@ -6,7 +6,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Dynamic", {
 
   construct(cellRendererFactoryFunction = null) {
     // @ts-ignore
-    super();
+    this.base(arguments);
     if (cellRendererFactoryFunction) {
       this.setCellRendererFactoryFunction(cellRendererFactoryFunction);
     }

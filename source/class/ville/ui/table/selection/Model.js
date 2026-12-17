@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.table.selection.Model", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.__selectedSet = new Set();
     this.__anchorIndex = -1;
     this.__leadIndex = -1;

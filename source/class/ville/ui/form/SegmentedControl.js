@@ -13,7 +13,7 @@ qx.Class.define("ville.ui.form.SegmentedControl", {
    */
   construct(items = [], value = null) {
     // @ts-ignore
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-segmented-control");
     this._setAttribute("role", "radiogroup");
     this._setAttribute("aria-label", "Options");

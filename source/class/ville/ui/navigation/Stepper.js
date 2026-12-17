@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.navigation.Stepper", {
    */
   construct(steps = [], active = 0) {
     // @ts-ignore
-    super("ol");
+    this.base(arguments, "ol");
     this.addClass("ville-stepper");
     this._setAttribute("aria-label", "Progress steps");
 

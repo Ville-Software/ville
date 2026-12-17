@@ -22,8 +22,7 @@ qx.Class.define("ville.ui.form.renderer.Single", {
    * @param {{ gap?: "xs"|"sm"|"md"|"lg"|"xl", buttonAlign?: "start"|"end"|"stretch", autocompleteUsername?: string|null }} [options]
    */
   construct(form, options = null) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(form);
+    this.base(arguments, form);
 
     this.addClass("ville-form-single");
 
@@ -76,7 +75,7 @@ qx.Class.define("ville.ui.form.renderer.Single", {
       this._actionsContainer = null;
       this._usernameField = null;
       this._syncAutocompleteUsername(this.getAutocompleteUsername());
-      super._render();
+      this.base(arguments);
     },
 
     /**

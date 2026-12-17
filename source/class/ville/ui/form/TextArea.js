@@ -9,7 +9,7 @@ qx.Class.define("ville.ui.form.TextArea", {
   extend: ville.ui.form.core.Input,
 
   construct(value) {
-    super("textarea");
+    this.base(arguments, "textarea");
     if (value !== undefined && value !== null) {
       this.setValue(String(value));
     }

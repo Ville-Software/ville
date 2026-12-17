@@ -1,0 +1,35 @@
+import { ville, qx } from "../../kernel.js";
+import __dep_0 from "../core/Box.js";
+
+export const Affix = /*#__PURE__*/ (() => {
+  qx.$$keep(__dep_0);
+  if (!globalThis.ville?.ui?.overlay?.Affix) {
+/**
+ * 
+ */
+qx.Class.define("ville.ui.overlay.Affix", {
+    
+    extend: ville.ui.core.Box,
+
+    construct(component) {
+
+        this.base(arguments, component);
+
+    },
+
+    properties: {
+
+        // overridden
+        appearance: {
+            refine: true,
+            init: "affix"
+        }
+
+    }
+
+  });
+
+  }
+  return globalThis.ville?.ui?.overlay?.Affix;
+})();
+export default Affix;

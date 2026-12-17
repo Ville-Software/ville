@@ -21,7 +21,7 @@ qx.Class.define("ville.ui.form.Slider", {
    */
   construct(minOrOrientation = "horizontal", value, max) {
     // @ts-ignore
-    super("range");
+    this.base(arguments, "range");
 
     if (typeof minOrOrientation === "number") {
       this.setMinimum(minOrOrientation);
@@ -99,7 +99,7 @@ qx.Class.define("ville.ui.form.Slider", {
         value === null || value === undefined || value === ""
           ? this.getMinimum()
           : Number(value);
-      super._applyValue(!Number.isNaN(num) ? String(num) : "0");
+      this.base(arguments, !Number.isNaN(num) ? String(num) : "0");
     },
 
     _applyOrientation(value, old) {

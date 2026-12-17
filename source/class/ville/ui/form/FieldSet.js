@@ -88,8 +88,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
    * @param {"text"|"checkbox"|"radio"} [legendMode="text"] Optional legend control mode.
    */
   construct(legend, legendMode) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("fieldset");
+    this.base(arguments, "fieldset");
 
     this.initVariant();
 
@@ -392,7 +391,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
      * @protected
      */
     _applyEnabled(value) {
-      super._applyEnabled(value);
+      this.base(arguments, value);
       this._syncFieldSetDisabledState();
     },
 
@@ -512,7 +511,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
           break;
       }
 
-      return control || super._createChildControlImpl(id, hash);
+      return control || this.base(arguments, id, hash);
     }
   },
 

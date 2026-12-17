@@ -18,7 +18,7 @@ qx.Class.define("ville.ui.table.cellrenderer.Conditional", {
    */
   construct(align = "", color = "", style = "", weight = "") {
     // @ts-ignore
-    super();
+    this.base(arguments);
     this.conditions = [];
     this.__defaultAlign = align || null;
     this.__defaultColor = color || null;

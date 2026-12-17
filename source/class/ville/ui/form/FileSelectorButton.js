@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.form.FileSelectorButton", {
    */
   construct(label, icon, command) {
     // @ts-ignore
-    super(label, icon, command);
+    this.base(arguments, label, icon, command);
 
     const fileInputEl = (this.__fileInputEl = new ville.html.Element(
       "input",

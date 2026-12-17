@@ -18,7 +18,7 @@ qx.Class.define("ville.ui.form.FileUpload", {
     label = "Drop dataset file (.json or .csv) here, or click to browse",
     accept = ".json,.csv,application/json,text/csv"
   ) {
-    super("div");
+    this.base(arguments, "div");
     this.addClass("ville-file-upload");
     this.setTabIndex(0);
     this.setAttribute("role", "button");

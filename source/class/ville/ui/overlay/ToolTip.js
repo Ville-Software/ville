@@ -9,7 +9,7 @@ qx.Class.define("ville.ui.overlay.ToolTip", {
   extend: ville.ui.overlay.Popup,
 
   construct(label, icon) {
-    super();
+    this.base(arguments);
 
     this._labelEl = new ville.html.Text("span");
     this.getContentElement().add(this._labelEl);

@@ -15,7 +15,7 @@ qx.Class.define("ville.locale.Manager", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     const activeLocale = ville.locale.MTranslation.getLocale() || "en-US";
     this.initLocale();

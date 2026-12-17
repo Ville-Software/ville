@@ -14,7 +14,7 @@ qx.Class.define("ville.ui.container.Scroll", {
    */
   construct(content) {
     // @ts-ignore
-    super(new ville.ui.layout.Grow());
+    this.base(arguments, new ville.ui.layout.Grow());
 
     this._initOverflow();
     this._wireScrollEvents();

@@ -17,8 +17,7 @@ qx.Class.define("ville.ui.layout.AppShell", {
    * @param {Object} [options] Optional initial property map (`{ mode: "fixed", withBorder: true }`).
    */
   construct(options) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("div");
+    this.base(arguments, "div");
 
     this.initMode();
     this.initWithBorder();
@@ -145,7 +144,7 @@ qx.Class.define("ville.ui.layout.AppShell", {
           this._add(control);
           break;
       }
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     /**

@@ -9,8 +9,7 @@ qx.Class.define("ville.ui.command.GroupManager", {
   extend: qx.core.Object,
 
   construct() {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
     this.__groups = [];
   },
 

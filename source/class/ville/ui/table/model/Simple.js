@@ -21,7 +21,7 @@ qx.Class.define("ville.ui.table.model.Simple", {
 
   construct() {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__columnNameArr = [];
     this.__columnIdArr = [];

@@ -15,7 +15,7 @@ qx.Class.define("ville.ui.overlay.AlertDialog", {
    */
   construct(caption = "Confirm action", message = null, severity = "warning") {
     // @ts-ignore
-    super(caption);
+    this.base(arguments, caption);
 
     const el = this.getContentElement();
     el.addClass("ville-alert-dialog");

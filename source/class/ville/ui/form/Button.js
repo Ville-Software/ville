@@ -19,8 +19,7 @@ qx.Class.define("ville.ui.form.Button", {
    */
   construct(label, icon, command) {
     const isVariantShorthand = typeof command === "string";
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super(label, icon, isVariantShorthand ? null : command);
+    this.base(arguments, label, icon, isVariantShorthand ? null : command);
     if (isVariantShorthand) {
       this.setVariant(command);
     }

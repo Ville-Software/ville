@@ -16,7 +16,7 @@ qx.Class.define("ville.ui.typography.Title", {
    * @param {string|qx.locale.LocalizedString|null} [text] Heading text content.
    */
   construct(order, text) {
-    super();
+    this.base(arguments);
 
     let resolvedOrder = order;
     let resolvedText = text;

@@ -33,7 +33,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
    * @param variant {String?"default"} Initial tab variant (`"default"`, `"primary"`, `"secondary"`, `"outline"`, `"pills"`)
    */
   construct(barPosition, variant) {
-    super();
+    this.base(arguments);
 
     this.__barPositionToState = {
       top: "barTop",
@@ -332,7 +332,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
           break;
       }
 
-      return control || super._createChildControlImpl(id);
+      return control || this.base(arguments, id);
     },
 
     _updateScrollButtonIcons(horizontal) {

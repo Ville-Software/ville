@@ -22,8 +22,7 @@ qx.Class.define("ville.ui.basic.Image", {
    * @param {number|string|null} [height] Optional height (integer pixels or CSS length string such as `"32px"`).
    */
   construct(source, alt, width, height) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     this.initLoading();
     this.initDecoding();

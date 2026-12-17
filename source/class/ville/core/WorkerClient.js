@@ -116,7 +116,7 @@ qx.Class.define("ville.core.WorkerClient", {
    */
   construct(scriptUrl = null, options = {}) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__pending = new Map();
     this.__nextRequestId = 1;

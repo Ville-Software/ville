@@ -15,7 +15,7 @@ qx.Class.define("ville.data.controller.Form", {
    */
   construct(model = null, target = null, selfUpdate = false) {
     // @ts-ignore
-    super();
+    this.base(arguments);
 
     this.__bindingOptions = {};
     this.__bindings = [];

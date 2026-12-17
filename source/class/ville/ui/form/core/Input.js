@@ -22,8 +22,7 @@ qx.Class.define("ville.ui.form.core.Input", {
   construct(type = "text", value, placeholder) {
     this.__initialType = type;
 
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super();
+    this.base(arguments);
 
     this.initVariant();
     this.initSize();
@@ -305,7 +304,7 @@ qx.Class.define("ville.ui.form.core.Input", {
      * @protected
      */
     _applyEnabled(value) {
-      super._applyEnabled(value);
+      this.base(arguments, value);
       this._setAttribute("disabled", value ? null : "disabled");
     },
 

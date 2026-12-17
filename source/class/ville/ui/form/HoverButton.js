@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.form.HoverButton", {
    */
   construct(label, icon) {
     // @ts-ignore
-    super(label, icon);
+    this.base(arguments, label, icon);
 
     const el = this.getContentElement();
     if (el) {

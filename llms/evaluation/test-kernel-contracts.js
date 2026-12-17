@@ -476,7 +476,7 @@ async function runKernelContractSuite() {
   // 10. Honest Zero-Skip Migration & Kernel Semantics Analyzer (`tools/ville-migrate.js` v1.2.0)
   // ---------------------------------------------------------------------------
   const { analyzeDirectory } = require(path.join(ROOT, "tools/ville-migrate.js"));
-  const waxDir = path.resolve(ROOT, "../ville.Wax/source/class/ville/wax");
+  const waxDir = path.resolve(ROOT, "../../ville/ville.Wax/source/class/ville/wax");
   if (fs.existsSync(waxDir)) {
     const waxReport = analyzeDirectory(waxDir);
     eq(waxReport.summaryCounts.unmappedHits, 0, "ville.Wax has 0 unmapped symbols under zero-skip v1.2 analyzer");
@@ -486,7 +486,7 @@ async function runKernelContractSuite() {
     );
   }
 
-  const wbDir = path.resolve(ROOT, "../ville.Fluent/source/class/qxl/widgetbrowser");
+  const wbDir = path.resolve(ROOT, "../../ville/ville.Fluent/source/class/qxl/widgetbrowser");
   if (fs.existsSync(wbDir)) {
     const wbReport = analyzeDirectory(wbDir);
     check(
@@ -915,12 +915,139 @@ async function runKernelContractSuite() {
   table.dispose();
   tableModel.dispose();
   console.log(
-    "✅ [14/14] Table Extensibility (selection.Model, columnmodel.Resize, headerrenderer.Icon, 5 cellrenderers & 3 celleditors) verified."
+    "✅ [14/15] Table Extensibility (selection.Model, columnmodel.Resize, headerrenderer.Icon, 5 cellrenderers & 3 celleditors) verified."
+  );
+
+  // ---------------------------------------------------------------------------
+  // 15. Accessible Forms (`InputGroup`, `PinInput`, `ville.ui.form.renderer.Single`)
+  // ---------------------------------------------------------------------------
+  check(
+    typeof core.SingleFormRenderer === "function" &&
+      core.SingleFormRenderer === ville.ui.form.renderer.Single,
+    "SingleFormRenderer is exported from @villeui/core"
+  );
+  check(
+    typeof core.FormLabel === "function" &&
+      core.FormLabel === ville.ui.form.Label,
+    "FormLabel is exported from @villeui/core"
+  );
+
+  const authForm = new ville.ui.form.Form();
+
+  const emailInput = new ville.ui.form.TextField();
+  emailInput.set({ required: true });
+  authForm.add(emailInput, "Email address", null, "email");
+
+  const pwInput = new ville.ui.form.PasswordField();
+  pwInput.set({ required: true });
+  const pwGroup = new ville.ui.form.InputGroup(pwInput, {
+    variant: "primary",
+    showPasswordToggle: true
+  });
+  const forgotAnchor = new ville.ui.navigation.Anchor("Forgot your password?");
+  forgotAnchor.setHref("/forgot-password");
+  authForm.add(pwGroup, "Password", null, "password", null, {
+    rightAccessory: forgotAnchor
+  });
+
+  const pinField = new ville.ui.form.PinInput(6, { type: "number" });
+  pinField.set({ required: true });
+  authForm.add(pinField, "Verification Code", null, "code");
+
+  const rememberBox = new ville.ui.form.CheckBox("Remember me");
+  authForm.add(rememberBox, "Remember me", null, "remember");
+
+  const submitBtn = new ville.ui.form.Button("Sign in").set({ variant: "filled" });
+  const cancelBtn = new ville.ui.form.Button("Cancel").set({ variant: "outline" });
+  authForm.addButton(submitBtn);
+  authForm.addButton(cancelBtn);
+
+  eq(pwGroup.getName(), "password", "InputGroup delegates setName/getName to inner input");
+  eq(pwInput.getName(), "password", "Inner PasswordField receives name=\"password\" via Form.add");
+  eq(pwGroup.getRequired(), true, "InputGroup syncs required=true from inner PasswordField");
+  eq(
+    pwGroup.getInputElement(),
+    pwInput.getInputElement(),
+    "InputGroup delegates getInputElement() to inner input"
+  );
+
+  pwGroup.setDomId("login-password-field");
+  eq(pwInput.getDomId(), "login-password-field", "InputGroup.setDomId targets inner input");
+  eq(pwGroup.getDomId(), "login-password-field", "InputGroup.getDomId returns inner input ID");
+
+  eq(pinField.checkValidity(), false, "Required PinInput fails checkValidity() when empty");
+  pinField.setValue("123456");
+  eq(pinField.checkValidity(), true, "Required PinInput passes checkValidity() when 6 digits filled");
+  eq(
+    pinField.getLabelTargetId(),
+    `${pinField.getDomId()}-digit-1`,
+    "PinInput.getLabelTargetId() targets first digit input"
+  );
+
+  const singleRenderer = new ville.ui.form.renderer.Single(authForm, {
+    buttonAlign: "stretch",
+    autocompleteUsername: "sqville@gmail.com"
+  });
+
+  const formHtml = ssr.renderToString(() => singleRenderer);
+  check(
+    formHtml.includes("<form ") && formHtml.includes("novalidate=\"novalidate\""),
+    "SingleFormRenderer renders semantic <form novalidate>"
+  );
+  check(
+    formHtml.includes("name=\"username\"") &&
+      formHtml.includes("autocomplete=\"username\"") &&
+      formHtml.includes("value=\"sqville@gmail.com\""),
+    "SingleFormRenderer renders hidden autocomplete=\"username\" field when configured"
+  );
+  check(
+    formHtml.includes(`<label `) &&
+      formHtml.includes(`for="${emailInput.getDomId()}"`) &&
+      formHtml.includes(`for="login-password-field"`) &&
+      formHtml.includes(`for="${pinField.getLabelTargetId()}"`),
+    "SingleFormRenderer wires semantic <label for=\"...\"> to TextField, InputGroup, and PinInput"
+  );
+  check(
+    formHtml.includes("name=\"password\"") &&
+      formHtml.includes("id=\"login-password-field\""),
+    "InputGroup inner password <input> renders both id and name attributes"
+  );
+  check(
+    (formHtml.match(/id="login-password-field"/g) || []).length === 1,
+    "InputGroup does not duplicate domId on wrapper <div>"
+  );
+  check(
+    formHtml.includes(`id="${pinField.getDomId()}-digit-1"`) &&
+      formHtml.includes(`name="code-digit-1"`) &&
+      formHtml.includes(`id="${pinField.getDomId()}-digit-6"`) &&
+      formHtml.includes(`name="code-digit-6"`),
+    "PinInput renders unique id and name attributes on every digit cell"
+  );
+  check(
+    formHtml.includes("ville-form-label-row") &&
+      formHtml.includes("Forgot your password?"),
+    "SingleFormRenderer renders rightAccessory inside .ville-form-label-row"
+  );
+  check(
+    formHtml.includes("ville-form-actions") &&
+      formHtml.includes("data-align=\"stretch\"") &&
+      formHtml.includes("ville-form-btn-full"),
+    "SingleFormRenderer groups buttons in .ville-form-actions with stretch alignment"
+  );
+  check(
+    formHtml.includes("type=\"submit\"") && formHtml.includes("type=\"button\""),
+    "SingleFormRenderer marks primary button type=\"submit\" and secondary button type=\"button\""
+  );
+
+  singleRenderer.dispose();
+  authForm.dispose();
+  console.log(
+    "✅ [15/15] Accessible Forms (InputGroup delegation, PinInput cell id/name, semantic <label for> & SingleFormRenderer) verified."
   );
 
   console.log("======================================================================");
   console.log(
-    `🎉 ALL 14 KERNEL, DATA, LOCALIZATION & TABLE CONTRACT SUITES PASSED (${assertionCount} strict assertions)!`
+    `🎉 ALL 15 KERNEL, DATA, LOCALIZATION, TABLE & FORM CONTRACT SUITES PASSED (${assertionCount} strict assertions)!`
   );
   console.log("======================================================================");
   return { passed: true, assertionCount };

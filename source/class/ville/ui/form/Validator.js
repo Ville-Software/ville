@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.form.Validator", {
   extend: qx.core.Object,
 
   construct(rules = []) {
-    super();
+    this.base(arguments);
     this.__rules = Array.isArray(rules) ? rules.slice() : [];
   },
 

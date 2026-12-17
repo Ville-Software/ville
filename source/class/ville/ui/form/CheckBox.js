@@ -19,7 +19,7 @@ qx.Class.define("ville.ui.form.CheckBox", {
   ],
 
   construct(label) {
-    super();
+    this.base(arguments);
 
     const rootEl = this.getContentElement();
 
@@ -162,7 +162,7 @@ qx.Class.define("ville.ui.form.CheckBox", {
     },
 
     _applyEnabled(value) {
-      super._applyEnabled(value);
+      this.base(arguments, value);
       if (this._inputEl) {
         if (value) {
           this._inputEl.removeAttribute("disabled");

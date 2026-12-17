@@ -13,8 +13,7 @@ qx.Class.define("ville.html.Root", {
    * @param {HTMLElement} [elem] Live root DOM element to wrap.
    */
   construct(elem) {
-    // @ts-ignore - @qooxdoo/compiler transforms super() inside qx.Class.define
-    super("div");
+    this.base(arguments, "div");
     this.setRoot(true);
 
     if (elem) {
