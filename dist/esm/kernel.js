@@ -2470,6 +2470,134 @@ if (!globalThis.ville || !globalThis.ville.Class) {
   };
 
   /* ============================================================================
+   * 11A. TRUSTED TYPES API BRIDGE (`ville.core.TrustedTypes` — Baseline 2026 `STRAT-SEC-01`)
+   * ========================================================================== */
+
+  let ttPolicyName = "ville-ui";
+  let ttPolicy = null;
+  let ttCustomSanitizer = null;
+  let ttScriptUrlValidator = null;
+
+  function defaultValidateScriptUrl(rawUrl) {
+    const str = String(rawUrl || "").trim();
+    if (!str) return "";
+    // Reject dangerous inline/data schemes outright
+    if (/^(?:javascript|vbscript|data):/i.test(str)) {
+      throw new TypeError(`Ville UI TrustedTypes: Blocked unsafe script URL scheme (${str.slice(0, 32)})`);
+    }
+    return str;
+  }
+
+  function getOrCreateTrustedPolicy() {
+    if (ttPolicy) return ttPolicy;
+    const tt = globalScope.trustedTypes;
+    if (tt && typeof tt.createPolicy === "function") {
+      try {
+        ttPolicy = tt.createPolicy(ttPolicyName, {
+          createHTML(input) {
+            const raw = input != null ? String(input) : "";
+            return typeof ttCustomSanitizer === "function" ? String(ttCustomSanitizer(raw)) : raw;
+          },
+          createScriptURL(input) {
+            const validator = ttScriptUrlValidator || defaultValidateScriptUrl;
+            return String(validator(input));
+          }
+        });
+        return ttPolicy;
+      } catch (_) {
+        // Policy creation may throw if CSP disallows the name or already exists; fall through safely
+      }
+    }
+    // Pre-2026 browser tinyfill fallback (still executes sanitizer & URL validation)
+    ttPolicy = {
+      name: ttPolicyName,
+      createHTML(input) {
+        const raw = input != null ? String(input) : "";
+        return typeof ttCustomSanitizer === "function" ? String(ttCustomSanitizer(raw)) : raw;
+      },
+      createScriptURL(input) {
+        const validator = ttScriptUrlValidator || defaultValidateScriptUrl;
+        return String(validator(input));
+      }
+    };
+    return ttPolicy;
+  }
+
+  const TrustedTypes = {
+    isSupported() {
+      return Boolean(
+        globalScope.trustedTypes && typeof globalScope.trustedTypes.createPolicy === "function"
+      );
+    },
+
+    isHTML(value) {
+      const tt = globalScope.trustedTypes;
+      return Boolean(tt && typeof tt.isHTML === "function" && tt.isHTML(value));
+    },
+
+    isScriptURL(value) {
+      const tt = globalScope.trustedTypes;
+      return Boolean(tt && typeof tt.isScriptURL === "function" && tt.isScriptURL(value));
+    },
+
+    setPolicyName(name) {
+      if (typeof name === "string" && name.trim()) {
+        ttPolicyName = name.trim();
+        ttPolicy = null;
+      }
+    },
+
+    setPolicy(policy) {
+      ttPolicy = policy || null;
+    },
+
+    setSanitizer(fn) {
+      ttCustomSanitizer = typeof fn === "function" ? fn : null;
+    },
+
+    setScriptUrlValidator(fn) {
+      ttScriptUrlValidator = typeof fn === "function" ? fn : null;
+    },
+
+    createHTML(input) {
+      if (TrustedTypes.isHTML(input)) return input;
+      return getOrCreateTrustedPolicy().createHTML(input);
+    },
+
+    createScriptURL(url) {
+      if (TrustedTypes.isScriptURL(url)) return url;
+      return getOrCreateTrustedPolicy().createScriptURL(url);
+    },
+
+    setHTML(domEl, value, options) {
+      if (!domEl) return;
+      if (value == null || value === "") {
+        if (typeof domEl.replaceChildren === "function") {
+          domEl.replaceChildren();
+        } else {
+          domEl.innerHTML = TrustedTypes.createHTML("");
+        }
+        return;
+      }
+      if (options && options.sanitize && typeof domEl.setHTML === "function") {
+        domEl.setHTML(
+          String(value),
+          options.sanitizer ? { sanitizer: options.sanitizer } : undefined
+        );
+        return;
+      }
+      domEl.innerHTML = TrustedTypes.createHTML(value);
+    },
+
+    reset() {
+      ttPolicy = null;
+      ttPolicyName = "ville-ui";
+      ttCustomSanitizer = null;
+      ttScriptUrlValidator = null;
+    }
+  };
+
+  /* ============================================================================
    * 11B. DYNAMIC PART & MODULE LOADER (`ville.io.PartLoader` / `qx.io.PartLoader`)
    * ========================================================================== */
 
@@ -2483,7 +2611,7 @@ if (!globalThis.ville || !globalThis.ville.Class) {
     return new Promise((resolve, reject) => {
       const el = document.createElement("script");
       el.charset = "utf-8";
-      el.src = uri;
+      el.src = TrustedTypes.createScriptURL(uri);
       el.onload = () => {
         loadedScripts.add(uri);
         resolve();
@@ -3017,7 +3145,8 @@ if (!globalThis.ville || !globalThis.ville.Class) {
       Assert,
       Init,
       BaseInit: Init,
-      IDisposable: IDisposableIface
+      IDisposable: IDisposableIface,
+      TrustedTypes
     });
 
     root.data = Object.assign(root.data || {}, {
@@ -3103,4 +3232,5 @@ if (!globalThis.ville || !globalThis.ville.Class) {
 globalThis.qx.$$keep = globalThis.qx.$$keep || function () {};
 export const ville = globalThis.ville;
 export const qx = globalThis.qx;
+export const TrustedTypes = globalThis.ville.core.TrustedTypes;
 export default ville;

@@ -507,7 +507,7 @@ function buildCorePackage() {
   const kernelPreambleEsm = makeKernelPreamble(kernelCodeEsm);
   const kernelPreambleCjs = makeKernelPreamble(kernelCodeRaw);
 
-  const kernelEsm = `${kernelPreambleEsm}\nconst __ville = globalThis.ville;\nconst __qx = globalThis.qx;\nexport { __ville as ville, __qx as qx };\nexport default __ville;\n`;
+  const kernelEsm = `${kernelPreambleEsm}\nconst __ville = globalThis.ville;\nconst __qx = globalThis.qx;\nconst TrustedTypes = __ville.core.TrustedTypes;\nexport { __ville as ville, __qx as qx, TrustedTypes };\nexport default __ville;\n`;
   const kernelCjs = `${kernelPreambleCjs}\nmodule.exports = { ville: globalThis.ville, qx: globalThis.qx, default: globalThis.ville };\n`;
 
   fs.writeFileSync(path.join(distDir, "kernel.mjs"), kernelEsm, "utf8");
@@ -609,6 +609,7 @@ function buildCorePackage() {
     `globalThis.qx.$$keep = globalThis.qx.$$keep || function () {};`,
     `export const ville = globalThis.ville;`,
     `export const qx = globalThis.qx;`,
+    `export const TrustedTypes = globalThis.ville.core.TrustedTypes;`,
     `export default ville;`,
     ``
   ].join("\n");
@@ -728,7 +729,7 @@ function buildCorePackage() {
   // Tree-shakeable root ESM barrel (`dist/esm/index.js`)
   const barrelLines = [
     `/* @villeui/core v${pkgVersion} — Modular Tree-Shakeable ESM Entrypoint */`,
-    `export { ville, qx, default } from "./kernel.js";`
+    `export { ville, qx, TrustedTypes, default } from "./kernel.js";`
   ];
   for (const [exportName, dotPath] of Object.entries(NAMED_EXPORT_MAP)) {
     if (!classSet.has(dotPath)) continue;

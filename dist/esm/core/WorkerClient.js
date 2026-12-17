@@ -216,7 +216,8 @@ qx.Class.define("ville.core.WorkerClient", {
         opts.type = "module";
       }
 
-      const worker = (this.__worker = new Worker(url, opts));
+      const trustedUrl = ville.core.TrustedTypes.createScriptURL(url);
+      const worker = (this.__worker = new Worker(trustedUrl, opts));
       worker.addEventListener("message", (e) => this._onWorkerMessage(e));
       worker.addEventListener("error", (e) => this._onWorkerError(e));
       return worker;

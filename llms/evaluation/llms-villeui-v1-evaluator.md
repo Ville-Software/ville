@@ -42,13 +42,15 @@ Every v1.0 build enforces automated gzipped bundle budgets and zero cross-contam
 | Target / Application Surface | Measured Output (Raw) | Measured Output (Gzip) | SDLC Budget & Contamination Gate |
 | :--- | ---: | ---: | :--- |
 | **`@villeui/core/kernel` (Minified)** | 42.1 KB | **12.8 KB** | Zero DOM / Zero `qx.*` runtime |
-| **Minimal Form App** (`Button`, `TextField`, `Modal`, `ville` theme) | 152.5 KB | **39.6 KB** | ≤ 45 KB gzip · 0 bytes `Table`, `LightBox`, `DuckDB`, `NativeScript`, or unused 7 themes |
-| **Ambient QxDX via `@villeui/core/vite`** (0 manual `import`s + Qx7 `super()` compat) | 124.1 KB | **32.9 KB** | ≤ 45 KB gzip · preserves classic zero-`import` Qooxdoo source files |
+| **Minimal Form App** (`Button`, `TextField`, `Modal`, `ville` theme) | 154.3 KB | **40.2 KB** | ≤ 45 KB gzip · 0 bytes `Table`, `LightBox`, `DuckDB`, `NativeScript`, or unused 7 themes |
+| **Ambient QxDX via `@villeui/core/vite`** (0 manual `import`s + Qx7 `super()` compat) | 125.8 KB | **33.4 KB** | ≤ 45 KB gzip · preserves classic zero-`import` Qooxdoo source files |
 | **Laravel 13 + Inertia Starter Kit (`@vite`)** (Boot chunk + 12 split lazy route chunks) | 153.9 KB | **41.5 KB** | ≤ 60 KB gzip · standard `laravel-vite-plugin` + `PartLoader` dynamic `import()` |
-| **Enterprise Data App** (`AppShell`, `Table`, `Tree`, `FetchStore`, `ville` theme) | 241.0 KB | **62.8 KB** | ≤ 85 KB gzip · 0 bytes `NativeScript` or unused themes |
+| **Enterprise Data App** (`AppShell`, `Table`, `Tree`, `FetchStore`, `ville` theme) | 243.0 KB | **63.3 KB** | ≤ 85 KB gzip · 0 bytes `NativeScript` or unused themes |
 | **Ville UI API Viewer (290 Definitions, Vite ESM)** | 273.9 KB | **69.3 KB** | ≤ 75 KB gzip · async `api-index.json` fetch · 86.2% smaller than unbundled monolith |
-| **Six-Man Football Analytics Demo (DuckDB + Table + Vite ESM)** | 328.1 KB | **81.5 KB** | ≤ 120 KB gzip · Tier 1 Plotly partial bundle (`basic`) |
-| **Gear 1 Full Drop-In Bundle (`@villeui/core/full`, all 257 classes + 8 themes)** | 766.7 KB | **164.1 KB** | ≤ 200 KB gzip · works in plain HTML `<script type="module">` with zero bundler |
+| **Six-Man Football Analytics Demo (DuckDB + Table + Vite ESM)** | 339.3 KB | **84.4 KB** | ≤ 120 KB gzip · Tier 1 Plotly partial bundle (`basic`) |
+| **Gear 1 Full Drop-In Bundle (`@villeui/core/full`, all 257 classes + 8 themes)** | 768.9 KB | **164.7 KB** | ≤ 200 KB gzip · works in plain HTML `<script type="module">` with zero bundler |
+
+> **Trusted Types CSP Readiness (`STRAT-SEC-01`, Baseline 2026):** `@villeui/core` enforces **0 raw `.innerHTML =` assignments** across all 257 Path B classes (`npm run audit:risk` 8/8) and routes HTML & Worker/script URL sinks through `ville.core.TrustedTypes` (lazy `"ville-ui"` policy, native `TrustedHTML`/`TrustedScriptURL` pass-through, pluggable sanitizer hook, and pre-2026 fallback — verified in `npm run test:kernel` Suite 16, 151 strict assertions).
 
 ## 3. Empirical Zero-Skip Migration Benchmark (`ville.Wax` & `qxl.widgetbrowser` Audits)
 

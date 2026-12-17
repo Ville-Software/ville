@@ -1042,12 +1042,116 @@ async function runKernelContractSuite() {
   singleRenderer.dispose();
   authForm.dispose();
   console.log(
-    "✅ [15/15] Accessible Forms (InputGroup delegation, PinInput cell id/name, semantic <label for> & SingleFormRenderer) verified."
+    "✅ [15/16] Accessible Forms (InputGroup delegation, PinInput cell id/name, semantic <label for> & SingleFormRenderer) verified."
+  );
+
+  // -------------------------------------------------------------------------
+  // 16. Trusted Types API Bridge (`ville.core.TrustedTypes` — Baseline 2026 `STRAT-SEC-01`)
+  // -------------------------------------------------------------------------
+  const TT = ville.core.TrustedTypes;
+  check(Boolean(TT && typeof TT.createHTML === "function" && typeof TT.setHTML === "function"), "ville.core.TrustedTypes kernel bridge exists");
+  TT.reset();
+
+  // 16a. Pre-2026 fallback mode (no globalThis.trustedTypes): pluggable sanitizer & script URL validation
+  const prevGlobalTT = globalThis.trustedTypes;
+  delete globalThis.trustedTypes;
+  check(TT.isSupported() === false, "TrustedTypes.isSupported() is false when browser API absent");
+  TT.setSanitizer((s) => s.replace(/<script[\s\S]*?<\/script>/gi, ""));
+  check(
+    TT.createHTML("<b>ok</b><script>evil()</script>") === "<b>ok</b>",
+    "Fallback tinyfill executes pluggable sanitizer hook"
+  );
+  let blockedUnsafeUrl = false;
+  try {
+    TT.createScriptURL("javascript:alert(1)");
+  } catch (err) {
+    blockedUnsafeUrl = err instanceof TypeError;
+  }
+  check(blockedUnsafeUrl, "createScriptURL rejects javascript: scheme with TypeError");
+  check(
+    TT.createScriptURL("/assets/worker.js") === "/assets/worker.js",
+    "createScriptURL allows safe relative script URLs in fallback mode"
+  );
+  TT.reset();
+
+  // 16b. Strict CSP Enforcement Simulation (`require-trusted-types-for 'script'`)
+  const HTML_BRAND = Symbol("TrustedHTML");
+  const URL_BRAND = Symbol("TrustedScriptURL");
+  const createdPolicies = [];
+  globalThis.trustedTypes = {
+    isHTML: (v) => Boolean(v && v[HTML_BRAND] === true),
+    isScriptURL: (v) => Boolean(v && v[URL_BRAND] === true),
+    createPolicy(name, rules) {
+      createdPolicies.push(name);
+      return {
+        name,
+        createHTML: (s) => ({ [HTML_BRAND]: true, value: rules.createHTML(s), toString() { return this.value; } }),
+        createScriptURL: (s) => ({ [URL_BRAND]: true, value: rules.createScriptURL(s), toString() { return this.value; } })
+      };
+    }
+  };
+  try {
+    check(TT.isSupported() === true, "TrustedTypes.isSupported() detects browser API");
+    check(createdPolicies.length === 0, "Policy creation is strictly lazy (0 policies before first sink write)");
+
+    // Strict DOM element that throws TypeError if raw string is assigned to innerHTML
+    let lastInnerHtml = null;
+    let clearedViaReplaceChildren = false;
+    let nativeSetHtmlArg = null;
+    const strictEl = {
+      replaceChildren() {
+        clearedViaReplaceChildren = true;
+        lastInnerHtml = "";
+      },
+      setHTML(str) {
+        nativeSetHtmlArg = str;
+      },
+      set innerHTML(val) {
+        if (!globalThis.trustedTypes.isHTML(val)) {
+          throw new TypeError("Failed to set innerHTML: requires TrustedHTML");
+        }
+        lastInnerHtml = val;
+      },
+      get innerHTML() {
+        return lastInnerHtml;
+      }
+    };
+
+    // Route through Element._applyDomAttribute with raw string -> lazy 'ville-ui' policy
+    ville.html.Element._applyDomAttribute(strictEl, "html", "<span>safe</span>");
+    check(createdPolicies.length === 1 && createdPolicies[0] === "ville-ui", "Lazy 'ville-ui' policy created once on first sink write");
+    check(globalThis.trustedTypes.isHTML(lastInnerHtml) && lastInnerHtml.value === "<span>safe</span>", "Element._applyDomAttribute passes TrustedHTML to strict innerHTML sink");
+
+    // Pre-existing caller TrustedHTML must pass straight through without String() coercion!
+    const callerPolicy = globalThis.trustedTypes.createPolicy("org-dompurify", { createHTML: (s) => s });
+    const callerTrusted = callerPolicy.createHTML("<em>pre-sanitized</em>");
+    ville.html.Element._applyDomAttribute(strictEl, "html", callerTrusted);
+    check(lastInnerHtml === callerTrusted, "Caller-supplied TrustedHTML passes straight through Element._applyDomAttribute untouched");
+
+    // Empty string / null clears via replaceChildren() without touching innerHTML
+    ville.html.Element._applyDomAttribute(strictEl, "html", "");
+    check(clearedViaReplaceChildren === true, "Empty HTML clears via replaceChildren() instead of innerHTML = ''");
+
+    // Progressive Sanitizer API path (`setHTML`) when sanitize: true
+    TT.setHTML(strictEl, "<p>user</p>", { sanitize: true });
+    check(nativeSetHtmlArg === "<p>user</p>", "TrustedTypes.setHTML uses native Element.setHTML() when sanitize:true is requested");
+
+    // TrustedScriptURL wrapping
+    const trustedWorkerUrl = TT.createScriptURL("blob:https://example.com/1234");
+    check(globalThis.trustedTypes.isScriptURL(trustedWorkerUrl), "createScriptURL returns TrustedScriptURL for valid blob:/relative URLs");
+  } finally {
+    TT.reset();
+    if (prevGlobalTT === undefined) delete globalThis.trustedTypes;
+    else globalThis.trustedTypes = prevGlobalTT;
+  }
+
+  console.log(
+    "✅ [16/16] Trusted Types API (Baseline 2026 STRAT-SEC-01: lazy policy, caller TrustedHTML pass-through, ScriptURL validation & fallback) verified."
   );
 
   console.log("======================================================================");
   console.log(
-    `🎉 ALL 15 KERNEL, DATA, LOCALIZATION, TABLE & FORM CONTRACT SUITES PASSED (${assertionCount} strict assertions)!`
+    `🎉 ALL 16 KERNEL, DATA, LOCALIZATION, TABLE, FORM & TRUSTED TYPES CONTRACT SUITES PASSED (${assertionCount} strict assertions)!`
   );
   console.log("======================================================================");
   return { passed: true, assertionCount };

@@ -14,6 +14,7 @@
   - **T5 Ergonomic OOP DX:** Preserve dual-compatible `ville.Class.define` / `qx.Class.define` + ES2025 `class extends`, reactive properties, `qx.data` bindings, `I*` interfaces, and `M*` mixins.
 - **Direct Defining-Class Statics:** Never use `this.constructor.<static>` for inherited statics; reference the defining class directly (`ville.html.Element._scheduleFlush()`).
 - **Modern Web Guidance 1.0 (`STRAT-CORE-14`):** Zero `legacy-scan` urgent warnings before release commits.
+- **Trusted Types API (`STRAT-SEC-01`, Approved Baseline 2026 Exception):** Zero raw `.innerHTML =` writes in `source/class/ville/**` (enforced by `npm run audit:risk`). Route all HTML and Worker/script URL sinks through `ville.core.TrustedTypes` (`setHTML`, `createHTML`, `createScriptURL`), which feature-detects `globalThis.trustedTypes`, lazily registers policy `"ville-ui"`, preserves caller-owned `TrustedHTML` / `TrustedScriptURL` values untouched, and falls back gracefully on pre-2026 browsers with zero runtime dependencies.
 - **4-Tier Licensing & IP Gate (`STRAT-RISK-01`):** Only Tier 1 permissive (`MIT`/`BSD`/`ISC`/`CC0`) in core; flag Tier 2 (`Apache-2.0`/`CC BY-SA`); hard-stop Tier 3 (`GPL`/`AGPL`) and Tier 4 (Proprietary / Paid Pro tiers).
 
 ## 2. Canonical Widget Analysis & Processing Patterns (`WAP-01` – `WAP-08`)

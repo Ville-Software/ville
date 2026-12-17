@@ -483,12 +483,39 @@ qx.Mixin.define("ville.ui.core.MDataView", {
         .join(" ")
         .trim();
 
-      const tmpl = document.createElement("template");
-      tmpl.innerHTML = `<div role="option" class="${allClasses}" style="content-visibility:auto;contain-intrinsic-size:auto ${rowH}px;"><span class="ville-dataview-item-check" data-slot="check" aria-hidden="true"></span><span class="ville-dataview-item-icon" data-slot="icon" aria-hidden="true"></span><span class="ville-dataview-item-body" data-slot="content"><span class="ville-dataview-item-label" data-slot="label"></span><span class="ville-dataview-item-description" data-slot="description"></span></span></div>`;
+      const rootNode = document.createElement("div");
+      rootNode.setAttribute("role", "option");
+      if (allClasses) {
+        rootNode.className = allClasses;
+      }
+      rootNode.style.contentVisibility = "auto";
+      rootNode.style.containIntrinsicSize = `auto ${rowH}px`;
 
-      const rootNode = /** @type {HTMLElement|null} */ (
-        tmpl.content.firstElementChild
-      );
+      const checkSlot = document.createElement("span");
+      checkSlot.className = "ville-dataview-item-check";
+      checkSlot.setAttribute("data-slot", "check");
+      checkSlot.setAttribute("aria-hidden", "true");
+
+      const iconSlot = document.createElement("span");
+      iconSlot.className = "ville-dataview-item-icon";
+      iconSlot.setAttribute("data-slot", "icon");
+      iconSlot.setAttribute("aria-hidden", "true");
+
+      const bodySlot = document.createElement("span");
+      bodySlot.className = "ville-dataview-item-body";
+      bodySlot.setAttribute("data-slot", "content");
+
+      const labelSlot = document.createElement("span");
+      labelSlot.className = "ville-dataview-item-label";
+      labelSlot.setAttribute("data-slot", "label");
+
+      const descSlot = document.createElement("span");
+      descSlot.className = "ville-dataview-item-description";
+      descSlot.setAttribute("data-slot", "description");
+
+      bodySlot.append(labelSlot, descSlot);
+      rootNode.append(checkSlot, iconSlot, bodySlot);
+
       if (rootNode && styles.cssStates && styles.cssStates["set-attributes"]) {
         for (const [attr, val] of Object.entries(
           styles.cssStates["set-attributes"]

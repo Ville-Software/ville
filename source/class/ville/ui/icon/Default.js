@@ -486,7 +486,7 @@ qx.Class.define("ville.ui.icon.Default", {
       const symbol = document.createElementNS(svgNS, "symbol");
       symbol.setAttribute("id", symbolId);
       symbol.setAttribute("viewBox", viewBox || "0 0 24 24");
-      symbol.innerHTML = innerMarkup;
+      ville.core.TrustedTypes.setHTML(symbol, innerMarkup);
 
       ville.ui.icon.Default.__spriteDefs.appendChild(symbol);
       ville.ui.icon.Default.__registeredSymbols[symbolId] = true;

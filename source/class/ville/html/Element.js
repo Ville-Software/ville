@@ -131,7 +131,7 @@ qx.Class.define("ville.html.Element", {
         return;
       }
       if (key === "html") {
-        domEl.innerHTML = value != null ? String(value) : "";
+        ville.core.TrustedTypes.setHTML(domEl, value);
         return;
       }
       if (value == null || value === false) {
@@ -279,7 +279,7 @@ qx.Class.define("ville.html.Element", {
         ville.html.Element.__helperEl = document.createElement("div");
       }
       const helper = ville.html.Element.__helperEl;
-      helper.innerHTML = html;
+      ville.core.TrustedTypes.setHTML(helper, html);
       const firstElement = helper.firstElementChild || helper.firstChild;
       if (firstElement) {
         helper.removeChild(firstElement);

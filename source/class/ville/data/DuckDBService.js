@@ -180,7 +180,7 @@ qx.Class.define("ville.data.DuckDBService", {
           sourceTag = "Local";
         } else {
           const cdnUrl = "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm";
-          duckdb = await Function("u", "return import(u)")(cdnUrl);
+          duckdb = await import(/* @vite-ignore */ cdnUrl);
           const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
           bundle = await duckdb.selectBundle(JSDELIVR_BUNDLES);
           sourceTag = "CDN";
@@ -188,14 +188,14 @@ qx.Class.define("ville.data.DuckDBService", {
 
         let worker;
         if (sourceTag === "Local") {
-          worker = new Worker(bundle.mainWorker);
+          worker = new Worker(ville.core.TrustedTypes.createScriptURL(bundle.mainWorker));
         } else {
           const workerBlobUrl = URL.createObjectURL(
             new Blob([`importScripts("${bundle.mainWorker}");`], {
               type: "text/javascript"
             })
           );
-          worker = new Worker(workerBlobUrl);
+          worker = new Worker(ville.core.TrustedTypes.createScriptURL(workerBlobUrl));
           URL.revokeObjectURL(workerBlobUrl);
         }
 

@@ -108,9 +108,15 @@ qx.Class.define("ville.ui.basic.Icon", {
         if (domEl) {
           if (this.__useSprite && glyph.id) {
             ville.ui.icon.Default.ensureSpriteSymbol(glyph.id, glyph.viewBox, glyph.markup);
-            domEl.innerHTML = `<use href="#${glyph.id}"></use>`;
+            const useEl = document.createElementNS("http://www.w3.org/2000/svg", "use");
+            useEl.setAttribute("href", `#${glyph.id}`);
+            if (typeof domEl.replaceChildren === "function") {
+              domEl.replaceChildren(useEl);
+            } else {
+              ville.core.TrustedTypes.setHTML(domEl, `<use href="#${glyph.id}"></use>`);
+            }
           } else {
-            domEl.innerHTML = glyph.markup;
+            ville.core.TrustedTypes.setHTML(domEl, glyph.markup);
           }
         }
       } else if (value.startsWith("i-") || value.includes(":")) {

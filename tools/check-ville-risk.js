@@ -157,6 +157,26 @@ function runRiskAudit() {
     `[popover]=${hasTopLayerPopover}, prefers-reduced-motion=${hasReducedMotion}, @supports(base-select)=${hasBaseSelectFallback}`
   );
 
+  // Trusted Types sink hygiene: 0 raw `.innerHTML =` writes in source/class/ville/**
+  const rawInnerHtmlFiles = [];
+  for (const file of villeClassFiles) {
+    const content = fs.readFileSync(file, "utf8");
+    const stripped = content
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*$/gm, "");
+    if (/\.innerHTML\s*=/.test(stripped)) {
+      rawInnerHtmlFiles.push(path.relative(ROOT, file));
+    }
+  }
+  record(
+    "Pillar 3: A11y & Web Standards",
+    "Trusted Types sink hygiene: 0 raw .innerHTML assignments in source/class/ville (routed via ville.core.TrustedTypes)",
+    rawInnerHtmlFiles.length === 0,
+    rawInnerHtmlFiles.length === 0
+      ? `Verified ${villeClassFiles.length} Path B classes — 0 raw .innerHTML assignments`
+      : `Raw .innerHTML sinks found: ${rawInnerHtmlFiles.join(", ")}`
+  );
+
   // -------------------------------------------------------------------------
   // PILLAR 4: AI Agent Governance, Migration Map & Package Integrity
   // -------------------------------------------------------------------------

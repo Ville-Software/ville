@@ -2470,6 +2470,134 @@
   };
 
   /* ============================================================================
+   * 11A. TRUSTED TYPES API BRIDGE (`ville.core.TrustedTypes` — Baseline 2026 `STRAT-SEC-01`)
+   * ========================================================================== */
+
+  let ttPolicyName = "ville-ui";
+  let ttPolicy = null;
+  let ttCustomSanitizer = null;
+  let ttScriptUrlValidator = null;
+
+  function defaultValidateScriptUrl(rawUrl) {
+    const str = String(rawUrl || "").trim();
+    if (!str) return "";
+    // Reject dangerous inline/data schemes outright
+    if (/^(?:javascript|vbscript|data):/i.test(str)) {
+      throw new TypeError(`Ville UI TrustedTypes: Blocked unsafe script URL scheme (${str.slice(0, 32)})`);
+    }
+    return str;
+  }
+
+  function getOrCreateTrustedPolicy() {
+    if (ttPolicy) return ttPolicy;
+    const tt = globalScope.trustedTypes;
+    if (tt && typeof tt.createPolicy === "function") {
+      try {
+        ttPolicy = tt.createPolicy(ttPolicyName, {
+          createHTML(input) {
+            const raw = input != null ? String(input) : "";
+            return typeof ttCustomSanitizer === "function" ? String(ttCustomSanitizer(raw)) : raw;
+          },
+          createScriptURL(input) {
+            const validator = ttScriptUrlValidator || defaultValidateScriptUrl;
+            return String(validator(input));
+          }
+        });
+        return ttPolicy;
+      } catch (_) {
+        // Policy creation may throw if CSP disallows the name or already exists; fall through safely
+      }
+    }
+    // Pre-2026 browser tinyfill fallback (still executes sanitizer & URL validation)
+    ttPolicy = {
+      name: ttPolicyName,
+      createHTML(input) {
+        const raw = input != null ? String(input) : "";
+        return typeof ttCustomSanitizer === "function" ? String(ttCustomSanitizer(raw)) : raw;
+      },
+      createScriptURL(input) {
+        const validator = ttScriptUrlValidator || defaultValidateScriptUrl;
+        return String(validator(input));
+      }
+    };
+    return ttPolicy;
+  }
+
+  const TrustedTypes = {
+    isSupported() {
+      return Boolean(
+        globalScope.trustedTypes && typeof globalScope.trustedTypes.createPolicy === "function"
+      );
+    },
+
+    isHTML(value) {
+      const tt = globalScope.trustedTypes;
+      return Boolean(tt && typeof tt.isHTML === "function" && tt.isHTML(value));
+    },
+
+    isScriptURL(value) {
+      const tt = globalScope.trustedTypes;
+      return Boolean(tt && typeof tt.isScriptURL === "function" && tt.isScriptURL(value));
+    },
+
+    setPolicyName(name) {
+      if (typeof name === "string" && name.trim()) {
+        ttPolicyName = name.trim();
+        ttPolicy = null;
+      }
+    },
+
+    setPolicy(policy) {
+      ttPolicy = policy || null;
+    },
+
+    setSanitizer(fn) {
+      ttCustomSanitizer = typeof fn === "function" ? fn : null;
+    },
+
+    setScriptUrlValidator(fn) {
+      ttScriptUrlValidator = typeof fn === "function" ? fn : null;
+    },
+
+    createHTML(input) {
+      if (TrustedTypes.isHTML(input)) return input;
+      return getOrCreateTrustedPolicy().createHTML(input);
+    },
+
+    createScriptURL(url) {
+      if (TrustedTypes.isScriptURL(url)) return url;
+      return getOrCreateTrustedPolicy().createScriptURL(url);
+    },
+
+    setHTML(domEl, value, options) {
+      if (!domEl) return;
+      if (value == null || value === "") {
+        if (typeof domEl.replaceChildren === "function") {
+          domEl.replaceChildren();
+        } else {
+          domEl.innerHTML = TrustedTypes.createHTML("");
+        }
+        return;
+      }
+      if (options && options.sanitize && typeof domEl.setHTML === "function") {
+        domEl.setHTML(
+          String(value),
+          options.sanitizer ? { sanitizer: options.sanitizer } : undefined
+        );
+        return;
+      }
+      domEl.innerHTML = TrustedTypes.createHTML(value);
+    },
+
+    reset() {
+      ttPolicy = null;
+      ttPolicyName = "ville-ui";
+      ttCustomSanitizer = null;
+      ttScriptUrlValidator = null;
+    }
+  };
+
+  /* ============================================================================
    * 11B. DYNAMIC PART & MODULE LOADER (`ville.io.PartLoader` / `qx.io.PartLoader`)
    * ========================================================================== */
 
@@ -2483,7 +2611,7 @@
     return new Promise((resolve, reject) => {
       const el = document.createElement("script");
       el.charset = "utf-8";
-      el.src = uri;
+      el.src = TrustedTypes.createScriptURL(uri);
       el.onload = () => {
         loadedScripts.add(uri);
         resolve();
@@ -3017,7 +3145,8 @@
       Assert,
       Init,
       BaseInit: Init,
-      IDisposable: IDisposableIface
+      IDisposable: IDisposableIface,
+      TrustedTypes
     });
 
     root.data = Object.assign(root.data || {}, {
@@ -3114,6 +3243,7 @@
       Environment,
       Assert,
       Init,
+      TrustedTypes,
       PartLoader,
       MBinding,
       SingleValueBinding,
@@ -4033,7 +4163,8 @@ qx.Class.define("ville.core.WorkerClient", {
         opts.type = "module";
       }
 
-      const worker = (this.__worker = new Worker(url, opts));
+      const trustedUrl = ville.core.TrustedTypes.createScriptURL(url);
+      const worker = (this.__worker = new Worker(trustedUrl, opts));
       worker.addEventListener("message", (e) => this._onWorkerMessage(e));
       worker.addEventListener("error", (e) => this._onWorkerError(e));
       return worker;
@@ -5894,7 +6025,7 @@ qx.Class.define("ville.data.DuckDBService", {
           sourceTag = "Local";
         } else {
           const cdnUrl = "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm";
-          duckdb = await Function("u", "return import(u)")(cdnUrl);
+          duckdb = await import(/* @vite-ignore */ cdnUrl);
           const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
           bundle = await duckdb.selectBundle(JSDELIVR_BUNDLES);
           sourceTag = "CDN";
@@ -5902,14 +6033,14 @@ qx.Class.define("ville.data.DuckDBService", {
 
         let worker;
         if (sourceTag === "Local") {
-          worker = new Worker(bundle.mainWorker);
+          worker = new Worker(ville.core.TrustedTypes.createScriptURL(bundle.mainWorker));
         } else {
           const workerBlobUrl = URL.createObjectURL(
             new Blob([`importScripts("${bundle.mainWorker}");`], {
               type: "text/javascript"
             })
           );
-          worker = new Worker(workerBlobUrl);
+          worker = new Worker(ville.core.TrustedTypes.createScriptURL(workerBlobUrl));
           URL.revokeObjectURL(workerBlobUrl);
         }
 
@@ -8885,7 +9016,7 @@ qx.Class.define("ville.html.Element", {
         return;
       }
       if (key === "html") {
-        domEl.innerHTML = value != null ? String(value) : "";
+        ville.core.TrustedTypes.setHTML(domEl, value);
         return;
       }
       if (value == null || value === false) {
@@ -9033,7 +9164,7 @@ qx.Class.define("ville.html.Element", {
         ville.html.Element.__helperEl = document.createElement("div");
       }
       const helper = ville.html.Element.__helperEl;
-      helper.innerHTML = html;
+      ville.core.TrustedTypes.setHTML(helper, html);
       const firstElement = helper.firstElementChild || helper.firstChild;
       if (firstElement) {
         helper.removeChild(firstElement);
@@ -26189,12 +26320,39 @@ qx.Mixin.define("ville.ui.core.MDataView", {
         .join(" ")
         .trim();
 
-      const tmpl = document.createElement("template");
-      tmpl.innerHTML = `<div role="option" class="${allClasses}" style="content-visibility:auto;contain-intrinsic-size:auto ${rowH}px;"><span class="ville-dataview-item-check" data-slot="check" aria-hidden="true"></span><span class="ville-dataview-item-icon" data-slot="icon" aria-hidden="true"></span><span class="ville-dataview-item-body" data-slot="content"><span class="ville-dataview-item-label" data-slot="label"></span><span class="ville-dataview-item-description" data-slot="description"></span></span></div>`;
+      const rootNode = document.createElement("div");
+      rootNode.setAttribute("role", "option");
+      if (allClasses) {
+        rootNode.className = allClasses;
+      }
+      rootNode.style.contentVisibility = "auto";
+      rootNode.style.containIntrinsicSize = `auto ${rowH}px`;
 
-      const rootNode = /** @type {HTMLElement|null} */ (
-        tmpl.content.firstElementChild
-      );
+      const checkSlot = document.createElement("span");
+      checkSlot.className = "ville-dataview-item-check";
+      checkSlot.setAttribute("data-slot", "check");
+      checkSlot.setAttribute("aria-hidden", "true");
+
+      const iconSlot = document.createElement("span");
+      iconSlot.className = "ville-dataview-item-icon";
+      iconSlot.setAttribute("data-slot", "icon");
+      iconSlot.setAttribute("aria-hidden", "true");
+
+      const bodySlot = document.createElement("span");
+      bodySlot.className = "ville-dataview-item-body";
+      bodySlot.setAttribute("data-slot", "content");
+
+      const labelSlot = document.createElement("span");
+      labelSlot.className = "ville-dataview-item-label";
+      labelSlot.setAttribute("data-slot", "label");
+
+      const descSlot = document.createElement("span");
+      descSlot.className = "ville-dataview-item-description";
+      descSlot.setAttribute("data-slot", "description");
+
+      bodySlot.append(labelSlot, descSlot);
+      rootNode.append(checkSlot, iconSlot, bodySlot);
+
       if (rootNode && styles.cssStates && styles.cssStates["set-attributes"]) {
         for (const [attr, val] of Object.entries(
           styles.cssStates["set-attributes"]
@@ -29952,9 +30110,15 @@ qx.Class.define("ville.ui.basic.Icon", {
         if (domEl) {
           if (this.__useSprite && glyph.id) {
             ville.ui.icon.Default.ensureSpriteSymbol(glyph.id, glyph.viewBox, glyph.markup);
-            domEl.innerHTML = `<use href="#${glyph.id}"></use>`;
+            const useEl = document.createElementNS("http://www.w3.org/2000/svg", "use");
+            useEl.setAttribute("href", `#${glyph.id}`);
+            if (typeof domEl.replaceChildren === "function") {
+              domEl.replaceChildren(useEl);
+            } else {
+              ville.core.TrustedTypes.setHTML(domEl, `<use href="#${glyph.id}"></use>`);
+            }
           } else {
-            domEl.innerHTML = glyph.markup;
+            ville.core.TrustedTypes.setHTML(domEl, glyph.markup);
           }
         }
       } else if (value.startsWith("i-") || value.includes(":")) {
@@ -46815,7 +46979,7 @@ qx.Class.define("ville.ui.icon.Default", {
       const symbol = document.createElementNS(svgNS, "symbol");
       symbol.setAttribute("id", symbolId);
       symbol.setAttribute("viewBox", viewBox || "0 0 24 24");
-      symbol.innerHTML = innerMarkup;
+      ville.core.TrustedTypes.setHTML(symbol, innerMarkup);
 
       ville.ui.icon.Default.__spriteDefs.appendChild(symbol);
       ville.ui.icon.Default.__registeredSymbols[symbolId] = true;
