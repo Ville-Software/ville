@@ -29,7 +29,8 @@ Always cite the canonical pattern IDs when analyzing, auditing, or designing wid
 - **`WAP-08`** — Mode 3 Readiness, Leak & Modern Web Guidance Verification Gate
 
 ## 3. Available Agent Skills (`.agents/skills/`)
-Load the relevant `SKILL.md` before executing widget audits or Go-To-Market research:
+Load the relevant `SKILL.md` before executing widget audits, Go-To-Market research, or brand/copy/site work:
+- **`.agents/skills/ville-brand-architect/SKILL.md`** — Enforces Ville Software & Ville UI brand architecture, purely technical-direct voice, anti-cliché rules, and canonical visual tokens (backed by [`BRAND_GUIDE.md`](./BRAND_GUIDE.md) and [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json)).
 - **`.agents/skills/ville-widget-parity-audit/SKILL.md`** — Executes Qooxdoo v7.9 class coverage confirmation, triage, and deep feature-level parity audits (`WAP-05` + `WAP-01..03`, `WAP-08`).
 - **`.agents/skills/ville-gtm-widget-inventory/SKILL.md`** — Builds the Go-To-Market cross-framework widget inventory (`<VENDOR>-<VER>-<WIDGET>`), applies the 1–5 Widget Fit Rubric, computes v1.0 Readiness %, and assigns gaps to releases (`WAP-06` + `WAP-01`, `WAP-03`, `WAP-04`, `WAP-07`).
 
