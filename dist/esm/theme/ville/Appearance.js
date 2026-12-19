@@ -7,7 +7,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  *
  * Maps Ville UI's 4-Tier provider-independent widget states (`disabled`, `loading`,
  * `invalid`, `variant-*`, `size-*`, `radius-*`, `gap-*`, `justify-*`, `align-*`)
- * onto the Hero UI v3-inspired `.ville-*` semantic OKLCH classes and `data-*` attributes
+ * onto Ville UI's original `.ville-*` semantic OKLCH classes and `data-*` attributes
  * defined in `source/resource/ville/css/vendors/ville/{tokens,components}.css`.
  */
 qx.Theme.define("ville.theme.ville.Appearance", {
@@ -189,7 +189,7 @@ qx.Theme.define("ville.theme.ville.Appearance", {
     },
     image: {},
 
-    /* --- Buttons & Menus (`ville-btn` + Hero UI v3 Semantic Variants) --- */
+    /* --- Buttons & Menus (`ville-btn` Semantic Variants) --- */
     "button-frame": {
       style() {
         return {

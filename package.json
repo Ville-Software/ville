@@ -79,6 +79,11 @@
     },
     "./esm/manifest.json": "./dist/esm/manifest.json",
     "./css": "./dist/villeui.css",
+    "./themes/compat/*.css": "./dist/themes/compat/*.css",
+    "./themes/compat/*": {
+      "import": "./dist/esm/themes/compat/*.js",
+      "default": "./dist/esm/themes/compat/*.js"
+    },
     "./themes/*.css": "./dist/themes/*.css",
     "./themes/*": {
       "import": "./dist/esm/themes/*.js",

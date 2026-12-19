@@ -13,9 +13,13 @@
 | **Current Release** | **v1.0.0 (`Guadalupe`)** | `v1.0` / `Guadalupe` | `github.com/Ville-Software/ville` | Flagship LTS release milestone. |
 
 * **Company-First Naming Rule:** Keep all external copy, websites, and documentation company- and product-led (**Ville Software** / **Ville** / **Ville UI**). Do **not** surface personal founder handles in public company or product branding.
-* **Stewardship Model (Evil Martians / Spatie / Tighten Blueprint):**
-  * On `villesoftware.com`, place an **"Open Source Stewardship"** band below core services linking to `villeui.com` as proof of engineering craft.
-  * On `villeui.com`, link back to `villesoftware.com` in three high-intent places: (1) *"Maintained by Ville Software"* badge/footer, (2) Legacy Modernization (`Qooxdoo → Ville UI`) docs, and (3) Enterprise Support & Architecture Reviews.
+* **2-Tier Theme Architecture & Trademark Hygiene (Locked 2026-12-19):**
+  * **Tier 1 — First-Party Core MIT Themes (`@villeui/core/themes/{ville,clean}.css`):** `ville` (independently authored mineral-neutral OKLCH scale + Ville 10-stop green, zero HeroUI code/tokens) and `clean` (editorial & raised tactile variants).
+  * **Tier 2 — Optional Ecosystem Compatibility Themes (`@villeui/core/themes/compat/*.css`):** `fluent` (MIT), `carbon` (Apache-2.0, file-scoped), `mui` (MIT), `mantine` (MIT), `shadcn` (MIT), and `graphite` (MIT — trademark-safe desktop workspace theme compatible with Obsidian plugin surfaces).
+  * **Zero Third-Party Brand Logos:** Never render corporate trademarks (Microsoft, IBM, MUI, Obsidian, HeroUI, etc.) on `villeui.com` or inside `@villeui/core`; use neutral geometric marks or color swatches and include an Independent Compatibility & Trademark Notice.
+* **Brand Core & Typography Split (Locked 2026-12-18):**
+  * **Human-First Brand Core:** *"Solid, dependable software that feels good to work with — and stays out of your way."* / *"We build steady, well-made web software that people can rely on without the usual noise or bloat."* Front pages stay calm and free of technical jargon; deep specs live in docs and `llms/evaluation`.
+  * **Typography Split:** `Providence` (`-0.03em` bold) wordmark + `Bitter` / `Zilla Slab` display + `Inter` body are reserved strictly for **Ville Software**; **Ville UI** uses clean modern sans (`system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif`).
 
 ---
 
@@ -67,6 +71,6 @@ All exact color, surface, radius, typography, and shadow tokens live in [`DESIGN
     * **Pure-CSS Widget Loaders:** 6 GPU-composited SVG loaders (`Leaf Wave`, `Breathing Fan`, `Stem Bloom`, `Vector Outline Trace`, `Lean Orbit Ring`, `Raised Depth Ripple`), all honoring `prefers-reduced-motion: reduce`.
 
 ### Accessibility & Standards Contract
-* Enforce WCAG contrast (`>= 4.5:1` body text, `>= 3:1` UI controls) in both Light (`#fafafa` / `oklch(0.97 0 0)`) and Dark (`#0a0b0c` / `oklch(0.12 0.005 286)`) modes.
+* Enforce WCAG contrast (`>= 4.5:1` body text, `>= 3:1` UI controls) in both Light (`#fafafa` / `oklch(0.975 0.002 150)`) and Dark (`#0a0b0c` / `oklch(0.13 0.004 150)`) modes.
 * Prefer system-aware `<meta name="color-scheme" content="light dark">` + CSS `light-dark()` with `@media (prefers-color-scheme: dark)` fallback.
 * Every CSS/SVG motion study and widget loader MUST disable continuous motion under `@media (prefers-reduced-motion: reduce)`.

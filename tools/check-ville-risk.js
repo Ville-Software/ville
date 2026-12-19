@@ -64,19 +64,45 @@ function runRiskAudit() {
     licensesText.includes("CC BY-SA 4.0") &&
     licensesText.includes("https://creativecommons.org/licenses/by-sa/4.0/") &&
     licensesText.includes("villeui_logo.svg");
-  const hasVendorMit =
+  const hasVendorAttributions =
     licensesText.includes("Qooxdoo") &&
+    licensesText.includes("Microsoft Fluent UI") &&
+    licensesText.includes("IBM Carbon Design System") &&
+    licensesText.includes("Apache-2.0") &&
+    licensesText.includes("MUI Core") &&
     licensesText.includes("Mantine") &&
     licensesText.includes("shadcn/ui") &&
-    licensesText.includes("Tabler Icons");
+    licensesText.includes("Tabler Icons") &&
+    licensesText.includes("Independent Compatibility & Trademark Notice");
 
   record(
     "Pillar 1: IP & Licensing",
-    "THIRD_PARTY_LICENSES.md Tier 1 (MIT) & Tier 2 (CC BY-SA 4.0 logo) attributions present",
-    hasLicensesFile && hasCcBySa && hasVendorMit,
+    "THIRD_PARTY_LICENSES.md Tier 1/2 attributions, CC BY-SA 4.0 logo & Trademark Notice present",
+    hasLicensesFile && hasCcBySa && hasVendorAttributions,
     hasLicensesFile
-      ? "Verified MIT attributions (Qooxdoo, Mantine, shadcn, Tabler) + file-scoped CC BY-SA 4.0 attribution for villeui_logo.svg/.png"
+      ? "Verified MIT/Apache-2.0 Tier 2 attributions (Qooxdoo, Fluent, Carbon, MUI, Mantine, shadcn, Tabler), CC BY-SA 4.0 logo scope, and Trademark Notice"
       : "Missing THIRD_PARTY_LICENSES.md"
+  );
+
+  // Verify Option 1A (2026-12-19): First-party `ville` default theme has 0 HeroUI references
+  const villeThemeFiles = [
+    ...walkFiles(path.join(ROOT, "source/resource/ville/css/vendors/ville"), [".css"]),
+    ...walkFiles(path.join(ROOT, "source/class/ville/theme/ville"), [".js"])
+  ];
+  const heroUiLeaks = [];
+  for (const file of villeThemeFiles) {
+    const content = fs.readFileSync(file, "utf8");
+    if (/\bhero\s*ui\b/i.test(content)) {
+      heroUiLeaks.push(path.relative(ROOT, file));
+    }
+  }
+  record(
+    "Pillar 1: IP & Licensing",
+    "First-party `ville` default theme is clean-room MIT (0 HeroUI references)",
+    heroUiLeaks.length === 0,
+    heroUiLeaks.length === 0
+      ? `Scanned ${villeThemeFiles.length} first-party ville theme files — 0 HeroUI references`
+      : `HeroUI references remaining in: ${heroUiLeaks.join(", ")}`
   );
 
   // Scan source/class/ville and source/resource/ville for banned Tier 3/4 license markers

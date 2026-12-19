@@ -28,7 +28,17 @@ try {
   esbuild = require("esbuild");
 } catch (_) {}
 
-const VENDORS = ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean"];
+/**
+ * 2-Tier Theme Architecture (Locked 2026-12-19):
+ *  - Tier 1 (`CORE_THEMES`): First-party pure MIT Ville Software themes (`ville`, `clean`).
+ *  - Tier 2 (`COMPAT_THEMES`): Optional ecosystem compatibility themes emitted under
+ *    `dist/themes/compat/*` (with `graphite` as the trademark-safe desktop workspace name
+ *    for Obsidian-compatible plugin surfaces, plus non-breaking v1.0 legacy paths in `dist/themes/*`).
+ */
+const CORE_THEMES = ["ville", "clean"];
+const COMPAT_THEMES = ["fluent", "carbon", "mui", "mantine", "shadcn", "obsidian"];
+const COMPAT_ALIAS_MAP = { obsidian: "graphite" };
+const VENDORS = [...CORE_THEMES, ...COMPAT_THEMES];
 
 /**
  * Curated top-level named exports exposed from `@villeui/core` alongside `{ ville, qx }`.
@@ -400,7 +410,9 @@ function resolveThemeVendorInputs(cwd, vendor) {
 
 function buildStandaloneThemeCss(cwd, distDir) {
   const themesDir = path.join(distDir, "themes");
+  const compatDir = path.join(themesDir, "compat");
   fs.mkdirSync(themesDir, { recursive: true });
+  fs.mkdirSync(compatDir, { recursive: true });
   const emitted = [];
 
   for (const vendor of VENDORS) {
@@ -410,17 +422,27 @@ function buildStandaloneThemeCss(cwd, distDir) {
     const imports = inputs.map((p) => `@import "${p.replace(/\\/g, "/")}";`).join("\n");
     fs.writeFileSync(tmpEntry, `${imports}\n`, "utf8");
     try {
+      let cssOut;
       if (lightningcss && typeof lightningcss.bundle === "function") {
         const { code } = lightningcss.bundle({
           filename: tmpEntry,
           minify: true
         });
-        fs.writeFileSync(outPath, code);
+        cssOut = code;
       } else {
-        const raw = inputs.map((p) => fs.readFileSync(p, "utf8")).join("\n\n");
-        fs.writeFileSync(outPath, raw, "utf8");
+        cssOut = inputs.map((p) => fs.readFileSync(p, "utf8")).join("\n\n");
       }
-      emitted.push(`themes/${vendor}.css`);
+      fs.writeFileSync(outPath, cssOut);
+      if (CORE_THEMES.includes(vendor)) {
+        emitted.push(`themes/${vendor}.css`);
+      } else {
+        const compatName = COMPAT_ALIAS_MAP[vendor] || vendor;
+        fs.writeFileSync(path.join(compatDir, `${compatName}.css`), cssOut);
+        if (compatName !== vendor) {
+          fs.writeFileSync(path.join(themesDir, `${compatName}.css`), cssOut);
+        }
+        emitted.push(`themes/compat/${compatName}.css`);
+      }
     } finally {
       if (fs.existsSync(tmpEntry)) fs.unlinkSync(tmpEntry);
     }
@@ -702,8 +724,10 @@ function buildCorePackage() {
     fs.writeFileSync(outPath, modSrc, "utf8");
   }
 
-  // Per-theme convenience ESM barrels (`dist/esm/themes/<vendor>.js`)
+  // Per-theme convenience ESM barrels:
+  // Tier 1 core (`dist/esm/themes/{ville,clean}.js`) + Tier 2 compat (`dist/esm/themes/compat/*.js`)
   fs.mkdirSync(path.join(esmDir, "themes"), { recursive: true });
+  fs.mkdirSync(path.join(esmDir, "themes", "compat"), { recursive: true });
   for (const vendor of VENDORS) {
     const themeCls = `ville.theme.${vendor}.Theme`;
     const appCls = `ville.theme.${vendor}.Appearance`;
@@ -723,6 +747,19 @@ function buildCorePackage() {
         }
       }
       fs.writeFileSync(path.join(esmDir, "themes", `${vendor}.js`), lines.join("\n") + "\n", "utf8");
+      if (COMPAT_THEMES.includes(vendor)) {
+        const compatName = COMPAT_ALIAS_MAP[vendor] || vendor;
+        const compatLines = [
+          `export { Theme, default } from "../../theme/${vendor}/Theme.js";`
+        ];
+        if (classSet.has(appCls)) {
+          compatLines.push(`export { Appearance } from "../../theme/${vendor}/Appearance.js";`);
+        }
+        fs.writeFileSync(path.join(esmDir, "themes", "compat", `${compatName}.js`), compatLines.join("\n") + "\n", "utf8");
+        if (compatName !== vendor) {
+          fs.writeFileSync(path.join(esmDir, "themes", `${compatName}.js`), lines.join("\n") + "\n", "utf8");
+        }
+      }
     }
   }
 

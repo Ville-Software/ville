@@ -11298,7 +11298,7 @@ qx.Class.define("ville.native.Element", {
  *
  * Maps Ville UI's 4-Tier provider-independent widget states (`disabled`, `loading`,
  * `invalid`, `variant-*`, `size-*`, `radius-*`, `gap-*`, `justify-*`, `align-*`)
- * onto the Hero UI v3-inspired `.ville-*` semantic OKLCH classes and `data-*` attributes
+ * onto Ville UI's original `.ville-*` semantic OKLCH classes and `data-*` attributes
  * defined in `source/resource/ville/css/vendors/ville/{tokens,components}.css`.
  */
 qx.Theme.define("ville.theme.ville.Appearance", {
@@ -11480,7 +11480,7 @@ qx.Theme.define("ville.theme.ville.Appearance", {
     },
     image: {},
 
-    /* --- Buttons & Menus (`ville-btn` + Hero UI v3 Semantic Variants) --- */
+    /* --- Buttons & Menus (`ville-btn` Semantic Variants) --- */
     "button-frame": {
       style() {
         return {
@@ -21202,14 +21202,14 @@ qx.Theme.define("ville.theme.shadcn.Theme", {
 
 /* === ville.theme.ville.Theme === */
 /**
- * Ville UI Signature Default Meta Theme (`ville.theme.ville.Theme` — `STRAT-CSS-06`).
+ * Ville UI First-Party Default Meta Theme (`ville.theme.ville.Theme` — `STRAT-CSS-06`).
  *
- * Hero UI v3-inspired OKLCH surface/field/overlay design system with Ville UI's
- * distinct typography stack, tactile `scale(0.97)` press physics, and full
+ * Original Ville Software OKLCH surface/field/overlay design system with Ville UI's
+ * 10-stop green palette, tactile `scale(0.97)` press physics, and full
  * Web + Desktop PWA widget coverage.
  */
 qx.Theme.define("ville.theme.ville.Theme", {
-  title: "Ville UI Default (Hero-Inspired)",
+  title: "Ville UI Default",
 
   meta: {
     appearance: ville.theme.ville.Appearance

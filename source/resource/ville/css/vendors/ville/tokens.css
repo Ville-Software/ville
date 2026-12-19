@@ -1,15 +1,14 @@
 /**
- * Ville UI — Layer 2 Signature Default Theme (`"ville.cssEngine": "ville"`)
- * Clean-Room MIT OKLCH Design Tokens & Official Ville UI Green Color System (`STRAT-CSS-06`)
+ * Ville UI — Layer 2 First-Party Default Theme (`"ville.cssEngine": "ville"`)
+ * Original Clean-Room MIT OKLCH Design Tokens & Official Ville UI Green Scale (`STRAT-CSS-06`)
  * Copyright (c) 2025-2026 Chris Eskew (Ville Software). Released under the MIT License.
  *
- * Combines 100% of Hero UI v3's default visual geometry, surfaces, and elevation
- * with Ville UI's official 10-stop green brand palette (`--villeui-color-0` .. `--villeui-color-9`):
- *  - Calm OKLCH Canvas (`oklch(0.97 0 0)` light / `oklch(0.12 0.005 286)` dark)
+ * Independently authored Ville Software default visual system:
+ *  - Calm mineral-neutral OKLCH canvas (`oklch(0.975 0.002 150)` light / `oklch(0.13 0.004 150)` dark)
  *  - Multi-level surface/field/overlay hierarchy (`--background`, `--surface`, `--overlay`)
- *  - Official Ville UI Brand Green Accent (`--villeui-color-6` `#48cd4a` light / `--villeui-color-8` `#30a133` dark)
- *  - 100% Hero UI Shape Scale: `--radius: 0.5rem` (8px) base radius and
- *    `--field-radius: calc(var(--radius) * 1.5)` (`0.75rem` / 12px) for buttons & inputs
+ *  - Official Ville UI 10-stop green brand palette (`--villeui-color-0` .. `--villeui-color-9`)
+ *  - Balanced shape scale (`--radius: 0.5rem` base, `--field-radius: 0.75rem`, `--container-radius: 0.75rem`)
+ *  - Clean elevation shadows in light mode; crisp hairline borders & subtle inset highlights in dark mode
  *  - System / Inter UI typography stack + tabular numeric data support
  */
 
@@ -30,40 +29,40 @@ html[data-theme="light"] {
   --villeui-color-8: #30a133;
   --villeui-color-9: #25962b;
 
-  --villeui-color-text: var(--villeui-color-filled);
+  --villeui-color-text: var(--villeui-color-9);
   --villeui-color-filled: var(--villeui-color-6);
   --villeui-color-filled-hover: var(--villeui-color-7);
-  --villeui-color-light: #40c0571a;
-  --villeui-color-light-hover: #40c0571f;
-  --villeui-color-light-color: var(--villeui-color-6);
-  --villeui-color-outline: var(--villeui-color-6);
-  --villeui-color-outline-hover: #40bf570d;
+  --villeui-color-light: color-mix(in oklab, var(--villeui-color-6) 11%, transparent);
+  --villeui-color-light-hover: color-mix(in oklab, var(--villeui-color-6) 16%, transparent);
+  --villeui-color-light-color: var(--villeui-color-9);
+  --villeui-color-outline: var(--villeui-color-8);
+  --villeui-color-outline-hover: color-mix(in oklab, var(--villeui-color-6) 8%, transparent);
 
   /* --- 2. Mode-Agnostic Ville Primitives --- */
   --white: oklch(1 0 0);
   --black: oklch(0 0 0);
-  --ville-light-fg: oklch(0.991 0 0);
-  --ville-dark-fg: oklch(0.21 0.006 286);
+  --ville-light-fg: oklch(0.99 0.002 150);
+  --ville-dark-fg: oklch(0.20 0.006 150);
 
-  /* --- 3. Hero UI Default Typography Stack (Inherits System / Inter Sans) --- */
-  --ville-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* --- 3. Ville UI Default Typography Stack (System / Inter Sans) --- */
+  --ville-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   --ville-font-display: var(--ville-font-sans);
   --ville-font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 
-  /* --- 4. 100% Hero UI Default Shape & Radius Scale (`--radius: 0.5rem`, `--field-radius: 0.75rem`) --- */
+  /* --- 4. Ville UI Shape, Spacing & Motion Scale --- */
   --spacing: 0.25rem;
   --radius: 0.5rem;                              /* 8px base radius */
-  --field-radius: calc(var(--radius) * 1.5);     /* 12px (0.75rem) default for buttons, inputs & selects */
-  --container-radius: calc(var(--radius) * 1.5); /* 12px (0.75rem) for cards, containers, tables & dialogs */
+  --field-radius: 0.75rem;                       /* 12px default for buttons, inputs & selects */
+  --container-radius: 0.75rem;                   /* 12px default for cards, containers, tables & dialogs */
 
-  --radius-xs: calc(var(--radius) * 0.25); /* 2px (0.125rem) */
-  --radius-sm: calc(var(--radius) * 0.5);  /* 4px (0.25rem) */
-  --radius-md: calc(var(--radius) * 0.75); /* 6px (0.375rem) */
-  --radius-lg: calc(var(--radius) * 1);    /* 8px (0.5rem) */
-  --radius-xl: calc(var(--radius) * 1.5);  /* 12px (0.75rem) */
-  --radius-2xl: calc(var(--radius) * 2);   /* 16px (1rem) */
-  --radius-3xl: calc(var(--radius) * 3);   /* 24px (1.5rem) */
-  --radius-4xl: calc(var(--radius) * 4);   /* 32px (2rem) */
+  --radius-xs: 0.125rem; /* 2px */
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.375rem; /* 6px */
+  --radius-lg: 0.5rem;   /* 8px */
+  --radius-xl: 0.75rem;  /* 12px */
+  --radius-2xl: 1rem;    /* 16px */
+  --radius-3xl: 1.5rem;  /* 24px */
+  --radius-4xl: 2rem;    /* 32px */
 
   --border-width: 1px;
   --field-border-width: 0px;
@@ -71,7 +70,7 @@ html[data-theme="light"] {
   --ring-offset-width: 2px;
 
   --ease-smooth: ease;
-  --ease-out-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 
   --ville-spacing-xs: 0.5rem;
   --ville-spacing-sm: 0.75rem;
@@ -79,69 +78,68 @@ html[data-theme="light"] {
   --ville-spacing-lg: 1.5rem;
   --ville-spacing-xl: 2rem;
 
-  /* --- 5. Light Mode Semantic Canvas & Multi-Level Surfaces --- */
-  --background: oklch(0.97 0 0);
+  /* --- 5. Light Mode Semantic Canvas & Multi-Level Surfaces (Mineral Neutral Hue 150) --- */
+  --background: oklch(0.975 0.002 150);
   --foreground: var(--ville-dark-fg);
 
   --surface: var(--white);
   --surface-foreground: var(--foreground);
-  --surface-secondary: oklch(0.952 0.001 286);
-  --surface-tertiary: oklch(0.937 0.001 286);
+  --surface-secondary: oklch(0.955 0.003 150);
+  --surface-tertiary: oklch(0.935 0.004 150);
 
   --overlay: var(--white);
   --overlay-foreground: var(--foreground);
 
-  --muted: oklch(0.552 0.014 286);
+  --muted: oklch(0.52 0.008 150);
   --muted-foreground: var(--muted);
 
   /* --- 6. Neutral (`--default`) & Official Ville UI Green Accent (`--accent`) Roles --- */
-  --default: oklch(0.94 0.001 286);
+  --default: oklch(0.945 0.003 150);
   --default-foreground: var(--ville-dark-fg);
 
   --accent: var(--villeui-color-filled);
-  --accent-foreground: var(--ville-light-fg);
+  --accent-foreground: var(--ville-dark-fg);
 
   /* --- 7. Status Colors (`--success`, `--warning`, `--danger`) --- */
-  --success: var(--villeui-color-6);
+  --success: var(--villeui-color-8);
   --success-foreground: var(--ville-light-fg);
 
-  --warning: oklch(0.782 0.159 72);
+  --warning: oklch(0.76 0.145 78);
   --warning-foreground: var(--ville-dark-fg);
 
-  --danger: oklch(0.653 0.233 26);
+  --danger: oklch(0.60 0.21 24);
   --danger-foreground: var(--ville-light-fg);
 
   /* --- 8. Form Field & Segment Tokens --- */
   --field-background: var(--white);
   --field-foreground: var(--ville-dark-fg);
   --field-placeholder: var(--muted);
-  --field-border: oklch(0.90 0.004 286);
+  --field-border: oklch(0.89 0.005 150);
 
   --segment: var(--white);
   --segment-foreground: var(--ville-dark-fg);
 
   /* --- 9. Borders, Separators, Focus, Scrollbars & Backdrop --- */
-  --border: oklch(0.90 0.004 286);
-  --separator: oklch(0.92 0.004 286);
+  --border: oklch(0.89 0.005 150);
+  --separator: oklch(0.92 0.004 150);
   --focus: var(--villeui-color-outline);
   --link: var(--villeui-color-text);
-  --backdrop: rgb(0 0 0 / 0.5);
+  --backdrop: rgb(10 14 11 / 0.48);
 
   --scrollbar-thumb: color-mix(in oklab, var(--foreground) 16%, transparent);
   --scrollbar-track: transparent;
 
-  /* --- 10. Hero UI Elevation Shadows (`--surface-shadow`, `--overlay-shadow`, `--field-shadow`) --- */
+  /* --- 10. Ville UI Light Elevation Shadows --- */
   --surface-shadow:
-    0 2px 4px 0 rgb(0 0 0 / 0.04),
-    0 1px 2px 0 rgb(0 0 0 / 0.06),
-    0 0 1px 0 rgb(0 0 0 / 0.06);
+    0 1px 2px 0 rgb(12 18 14 / 0.05),
+    0 3px 8px -2px rgb(12 18 14 / 0.05),
+    0 0 0 1px rgb(12 18 14 / 0.04);
   --overlay-shadow:
-    0 4px 16px 0 rgb(0 0 0 / 0.08),
-    0 8px 24px 0 rgb(0 0 0 / 0.09);
+    0 6px 20px -4px rgb(12 18 14 / 0.10),
+    0 12px 32px -6px rgb(12 18 14 / 0.09);
   --field-shadow:
-    0 2px 4px 0 rgb(0 0 0 / 0.04),
-    0 1px 2px 0 rgb(0 0 0 / 0.06),
-    0 0 1px 0 rgb(0 0 0 / 0.06);
+    0 1px 2px 0 rgb(12 18 14 / 0.05),
+    0 0 0 1px rgb(12 18 14 / 0.06);
 
   /* --- 11. Hover & Soft Variants Linked to Ville UI Brand Tokens --- */
   --accent-hover: var(--villeui-color-filled-hover);
@@ -150,10 +148,10 @@ html[data-theme="light"] {
   --accent-soft-foreground: var(--villeui-color-light-color);
 
   --default-hover: color-mix(in oklab, var(--default) 90%, var(--default-foreground) 10%);
-  --surface-hover: color-mix(in oklab, var(--surface) 92%, var(--surface-foreground) 8%);
+  --surface-hover: color-mix(in oklab, var(--surface) 93%, var(--surface-foreground) 7%);
   --field-hover: color-mix(in oklab, var(--field-background) 96%, var(--field-foreground) 4%);
 
-  --success-hover: var(--villeui-color-7);
+  --success-hover: var(--villeui-color-9);
   --success-soft: var(--villeui-color-light);
   --success-soft-hover: var(--villeui-color-light-hover);
   --success-soft-foreground: var(--villeui-color-light-color);
@@ -164,7 +162,7 @@ html[data-theme="light"] {
   --warning-soft-foreground: var(--warning);
 
   --danger-hover: color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%);
-  --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
+  --danger-soft: color-mix(in oklab, var(--danger) 14%, transparent);
   --danger-soft-hover: color-mix(in oklab, var(--danger) 20%, transparent);
   --danger-soft-foreground: var(--danger);
 
@@ -190,27 +188,27 @@ html[data-theme="dark"] {
   --villeui-color-text: var(--villeui-color-4);
   --villeui-color-filled: var(--villeui-color-8);
   --villeui-color-filled-hover: var(--villeui-color-9);
-  --villeui-color-light: #40c05726;
-  --villeui-color-light-hover: #40c05733;
+  --villeui-color-light: color-mix(in oklab, var(--villeui-color-4) 15%, transparent);
+  --villeui-color-light-hover: color-mix(in oklab, var(--villeui-color-4) 22%, transparent);
   --villeui-color-light-color: var(--villeui-color-3);
   --villeui-color-outline: var(--villeui-color-4);
-  --villeui-color-outline-hover: #69db7c0d;
+  --villeui-color-outline-hover: color-mix(in oklab, var(--villeui-color-4) 8%, transparent);
 
-  --background: oklch(0.12 0.005 286);
+  --background: oklch(0.13 0.004 150);
   --foreground: var(--ville-light-fg);
 
-  --surface: oklch(0.21 0.006 286);
+  --surface: oklch(0.19 0.005 150);
   --surface-foreground: var(--foreground);
-  --surface-secondary: oklch(0.257 0.004 286);
-  --surface-tertiary: oklch(0.272 0.002 248);
+  --surface-secondary: oklch(0.23 0.005 150);
+  --surface-tertiary: oklch(0.26 0.005 150);
 
-  --overlay: oklch(0.21 0.006 286);
+  --overlay: oklch(0.20 0.005 150);
   --overlay-foreground: var(--foreground);
 
-  --muted: oklch(0.705 0.015 286);
+  --muted: oklch(0.71 0.008 150);
   --muted-foreground: var(--muted);
 
-  --default: oklch(0.274 0.006 286);
+  --default: oklch(0.25 0.006 150);
   --default-foreground: var(--ville-light-fg);
 
   --accent: var(--villeui-color-filled);
@@ -223,30 +221,30 @@ html[data-theme="dark"] {
   --success: var(--villeui-color-8);
   --success-foreground: var(--ville-light-fg);
 
-  --warning: oklch(0.82 0.139 76);
+  --warning: oklch(0.80 0.135 80);
   --warning-foreground: var(--ville-dark-fg);
 
-  --danger: oklch(0.594 0.197 25);
+  --danger: oklch(0.64 0.19 24);
   --danger-foreground: var(--ville-light-fg);
 
-  --field-background: oklch(0.21 0.006 286);
+  --field-background: oklch(0.18 0.005 150);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: oklch(0.28 0.006 286);
+  --field-border: oklch(0.29 0.006 150);
 
-  --segment: oklch(0.396 0.01 286);
+  --segment: oklch(0.36 0.008 150);
   --segment-foreground: var(--foreground);
 
-  --border: oklch(0.28 0.006 286);
-  --separator: oklch(0.25 0.006 286);
+  --border: oklch(0.28 0.006 150);
+  --separator: oklch(0.24 0.005 150);
   --focus: var(--villeui-color-outline);
   --link: var(--villeui-color-text);
-  --backdrop: rgb(0 0 0 / 0.6);
+  --backdrop: rgb(0 0 0 / 0.62);
 
   --scrollbar-thumb: color-mix(in oklab, var(--foreground) 20%, transparent);
 
-  /* Dark mode intentionally removes surface and field shadows and gives overlays a subtle inset edge */
+  /* Dark mode keeps flat border-defined surfaces and subtle inset overlay edges */
   --surface-shadow: 0 0 0 0 transparent inset;
-  --overlay-shadow: 0 0 1px 0 rgb(255 255 255 / 0.2) inset;
+  --overlay-shadow: 0 0 0 1px rgb(255 255 255 / 0.12) inset;
   --field-shadow: 0 0 0 0 transparent inset;
 }

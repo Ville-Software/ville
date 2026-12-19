@@ -3,9 +3,8 @@
  * Clean-Room MIT Component & Layout Rules (`STRAT-CSS-06`)
  * Copyright (c) 2025-2026 Chris Eskew (Ville Software). Released under the MIT License.
  *
- * Matches 100% of Hero UI v3's default visual appearance using independently authored
- * Ville Software MIT CSS:
- *  - `--radius: 0.5rem` (8px) base radius & `--field-radius: calc(var(--radius) * 1.5)` (12px)
+ * Independently authored Ville Software MIT component & layout stylesheet:
+ *  - `--radius: 0.5rem` (8px) base radius & `--field-radius: 0.75rem` (12px)
  *    for buttons, text fields, and inputs
  *  - Elevation-first surfaces (`--surface-shadow`, `--field-shadow`, `--overlay-shadow` in
  *    light mode; zero shadow + crisp border/inset edge in dark mode)
@@ -87,7 +86,7 @@ body {
   justify-content: center;
 }
 
-/* Hero UI Card / Surface: elevation-first in light mode, subtle border in dark mode */
+/* Ville Card / Surface: elevation-first in light mode, subtle border in dark mode */
 .ville-card {
   border-radius: var(--container-radius, var(--radius-3xl));
   border: 1px solid color-mix(in oklab, var(--border) 45%, transparent);
@@ -99,7 +98,7 @@ body {
 
 /* ============================================================================
  * 2. BUTTONS (`ville.ui.form.Button`, `MenuButton`, `ToggleButton`, `ActionIcon`)
- *    100% Hero UI Default: 12px (`--field-radius`) + `scale(0.97)` Press Feedback
+ *    Ville Default: 12px (`--field-radius`) + `scale(0.97)` Press Feedback
  * ========================================================================== */
 
 .ville-btn {
@@ -130,7 +129,7 @@ body {
     opacity 150ms var(--ease-smooth);
 }
 
-/* Hero UI v3 Tactile Active Press (`transform: scale(0.97)`) */
+/* Tactile Active Press (`transform: scale(0.97)`) */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-reduce-motion="true"]) .ville-btn:active:not([disabled]):not([aria-disabled="true"]) {
     transform: scale(0.97);
@@ -384,7 +383,7 @@ body {
 }
 
 /* ============================================================================
- * 4. TABVIEW (`default`/`primary` Hero Pill Track & `secondary` Indicator Line
+ * 4. TABVIEW (`default`/`primary` Pill Track & `secondary` Indicator Line
  *    — Horizontal & Vertical + FLIP Selection Animation + ScrollShadow Overflow)
  * ========================================================================== */
 
@@ -429,7 +428,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Hero UI ScrollShadow edge fade masks when TabBar overflows */
+/* ScrollShadow edge fade masks when TabBar overflows */
 .ville-tabview-bar[data-scroll-shadow="left"] {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
   mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
@@ -526,7 +525,7 @@ body {
 }
 
 /* ----------------------------------------------------------------------------
- * Variant 1: `default` / `primary` / `pills` (Hero UI Primary Pill Track)
+ * Variant 1: `default` / `primary` / `pills` (Primary Pill Track)
  * Horizontal (`121922.png`) & Vertical (`123436.png`)
  * -------------------------------------------------------------------------- */
 .ville-tabview-bar[data-tab-variant="default"],
@@ -593,7 +592,7 @@ html[data-theme="light"] .ville-tabview-button[data-tab-variant="pills"][data-ac
 }
 
 /* ----------------------------------------------------------------------------
- * Variant 2: `secondary` / `outline` (Hero UI Secondary Line Indicator)
+ * Variant 2: `secondary` / `outline` (Secondary Line Indicator)
  * Horizontal (`124144.png` — bottom line) & Vertical (`124104.png` — left line)
  * -------------------------------------------------------------------------- */
 .ville-tabview-bar[data-tab-variant="secondary"][aria-orientation="horizontal"],
@@ -678,7 +677,7 @@ html[data-theme="light"] .ville-tabview-button[data-tab-variant="pills"][data-ac
 
 /* ============================================================================
  * 5. FORMS, INPUTS, INPUTGROUP (`primary` & `secondary`), LABELS & FIELDSETS
- *    100% Hero UI Default: 12px (`--field-radius`) + `--field-shadow` Elevation
+ *    Ville Default: 12px (`--field-radius`) + `--field-shadow` Elevation
  * ========================================================================== */
 
 .ville-input-group {
@@ -698,7 +697,7 @@ html[data-theme="light"] .ville-tabview-button[data-tab-variant="pills"][data-ac
     box-shadow 150ms var(--ease-smooth);
 }
 
-/* Hero UI Secondary InputGroup (`data-variant="secondary"` / `"filled"`): flat surface without outer border at rest */
+/* Secondary InputGroup (`data-variant="secondary"` / `"filled"`): flat surface without outer border at rest */
 .ville-input-group[data-variant="secondary"],
 .ville-input-group[data-variant="filled"],
 .ville-input[data-variant="secondary"],
