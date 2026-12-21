@@ -33,6 +33,8 @@ Load the relevant `SKILL.md` before executing widget audits, Go-To-Market resear
 - **`.agents/skills/ville-brand-architect/SKILL.md`** — Enforces Ville Software & Ville UI brand architecture, purely technical-direct voice, anti-cliché rules, and canonical visual tokens (backed by [`BRAND_GUIDE.md`](./BRAND_GUIDE.md) and [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json)).
 - **`.agents/skills/ville-widget-parity-audit/SKILL.md`** — Executes Qooxdoo v7.9 class coverage confirmation, triage, and deep feature-level parity audits (`WAP-05` + `WAP-01..03`, `WAP-08`).
 - **`.agents/skills/ville-gtm-widget-inventory/SKILL.md`** — Builds the Go-To-Market cross-framework widget inventory (`<VENDOR>-<VER>-<WIDGET>`), applies the 1–5 Widget Fit Rubric, computes v1.0 Readiness %, and assigns gaps to releases (`WAP-06` + `WAP-01`, `WAP-03`, `WAP-04`, `WAP-07`).
+- **`.agents/skills/adapt-villeui-backend/SKILL.md`** — Adapts `@villeui/core` (`DataAdapter`, `Form#applyServerErrors`/`toPatch`, `Validator.fromJsonSchema`, `FetchStore`, `Transport` SSE/NDJSON) to any backend stack without bloating core, self-verified via `@villeui/core/testing`.
+- **`npx villeui-mcp` (`tools/villeui-mcp.js` / `@villeui/core/mcp`)** — Zero-dependency MCP JSON-RPC 2.0 stdio server exposing live class specs, design tokens, Qooxdoo v7.9 mappings, Origins Lineage, backend shapes, and Baseline 2025/2026 rules.
 
 ## 4. Verification Commands
 Run before marking any widget or core change complete:
