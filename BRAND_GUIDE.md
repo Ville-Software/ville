@@ -70,6 +70,12 @@ All exact color, surface, radius, typography, and shadow tokens live in [`DESIGN
     * **Pride Rainbow & Fire Editions:** Expressive seasonal / high-contrast dark-mode editions (`villeui_logo_fire_solar.png`, `villeui_logo_fire_blue.png`).
     * **Pure-CSS Widget Loaders:** 6 GPU-composited SVG loaders (`Leaf Wave`, `Breathing Fan`, `Stem Bloom`, `Vector Outline Trace`, `Lean Orbit Ring`, `Raised Depth Ripple`), all honoring `prefers-reduced-motion: reduce`.
 
+### Tactile Surface, Emboss & Subtle macOS-Glass Direction (Saved 2026-12-20)
+* **Visual Archive:** All 6 embossed/neumorphic card studies, the engraved green groove markers, and the frosted macOS-glass + tactile emboss `ville` theme study are preserved live in `villewebsites/concepts/ville-brand-kit.html#tactile-surfaces`.
+* **Ville Software Locked Card Surface (`Option 5 — Neumorphic Emboss + Subtle Ville Green Base Rim`):** Soft `148deg` convex surface gradient + top-left inner/outer specular highlight + whisper-thin `-1.5px 2px` Ville green base rim + grounded soft bottom-right shadow (tuned separately for warm-stone light `#eeece6` and obsidian dark `#0d0e10`).
+* **Engraved / Inset Rounded Green Grooves:** Pill-ended recessed marker grooves (`24×4px` eyebrow, `34×5px` section headers) using a dark top interior shadow, subtle green floor gradient, and crisp `1px` lower catch-light edge.
+* **`ville` Default Theme Differentiation Opportunity:** Blend **Option 5 / Option 6** convex top-edge specular highlights and subtle green under-rims with restrained macOS-style translucent frost (`backdrop-filter: blur(14px) saturate(1.35)`) on floating chrome, panels, and popovers to give the clean-room MIT `ville` theme a distinct tactile identity of its own.
+
 ### Accessibility & Standards Contract
 * Enforce WCAG contrast (`>= 4.5:1` body text, `>= 3:1` UI controls) in both Light (`#fafafa` / `oklch(0.975 0.002 150)`) and Dark (`#0a0b0c` / `oklch(0.13 0.004 150)`) modes.
 * Prefer system-aware `<meta name="color-scheme" content="light dark">` + CSS `light-dark()` with `@media (prefers-color-scheme: dark)` fallback.
