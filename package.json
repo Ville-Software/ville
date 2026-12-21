@@ -17,11 +17,16 @@
   ],
   "files": [
     "dist",
+    "docs/BUILD_AND_DEPLOY.md",
     "source/class/ville",
     "source/resource/ville",
+    "llms/migration/QX7_TO_VILLEUI_CLASS_MAP.json",
     "tools/build-core-package.js",
     "tools/vite-plugin-villeui.js",
+    "tools/turbopack-loader-villeui.js",
     "tools/check-bundle-budgets.js",
+    "tools/check-modern-web-guidance.js",
+    "tools/optimize-plotly.js",
     "tools/ville-migrate.js",
     "tools/ville-own.js",
     "tools/ville-icons.js",
@@ -30,6 +35,8 @@
     "tools/baseline-features.json",
     "tools/build-ssg-site.js",
     "tools/test-kernel-contracts.js",
+    "THIRD_PARTY_LICENSES.md",
+    "BRAND_GUIDE.md",
     "Manifest.json"
   ],
   "exports": {
@@ -90,6 +97,9 @@
       "default": "./dist/esm/themes/*.js"
     },
     "./vite": "./tools/vite-plugin-villeui.js",
+    "./turbopack": "./tools/turbopack-loader-villeui.js",
+    "./plotly": "./tools/optimize-plotly.js",
+    "./mwg": "./tools/check-modern-web-guidance.js",
     "./ssg": "./tools/build-ssg-site.js",
     "./migrate": "./tools/ville-migrate.js",
     "./own": "./tools/ville-own.js",

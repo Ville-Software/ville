@@ -152,15 +152,23 @@ function runRiskAudit() {
       : `Leaks detected: ${leakingFiles.join("; ")}`
   );
 
-  const compileJson = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "compile.json"), "utf8")
-  );
-  const excludes = (compileJson.targets && compileJson.targets[0] && compileJson.targets[0].exclude) || [];
+  const compileJsonPath = path.join(ROOT, "compile.json");
+  const hasCompileJson = fs.existsSync(compileJsonPath);
+  let compileClean = true;
+  let compileDetail = "Retired (Zero-Compiler ES2025 package — no compile.json required)";
+  if (hasCompileJson) {
+    const compileJson = JSON.parse(fs.readFileSync(compileJsonPath, "utf8"));
+    const excludes = (compileJson.targets && compileJson.targets[0] && compileJson.targets[0].exclude) || [];
+    compileClean = excludes.length === 0;
+    compileDetail = `compile.json exclude count: ${excludes.length}`;
+  }
+  const deps = Object.assign({}, pkg.dependencies || {}, pkg.devDependencies || {}, pkg.peerDependencies || {});
+  const qooxdooDeps = Object.keys(deps).filter((d) => d.startsWith("@qooxdoo/"));
   record(
     "Pillar 2: Zero Legacy Leaks",
-    "compile.json has zero hidden legacy excludes (exclude: [])",
-    excludes.length === 0,
-    `compile.json exclude count: ${excludes.length}`
+    "Zero @qooxdoo/* package dependencies and zero hidden compile.json excludes",
+    compileClean && qooxdooDeps.length === 0,
+    `${compileDetail}; @qooxdoo/* deps: ${qooxdooDeps.length}`
   );
 
   // -------------------------------------------------------------------------
@@ -214,11 +222,17 @@ function runRiskAudit() {
   const mapObj = hasMap ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : { classes: {} };
   const mappedCount = Object.keys(mapObj.classes || {}).length;
 
+  const pkgFiles = Array.isArray(pkg.files) ? pkg.files : [];
+  const hasRequiredTarballFiles =
+    pkgFiles.includes("llms/migration/QX7_TO_VILLEUI_CLASS_MAP.json") &&
+    pkgFiles.includes("THIRD_PARTY_LICENSES.md") &&
+    pkgFiles.includes("tools/turbopack-loader-villeui.js");
+
   record(
     "Pillar 4: Agent & Package Integrity",
-    "Calibrated Qx7 Class Map (65+ symbols) & Agnostic @villeui/core/kernel present",
-    hasMap && mappedCount >= 60 && hasDistKernel,
-    `QX7_TO_VILLEUI_CLASS_MAP.json=${mappedCount} classes, dist/kernel.mjs=${hasDistKernel}`
+    "Calibrated Qx7 Class Map (65+ symbols), Agnostic Kernel & Complete npm Tarball Files",
+    hasMap && mappedCount >= 60 && hasDistKernel && hasRequiredTarballFiles,
+    `QX7_TO_VILLEUI_CLASS_MAP.json=${mappedCount} classes, dist/kernel.mjs=${hasDistKernel}, npmFilesComplete=${hasRequiredTarballFiles}`
   );
 
   return {

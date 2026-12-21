@@ -490,6 +490,19 @@ function transformQxSource(code, id, ctx) {
   return `${preamble}\n${transformed}${suffix}`;
 }
 
+const COMPAT_THEME_NAMES = new Set(["fluent", "carbon", "mui", "mantine", "shadcn", "graphite"]);
+
+function resolveThemePaths(themeName) {
+  const raw = String(themeName || "").trim().replace(/^compat\//, "");
+  const normalized = raw === "obsidian" ? "graphite" : raw;
+  const isCompat = COMPAT_THEME_NAMES.has(normalized);
+  const sub = isCompat ? `compat/${normalized}` : normalized;
+  return {
+    themeJs: path.join(CORE_ROOT, `dist/esm/themes/${sub}.js`).replace(/\\/g, "/"),
+    themeCss: path.join(CORE_ROOT, `dist/themes/${sub}.css`).replace(/\\/g, "/")
+  };
+}
+
 /**
  * Vite / Rollup / Rolldown plugin factory for `@villeui/core`.
  *
@@ -562,12 +575,7 @@ function villeuiPlugin(options = {}) {
       }
       if (id === RESOLVED_THEME_ID) {
         if (!theme) return `export default null;\n`;
-        const themeJs = path
-          .join(CORE_ROOT, `dist/esm/themes/${theme}.js`)
-          .replace(/\\/g, "/");
-        const themeCss = path
-          .join(CORE_ROOT, `dist/themes/${theme}.css`)
-          .replace(/\\/g, "/");
+        const { themeJs, themeCss } = resolveThemePaths(theme);
         const metaJs = path
           .join(CORE_ROOT, "dist/esm/ui/theme/manager/Meta.js")
           .replace(/\\/g, "/");
@@ -585,12 +593,19 @@ function villeuiPlugin(options = {}) {
 
     transform(code, id) {
       const cleanId = id.split("?")[0];
-      if (!cleanId.endsWith(".js") && !cleanId.endsWith(".mjs")) return null;
-      if (cleanId.includes("/node_modules/") || cleanId.startsWith(path.join(CORE_ROOT, "dist"))) {
+      const normalizedId = cleanId.replace(/\\/g, "/");
+      if (!normalizedId.endsWith(".js") && !normalizedId.endsWith(".mjs")) return null;
+      if (
+        normalizedId.includes("/node_modules/") ||
+        normalizedId.startsWith(path.join(CORE_ROOT, "dist").replace(/\\/g, "/"))
+      ) {
         return null;
       }
 
-      const inClassRoot = absClassRoots.some((r) => cleanId.startsWith(r + path.sep));
+      const inClassRoot = absClassRoots.some((r) => {
+        const normRoot = r.replace(/\\/g, "/");
+        return normalizedId.startsWith(normRoot + "/");
+      });
       if (!inClassRoot) return null;
 
       if (!coreManifest) coreManifest = loadCoreManifest();
@@ -617,3 +632,6 @@ module.exports.transformQxSource = transformQxSource;
 module.exports.transformQx7SuperCalls = transformQx7SuperCalls;
 module.exports.stripCommentsAndStrings = stripCommentsAndStrings;
 module.exports.loadCoreManifest = loadCoreManifest;
+module.exports.loadQxClassMap = loadQxClassMap;
+module.exports.walkLocalClassRoots = walkLocalClassRoots;
+module.exports.resolveThemePaths = resolveThemePaths;

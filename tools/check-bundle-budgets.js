@@ -16,6 +16,7 @@ const path = require("path");
 const zlib = require("zlib");
 const esbuild = require("esbuild");
 const { transformQxSource, loadCoreManifest } = require("./vite-plugin-villeui.js");
+const turbopackLoader = require("./turbopack-loader-villeui.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const DIST_DIR = path.join(ROOT, "dist");
@@ -208,6 +209,79 @@ function runBundleBudgetAudit() {
         sandbox.globalThis = sandbox;
         vm.runInNewContext(ambientRes.code.replace(/\bexport\s+default\b[\s\S]*$/m, ""), sandbox);
         assert.strictEqual(sandbox.__AMBIENT_OK__, 2, "Ambient QxDX bundle executes & mounts 2 children");
+      }
+    ]
+  );
+
+  // 5. Gear 2 + Turbopack / Webpack 5 Tree-Shaking & Ambient Loader Gate (`@villeui/core/turbopack`)
+  const esmPkg = JSON.parse(fs.readFileSync(path.join(DIST_DIR, "esm/package.json"), "utf8"));
+  assert.strictEqual(esmPkg.type, "module", "dist/esm/package.json declares type=module");
+  assert.ok(
+    Array.isArray(esmPkg.sideEffects) &&
+      esmPkg.sideEffects.length === 1 &&
+      esmPkg.sideEffects[0] === "./kernel.js",
+    "dist/esm/package.json declares sideEffects: ['./kernel.js'] for Turbopack/Webpack 5 tree-shaking"
+  );
+
+  const turboFixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), "ville-turbo-"));
+  const turboClassRoot = path.join(turboFixtureDir, "source/class/demo");
+  fs.mkdirSync(turboClassRoot, { recursive: true });
+  const turboResourcePath = path.join(turboClassRoot, "TurboForm.js");
+  const turboSource = [
+    `qx.Class.define("demo.TurboForm", {`,
+    `  extend: ville.ui.core.Box,`,
+    `  construct() {`,
+    `    super("section");`,
+    `    const b = new ville.ui.form.Button("Deploy");`,
+    `    this.add(b);`,
+    `  }`,
+    `});`,
+    `globalThis.__TURBO_OK__ = new demo.TurboForm().getChildren().length;`
+  ].join("\n");
+  fs.writeFileSync(turboResourcePath, turboSource, "utf8");
+
+  let turboRes;
+  try {
+    const turboTransformed = turbopackLoader.call(
+      {
+        resourcePath: turboResourcePath,
+        rootContext: turboFixtureDir,
+        getOptions: () => ({
+          classRoots: ["source/class"],
+          compatQx7Super: true,
+          usePackageSpecifiers: false
+        })
+      },
+      turboSource
+    );
+    turboRes = bundleFixture(
+      [
+        `import { PartLoader, DataArray } from "@villeui/core";`,
+        turboTransformed,
+        `globalThis.__TURBO_KERNEL_EXPORTS__ = typeof PartLoader?.require === "function" && typeof DataArray === "function";`
+      ].join("\n"),
+      "turbopack-loader"
+    );
+  } finally {
+    fs.rmSync(turboFixtureDir, { recursive: true, force: true });
+  }
+  const turboHas = (sub) => turboRes.inputs.some((p) => p.includes(sub));
+  check(
+    `Gear 2: Turbopack Loader & PartLoader/DataArray Exports (${turboRes.inputCount} modules)`,
+    turboRes.rawBytes,
+    turboRes.gzipBytes,
+    45,
+    [
+      () => assert.strictEqual(turboHas("ui/table/Table.js"), false, "0 bytes of Table"),
+      () => assert.strictEqual(turboHas("native/Element.js"), false, "0 bytes of NativeScript bridge"),
+      () => assert.strictEqual(turboHas("DuckDBService.js"), false, "0 bytes of DuckDBService"),
+      () => {
+        const vm = require("vm");
+        const sandbox = { console, setTimeout, clearTimeout, queueMicrotask, URL, URLSearchParams, AbortController };
+        sandbox.globalThis = sandbox;
+        vm.runInNewContext(turboRes.code.replace(/\bexport\s+default\b[\s\S]*$/m, ""), sandbox);
+        assert.strictEqual(sandbox.__TURBO_OK__, 1, "Turbopack-transformed ambient QxDX executes cleanly");
+        assert.strictEqual(sandbox.__TURBO_KERNEL_EXPORTS__, true, "Named PartLoader & DataArray ESM exports resolve");
       }
     ]
   );

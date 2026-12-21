@@ -3233,4 +3233,6 @@ globalThis.qx.$$keep = globalThis.qx.$$keep || function () {};
 export const ville = globalThis.ville;
 export const qx = globalThis.qx;
 export const TrustedTypes = globalThis.ville.core.TrustedTypes;
+export const PartLoader = globalThis.ville.io.PartLoader;
+export const DataArray = globalThis.ville.data.Array;
 export default ville;

@@ -5,12 +5,12 @@
  * Packages all pure Path B `ville.*` classes from `source/class/ville/**` and
  * `compiled/source/transpiled/ville/**` (topologically ordered via load dependencies
  * and standalone source header inspection) into a clean, side-effect-safe `dist/`
- * distribution ready for Vite 8, Laravel 13 + Inertia v3, Node SSR, and NativeScript V8:
+ * distribution ready for Vite 6+, Turbopack, Laravel 13 + Inertia v3, Node SSR, and NativeScript V8:
  *  - `dist/kernel.mjs` & `dist/kernel.cjs` & `dist/kernel.d.ts` (`@villeui/core/kernel`)
  *  - `dist/index.mjs` & `dist/index.cjs` & `dist/index.d.ts` (`@villeui/core`)
  *  - `dist/ssr.mjs` & `dist/ssr.cjs` & `dist/ssr.d.ts` (`@villeui/core/ssr`)
  *  - `dist/nativescript.mjs` & `dist/nativescript.cjs` & `dist/nativescript.d.ts` (`@villeui/core/nativescript`)
- *  - `dist/villeui.css` & `dist/themes/{ville,mantine,obsidian,shadcn,fluent,carbon,mui}.css`
+ *  - `dist/villeui.css`, `dist/themes/{ville,clean}.css`, and `dist/themes/compat/{fluent,carbon,mui,mantine,shadcn,graphite}.css`
  */
 
 const fs = require("fs");
@@ -619,8 +619,13 @@ function buildCorePackage() {
   fs.rmSync(esmDir, { recursive: true, force: true });
   fs.mkdirSync(esmDir, { recursive: true });
 
-  // Emit dist/esm/package.json with { "type": "module" } to avoid Node CJS-vs-ESM reparsing warnings
-  fs.writeFileSync(path.join(esmDir, "package.json"), JSON.stringify({ type: "module" }, null, 2) + "\n", "utf8");
+  // Emit dist/esm/package.json with explicit "sideEffects" so Turbopack and Webpack 5
+  // (which inspect the nearest package.json) preserve barrel tree-shaking across dist/esm/**
+  fs.writeFileSync(
+    path.join(esmDir, "package.json"),
+    JSON.stringify({ type: "module", sideEffects: ["./kernel.js"] }, null, 2) + "\n",
+    "utf8"
+  );
 
   // Idempotent kernel ESM module
   const esmKernelSrc = [
@@ -632,6 +637,8 @@ function buildCorePackage() {
     `export const ville = globalThis.ville;`,
     `export const qx = globalThis.qx;`,
     `export const TrustedTypes = globalThis.ville.core.TrustedTypes;`,
+    `export const PartLoader = globalThis.ville.io.PartLoader;`,
+    `export const DataArray = globalThis.ville.data.Array;`,
     `export default ville;`,
     ``
   ].join("\n");
@@ -766,7 +773,7 @@ function buildCorePackage() {
   // Tree-shakeable root ESM barrel (`dist/esm/index.js`)
   const barrelLines = [
     `/* @villeui/core v${pkgVersion} — Modular Tree-Shakeable ESM Entrypoint */`,
-    `export { ville, qx, TrustedTypes, default } from "./kernel.js";`
+    `export { ville, qx, TrustedTypes, PartLoader, DataArray, default } from "./kernel.js";`
   ];
   for (const [exportName, dotPath] of Object.entries(NAMED_EXPORT_MAP)) {
     if (!classSet.has(dotPath)) continue;
@@ -900,7 +907,7 @@ function buildCorePackage() {
     "utf8"
   );
 
-  // 5. Standalone 7-Theme CSS Stylesheets (`dist/villeui.css` & `dist/themes/*.css`)
+  // 5. Standalone 8-Theme CSS Stylesheets (`dist/villeui.css`, `dist/themes/*.css` & `dist/themes/compat/*.css`)
   const emittedThemes = buildStandaloneThemeCss(cwd, distDir);
 
   console.log(

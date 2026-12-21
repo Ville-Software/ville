@@ -1,5 +1,5 @@
 /* @villeui/core v1.0.0 — Modular Tree-Shakeable ESM Entrypoint */
-export { ville, qx, TrustedTypes, default } from "./kernel.js";
+export { ville, qx, TrustedTypes, PartLoader, DataArray, default } from "./kernel.js";
 export { Router } from "./core/Router.js";
 export { WorkerClient } from "./core/WorkerClient.js";
 export { Transport } from "./io/Transport.js";
