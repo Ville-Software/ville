@@ -1,8 +1,10 @@
 /* @villeui/core v1.0.0 — Modular Tree-Shakeable ESM Entrypoint */
 export { ville, qx, TrustedTypes, PartLoader, DataArray, default } from "./kernel.js";
 export { Router } from "./core/Router.js";
+export { Pwa } from "./core/Pwa.js";
 export { WorkerClient } from "./core/WorkerClient.js";
 export { Transport } from "./io/Transport.js";
+export { DataAdapter } from "./data/DataAdapter.js";
 export { DuckDBService } from "./data/DuckDBService.js";
 export { Fetch as FetchStore } from "./data/store/Fetch.js";
 export { Form as FormController } from "./data/controller/Form.js";
@@ -12,6 +14,7 @@ export { Tree as TreeController } from "./data/controller/Tree.js";
 export { Manager as LocaleManager } from "./locale/Manager.js";
 export { Json as JsonMarshal } from "./data/marshal/Json.js";
 export { Serializer } from "./html/Serializer.js";
+export { Hydrator } from "./html/Hydrator.js";
 export { Element as HtmlElement } from "./html/Element.js";
 export { Input as HtmlInput } from "./html/Input.js";
 export { Text as HtmlText } from "./html/Text.js";
@@ -48,6 +51,7 @@ export { Title } from "./ui/typography/Title.js";
 export { Text } from "./ui/typography/Text.js";
 export { Typography } from "./ui/typography/Typography.js";
 export { Form } from "./ui/form/Form.js";
+export { Validator } from "./ui/form/Validator.js";
 export { Label as FormLabel } from "./ui/form/Label.js";
 export { Single as SingleFormRenderer } from "./ui/form/renderer/Single.js";
 export { FieldSet } from "./ui/form/FieldSet.js";

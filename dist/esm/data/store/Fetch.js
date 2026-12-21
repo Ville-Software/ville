@@ -1,8 +1,9 @@
 import { ville, qx } from "../../kernel.js";
-import __dep_0 from "../marshal/Json.js";
+import __dep_0 from "../DataAdapter.js";
+import __dep_1 from "../marshal/Json.js";
 
 export const Fetch = /*#__PURE__*/ (() => {
-  qx.$$keep(__dep_0);
+  qx.$$keep(__dep_0, __dep_1);
   if (!globalThis.ville?.data?.store?.Fetch) {
 /**
  * Browser-native `fetch()` + `AbortController` full-verb reactive HTTP/JSON store
@@ -50,6 +51,8 @@ qx.Class.define("ville.data.store.Fetch", {
     this.__requestInit = requestInit ? Object.assign({}, requestInit) : null;
     this.__customHeaders = {};
     this.__fetchImpl = null;
+    this.__etagCache = new Map();
+    this.__lastPageMeta = null;
 
     if (requestInit) {
       if (requestInit.method) {
@@ -66,6 +69,21 @@ qx.Class.define("ville.data.store.Fetch", {
       }
       if (requestInit.autoFetch !== undefined) {
         this.setAutoFetch(Boolean(requestInit.autoFetch));
+      }
+      if (requestInit.adapter !== undefined) {
+        this.setAdapter(requestInit.adapter);
+      }
+      if (requestInit.csrfCookie !== undefined) {
+        this.setCsrfCookie(requestInit.csrfCookie);
+      }
+      if (requestInit.csrfHeader !== undefined) {
+        this.setCsrfHeader(requestInit.csrfHeader);
+      }
+      if (requestInit.useEtag !== undefined) {
+        this.setUseEtag(Boolean(requestInit.useEtag));
+      }
+      if (requestInit.autoIdempotency !== undefined) {
+        this.setAutoIdempotency(Boolean(requestInit.autoIdempotency));
       }
     }
 
@@ -242,6 +260,56 @@ qx.Class.define("ville.data.store.Fetch", {
       check: "Integer",
       nullable: true,
       init: null
+    },
+
+    /**
+     * Optional backend contract adapter preset (`"offset"`, `"laravel"`, `"spring"`,
+     * `"drf"`, `"cursor"`) or custom `IDataAdapter` / `ville.data.DataAdapter` instance
+     * (`STRAT-CORE-15`). When set, responses are normalized via `DataAdapter.parseResponse()`
+     * and pagination metadata is exposed via `getLastPageMeta()`.
+     */
+    adapter: {
+      nullable: true,
+      init: null,
+      event: "changeAdapter"
+    },
+
+    /**
+     * Optional CSRF cookie name read on mutating HTTP requests (`POST`, `PUT`, `PATCH`,
+     * `DELETE`), e.g. `"XSRF-TOKEN"` (Laravel) or `"csrftoken"` (Django).
+     */
+    csrfCookie: {
+      check: "String",
+      nullable: true,
+      init: null
+    },
+
+    /**
+     * Optional CSRF HTTP request header name paired with `csrfCookie`, e.g.
+     * `"X-XSRF-TOKEN"` (Laravel) or `"X-CSRFToken"` (Django).
+     */
+    csrfHeader: {
+      check: "String",
+      nullable: true,
+      init: null
+    },
+
+    /**
+     * When `true`, caches response `ETag` values per URL, sends `If-None-Match` on
+     * subsequent `GET` requests, and cleanly preserves cached data on `304 Not Modified`.
+     */
+    useEtag: {
+      check: "Boolean",
+      init: false
+    },
+
+    /**
+     * When `true`, automatically attaches a unique `Idempotency-Key` header on `POST`
+     * and `PATCH` requests unless explicitly provided.
+     */
+    autoIdempotency: {
+      check: "Boolean",
+      init: false
     }
   },
 
@@ -263,6 +331,148 @@ qx.Class.define("ville.data.store.Fetch", {
 
     /** @type {Function|null} @private */
     __fetchImpl: null,
+
+    /** @type {Map<string, { etag: string, response: any, model: any, pageMeta: Object|null }>|null} @private */
+    __etagCache: null,
+
+    /** @type {Object|null} @private */
+    __lastPageMeta: null,
+
+    /**
+     * Returns pagination metadata extracted from the most recent adapter-normalized
+     * response (`{ total, page, pageSize, nextCursor, prevCursor, hasMore, meta }`),
+     * or `null` when no `adapter` is configured.
+     *
+     * @returns {Object|null}
+     */
+    getLastPageMeta() {
+      return this.__lastPageMeta;
+    },
+
+    /**
+     * Clears cached `ETag` entries (for a single URL or the entire store cache).
+     *
+     * @param {string} [url] Optional URL key to evict.
+     * @returns {this}
+     */
+    clearEtagCache(url) {
+      if (this.__etagCache) {
+        if (url != null) {
+          this.__etagCache.delete(url);
+        } else {
+          this.__etagCache.clear();
+        }
+      }
+      return this;
+    },
+
+    /**
+     * Checks whether a header name is already present in `headers` (case-insensitive).
+     *
+     * @param {Object<string, string>} headers
+     * @param {string} name
+     * @returns {boolean}
+     * @private
+     */
+    __hasHeader(headers, name) {
+      if (!headers || !name) return false;
+      const lower = name.toLowerCase();
+      return Object.keys(headers).some((k) => k.toLowerCase() === lower);
+    },
+
+    /**
+     * Reads and `decodeURIComponent`-decodes a cookie value by name from `cookieSource`
+     * or `document.cookie` (critical for Laravel's URL-encoded `XSRF-TOKEN` cookie).
+     *
+     * @param {string} cookieName
+     * @param {string|null} [cookieSource]
+     * @returns {string|null}
+     * @private
+     */
+    __readCookie(cookieName, cookieSource) {
+      if (!cookieName) return null;
+      const rawCookies =
+        typeof cookieSource === "string"
+          ? cookieSource
+          : typeof document !== "undefined" && typeof document.cookie === "string"
+          ? document.cookie
+          : "";
+      if (!rawCookies) return null;
+      const prefix = `${cookieName}=`;
+      const parts = rawCookies.split(";");
+      for (let i = 0; i < parts.length; i++) {
+        const entry = parts[i].trim();
+        if (entry.startsWith(prefix)) {
+          const val = entry.slice(prefix.length);
+          try {
+            return decodeURIComponent(val);
+          } catch (_) {
+            return val;
+          }
+        }
+      }
+      return null;
+    },
+
+    /**
+     * Generates a UUID v4 idempotency key via `crypto.randomUUID()` with safe fallback.
+     *
+     * @returns {string}
+     * @private
+     */
+    __generateIdempotencyKey() {
+      if (
+        typeof globalThis.crypto !== "undefined" &&
+        typeof globalThis.crypto.randomUUID === "function"
+      ) {
+        return globalThis.crypto.randomUUID();
+      }
+      return `ville-${Date.now().toString(36)}-${Math.random()
+        .toString(36)
+        .slice(2, 12)}`;
+    },
+
+    /**
+     * Looks up a response header case-insensitively across both `Headers` and plain objects.
+     *
+     * @param {Headers|Object|null} headers
+     * @param {string} name
+     * @returns {string|null}
+     * @private
+     */
+    __getResponseHeader(headers, name) {
+      if (!headers || !name) return null;
+      if (typeof headers.get === "function") {
+        return headers.get(name);
+      }
+      if (name in headers) {
+        return headers[name];
+      }
+      const lower = name.toLowerCase();
+      for (const [k, v] of Object.entries(headers)) {
+        if (k.toLowerCase() === lower) {
+          return v;
+        }
+      }
+      return null;
+    },
+
+    /**
+     * Returns `true` if `model` is currently pinned inside the `ETag` cache.
+     *
+     * @param {*} model
+     * @returns {boolean}
+     * @private
+     */
+    __isModelInEtagCache(model) {
+      if (!model || !this.__etagCache) return false;
+      for (const entry of this.__etagCache.values()) {
+        if (entry && entry.model === model) {
+          return true;
+        }
+      }
+      return false;
+    },
 
     /**
      * Injects a custom `fetch(url, init)` implementation (useful for unit testing,
@@ -471,7 +681,28 @@ qx.Class.define("ville.data.store.Fetch", {
       if (!rawUrl) {
         throw new Error("ville.data.store.Fetch.request() requires a URL.");
       }
-      const resolvedUrl = this._resolveUrl(rawUrl, options.queryParams);
+      let effectiveQueryParams = options.queryParams;
+      const activeAdapter = options.adapter ?? this.getAdapter();
+      if (options.query && typeof options.query === "object") {
+        const adapted = ville.data.DataAdapter.buildQuery(
+          options.query,
+          activeAdapter || "offset"
+        );
+        if (effectiveQueryParams instanceof URLSearchParams) {
+          const merged = new URLSearchParams(adapted);
+          for (const [k, v] of effectiveQueryParams.entries()) {
+            merged.set(k, v);
+          }
+          effectiveQueryParams = merged;
+        } else {
+          effectiveQueryParams = Object.assign(
+            {},
+            adapted,
+            effectiveQueryParams || {}
+          );
+        }
+      }
+      const resolvedUrl = this._resolveUrl(rawUrl, effectiveQueryParams);
       return this._createRequest(resolvedUrl, options);
     },
 
@@ -690,6 +921,60 @@ qx.Class.define("ville.data.store.Fetch", {
         overrideInit?.headers || {}
       );
 
+      // CSRF cookie -> header injection on mutating verbs (`POST`, `PUT`, `PATCH`, `DELETE`)
+      const isMutating =
+        effectiveMethod === "POST" ||
+        effectiveMethod === "PUT" ||
+        effectiveMethod === "PATCH" ||
+        effectiveMethod === "DELETE";
+      const csrfCookieName = overrideInit?.csrfCookie ?? this.getCsrfCookie();
+      if (isMutating && csrfCookieName) {
+        const csrfHeaderName =
+          overrideInit?.csrfHeader ??
+          this.getCsrfHeader() ??
+          (csrfCookieName === "csrftoken" ? "X-CSRFToken" : "X-XSRF-TOKEN");
+        if (!this.__hasHeader(mergedHeaders, csrfHeaderName)) {
+          const csrfToken = this.__readCookie(
+            csrfCookieName,
+            overrideInit?.cookieSource
+          );
+          if (csrfToken) {
+            mergedHeaders[csrfHeaderName] = csrfToken;
+          }
+        }
+      }
+
+      // Idempotency-Key header injection (`idempotencyKey` or `autoIdempotency` on POST/PATCH)
+      const explicitIdempotencyKey = overrideInit?.idempotencyKey;
+      const autoIdem = Boolean(
+        overrideInit?.autoIdempotency ?? this.getAutoIdempotency()
+      );
+      if (
+        explicitIdempotencyKey != null &&
+        explicitIdempotencyKey !== "" &&
+        !this.__hasHeader(mergedHeaders, "Idempotency-Key")
+      ) {
+        mergedHeaders["Idempotency-Key"] = String(explicitIdempotencyKey);
+      } else if (
+        autoIdem &&
+        (effectiveMethod === "POST" || effectiveMethod === "PATCH") &&
+        !this.__hasHeader(mergedHeaders, "Idempotency-Key")
+      ) {
+        mergedHeaders["Idempotency-Key"] = this.__generateIdempotencyKey();
+      }
+
+      // Conditional GET `If-None-Match` ETag header
+      const useEtag = Boolean(overrideInit?.useEtag ?? this.getUseEtag());
+      if (
+        useEtag &&
+        effectiveMethod === "GET" &&
+        this.__etagCache &&
+        this.__etagCache.has(url) &&
+        !this.__hasHeader(mergedHeaders, "If-None-Match")
+      ) {
+        mergedHeaders["If-None-Match"] = this.__etagCache.get(url).etag;
+      }
+
       const rawBody =
         overrideInit && "body" in overrideInit
           ? overrideInit.body
@@ -713,8 +998,16 @@ qx.Class.define("ville.data.store.Fetch", {
       );
 
       delete init.queryParams;
+      delete init.query;
       delete init.responseType;
       delete init.autoFetch;
+      delete init.adapter;
+      delete init.csrfCookie;
+      delete init.csrfHeader;
+      delete init.cookieSource;
+      delete init.useEtag;
+      delete init.idempotencyKey;
+      delete init.autoIdempotency;
 
       if (preparedBody !== undefined) {
         init.body = preparedBody;
@@ -752,6 +1045,27 @@ qx.Class.define("ville.data.store.Fetch", {
           this.setResponseHeaders(Object.fromEntries(response.headers.entries()));
         } else if (response.headers && typeof response.headers === "object") {
           this.setResponseHeaders(Object.assign({}, response.headers));
+        }
+
+        // Clean `304 Not Modified` handling when `useEtag` is enabled
+        if (response.status === 304 && useEtag) {
+          const cached = this.__etagCache ? this.__etagCache.get(url) : null;
+          if (cached) {
+            this.__lastPageMeta = cached.pageMeta ?? null;
+            if (this.getResponse() !== cached.response) {
+              this.setResponse(cached.response);
+            }
+            if (this.getModel() !== cached.model) {
+              this.setModel(cached.model);
+            }
+          }
+          const activeModel = cached ? cached.model : this.getModel();
+          this.__abortController = null;
+          this.setLoading(false);
+          this.setState("completed");
+          this.fireDataEvent("loaded", activeModel);
+          this.fireDataEvent("success", activeModel);
+          return activeModel;
         }
 
         if (!response.ok) {
@@ -797,18 +1111,60 @@ qx.Class.define("ville.data.store.Fetch", {
           data = this._delegate.manipulateData(data);
         }
 
+        const activeAdapter = overrideInit?.adapter ?? this.getAdapter();
+        let marshalSource = data;
+        if (
+          activeAdapter &&
+          effectiveResponseType === "json" &&
+          data !== null &&
+          typeof data === "object"
+        ) {
+          const normalizedPage = ville.data.DataAdapter.parseResponse(
+            data,
+            activeAdapter
+          );
+          this.__lastPageMeta = {
+            total: normalizedPage.total,
+            page: normalizedPage.page,
+            pageSize: normalizedPage.pageSize,
+            nextCursor: normalizedPage.nextCursor,
+            prevCursor: normalizedPage.prevCursor,
+            hasMore: normalizedPage.hasMore,
+            meta: normalizedPage.meta
+          };
+          marshalSource = normalizedPage.items;
+        } else {
+          this.__lastPageMeta = null;
+        }
+
         this.setResponse(data);
 
         const oldModel = this.getModel();
         const newModel =
-          effectiveResponseType === "json" && data !== null && typeof data === "object"
-            ? this._marshaler.toModel(data, true)
-            : data;
+          effectiveResponseType === "json" &&
+          marshalSource !== null &&
+          typeof marshalSource === "object"
+            ? this._marshaler.toModel(marshalSource, true)
+            : marshalSource;
         this.setModel(newModel);
+
+        // Cache ETag + response/model snapshot for future conditional GETs
+        if (useEtag && effectiveMethod === "GET" && this.__etagCache) {
+          const etagVal = this.__getResponseHeader(response.headers, "etag");
+          if (etagVal) {
+            this.__etagCache.set(url, {
+              etag: String(etagVal),
+              response: data,
+              model: newModel,
+              pageMeta: this.__lastPageMeta
+            });
+          }
+        }
 
         if (
           oldModel &&
           oldModel !== newModel &&
+          !this.__isModelInEtagCache(oldModel) &&
           typeof oldModel.dispose === "function" &&
           !oldModel.isDisposed()
         ) {
@@ -861,6 +1217,11 @@ qx.Class.define("ville.data.store.Fetch", {
     this.__requestInit = null;
     this.__customHeaders = null;
     this.__fetchImpl = null;
+    if (this.__etagCache) {
+      this.__etagCache.clear();
+      this.__etagCache = null;
+    }
+    this.__lastPageMeta = null;
   }
 });
 

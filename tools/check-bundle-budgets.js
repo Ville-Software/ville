@@ -129,6 +129,9 @@ function runBundleBudgetAudit() {
     [
       () => assert.strictEqual(minimalHas("native/Element.js"), false, "0 bytes of NativeScript bridge"),
       () => assert.strictEqual(minimalHas("DuckDBService.js"), false, "0 bytes of DuckDBService"),
+      () => assert.strictEqual(minimalHas("core/Pwa.js"), false, "0 bytes of Pwa helper"),
+      () => assert.strictEqual(minimalHas("html/Hydrator.js"), false, "0 bytes of Hydrator"),
+      () => assert.strictEqual(minimalHas("data/DataAdapter.js"), false, "0 bytes of DataAdapter"),
       () => assert.strictEqual(minimalHas("ui/table/Table.js"), false, "0 bytes of Table"),
       () => assert.strictEqual(minimalHas("ui/overlay/LightBox.js"), false, "0 bytes of LightBox"),
       () => assert.strictEqual(minimalHas("theme/carbon/"), false, "0 bytes of Carbon theme"),

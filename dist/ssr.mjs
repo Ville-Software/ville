@@ -1,4 +1,4 @@
-import { ville, qx, Serializer } from "./index.mjs";
+import { ville, qx, Serializer, Hydrator } from "./index.mjs";
 
 export function renderToString(rootOrFactory, options = {}) {
   const target = typeof rootOrFactory === "function" ? rootOrFactory() : rootOrFactory;
@@ -9,5 +9,5 @@ export function renderToString(rootOrFactory, options = {}) {
   return Serializer.serialize(target, options);
 }
 
-export { ville, qx, Serializer };
-export default { ville, qx, Serializer, renderToString };
+export { ville, qx, Serializer, Hydrator };
+export default { ville, qx, Serializer, Hydrator, renderToString };

@@ -11,6 +11,7 @@ module.exports = {
   ville: core.ville,
   qx: core.qx,
   Serializer: core.Serializer,
+  Hydrator: core.Hydrator,
   renderToString,
-  default: { ville: core.ville, qx: core.qx, Serializer: core.Serializer, renderToString }
+  default: { ville: core.ville, qx: core.qx, Serializer: core.Serializer, Hydrator: core.Hydrator, renderToString }
 };

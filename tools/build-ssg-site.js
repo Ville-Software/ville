@@ -11,9 +11,323 @@
 
 const fs = require("fs");
 const path = require("path");
+const { emitPwaAssets } = require("./emit-pwa-assets.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_OUT_DIR = path.resolve(ROOT, "../villewebsites/dist");
+
+function escapeHtmlText(str) {
+  if (str == null) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeHtmlAttr(str) {
+  if (str == null) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/**
+ * Emits a clean, accessible Baseline 2025 HTML5 document wrapper for SSG/SSR pages.
+ *
+ * @param {{
+ *   title?: string,
+ *   description?: string,
+ *   lang?: string,
+ *   bodyHtml?: string,
+ *   cssHref?: string|null,
+ *   theme?: string,
+ *   colorScheme?: "light"|"dark"|null,
+ *   appType?: "pwa"|"web"|null,
+ *   manifestHref?: string|null,
+ *   themeColor?: string|null,
+ *   hydrateScript?: string|null,
+ *   headExtra?: string
+ * }} [options={}]
+ * @returns {string} Full HTML5 document string.
+ */
+function renderStaticPage({
+  title = "Ville UI",
+  description = "",
+  lang = "en",
+  bodyHtml = "",
+  cssHref = "/assets/villeui.css",
+  theme = "ville",
+  colorScheme = "light",
+  appType = null,
+  manifestHref = null,
+  themeColor = null,
+  hydrateScript = null,
+  headExtra = ""
+} = {}) {
+  const htmlAttrs = [
+    `lang="${escapeHtmlAttr(lang || "en")}"`,
+    `data-ville-theme="${escapeHtmlAttr(theme || "ville")}"`
+  ];
+  if (colorScheme) {
+    htmlAttrs.push(`data-mantine-color-scheme="${escapeHtmlAttr(colorScheme)}"`);
+  }
+  if (appType) {
+    htmlAttrs.push(`data-ville-app-type="${escapeHtmlAttr(appType)}"`);
+  }
+
+  const headLines = [
+    `  <meta charset="utf-8">`,
+    `  <meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+    `  <title>${escapeHtmlText(title)}</title>`
+  ];
+  if (description) {
+    headLines.push(`  <meta name="description" content="${escapeHtmlAttr(description)}">`);
+  }
+  if (themeColor) {
+    headLines.push(`  <meta name="theme-color" content="${escapeHtmlAttr(themeColor)}">`);
+  }
+  if (cssHref) {
+    headLines.push(`  <link rel="stylesheet" href="${escapeHtmlAttr(cssHref)}">`);
+  }
+  if (manifestHref) {
+    headLines.push(`  <link rel="manifest" href="${escapeHtmlAttr(manifestHref)}">`);
+  }
+  if (headExtra) {
+    headLines.push(String(headExtra));
+  }
+
+  const bodyLines = [`  ${bodyHtml || ""}`];
+  if (hydrateScript) {
+    bodyLines.push(`  <script type="module" src="${escapeHtmlAttr(hydrateScript)}"></script>`);
+  }
+
+  return [
+    `<!DOCTYPE html>`,
+    `<html ${htmlAttrs.join(" ")}>`,
+    `<head>`,
+    ...headLines,
+    `</head>`,
+    `<body>`,
+    ...bodyLines,
+    `</body>`,
+    `</html>`,
+    ``
+  ].join("\n");
+}
+
+function routeKeyToRelHtmlPath(routeKey) {
+  const trimmed = String(routeKey || "/").trim().replace(/^\/+/, "");
+  if (!trimmed || trimmed === "index.html") {
+    return "index.html";
+  }
+  const cleanSegments = trimmed
+    .replace(/\/+$/, "")
+    .split("/")
+    .filter((seg) => seg && seg !== "." && seg !== "..");
+  if (cleanSegments.length === 0) {
+    return "index.html";
+  }
+  const joined = cleanSegments.join("/");
+  return joined.endsWith(".html") ? joined : `${joined}/index.html`;
+}
+
+function resolveRouteRelativeHref(routeRelHtmlPath, targetRelPosix) {
+  if (!targetRelPosix) {
+    return null;
+  }
+  if (
+    targetRelPosix.startsWith("/") ||
+    /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(targetRelPosix)
+  ) {
+    return targetRelPosix;
+  }
+  const normalizedTarget = targetRelPosix.replace(/^\.\//, "");
+  const routeDir = path.posix.dirname(routeRelHtmlPath);
+  const rel = path.posix.relative(routeDir === "." ? "" : routeDir, normalizedTarget);
+  return rel.startsWith(".") ? rel : `./${rel}`;
+}
+
+/**
+ * Reusable Static Site Generator (`buildStaticSite`): renders a route map of Ville UI
+ * widget factories via `@villeui/core/ssr` `renderToString()`, emits static `.html`
+ * pages and theme CSS, and optionally emits PWA `manifest.webmanifest` + `sw.js`
+ * precaching every generated route.
+ *
+ * @param {{
+ *   routes: Record<string, {
+ *     title?: string,
+ *     description?: string,
+ *     lang?: string,
+ *     bodyHtml?: string,
+ *     render?: () => any,
+ *     theme?: string,
+ *     colorScheme?: "light"|"dark"|null,
+ *     appType?: "pwa"|"web"|null,
+ *     hydrateScript?: string|null,
+ *     headExtra?: string
+ *   }|(() => any)>,
+ *   outDir: string,
+ *   theme?: string,
+ *   cssPath?: string|null,
+ *   pwa?: boolean|Object,
+ *   hydrateScript?: string|null,
+ *   lang?: string,
+ *   colorScheme?: "light"|"dark"|null,
+ *   appType?: "pwa"|"web"|null,
+ *   headExtra?: string
+ * }} options
+ * @returns {{
+ *   outDir: string,
+ *   pages: string[],
+ *   cssFile: string|null,
+ *   pwa: Object|null
+ * }}
+ */
+function buildStaticSite({
+  routes = {},
+  outDir,
+  theme = "ville",
+  cssPath = null,
+  pwa = false,
+  hydrateScript = null,
+  lang = "en",
+  colorScheme = "light",
+  appType = null,
+  headExtra = ""
+} = {}) {
+  if (!outDir) {
+    throw new Error("buildStaticSite: `outDir` is required.");
+  }
+
+  const resolvedOutDir = path.resolve(outDir);
+  const assetsDir = path.join(resolvedOutDir, "assets");
+  fs.mkdirSync(assetsDir, { recursive: true });
+
+  const ssr = require(path.join(ROOT, "dist/ssr.cjs"));
+  const core = require(path.join(ROOT, "dist/index.cjs"));
+  const { renderToString } = ssr;
+  const { ville, qx } = core;
+
+  // Activate requested Appearance theme when registered
+  const themeKey = theme === "graphite" ? "obsidian" : theme || "ville";
+  const appMgr = qx?.theme?.manager?.Appearance?.getInstance?.();
+  if (appMgr && ville?.theme?.[themeKey]?.Appearance) {
+    appMgr.setTheme(ville.theme[themeKey].Appearance);
+  }
+
+  // Resolve and copy theme CSS into outDir/assets/
+  const cssCandidates = [];
+  if (cssPath) {
+    cssCandidates.push(path.resolve(cssPath));
+  }
+  if (theme === "ville") {
+    cssCandidates.push(path.join(ROOT, "dist/villeui.css"));
+  }
+  cssCandidates.push(
+    path.join(ROOT, `dist/themes/${theme}.css`),
+    path.join(ROOT, `dist/themes/compat/${theme}.css`),
+    path.join(ROOT, "dist/villeui.css")
+  );
+
+  let emittedCssRel = null;
+  for (const cand of cssCandidates) {
+    if (fs.existsSync(cand)) {
+      const cssFilename = cssPath
+        ? path.basename(cand)
+        : theme === "ville"
+        ? "villeui.css"
+        : `${theme}.css`;
+      fs.copyFileSync(cand, path.join(assetsDir, cssFilename));
+      emittedCssRel = `assets/${cssFilename}`;
+      break;
+    }
+  }
+
+  const pwaConfig =
+    pwa && typeof pwa === "object" ? Object.assign({}, pwa) : pwa ? {} : null;
+  const manifestFilename =
+    (pwaConfig && pwaConfig.manifestFilename) || "manifest.webmanifest";
+  const pwaThemeColor =
+    (pwaConfig && (pwaConfig.themeColor || pwaConfig.theme_color)) || null;
+
+  const emittedPages = [];
+  for (const [routeKey, rawRoute] of Object.entries(routes || {})) {
+    const routeCfg =
+      typeof rawRoute === "function" ? { render: rawRoute } : rawRoute || {};
+    const relHtmlPath = routeKeyToRelHtmlPath(routeKey);
+    const routeTheme = routeCfg.theme || theme || "ville";
+    const routeThemeKey = routeTheme === "graphite" ? "obsidian" : routeTheme;
+
+    let bodyHtml = routeCfg.bodyHtml || "";
+    if (typeof routeCfg.render === "function") {
+      const target = routeCfg.render();
+      bodyHtml =
+        typeof target === "string"
+          ? target
+          : renderToString(target, {
+              vendorTheme: routeThemeKey,
+              disposeAfterRender: true
+            });
+    }
+
+    const cssHref =
+      routeCfg.cssHref !== undefined
+        ? routeCfg.cssHref
+        : emittedCssRel
+        ? resolveRouteRelativeHref(relHtmlPath, emittedCssRel)
+        : null;
+    const manifestHref = pwaConfig
+      ? resolveRouteRelativeHref(relHtmlPath, manifestFilename)
+      : null;
+    const routeHydrateScript =
+      routeCfg.hydrateScript !== undefined
+        ? routeCfg.hydrateScript
+        : hydrateScript
+        ? resolveRouteRelativeHref(relHtmlPath, hydrateScript)
+        : null;
+    const effectiveAppType =
+      routeCfg.appType !== undefined
+        ? routeCfg.appType
+        : appType || (pwaConfig ? "pwa" : null);
+
+    const htmlDoc = renderStaticPage({
+      title: routeCfg.title || "Ville UI",
+      description: routeCfg.description || "",
+      lang: routeCfg.lang || lang,
+      bodyHtml,
+      cssHref,
+      theme: routeTheme,
+      colorScheme:
+        routeCfg.colorScheme !== undefined ? routeCfg.colorScheme : colorScheme,
+      appType: effectiveAppType,
+      manifestHref,
+      themeColor: pwaThemeColor,
+      hydrateScript: routeHydrateScript,
+      headExtra: routeCfg.headExtra !== undefined ? routeCfg.headExtra : headExtra
+    });
+
+    const fullOutPath = path.join(resolvedOutDir, relHtmlPath);
+    fs.mkdirSync(path.dirname(fullOutPath), { recursive: true });
+    fs.writeFileSync(fullOutPath, htmlDoc, "utf8");
+    emittedPages.push(relHtmlPath);
+  }
+
+  let pwaResult = null;
+  if (pwaConfig) {
+    pwaResult = emitPwaAssets(
+      Object.assign({}, pwaConfig, { outDir: resolvedOutDir })
+    );
+  }
+
+  return {
+    outDir: resolvedOutDir,
+    pages: emittedPages,
+    cssFile: emittedCssRel,
+    pwa: pwaResult
+  };
+}
 
 function buildSsgSites(options = {}) {
   const outDir = path.resolve(ROOT, options.out || DEFAULT_OUT_DIR);
@@ -405,4 +719,4 @@ if (require.main === module) {
   buildSsgSites();
 }
 
-module.exports = { buildSsgSites };
+module.exports = { buildSsgSites, renderStaticPage, buildStaticSite };

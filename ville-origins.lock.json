@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 266,
+  "totalClasses": 269,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -26,6 +26,15 @@
     },
     "ks.core.Object": {
       "canonical": "ville.core.Object",
+      "superclass": null,
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.core.Pwa": {
+      "canonical": "ville.core.Pwa",
       "superclass": null,
       "mixins": [],
       "interfaces": [],
@@ -98,6 +107,15 @@
       "cssMechanics": null,
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.data.DataAdapter": {
+      "canonical": "ville.data.DataAdapter",
+      "superclass": "ville.core.Object",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.data.DuckDBService": {
       "canonical": "ville.data.DuckDBService",
       "superclass": "ville.core.Object",
@@ -146,6 +164,15 @@
     "ks.html.Element": {
       "canonical": "ville.html.Element",
       "superclass": "ville.html.Node",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": null,
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.html.Hydrator": {
+      "canonical": "ville.html.Hydrator",
+      "superclass": null,
       "mixins": [],
       "interfaces": [],
       "status": "unmodified",

@@ -46,10 +46,12 @@ const VENDORS = [...CORE_THEMES, ...COMPAT_THEMES];
 const NAMED_EXPORT_MAP = {
   // Core, Router, Data, IO & NativeScript Bridge
   Router: "ville.core.Router",
+  Pwa: "ville.core.Pwa",
   WorkerClient: "ville.core.WorkerClient",
   PartLoader: "ville.io.PartLoader",
   Transport: "ville.io.Transport",
   DataArray: "ville.data.Array",
+  DataAdapter: "ville.data.DataAdapter",
   DuckDBService: "ville.data.DuckDBService",
   FetchStore: "ville.data.store.Fetch",
   FormController: "ville.data.controller.Form",
@@ -59,6 +61,7 @@ const NAMED_EXPORT_MAP = {
   LocaleManager: "ville.locale.Manager",
   JsonMarshal: "ville.data.marshal.Json",
   Serializer: "ville.html.Serializer",
+  Hydrator: "ville.html.Hydrator",
   HtmlElement: "ville.html.Element",
   HtmlInput: "ville.html.Input",
   HtmlText: "ville.html.Text",
@@ -101,6 +104,7 @@ const NAMED_EXPORT_MAP = {
 
   // Forms, Buttons & Controls
   Form: "ville.ui.form.Form",
+  Validator: "ville.ui.form.Validator",
   FormLabel: "ville.ui.form.Label",
   SingleFormRenderer: "ville.ui.form.renderer.Single",
   FieldSet: "ville.ui.form.FieldSet",
@@ -796,7 +800,7 @@ function buildCorePackage() {
 
   // 3. Dedicated Node / Inertia v3 SSR Entry (`dist/ssr.mjs` & `dist/ssr.cjs` & `dist/ssr.d.ts`)
   const ssrEsm = [
-    `import { ville, qx, Serializer } from "./index.mjs";`,
+    `import { ville, qx, Serializer, Hydrator } from "./index.mjs";`,
     ``,
     `export function renderToString(rootOrFactory, options = {}) {`,
     `  const target = typeof rootOrFactory === "function" ? rootOrFactory() : rootOrFactory;`,
@@ -807,8 +811,8 @@ function buildCorePackage() {
     `  return Serializer.serialize(target, options);`,
     `}`,
     ``,
-    `export { ville, qx, Serializer };`,
-    `export default { ville, qx, Serializer, renderToString };`,
+    `export { ville, qx, Serializer, Hydrator };`,
+    `export default { ville, qx, Serializer, Hydrator, renderToString };`,
     ``
   ].join("\n");
 
@@ -826,8 +830,9 @@ function buildCorePackage() {
     `  ville: core.ville,`,
     `  qx: core.qx,`,
     `  Serializer: core.Serializer,`,
+    `  Hydrator: core.Hydrator,`,
     `  renderToString,`,
-    `  default: { ville: core.ville, qx: core.qx, Serializer: core.Serializer, renderToString }`,
+    `  default: { ville: core.ville, qx: core.qx, Serializer: core.Serializer, Hydrator: core.Hydrator, renderToString }`,
     `};`,
     ``
   ].join("\n");
@@ -841,6 +846,7 @@ function buildCorePackage() {
       `export declare const ville: any;`,
       `export declare const qx: any;`,
       `export declare const Serializer: any;`,
+      `export declare const Hydrator: any;`,
       `export declare function renderToString(rootOrFactory: any, options?: Record<string, any>): string;`,
       ``
     ].join("\n"),

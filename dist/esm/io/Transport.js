@@ -31,14 +31,14 @@ export const Transport = /*#__PURE__*/ (() => {
  *  - **Deterministic Cleanup & Reconnection**: Integrates with `this.getDestroySignal()`
  *    (`AbortController`) and supports exponential-backoff auto-reconnection.
  *
- * @ignore(WebTransport, WebSocket, TextEncoder, TextDecoder)
+ * @ignore(WebTransport, WebSocket, EventSource, fetch, AbortController, TextEncoder, TextDecoder)
  */
 qx.Class.define("ville.io.Transport", {
   extend: qx.core.Object,
 
   /**
-   * @param {string|null} [url=null] Target endpoint (`"https://..."`, `"wss://..."`, or `"loopback://..."`).
-   * @param {{ autoReconnect?: boolean, autoFallback?: boolean, preferEngine?: "auto"|"webtransport"|"websocket", webTransportOptions?: Object, protocols?: string|string[] }} [options={}]
+   * @param {string|null} [url=null] Target endpoint (`"https://..."`, `"wss://..."`, `"loopback://..."`, `"loopback-sse://..."`, or `"loopback-ndjson://..."`).
+   * @param {{ autoReconnect?: boolean, autoFallback?: boolean, preferEngine?: "auto"|"webtransport"|"websocket"|"sse"|"ndjson", webTransportOptions?: Object, protocols?: string|string[], withCredentials?: boolean, headers?: Object<string, string>, method?: string, body?: any, fetchImpl?: Function, eventSourceImpl?: Function }} [options={}]
    */
   construct(url = null, options = {}) {
     this.base(arguments);
@@ -50,6 +50,13 @@ qx.Class.define("ville.io.Transport", {
       typeof TextDecoder !== "undefined" ? new TextDecoder() : null;
     this.__webTransportOptions = opts.webTransportOptions || {};
     this.__protocols = opts.protocols || undefined;
+    this.__withCredentials = Boolean(opts.withCredentials);
+    this.__fetchHeaders = opts.headers ? Object.assign({}, opts.headers) : null;
+    this.__fetchMethod = opts.method ? String(opts.method).toUpperCase() : "GET";
+    this.__fetchBody = opts.body !== undefined ? opts.body : undefined;
+    this.__fetchImpl = typeof opts.fetchImpl === "function" ? opts.fetchImpl : null;
+    this.__eventSourceImpl =
+      typeof opts.eventSourceImpl === "function" ? opts.eventSourceImpl : null;
 
     if (url) {
       this.setUrl(url);
@@ -111,19 +118,20 @@ qx.Class.define("ville.io.Transport", {
 
     /**
      * Preferred transport tier (`"auto"` chooses `"webtransport"` when `webapi.webTransport`
-     * is `true`, otherwise `"websocket"`).
+     * is `true`, otherwise `"websocket"`; `"sse"` uses Server-Sent Events `EventSource`;
+     * `"ndjson"` streams newline-delimited JSON via `fetch()` + `ReadableStream`).
      */
     preferEngine: {
-      check: ["auto", "webtransport", "websocket"],
+      check: ["auto", "webtransport", "websocket", "sse", "ndjson"],
       init: "auto",
       event: "changePreferEngine"
     },
 
     /**
-     * Active negotiated transport engine (`"webtransport"`, `"websocket"`, or `"none"`).
+     * Active negotiated transport engine (`"webtransport"`, `"websocket"`, `"sse"`, `"ndjson"`, or `"none"`).
      */
     engine: {
-      check: ["none", "webtransport", "websocket"],
+      check: ["none", "webtransport", "websocket", "sse", "ndjson"],
       init: "none",
       event: "changeEngine"
     },
@@ -207,8 +215,77 @@ qx.Class.define("ville.io.Transport", {
     /** @type {WebSocket|null} Active `WebSocket` instance @private */
     __ws: null,
 
+    /** @type {EventSource|null} Active `EventSource` (SSE) instance @private */
+    __sse: null,
+
+    /** @type {ReadableStreamDefaultReader|null} Active NDJSON stream reader @private */
+    __ndjsonReader: null,
+
+    /** @type {boolean} Whether credentials/cookies are sent for SSE/NDJSON @private */
+    __withCredentials: false,
+
+    /** @type {Object<string, string>|null} Optional headers for NDJSON fetch @private */
+    __fetchHeaders: null,
+
+    /** @type {string} HTTP method for NDJSON fetch @private */
+    __fetchMethod: "GET",
+
+    /** @type {*} Optional body payload for NDJSON fetch @private */
+    __fetchBody: undefined,
+
+    /** @type {Function|null} Injectable `fetch` implementation for NDJSON testing @private */
+    __fetchImpl: null,
+
+    /** @type {Function|null} Injectable `EventSource` constructor for SSE testing @private */
+    __eventSourceImpl: null,
+
     /** @type {boolean} Whether active connection uses local loopback simulator @private */
     __isLoopback: false,
+
+    /**
+     * Injects a custom `fetch(url, init)` implementation (for offline NDJSON unit testing
+     * or custom interceptor pipelines).
+     *
+     * @param {Function|null} fn
+     * @returns {this}
+     * @protected
+     */
+    _setFetchImpl(fn) {
+      this.__fetchImpl = typeof fn === "function" ? fn : null;
+      return this;
+    },
+
+    /**
+     * Public alias for `_setFetchImpl(fn)`.
+     *
+     * @param {Function|null} fn
+     * @returns {this}
+     */
+    setFetchImpl(fn) {
+      return this._setFetchImpl(fn);
+    },
+
+    /**
+     * Injects a custom `EventSource` constructor (for offline SSE unit testing).
+     *
+     * @param {Function|null} ctor
+     * @returns {this}
+     * @protected
+     */
+    _setEventSourceImpl(ctor) {
+      this.__eventSourceImpl = typeof ctor === "function" ? ctor : null;
+      return this;
+    },
+
+    /**
+     * Public alias for `_setEventSourceImpl(ctor)`.
+     *
+     * @param {Function|null} ctor
+     * @returns {this}
+     */
+    setEventSourceImpl(ctor) {
+      return this._setEventSourceImpl(ctor);
+    },
 
     /** @type {AbortController|null} Per-connection abort controller @private */
     __connAbort: null,
@@ -223,14 +300,21 @@ qx.Class.define("ville.io.Transport", {
     __reconnectTimer: null,
 
     /**
-     * Determines which transport tier (`"webtransport"` vs. `"websocket"`) should be
-     * used based on `preferEngine`, URL scheme, and `ville.core.Environment.get("webapi.webTransport")`.
+     * Determines which transport tier (`"webtransport"`, `"websocket"`, `"sse"`, or `"ndjson"`)
+     * should be used based on `preferEngine`, URL scheme, and `ville.core.Environment.get("webapi.webTransport")`.
      *
      * @param {string} targetUrl
-     * @returns {"webtransport"|"websocket"}
+     * @returns {"webtransport"|"websocket"|"sse"|"ndjson"}
      */
     resolveTargetEngine(targetUrl) {
       const pref = this.getPreferEngine();
+      if (pref === "sse" || /^loopback-sse:/i.test(targetUrl)) {
+        return "sse";
+      }
+      if (pref === "ndjson" || /^loopback-ndjson:/i.test(targetUrl)) {
+        return "ndjson";
+      }
+
       const wtSupported = Boolean(
         ville.core.Environment.get("webapi.webTransport")
       );
@@ -322,9 +406,23 @@ qx.Class.define("ville.io.Transport", {
         });
       }
 
-      // Built-in local loopback telemetry mode ("loopback://...")
+      // Built-in local loopback telemetry modes ("loopback://...", "loopback-sse://...", "loopback-ndjson://...")
+      if (/^loopback-sse:\/\//i.test(targetUrl)) {
+        return this._connectLoopback(targetUrl, "sse");
+      }
+      if (/^loopback-ndjson:\/\//i.test(targetUrl)) {
+        return this._connectLoopback(targetUrl, "ndjson");
+      }
       if (/^loopback:\/\//i.test(targetUrl)) {
         return this._connectLoopback(targetUrl, chosenEngine);
+      }
+
+      if (chosenEngine === "sse") {
+        return await this._connectSse(targetUrl);
+      }
+
+      if (chosenEngine === "ndjson") {
+        return await this._connectNdjson(targetUrl);
       }
 
       if (chosenEngine === "webtransport") {
@@ -489,6 +587,286 @@ qx.Class.define("ville.io.Transport", {
     },
 
     /**
+     * Connects via Server-Sent Events (`EventSource`) for unidirectional HTTP event streams
+     * (`STRAT-CORE-15`). Auto-parses JSON payloads and emits `"message"` events with
+     * `{ data, raw, channel: "sse", engine: "sse", timestamp }`.
+     *
+     * @param {string} url
+     * @returns {Promise<"sse">}
+     * @protected
+     */
+    _connectSse(url) {
+      return new Promise((resolve, reject) => {
+        const EventSourceCtor =
+          this.__eventSourceImpl ||
+          (typeof EventSource === "function" ? EventSource : null);
+        if (!EventSourceCtor) {
+          const err = new Error("EventSource API is not available in this runtime.");
+          this.setState("disconnected");
+          this.setEngine("none");
+          reject(err);
+          return;
+        }
+
+        let settled = false;
+        const es = this.__withCredentials
+          ? new EventSourceCtor(url, { withCredentials: true })
+          : new EventSourceCtor(url);
+        this.__sse = es;
+
+        es.onopen = () => {
+          if (this.isDisposed() || this.__sse !== es) return;
+          settled = true;
+          this.setEngine("sse");
+          this.setState("connected");
+          this.__reconnectAttempts = 0;
+          this.fireDataEvent("open", { engine: "sse", url });
+          resolve("sse");
+        };
+
+        es.onmessage = (evt) => {
+          if (this.isDisposed() || this.__sse !== es) return;
+          const raw = evt && evt.data !== undefined ? evt.data : "";
+          let parsed = raw;
+          if (typeof raw === "string" && raw.length > 0) {
+            try {
+              parsed = JSON.parse(raw);
+            } catch (_) {
+              parsed = raw;
+            }
+          }
+          this.setMessagesReceived(this.getMessagesReceived() + 1);
+          this.fireDataEvent("message", {
+            data: parsed,
+            raw,
+            channel: "sse",
+            engine: "sse",
+            latencyMs: null,
+            timestamp: Date.now()
+          });
+        };
+
+        es.onerror = (evt) => {
+          const err = new Error(`EventSource connection error (${url})`);
+          this.fireDataEvent("error", {
+            engine: "sse",
+            error: evt,
+            message: err.message
+          });
+          if (!settled) {
+            settled = true;
+            try {
+              es.close();
+            } catch (_) {}
+            if (this.__sse === es) {
+              this.__sse = null;
+            }
+            this.setState("disconnected");
+            this.setEngine("none");
+            reject(err);
+          } else if (es.readyState === 2 && !this.__manualClose) {
+            this._handleTransportClosed(
+              "sse",
+              1006,
+              "EventSource connection closed",
+              false
+            );
+          }
+        };
+      });
+    },
+
+    /**
+     * Connects to a newline-delimited JSON (`application/x-ndjson`) HTTP stream using
+     * native `fetch()` + `AbortController` + `ReadableStream` + streaming `TextDecoder`
+     * (`STRAT-CORE-15`).
+     *
+     * @param {string} url
+     * @returns {Promise<"ndjson">}
+     * @protected
+     */
+    async _connectNdjson(url) {
+      const fetchFn =
+        this.__fetchImpl ||
+        (typeof globalThis.fetch === "function" ? globalThis.fetch : null);
+      if (!fetchFn) {
+        const err = new Error("Fetch API is not available in this runtime.");
+        this.setState("disconnected");
+        this.setEngine("none");
+        throw err;
+      }
+
+      const headers = Object.assign(
+        { Accept: "application/x-ndjson, application/ndjson, application/json" },
+        this.__fetchHeaders || {}
+      );
+      const init = {
+        method: this.__fetchMethod || "GET",
+        headers,
+        signal: this.__connAbort ? this.__connAbort.signal : undefined
+      };
+      if (this.__withCredentials) {
+        init.credentials = "include";
+      }
+      if (
+        this.__fetchBody !== undefined &&
+        init.method !== "GET" &&
+        init.method !== "HEAD"
+      ) {
+        init.body =
+          typeof this.__fetchBody === "string"
+            ? this.__fetchBody
+            : JSON.stringify(this.__fetchBody);
+        if (!Object.keys(headers).some((k) => k.toLowerCase() === "content-type")) {
+          headers["Content-Type"] = "application/json";
+        }
+      }
+
+      const response = await fetchFn(url, init);
+      if (this.isDisposed() || this.__manualClose) {
+        return "ndjson";
+      }
+      if (!response || response.ok === false) {
+        const status = response && response.status != null ? response.status : "network";
+        const err = new Error(`NDJSON stream failed with HTTP status ${status} (${url})`);
+        this.setState("disconnected");
+        this.setEngine("none");
+        this.fireDataEvent("error", {
+          engine: "ndjson",
+          error: response || err,
+          message: err.message
+        });
+        throw err;
+      }
+      if (!response.body || typeof response.body.getReader !== "function") {
+        const err = new Error(`NDJSON response body is not a ReadableStream (${url})`);
+        this.setState("disconnected");
+        this.setEngine("none");
+        this.fireDataEvent("error", {
+          engine: "ndjson",
+          error: err,
+          message: err.message
+        });
+        throw err;
+      }
+
+      this.setEngine("ndjson");
+      this.setState("connected");
+      this.__reconnectAttempts = 0;
+      this.fireDataEvent("open", { engine: "ndjson", url });
+
+      this._pumpNdjsonStream(response.body);
+      return "ndjson";
+    },
+
+    /**
+     * Reads UTF-8 byte chunks from an NDJSON `ReadableStream`, preserving partial lines
+     * and multi-byte UTF-8 code points across arbitrary chunk boundaries.
+     *
+     * @param {ReadableStream} readable
+     * @protected
+     */
+    async _pumpNdjsonStream(readable) {
+      const reader = readable.getReader();
+      this.__ndjsonReader = reader;
+      const decoder =
+        typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8") : null;
+      const connAbort = this.__connAbort;
+      let buffer = "";
+
+      const emitLine = (rawLine) => {
+        const trimmed = rawLine.trim();
+        if (!trimmed) return;
+        let parsed = trimmed;
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch (_) {
+          parsed = trimmed;
+        }
+        this.setMessagesReceived(this.getMessagesReceived() + 1);
+        this.fireDataEvent("message", {
+          data: parsed,
+          raw: trimmed,
+          channel: "ndjson",
+          engine: "ndjson",
+          latencyMs: null,
+          timestamp: Date.now()
+        });
+      };
+
+      const isAborted = () =>
+        this.isDisposed() ||
+        this.__manualClose ||
+        Boolean(connAbort && connAbort.signal && connAbort.signal.aborted);
+
+      try {
+        while (!isAborted()) {
+          const { value, done } = await reader.read();
+          if (done) {
+            if (decoder) {
+              buffer += decoder.decode();
+            }
+            break;
+          }
+          if (value !== undefined && value !== null) {
+            const chunkText =
+              typeof value === "string"
+                ? value
+                : decoder
+                ? decoder.decode(value, { stream: true })
+                : String(value);
+            buffer += chunkText;
+
+            let nlIdx;
+            while ((nlIdx = buffer.indexOf("\n")) !== -1) {
+              const line = buffer.slice(0, nlIdx);
+              buffer = buffer.slice(nlIdx + 1);
+              emitLine(line);
+              if (isAborted()) {
+                break;
+              }
+            }
+          }
+        }
+
+        if (!isAborted() && buffer.trim()) {
+          emitLine(buffer);
+          buffer = "";
+        }
+
+        if (!isAborted() && this.getEngine() === "ndjson") {
+          this._handleTransportClosed(
+            "ndjson",
+            1000,
+            "NDJSON stream ended",
+            true
+          );
+        }
+      } catch (err) {
+        if (!isAborted() && err?.name !== "AbortError") {
+          this.fireDataEvent("error", {
+            engine: "ndjson",
+            error: err,
+            message: err && err.message ? err.message : String(err)
+          });
+          this._handleTransportClosed(
+            "ndjson",
+            1006,
+            err && err.message ? err.message : "NDJSON stream error",
+            false
+          );
+        }
+      } finally {
+        if (this.__ndjsonReader === reader) {
+          this.__ndjsonReader = null;
+        }
+        try {
+          reader.releaseLock();
+        } catch (_) {}
+      }
+    },
+
+    /**
      * Connects to the built-in local loopback telemetry responder (`"loopback://..."`)
      * so `WebTransport` vs. `WebSocket` behavior can be tested interactively in the browser
      * without an external HTTP/3 QUIC daemon.
@@ -605,6 +983,8 @@ qx.Class.define("ville.io.Transport", {
       const sentAt =
         typeof performance !== "undefined" ? performance.now() : Date.now();
       const engine = this.getEngine();
+      const effectiveChannel =
+        engine === "sse" || engine === "ndjson" ? engine : channel;
 
       let wireString = null;
       let wireBytes = null;
@@ -615,7 +995,7 @@ qx.Class.define("ville.io.Transport", {
         wireBytes = new Uint8Array(payload);
       } else if (typeof payload === "object" && payload !== null) {
         const enriched = Object.assign({}, payload, {
-          __villeChannel: channel,
+          __villeChannel: effectiveChannel,
           __villeSentAt: sentAt
         });
         wireString = JSON.stringify(enriched);
@@ -641,7 +1021,7 @@ qx.Class.define("ville.io.Transport", {
           if (this.isDisposed() || this.getState() !== "connected") return;
           this._handleRawInbound(
             wireBytes || wireString,
-            channel,
+            effectiveChannel,
             engine,
             sentAt
           );
@@ -758,6 +1138,8 @@ qx.Class.define("ville.io.Transport", {
       this.__wt = null;
       this.__wtStreamWriter = null;
       this.__ws = null;
+      this.__sse = null;
+      this.__ndjsonReader = null;
       this.__isLoopback = false;
 
       if (
@@ -826,6 +1208,20 @@ qx.Class.define("ville.io.Transport", {
         this.__ws = null;
       }
 
+      if (this.__sse) {
+        try {
+          this.__sse.close();
+        } catch (_) {}
+        this.__sse = null;
+      }
+
+      if (this.__ndjsonReader) {
+        try {
+          this.__ndjsonReader.cancel(reason);
+        } catch (_) {}
+        this.__ndjsonReader = null;
+      }
+
       this.__isLoopback = false;
       this.setState("disconnected");
       this.setEngine("none");
@@ -845,6 +1241,10 @@ qx.Class.define("ville.io.Transport", {
     this.disconnect(1000, "Transport disposed");
     this.__encoder = null;
     this.__decoder = null;
+    this.__fetchHeaders = null;
+    this.__fetchBody = undefined;
+    this.__fetchImpl = null;
+    this.__eventSourceImpl = null;
   }
 });
 

@@ -226,6 +226,365 @@ qx.Class.define("ville.ui.form.Validator", {
           }
         }
       };
+    },
+
+    /**
+     * Resolves a local JSON Pointer `$ref` (e.g. `#/$defs/Role` or `#/definitions/Role`)
+     * within a root JSON Schema object.
+     *
+     * @param {Object} node
+     * @param {Object} rootSchema
+     * @returns {Object}
+     * @private
+     */
+    __resolveJsonSchemaRef(node, rootSchema) {
+      if (!node || typeof node !== "object" || typeof node.$ref !== "string") {
+        return node;
+      }
+      if (!node.$ref.startsWith("#/")) {
+        return node;
+      }
+      const segments = node.$ref.slice(2).split("/");
+      let curr = rootSchema;
+      for (let i = 0; i < segments.length; i++) {
+        if (curr == null || typeof curr !== "object") {
+          return node;
+        }
+        curr = curr[segments[i]];
+      }
+      if (curr && typeof curr === "object") {
+        return Object.assign({}, curr, node, { $ref: undefined });
+      }
+      return node;
+    },
+
+    /**
+     * Compiles a single JSON Schema property definition into a `ville.ui.form.Validator`.
+     *
+     * @param {Object} rawPropSchema
+     * @param {boolean} isRequired
+     * @param {Object} rootSchema
+     * @returns {ville.ui.form.Validator}
+     * @private
+     */
+    __compileJsonSchemaProp(rawPropSchema, isRequired, rootSchema) {
+      const resolved = ville.ui.form.Validator.__resolveJsonSchemaRef(
+        rawPropSchema || {},
+        rootSchema
+      );
+      let effective = resolved;
+      let isNullable = Boolean(resolved && resolved.nullable === true);
+      let unionBranches = null;
+
+      // Handle `anyOf` / `oneOf` (including Pydantic v2 `Optional[T]` -> `anyOf: [{ type: "string" }, { type: "null" }]`)
+      const branches = Array.isArray(resolved.anyOf)
+        ? resolved.anyOf
+        : Array.isArray(resolved.oneOf)
+        ? resolved.oneOf
+        : null;
+
+      if (branches && branches.length > 0) {
+        const nonNull = [];
+        for (let i = 0; i < branches.length; i++) {
+          const br = ville.ui.form.Validator.__resolveJsonSchemaRef(
+            branches[i],
+            rootSchema
+          );
+          if (br && br.type === "null") {
+            isNullable = true;
+          } else if (br) {
+            nonNull.push(br);
+          }
+        }
+        if (nonNull.length === 1) {
+          effective = Object.assign({}, resolved, nonNull[0]);
+          delete effective.anyOf;
+          delete effective.oneOf;
+        } else if (nonNull.length > 1) {
+          unionBranches = nonNull.map((br) =>
+            ville.ui.form.Validator.__compileJsonSchemaProp(br, false, rootSchema)
+          );
+        }
+      }
+
+      // Normalize `type` (handles OpenAPI 3.1 / JSON Schema 2020-12 `type: ["string", "null"]`)
+      let allowedTypes = [];
+      if (Array.isArray(effective.type)) {
+        for (let i = 0; i < effective.type.length; i++) {
+          if (effective.type[i] === "null") {
+            isNullable = true;
+          } else {
+            allowedTypes.push(effective.type[i]);
+          }
+        }
+      } else if (typeof effective.type === "string") {
+        if (effective.type === "null") {
+          isNullable = true;
+        } else {
+          allowedTypes.push(effective.type);
+        }
+      }
+
+      const rules = [];
+      const primaryType = allowedTypes.length === 1 ? allowedTypes[0] : null;
+
+      // 1. Required check
+      if (isRequired) {
+        rules.push((val) => {
+          if (val === undefined) return "This field is required";
+          if (val === null) {
+            return isNullable ? null : "This field is required";
+          }
+          if (primaryType === "boolean") {
+            return null;
+          }
+          if (val === "") {
+            return "This field is required";
+          }
+          return null;
+        });
+      }
+
+      const isEmpty = (val) => val === undefined || val === null || val === "";
+
+      // 2. Multi-branch `anyOf` / `oneOf` union validation
+      if (unionBranches) {
+        rules.push((val, ctx) => {
+          if (val === undefined || val === null || (!isRequired && val === "")) {
+            return null;
+          }
+          let firstErr = "Invalid value";
+          for (let i = 0; i < unionBranches.length; i++) {
+            const err = unionBranches[i].validate(val, ctx);
+            if (!err) return null;
+            if (i === 0) firstErr = err;
+          }
+          return firstErr;
+        });
+      }
+
+      // 3. Type checks
+      if (allowedTypes.length > 0) {
+        rules.push((val) => {
+          if (primaryType === "boolean") {
+            if (val === undefined || val === null || (!isRequired && val === "")) {
+              return null;
+            }
+          } else if (isEmpty(val)) {
+            return null;
+          }
+
+          for (let i = 0; i < allowedTypes.length; i++) {
+            const t = allowedTypes[i];
+            if (t === "string" && typeof val === "string") return null;
+            if (t === "boolean" && typeof val === "boolean") return null;
+            if (t === "number" && typeof val !== "boolean") {
+              const n = typeof val === "number" ? val : Number(val);
+              if (!Number.isNaN(n) && Number.isFinite(n)) return null;
+            }
+            if (t === "integer" && typeof val !== "boolean") {
+              const n = typeof val === "number" ? val : Number(val);
+              if (!Number.isNaN(n) && Number.isInteger(n)) return null;
+            }
+            if (t === "array" && Array.isArray(val)) return null;
+            if (
+              t === "object" &&
+              val !== null &&
+              typeof val === "object" &&
+              !Array.isArray(val)
+            ) {
+              return null;
+            }
+          }
+
+          if (primaryType === "string") return "Expected a text string";
+          if (primaryType === "integer") return "Expected a whole integer";
+          if (primaryType === "number") return "Expected a valid number";
+          if (primaryType === "boolean") return "Expected a boolean selection";
+          if (primaryType === "array") return "Expected a list";
+          if (primaryType === "object") return "Expected an object";
+          return `Expected type ${allowedTypes.join(" or ")}`;
+        });
+      }
+
+      // 4. String length constraints
+      if (typeof effective.minLength === "number") {
+        const minLen = effective.minLength;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return String(val).length < minLen
+            ? `Must be at least ${minLen} characters`
+            : null;
+        });
+      }
+      if (typeof effective.maxLength === "number") {
+        const maxLen = effective.maxLength;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return String(val).length > maxLen
+            ? `Must be at most ${maxLen} characters`
+            : null;
+        });
+      }
+
+      // 5. Numeric range constraints
+      if (typeof effective.minimum === "number") {
+        const minVal = effective.minimum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) < minVal ? `Must be at least ${minVal}` : null;
+        });
+      }
+      if (typeof effective.maximum === "number") {
+        const maxVal = effective.maximum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) > maxVal ? `Must be at most ${maxVal}` : null;
+        });
+      }
+      if (typeof effective.exclusiveMinimum === "number") {
+        const exMin = effective.exclusiveMinimum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) <= exMin ? `Must be greater than ${exMin}` : null;
+        });
+      }
+      if (typeof effective.exclusiveMaximum === "number") {
+        const exMax = effective.exclusiveMaximum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) >= exMax ? `Must be less than ${exMax}` : null;
+        });
+      }
+
+      // 6. Pattern constraint
+      if (typeof effective.pattern === "string" && effective.pattern.length > 0) {
+        let re = null;
+        try {
+          re = new RegExp(effective.pattern);
+        } catch (_) {}
+        if (re) {
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            return re.test(String(val)) ? null : "Format is invalid";
+          });
+        }
+      }
+
+      // 7. Standard string formats (`email`, `uri`, `url`, `uuid`, `date`, `date-time`)
+      if (typeof effective.format === "string") {
+        const fmt = effective.format.toLowerCase();
+        if (fmt === "email") {
+          const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          rules.push((val) =>
+            isEmpty(val) || emailRe.test(String(val))
+              ? null
+              : "Please enter a valid email address"
+          );
+        } else if (fmt === "uri" || fmt === "url") {
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            try {
+              const parsed = new URL(String(val));
+              return parsed.protocol ? null : "Please enter a valid URL";
+            } catch (_) {
+              return "Please enter a valid URL";
+            }
+          });
+        } else if (fmt === "uuid") {
+          const uuidRe =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+          rules.push((val) =>
+            isEmpty(val) || uuidRe.test(String(val))
+              ? null
+              : "Please enter a valid UUID"
+          );
+        } else if (fmt === "date") {
+          const dateRe = /^(\d{4})-(\d{2})-(\d{2})$/;
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            const m = String(val).match(dateRe);
+            if (!m) return "Please enter a valid date (YYYY-MM-DD)";
+            const y = Number(m[1]);
+            const mo = Number(m[2]);
+            const d = Number(m[3]);
+            const dt = new Date(Date.UTC(y, mo - 1, d));
+            const ok =
+              dt.getUTCFullYear() === y &&
+              dt.getUTCMonth() === mo - 1 &&
+              dt.getUTCDate() === d;
+            return ok ? null : "Please enter a valid date (YYYY-MM-DD)";
+          });
+        } else if (fmt === "date-time") {
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            const str = String(val);
+            const hasIso = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(str);
+            return hasIso && !Number.isNaN(Date.parse(str))
+              ? null
+              : "Please enter a valid date-time";
+          });
+        }
+      }
+
+      // 8. Enum / const constraints
+      if (Array.isArray(effective.enum)) {
+        const allowed = effective.enum;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return allowed.includes(val)
+            ? null
+            : `Must be one of: ${allowed.join(", ")}`;
+        });
+      }
+      if ("const" in effective) {
+        const expected = effective.const;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return val === expected ? null : `Must equal ${expected}`;
+        });
+      }
+
+      return new ville.ui.form.Validator(rules);
+    },
+
+    /**
+     * Compiles an OpenAPI 3.1 / Pydantic v2 / JSON Schema Draft 2020-12 object schema
+     * into a `ville.ui.form.Validator.object(shape)` compatible with `form.setSchema(...)`
+     * (`STRAT-CORE-15`).
+     *
+     * Supports `properties`, `required[]`, `type` (`"string"`, `"number"`, `"integer"`,
+     * `"boolean"`, nullable `["string", "null"]`), `minLength`, `maxLength`, `minimum`,
+     * `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `pattern`, `format` (`"email"`,
+     * `"uri"`, `"url"`, `"uuid"`, `"date"`, `"date-time"`), `enum`, `const`, `$defs`/`$ref`,
+     * and `anyOf` (including Pydantic v2 `Optional[T]`).
+     *
+     * @param {Object} schema JSON Schema Draft 2020-12 / OpenAPI 3.1 object schema.
+     * @returns {{ shape: Object<string, ville.ui.form.Validator>, validate: Function, validateAsync: Function }}
+     */
+    fromJsonSchema(schema) {
+      if (!schema || typeof schema !== "object") {
+        return ville.ui.form.Validator.object({});
+      }
+      const rootSchema = schema;
+      const props =
+        schema.properties && typeof schema.properties === "object"
+          ? schema.properties
+          : {};
+      const requiredSet = new Set(
+        Array.isArray(schema.required) ? schema.required : []
+      );
+      const shape = {};
+
+      for (const [propName, propSchema] of Object.entries(props)) {
+        shape[propName] = ville.ui.form.Validator.__compileJsonSchemaProp(
+          propSchema,
+          requiredSet.has(propName),
+          rootSchema
+        );
+      }
+
+      return ville.ui.form.Validator.object(shape);
     }
   },
 

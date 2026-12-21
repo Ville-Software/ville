@@ -1,8 +1,9 @@
 import { ville, qx } from "../../kernel.js";
-import __dep_0 from "./Validator.js";
+import __dep_0 from "../../data/DataAdapter.js";
+import __dep_1 from "./Validator.js";
 
 export const Form = /*#__PURE__*/ (() => {
-  qx.$$keep(__dep_0);
+  qx.$$keep(__dep_0, __dep_1);
   if (!globalThis.ville?.ui?.form?.Form) {
 /**
  * Path B Form Manager (`STRAT-FORM-01`, `STRAT-FORM-02`, `STRAT-FORM-03`).
@@ -277,23 +278,50 @@ qx.Class.define("ville.ui.form.Form", {
 
     /*
     ---------------------------------------------------------------------------
-       SERIALIZATION (`toJSON()`, `toFormData()`) & RESET SUPPORT (`STRAT-FORM-01`)
+       SERIALIZATION (`toJSON()`, `toFormData()`, `hydrate()`, `toPatch()`) &
+       SERVER ERROR MAPPING (`STRAT-FORM-01`, `STRAT-CORE-15`)
     ---------------------------------------------------------------------------
     */
+
+    /**
+     * Compares two form field values for dirty-tracking equality (`toPatch()`).
+     *
+     * @param {*} a
+     * @param {*} b
+     * @returns {boolean}
+     * @private
+     */
+    __valuesEqual(a, b) {
+      if (Object.is(a, b)) return true;
+      if (a == null || b == null) return false;
+      if (typeof a === "object" && typeof b === "object") {
+        try {
+          return JSON.stringify(a) === JSON.stringify(b);
+        } catch (_) {
+          return false;
+        }
+      }
+      return false;
+    },
 
     /**
      * Extracts a plain JavaScript object `{ [fieldName]: value }` from all
      * registered form items.
      *
+     * @param {{ keyCase?: "raw"|"snake"|"camel" }|null} [options=null] Optional serialization options.
      * @returns {Object<string, any>}
      */
-    toJSON() {
+    toJSON(options = null) {
       const data = {};
       const items = this.getItems();
       for (const [name, item] of Object.entries(items)) {
         if (item && typeof item.getValue === "function") {
           data[name] = item.getValue();
         }
+      }
+      const keyCase = options && options.keyCase ? options.keyCase : "raw";
+      if (keyCase === "snake" || keyCase === "camel") {
+        return ville.data.DataAdapter.convertKeys(data, keyCase);
       }
       return data;
     },
@@ -302,17 +330,186 @@ qx.Class.define("ville.ui.form.Form", {
      * Populates and returns a browser `FormData` instance from all registered
      * form items (`STRAT-FORM-01`).
      *
+     * @param {{ keyCase?: "raw"|"snake"|"camel" }|null} [options=null] Optional serialization options.
      * @returns {FormData}
      */
-    toFormData() {
+    toFormData(options = null) {
       const fd = new FormData();
-      const data = this.toJSON();
+      const data = this.toJSON(options);
       for (const [key, val] of Object.entries(data)) {
         if (val !== undefined && val !== null) {
           fd.append(key, String(val));
         }
       }
       return fd;
+    },
+
+    /**
+     * Populates registered form items from a backend payload, matching exact,
+     * `snake_case`, or `camelCase` field keys, and updates the dirty/reset baseline
+     * unless `options.resetBaseline === false` (`STRAT-CORE-15`).
+     *
+     * @param {Object<string, any>} data Backend payload object.
+     * @param {{ resetBaseline?: boolean }} [options={}]
+     * @returns {this}
+     */
+    hydrate(data, options = {}) {
+      if (!data || typeof data !== "object") {
+        return this;
+      }
+      const opts = options || {};
+      const items = this.getItems();
+      const hasOwn = Object.prototype.hasOwnProperty;
+
+      for (const [name, item] of Object.entries(items)) {
+        if (!item || typeof item.setValue !== "function") continue;
+
+        let matched = false;
+        let incomingVal;
+
+        if (hasOwn.call(data, name)) {
+          matched = true;
+          incomingVal = data[name];
+        } else {
+          const snake = ville.data.DataAdapter.toSnakeCase(name);
+          if (hasOwn.call(data, snake)) {
+            matched = true;
+            incomingVal = data[snake];
+          } else {
+            const camel = ville.data.DataAdapter.toCamelCase(name);
+            if (hasOwn.call(data, camel)) {
+              matched = true;
+              incomingVal = data[camel];
+            }
+          }
+        }
+
+        if (matched) {
+          item.setValue(incomingVal);
+          if (opts.resetBaseline !== false) {
+            this.__initialValues[name] =
+              typeof item.getValue === "function"
+                ? item.getValue()
+                : incomingVal;
+          }
+        }
+      }
+
+      return this;
+    },
+
+    /**
+     * Returns an RFC 7396 dirty-fields-only plain object containing only fields
+     * whose current value differs from the initial/hydrated baseline (`STRAT-CORE-15`).
+     *
+     * @param {{ keyCase?: "raw"|"snake"|"camel" }} [options={}]
+     * @returns {Object<string, any>}
+     */
+    toPatch(options = {}) {
+      const opts = options || {};
+      const patch = {};
+      const items = this.getItems();
+
+      for (const [name, item] of Object.entries(items)) {
+        if (!item || typeof item.getValue !== "function") continue;
+        const current = item.getValue();
+        const initial = this.__initialValues[name];
+        if (!this.__valuesEqual(current, initial)) {
+          patch[name] = current;
+        }
+      }
+
+      const keyCase = opts.keyCase || "raw";
+      if (keyCase === "snake" || keyCase === "camel") {
+        return ville.data.DataAdapter.convertKeys(patch, keyCase);
+      }
+      return patch;
+    },
+
+    /**
+     * Normalizes a backend validation error response via `ville.data.DataAdapter.normalizeErrors()`
+     * (supporting Laravel 422, RFC 9457 Problem Details, FastAPI/Pydantic v2, Django/DRF,
+     * Inertia error maps, or custom normalizers) and applies each field error to the
+     * matching registered form control (exact, `snake_case`, or `camelCase` lookup).
+     *
+     * @param {*} payload Backend error payload.
+     * @param {string|ville.data.DataAdapter|Object|Function} [adapterOrPreset="auto"] Adapter preset, object, or custom `IErrorNormalizer`.
+     * @param {{ clearPrevious?: boolean }} [options={}] Optional behavior overrides.
+     * @returns {{ fieldErrors: Object<string, string>, formErrors: string[], unmatched: Object<string, string> }}
+     */
+    applyServerErrors(payload, adapterOrPreset = "auto", options = {}) {
+      let effectiveAdapter = adapterOrPreset;
+      let opts = options || {};
+      if (
+        adapterOrPreset &&
+        typeof adapterOrPreset === "object" &&
+        !(adapterOrPreset instanceof ville.data.DataAdapter) &&
+        typeof adapterOrPreset.normalizeErrors !== "function" &&
+        typeof adapterOrPreset.buildQuery !== "function" &&
+        typeof adapterOrPreset.parseResponse !== "function" &&
+        "clearPrevious" in adapterOrPreset
+      ) {
+        opts = adapterOrPreset;
+        effectiveAdapter = "auto";
+      }
+
+      const normalized = ville.data.DataAdapter.normalizeErrors(
+        payload,
+        effectiveAdapter
+      );
+      const items = this.getItems();
+
+      if (opts.clearPrevious !== false) {
+        for (const item of Object.values(items)) {
+          if (item) {
+            this.__applyItemValidity(item, "");
+          }
+        }
+      }
+
+      // Build case-normalized lookup index for exact, snake_case, and camelCase matches
+      const aliasMap = new Map();
+      for (const [itemName, item] of Object.entries(items)) {
+        if (!item) continue;
+        aliasMap.set(itemName, item);
+        const snakeName = ville.data.DataAdapter.toSnakeCase(itemName);
+        if (!aliasMap.has(snakeName)) aliasMap.set(snakeName, item);
+        const camelName = ville.data.DataAdapter.toCamelCase(itemName);
+        if (!aliasMap.has(camelName)) aliasMap.set(camelName, item);
+      }
+
+      const unmatched = {};
+      let appliedCount = 0;
+
+      for (const [fieldKey, msg] of Object.entries(normalized.fieldErrors || {})) {
+        const targetItem =
+          aliasMap.get(fieldKey) ||
+          aliasMap.get(ville.data.DataAdapter.toCamelCase(fieldKey)) ||
+          aliasMap.get(ville.data.DataAdapter.toSnakeCase(fieldKey)) ||
+          null;
+
+        if (targetItem) {
+          this.__applyItemValidity(targetItem, msg);
+          appliedCount++;
+        } else {
+          unmatched[fieldKey] = msg;
+        }
+      }
+
+      const hasErrors =
+        appliedCount > 0 ||
+        (normalized.formErrors && normalized.formErrors.length > 0) ||
+        Object.keys(unmatched).length > 0;
+
+      if (hasErrors) {
+        this.fireDataEvent("complete", false);
+      }
+
+      return {
+        fieldErrors: normalized.fieldErrors || {},
+        formErrors: normalized.formErrors || [],
+        unmatched
+      };
     },
 
     /**

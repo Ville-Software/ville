@@ -1,4 +1,4 @@
-/* @villeui/core v1.0.0 — 257 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
+/* @villeui/core v1.0.0 — 260 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
 
 /* @villeui/core/kernel v1.0.0 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -3256,6 +3256,369 @@
 })();
 
 
+/* === ville.core.Pwa === */
+/**
+ * Progressive Web App (PWA) Runtime Utilities (`ville.core.Pwa`).
+ *
+ * Zero-dependency, Baseline <= 2025 static helper class providing:
+ *  1. Trusted-Types-compliant Service Worker registration & update lifecycle
+ *     (`registerServiceWorker`, `STRAT-SEC-01`).
+ *  2. Standalone / Window Controls Overlay display-mode detection (`isStandalone`).
+ *  3. Deferred `beforeinstallprompt` capture with deterministic disposal (`onInstallPrompt`).
+ *  4. Document-root app shell profile switching (`setAppProfile` -> `data-ville-app-type`
+ *     matching `source/resource/ville/css/mechanics/pwa-shell.css`).
+ *  5. Cross-tab `BroadcastChannel` messaging with graceful headless fallback
+ *     (`createCrossTabChannel`).
+ *
+ * Every method feature-detects browser APIs so it executes safely in headless Node.js
+ * SSR/SSG environments and pre-PWA browsers.
+ *
+ * @ignore(BroadcastChannel)
+ * @ignore(navigator)
+ * @ignore(window)
+ * @ignore(document)
+ */
+qx.Class.define("ville.core.Pwa", {
+  type: "static",
+
+  statics: {
+    /**
+     * Registers a Service Worker script URL through `ville.core.TrustedTypes.createScriptURL`
+     * (when available), wires `updatefound` lifecycle callbacks, and returns an ergonomic
+     * handle to apply waiting updates or unregister.
+     *
+     * Safely resolves to `{ unsupported: true, registration: null, applyUpdate, unregister }`
+     * when `navigator.serviceWorker` is unavailable (e.g., Node.js SSR or unsupported contexts).
+     *
+     * @param {string} [swUrl="./sw.js"] Service Worker script URL.
+     * @param {{
+     *   scope?: string,
+     *   type?: "classic"|"module",
+     *   updateViaCache?: "imports"|"all"|"none",
+     *   onUpdate?: (registration: ServiceWorkerRegistration) => void,
+     *   onOfflineReady?: (registration: ServiceWorkerRegistration) => void,
+     *   onControllerChange?: (event: Event) => void
+     * }} [options={}] Registration and lifecycle callback options.
+     * @returns {Promise<{
+     *   unsupported: boolean,
+     *   registration: ServiceWorkerRegistration|null,
+     *   applyUpdate: () => boolean,
+     *   unregister: () => Promise<boolean>
+     * }>}
+     */
+    async registerServiceWorker(swUrl = "./sw.js", options = {}) {
+      const opts = options || {};
+      const swContainer =
+        typeof navigator !== "undefined" && navigator ? navigator.serviceWorker : null;
+
+      if (!swContainer || typeof swContainer.register !== "function") {
+        return {
+          unsupported: true,
+          registration: null,
+          applyUpdate() {
+            return false;
+          },
+          unregister() {
+            return Promise.resolve(false);
+          }
+        };
+      }
+
+      const trustedUrl =
+        typeof ville !== "undefined" &&
+        ville.core &&
+        ville.core.TrustedTypes &&
+        typeof ville.core.TrustedTypes.createScriptURL === "function"
+          ? ville.core.TrustedTypes.createScriptURL(swUrl)
+          : swUrl;
+
+      const regOptions = {
+        scope: opts.scope || "./"
+      };
+      if (opts.type) {
+        regOptions.type = opts.type;
+      }
+      if (opts.updateViaCache) {
+        regOptions.updateViaCache = opts.updateViaCache;
+      }
+
+      const registration = await swContainer.register(trustedUrl, regOptions);
+
+      if (
+        registration &&
+        registration.waiting &&
+        typeof opts.onUpdate === "function"
+      ) {
+        opts.onUpdate(registration);
+      }
+
+      if (registration && typeof registration.addEventListener === "function") {
+        registration.addEventListener("updatefound", () => {
+          const installing = registration.installing;
+          if (!installing) {
+            return;
+          }
+
+          const handleInstalled = () => {
+            if (installing.state !== "installed") {
+              return;
+            }
+            const hasController = Boolean(
+              swContainer.controller || (registration.active && registration.waiting)
+            );
+            if (hasController) {
+              if (typeof opts.onUpdate === "function") {
+                opts.onUpdate(registration);
+              }
+            } else if (typeof opts.onOfflineReady === "function") {
+              opts.onOfflineReady(registration);
+            }
+          };
+
+          if (installing.state === "installed") {
+            handleInstalled();
+          } else if (typeof installing.addEventListener === "function") {
+            installing.addEventListener("statechange", handleInstalled);
+          }
+        });
+      }
+
+      if (
+        typeof opts.onControllerChange === "function" &&
+        typeof swContainer.addEventListener === "function"
+      ) {
+        swContainer.addEventListener("controllerchange", opts.onControllerChange);
+      }
+
+      return {
+        unsupported: false,
+        registration,
+
+        /**
+         * Signals a waiting Service Worker to activate immediately via
+         * `postMessage({ type: "SKIP_WAITING" })`.
+         *
+         * @returns {boolean} `true` if a waiting worker was signaled.
+         */
+        applyUpdate() {
+          const waiting = registration && registration.waiting;
+          if (waiting && typeof waiting.postMessage === "function") {
+            waiting.postMessage({ type: "SKIP_WAITING" });
+            return true;
+          }
+          return false;
+        },
+
+        /**
+         * Unregisters the active Service Worker registration.
+         *
+         * @returns {Promise<boolean>}
+         */
+        unregister() {
+          if (registration && typeof registration.unregister === "function") {
+            return registration.unregister();
+          }
+          return Promise.resolve(false);
+        }
+      };
+    },
+
+    /**
+     * Returns `true` when the application is running in an installed standalone
+     * PWA window (`display-mode: standalone`, `display-mode: window-controls-overlay`,
+     * or iOS `navigator.standalone === true`). Safe in Node.js (returns `false`).
+     *
+     * @returns {boolean}
+     */
+    isStandalone() {
+      if (typeof window !== "undefined" && window && typeof window.matchMedia === "function") {
+        const standaloneMatch = window.matchMedia("(display-mode: standalone)");
+        if (standaloneMatch && standaloneMatch.matches) {
+          return true;
+        }
+        const wcoMatch = window.matchMedia("(display-mode: window-controls-overlay)");
+        if (wcoMatch && wcoMatch.matches) {
+          return true;
+        }
+      }
+      if (typeof navigator !== "undefined" && navigator && navigator.standalone === true) {
+        return true;
+      }
+      return false;
+    },
+
+    /**
+     * Subscribes to the browser's `beforeinstallprompt` event, prevents the default
+     * mini-infobar, and passes `{ prompt(), userChoice, event }` to `callback`.
+     *
+     * @param {(deferred: { prompt: () => Promise<any>, userChoice: Promise<any>, event: Event }) => void} callback
+     *   Handler invoked when the browser signals installability.
+     * @returns {() => void} Cleanup function that detaches the event listener.
+     */
+    onInstallPrompt(callback) {
+      if (
+        typeof callback !== "function" ||
+        typeof window === "undefined" ||
+        !window ||
+        typeof window.addEventListener !== "function"
+      ) {
+        return () => {};
+      }
+
+      const handler = (event) => {
+        if (event && typeof event.preventDefault === "function") {
+          event.preventDefault();
+        }
+        callback({
+          event,
+          prompt() {
+            return event && typeof event.prompt === "function"
+              ? event.prompt()
+              : Promise.resolve();
+          },
+          get userChoice() {
+            return event && event.userChoice
+              ? event.userChoice
+              : Promise.resolve({ outcome: "dismissed" });
+          }
+        });
+      };
+
+      window.addEventListener("beforeinstallprompt", handler);
+
+      let disposed = false;
+      return () => {
+        if (disposed) {
+          return;
+        }
+        disposed = true;
+        if (typeof window !== "undefined" && window && typeof window.removeEventListener === "function") {
+          window.removeEventListener("beforeinstallprompt", handler);
+        }
+      };
+    },
+
+    /**
+     * Sets the document root app profile (`document.documentElement.dataset.villeAppType`)
+     * to `"pwa"` or `"web"`, toggling the viewport-locked desktop/PWA shell rules in
+     * `source/resource/ville/css/mechanics/pwa-shell.css`. Safe in Node.js.
+     *
+     * @param {"pwa"|"web"} [profile="pwa"] Target app shell profile.
+     * @returns {"pwa"|"web"} The normalized profile value.
+     */
+    setAppProfile(profile = "pwa") {
+      const normalized = profile === "web" ? "web" : "pwa";
+      if (typeof document === "undefined" || !document || !document.documentElement) {
+        return normalized;
+      }
+      const root = document.documentElement;
+      if (root.dataset) {
+        root.dataset.villeAppType = normalized;
+      } else if (typeof root.setAttribute === "function") {
+        root.setAttribute("data-ville-app-type", normalized);
+      }
+      return normalized;
+    },
+
+    /**
+     * Creates a lightweight cross-tab / cross-window synchronization channel backed by
+     * `BroadcastChannel`, with a graceful no-op fallback when `BroadcastChannel` is unavailable.
+     *
+     * @param {string} [name="ville-pwa"] Channel name shared across same-origin browsing contexts.
+     * @returns {{
+     *   name: string,
+     *   supported: boolean,
+     *   post: (data: any) => void,
+     *   onMessage: (fn: (data: any, event?: MessageEvent) => void) => (() => void),
+     *   dispose: () => void
+     * }}
+     */
+    createCrossTabChannel(name = "ville-pwa") {
+      const channelName = String(name || "ville-pwa");
+      if (typeof BroadcastChannel === "undefined") {
+        return {
+          name: channelName,
+          supported: false,
+          post() {},
+          onMessage() {
+            return () => {};
+          },
+          dispose() {}
+        };
+      }
+
+      const channel = new BroadcastChannel(channelName);
+      const listeners = new Set();
+      let disposed = false;
+
+      return {
+        name: channelName,
+        supported: true,
+
+        /**
+         * Broadcasts a structured-cloneable payload to other listening tabs/windows.
+         *
+         * @param {*} data Payload to broadcast.
+         */
+        post(data) {
+          if (!disposed && channel && typeof channel.postMessage === "function") {
+            channel.postMessage(data);
+          }
+        },
+
+        /**
+         * Registers a callback for incoming messages on this channel.
+         *
+         * @param {(data: any, event?: MessageEvent) => void} fn Message handler.
+         * @returns {() => void} Unsubscribe function for this listener.
+         */
+        onMessage(fn) {
+          if (disposed || typeof fn !== "function") {
+            return () => {};
+          }
+          const listener = (event) => {
+            if (!disposed) {
+              fn(event ? event.data : undefined, event);
+            }
+          };
+          listeners.add(listener);
+          if (typeof channel.addEventListener === "function") {
+            channel.addEventListener("message", listener);
+          }
+          return () => {
+            if (listeners.has(listener)) {
+              listeners.delete(listener);
+              if (typeof channel.removeEventListener === "function") {
+                channel.removeEventListener("message", listener);
+              }
+            }
+          };
+        },
+
+        /**
+         * Detaches all listeners and closes the underlying `BroadcastChannel`.
+         */
+        dispose() {
+          if (disposed) {
+            return;
+          }
+          disposed = true;
+          if (typeof channel.removeEventListener === "function") {
+            for (const listener of listeners) {
+              channel.removeEventListener("message", listener);
+            }
+          }
+          listeners.clear();
+          if (typeof channel.close === "function") {
+            channel.close();
+          }
+        }
+      };
+    }
+  }
+});
+
+
 /* === ville.core.Router === */
 /**
  * First-Class Client-Side Router (`ville.core.Router` — `STRAT-EXC-02`).
@@ -5842,6 +6205,1112 @@ qx.Class.define("ville.data.controller.Tree", {
 });
 
 
+/* === ville.data.DataAdapter === */
+/**
+ * Backend Contract & Shape Normalization Adapter (`ville.data.DataAdapter` — `STRAT-CORE-15`).
+ *
+ * Bridges Ville UI's canonical frontend list/pagination, key-casing, and form-validation
+ * contracts with real-world REST/JSON backend conventions across 5 built-in presets
+ * (`"offset"`, `"laravel"`, `"spring"`, `"drf"`, `"cursor"`) plus custom `IDataAdapter`
+ * objects and `IErrorNormalizer` functions.
+ *
+ * Capabilities:
+ * - **Query Translation (`buildQuery`)**: Maps canonical `{ page, pageSize, offset, limit,
+ *   cursor, sortBy, sortDir, search }` into framework-idiomatic query maps.
+ * - **Envelope Normalization (`parseResponse`)**: Auto-detects or explicitly normalizes
+ *   Laravel paginators (API Resource `{ data, meta, links }` & Eloquent root-level),
+ *   Spring Data `Page` / `Slice`, Django REST Framework (`{ results, count, next, previous }`),
+ *   cursor envelopes (`next_cursor` / `nextCursor`, `has_more` / `hasMore`), generic
+ *   `{ items, total }`, and plain arrays into `{ items, total, page, pageSize, nextCursor,
+ *   prevCursor, hasMore, meta }`.
+ * - **Validation Error Normalization (`normalizeErrors`)**: Auto-detects Laravel 422,
+ *   RFC 9457 Problem Details, FastAPI / Pydantic v2 `detail[].loc` (stripping leading
+ *   `"body"` / `"query"` / `"path"` / `"header"`), Django / DRF (`non_field_errors`,
+ *   `detail`, field arrays), and flat Inertia error bags into `{ fieldErrors, formErrors,
+ *   status, title }`.
+ * - **Key-Casing Utilities**: `toSnakeCase()`, `toCamelCase()`, and deep `convertKeys()`.
+ */
+qx.Class.define("ville.data.DataAdapter", {
+  extend: qx.core.Object,
+
+  /**
+   * @param {string|Object|Function} [presetOrAdapter="offset"] Built-in preset name (`"offset"`, `"laravel"`, `"spring"`, `"drf"`, `"cursor"`, `"auto"`), custom `IDataAdapter` object, or `IErrorNormalizer` function.
+   * @param {{ searchParam?: string }} [options={}] Optional adapter configuration (e.g., `{ searchParam: "search" }` for Laravel).
+   */
+  construct(presetOrAdapter = "offset", options = {}) {
+    this.base(arguments);
+    this.__options = options && typeof options === "object" ? Object.assign({}, options) : {};
+    this.__presetName =
+      typeof presetOrAdapter === "string"
+        ? presetOrAdapter.toLowerCase()
+        : presetOrAdapter && typeof presetOrAdapter === "object" && presetOrAdapter.name
+        ? String(presetOrAdapter.name)
+        : "custom";
+    this.__adapter = ville.data.DataAdapter.resolve(presetOrAdapter);
+  },
+
+  statics: {
+    /**
+     * Converts a `camelCase`, `PascalCase`, or `kebab-case` identifier to `snake_case`.
+     *
+     * @param {string} str Input string.
+     * @returns {string}
+     */
+    toSnakeCase(str) {
+      if (typeof str !== "string" || !str) return str;
+      return str
+        .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .replace(/-/g, "_")
+        .toLowerCase();
+    },
+
+    /**
+     * Converts a `snake_case` or `kebab-case` identifier to `camelCase`.
+     *
+     * @param {string} str Input string.
+     * @returns {string}
+     */
+    toCamelCase(str) {
+      if (typeof str !== "string" || !str) return str;
+      return str.replace(/[_-]+([a-zA-Z0-9])/g, (_, ch) => ch.toUpperCase());
+    },
+
+    /**
+     * Deeply converts plain object keys according to `mode` (`"snake"`, `"camel"`, or `"raw"`).
+     * Non-plain built-ins (`Date`, `Blob`, `File`, `FormData`, `RegExp`, typed arrays) are preserved untouched.
+     *
+     * @param {*} obj Input value.
+     * @param {"snake"|"camel"|"raw"} [mode="raw"] Key conversion mode.
+     * @returns {*}
+     */
+    convertKeys(obj, mode = "raw") {
+      if (!mode || mode === "raw" || obj == null || typeof obj !== "object") {
+        return obj;
+      }
+      if (Array.isArray(obj)) {
+        return obj.map((item) => ville.data.DataAdapter.convertKeys(item, mode));
+      }
+      const proto = Object.getPrototypeOf(obj);
+      if (proto !== Object.prototype && proto !== null) {
+        return obj;
+      }
+      const transform =
+        mode === "snake"
+          ? ville.data.DataAdapter.toSnakeCase
+          : mode === "camel"
+          ? ville.data.DataAdapter.toCamelCase
+          : null;
+      if (!transform) return obj;
+
+      const out = {};
+      for (const [k, v] of Object.entries(obj)) {
+        out[transform(k)] = ville.data.DataAdapter.convertKeys(v, mode);
+      }
+      return out;
+    },
+
+    /**
+     * Extracts the first human-readable error message from a string, array, or object entry.
+     *
+     * @param {*} val
+     * @returns {string}
+     * @private
+     */
+    __extractFirstMessage(val) {
+      if (val == null) return "";
+      if (typeof val === "string") return val;
+      if (Array.isArray(val)) {
+        for (let i = 0; i < val.length; i++) {
+          const msg = ville.data.DataAdapter.__extractFirstMessage(val[i]);
+          if (msg) return msg;
+        }
+        return "";
+      }
+      if (typeof val === "object") {
+        if (typeof val.message === "string") return val.message;
+        if (typeof val.reason === "string") return val.reason;
+        if (typeof val.msg === "string") return val.msg;
+        if (typeof val.detail === "string") return val.detail;
+      }
+      return String(val);
+    },
+
+    /**
+     * Normalizes a response object into the canonical list envelope shape.
+     *
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     * @private
+     */
+    __parseLaravelResponse(payload) {
+      if (!payload || typeof payload !== "object") {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+      const items = Array.isArray(payload.data)
+        ? payload.data
+        : Array.isArray(payload.items)
+        ? payload.items
+        : [];
+      const src =
+        payload.meta && typeof payload.meta === "object" ? payload.meta : payload;
+      const total = src.total != null ? Number(src.total) : null;
+      const page = src.current_page != null ? Number(src.current_page) : null;
+      const pageSize = src.per_page != null ? Number(src.per_page) : null;
+      const lastPage = src.last_page != null ? Number(src.last_page) : null;
+      const nextCursor =
+        src.next_cursor ??
+        payload.next_cursor ??
+        payload.links?.next ??
+        payload.next_page_url ??
+        null;
+      const prevCursor =
+        src.prev_cursor ??
+        payload.prev_cursor ??
+        payload.links?.prev ??
+        payload.prev_page_url ??
+        null;
+      const hasMore =
+        lastPage != null && page != null
+          ? page < lastPage
+          : Boolean(nextCursor);
+      const meta =
+        payload.meta && typeof payload.meta === "object"
+          ? Object.assign(
+              {},
+              payload.meta,
+              payload.links ? { links: payload.links } : {}
+            )
+          : {
+              total,
+              current_page: page,
+              per_page: pageSize,
+              last_page: lastPage,
+              next_page_url: payload.next_page_url ?? null,
+              prev_page_url: payload.prev_page_url ?? null
+            };
+      return {
+        items,
+        total,
+        page,
+        pageSize,
+        nextCursor,
+        prevCursor,
+        hasMore,
+        meta
+      };
+    },
+
+    /**
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     * @private
+     */
+    __parseSpringResponse(payload) {
+      if (!payload || typeof payload !== "object") {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+      const items = Array.isArray(payload.content)
+        ? payload.content
+        : Array.isArray(payload.items)
+        ? payload.items
+        : [];
+      const pageObj =
+        payload.page && typeof payload.page === "object" ? payload.page : payload;
+      const total =
+        pageObj.totalElements != null ? Number(pageObj.totalElements) : items.length;
+      const zeroBased = pageObj.number != null ? Number(pageObj.number) : 0;
+      const page = zeroBased + 1;
+      const pageSize =
+        pageObj.size != null ? Number(pageObj.size) : items.length || null;
+      const totalPages =
+        pageObj.totalPages != null ? Number(pageObj.totalPages) : null;
+      const hasMore =
+        typeof payload.last === "boolean"
+          ? !payload.last
+          : totalPages != null
+          ? page < totalPages
+          : false;
+      return {
+        items,
+        total,
+        page,
+        pageSize,
+        nextCursor: null,
+        prevCursor: null,
+        hasMore,
+        meta: {
+          totalElements: total,
+          number: zeroBased,
+          size: pageSize,
+          totalPages,
+          last: typeof payload.last === "boolean" ? payload.last : !hasMore
+        }
+      };
+    },
+
+    /**
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     * @private
+     */
+    __parseDrfResponse(payload) {
+      if (!payload || typeof payload !== "object") {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+      const items = Array.isArray(payload.results)
+        ? payload.results
+        : Array.isArray(payload.items)
+        ? payload.items
+        : [];
+      const total = payload.count != null ? Number(payload.count) : items.length;
+      const nextCursor = payload.next ?? null;
+      const prevCursor = payload.previous ?? null;
+      let page = payload.page != null ? Number(payload.page) : null;
+      if (page == null) {
+        if (typeof nextCursor === "string") {
+          const nextMatch = nextCursor.match(/[?&]page=(\d+)/);
+          if (nextMatch) {
+            page = Math.max(1, Number(nextMatch[1]) - 1);
+          }
+        }
+        if (page == null && prevCursor == null && nextCursor != null) {
+          page = 1;
+        }
+      }
+      const pageSize =
+        payload.page_size != null
+          ? Number(payload.page_size)
+          : items.length || null;
+      return {
+        items,
+        total,
+        page,
+        pageSize,
+        nextCursor,
+        prevCursor,
+        hasMore: Boolean(nextCursor),
+        meta: {
+          count: total,
+          next: nextCursor,
+          previous: prevCursor
+        }
+      };
+    },
+
+    /**
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     * @private
+     */
+    __parseCursorResponse(payload) {
+      if (!payload || typeof payload !== "object") {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+      const items = Array.isArray(payload.items)
+        ? payload.items
+        : Array.isArray(payload.data)
+        ? payload.data
+        : [];
+      const nextCursor = payload.nextCursor ?? payload.next_cursor ?? null;
+      const prevCursor = payload.prevCursor ?? payload.prev_cursor ?? null;
+      const hasMore =
+        typeof payload.hasMore === "boolean"
+          ? payload.hasMore
+          : typeof payload.has_more === "boolean"
+          ? payload.has_more
+          : Boolean(nextCursor);
+      const total = payload.total != null ? Number(payload.total) : null;
+      const page = payload.page != null ? Number(payload.page) : null;
+      const pageSize =
+        payload.pageSize != null
+          ? Number(payload.pageSize)
+          : payload.limit != null
+          ? Number(payload.limit)
+          : null;
+      return {
+        items,
+        total,
+        page,
+        pageSize,
+        nextCursor,
+        prevCursor,
+        hasMore,
+        meta:
+          payload.meta && typeof payload.meta === "object"
+            ? payload.meta
+            : { nextCursor, prevCursor, hasMore }
+      };
+    },
+
+    /**
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     * @private
+     */
+    __parseOffsetResponse(payload) {
+      if (Array.isArray(payload)) {
+        return {
+          items: payload,
+          total: payload.length,
+          page: 1,
+          pageSize: payload.length,
+          nextCursor: null,
+          prevCursor: null,
+          hasMore: false,
+          meta: null
+        };
+      }
+      if (!payload || typeof payload !== "object") {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+      const items = Array.isArray(payload.items)
+        ? payload.items
+        : Array.isArray(payload.data)
+        ? payload.data
+        : [];
+      const total =
+        payload.total != null
+          ? Number(payload.total)
+          : payload.count != null
+          ? Number(payload.count)
+          : items.length;
+      const pageSize =
+        payload.pageSize != null
+          ? Number(payload.pageSize)
+          : payload.limit != null
+          ? Number(payload.limit)
+          : null;
+      let page = payload.page != null ? Number(payload.page) : null;
+      if (page == null && payload.offset != null && pageSize) {
+        page = Math.floor(Number(payload.offset) / pageSize) + 1;
+      }
+      const nextCursor = payload.nextCursor ?? payload.next_cursor ?? null;
+      const prevCursor = payload.prevCursor ?? payload.prev_cursor ?? null;
+      let hasMore = false;
+      if (typeof payload.hasMore === "boolean") {
+        hasMore = payload.hasMore;
+      } else if (typeof payload.has_more === "boolean") {
+        hasMore = payload.has_more;
+      } else if (payload.offset != null && total != null) {
+        hasMore = Number(payload.offset) + items.length < total;
+      } else if (page != null && pageSize != null && total != null) {
+        hasMore = page * pageSize < total;
+      } else {
+        hasMore = Boolean(nextCursor);
+      }
+      return {
+        items,
+        total,
+        page,
+        pageSize,
+        nextCursor,
+        prevCursor,
+        hasMore,
+        meta: payload.meta && typeof payload.meta === "object" ? payload.meta : null
+      };
+    },
+
+    /**
+     * @returns {{ items: Array, total: number, page: null, pageSize: null, nextCursor: null, prevCursor: null, hasMore: false, meta: null }}
+     * @private
+     */
+    __emptyPage() {
+      return {
+        items: [],
+        total: 0,
+        page: null,
+        pageSize: null,
+        nextCursor: null,
+        prevCursor: null,
+        hasMore: false,
+        meta: null
+      };
+    },
+
+    /**
+     * Auto-detects the backend envelope format and parses it into the canonical list shape.
+     *
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     * @private
+     */
+    __autoParseResponse(payload) {
+      if (payload == null) {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+      if (Array.isArray(payload)) {
+        return {
+          items: payload,
+          total: payload.length,
+          page: 1,
+          pageSize: payload.length,
+          nextCursor: null,
+          prevCursor: null,
+          hasMore: false,
+          meta: null
+        };
+      }
+      if (typeof payload !== "object") {
+        return ville.data.DataAdapter.__emptyPage();
+      }
+
+      // Spring Data Page / Slice
+      if (Array.isArray(payload.content)) {
+        return ville.data.DataAdapter.__parseSpringResponse(payload);
+      }
+
+      // Django REST Framework
+      if (Array.isArray(payload.results)) {
+        return ville.data.DataAdapter.__parseDrfResponse(payload);
+      }
+
+      // Laravel paginator (Resource meta/links or root-level Eloquent paginator)
+      if (
+        Array.isArray(payload.data) &&
+        (payload.current_page != null ||
+          payload.per_page != null ||
+          payload.next_page_url !== undefined ||
+          payload.links != null ||
+          (payload.meta &&
+            typeof payload.meta === "object" &&
+            (payload.meta.current_page != null ||
+              payload.meta.per_page != null ||
+              payload.meta.last_page != null)))
+      ) {
+        return ville.data.DataAdapter.__parseLaravelResponse(payload);
+      }
+
+      // Cursor envelope
+      if (
+        (Array.isArray(payload.items) || Array.isArray(payload.data)) &&
+        ("next_cursor" in payload ||
+          "nextCursor" in payload ||
+          "prev_cursor" in payload ||
+          "prevCursor" in payload ||
+          "has_more" in payload ||
+          "hasMore" in payload)
+      ) {
+        return ville.data.DataAdapter.__parseCursorResponse(payload);
+      }
+
+      // Generic { items, total } / { data, total }
+      return ville.data.DataAdapter.__parseOffsetResponse(payload);
+    },
+
+    /**
+     * Auto-detects Laravel 422, RFC 9457 Problem Details, FastAPI/Pydantic v2,
+     * Django/DRF, and flat Inertia validation error payloads.
+     *
+     * @param {*} payload
+     * @returns {{ fieldErrors: Object<string, string>, formErrors: string[], status: number|null, title: string|null }}
+     * @private
+     */
+    __autoNormalizeErrors(payload) {
+      const result = {
+        fieldErrors: {},
+        formErrors: [],
+        status: null,
+        title: null
+      };
+
+      if (payload == null) {
+        return result;
+      }
+      if (typeof payload === "string") {
+        if (payload) result.formErrors.push(payload);
+        return result;
+      }
+      if (payload instanceof Error) {
+        result.formErrors.push(payload.message || String(payload));
+        if (typeof payload.status === "number") result.status = payload.status;
+        if (payload.name) result.title = payload.name;
+        return result;
+      }
+      if (typeof payload !== "object") {
+        result.formErrors.push(String(payload));
+        return result;
+      }
+
+      const extractMsg = ville.data.DataAdapter.__extractFirstMessage;
+      result.status =
+        typeof payload.status === "number"
+          ? payload.status
+          : typeof payload.statusCode === "number"
+          ? payload.statusCode
+          : null;
+      result.title = typeof payload.title === "string" ? payload.title : null;
+
+      // 1. FastAPI / Pydantic v2: { detail: [{ loc: ["body", "email"], msg, type }] }
+      if (Array.isArray(payload.detail)) {
+        const LOC_PREFIXES = new Set(["body", "query", "path", "header", "cookie"]);
+        for (let i = 0; i < payload.detail.length; i++) {
+          const item = payload.detail[i];
+          if (!item) continue;
+          if (typeof item === "string") {
+            result.formErrors.push(item);
+            continue;
+          }
+          const msg = String(
+            item.msg || item.message || item.reason || "Invalid value"
+          );
+          let parts = Array.isArray(item.loc)
+            ? item.loc.map((p) => String(p))
+            : [];
+          if (parts.length > 0 && LOC_PREFIXES.has(parts[0])) {
+            parts = parts.slice(1);
+          }
+          const fieldKey = parts.join(".");
+          if (!fieldKey || fieldKey === "__root__") {
+            result.formErrors.push(msg);
+          } else if (!(fieldKey in result.fieldErrors)) {
+            result.fieldErrors[fieldKey] = msg;
+          }
+        }
+        if (result.status == null) result.status = 422;
+        if (result.title == null) result.title = "Validation Error";
+        return result;
+      }
+
+      // 2. RFC 9457 Problem Details:
+      //    { type, title, status, detail, errors|invalid_params|invalidParams }
+      const isProblemDetails =
+        typeof payload.type === "string" ||
+        typeof payload.title === "string" ||
+        typeof payload.instance === "string" ||
+        Array.isArray(payload.invalid_params) ||
+        Array.isArray(payload.invalidParams) ||
+        Array.isArray(payload.errors) ||
+        Array.isArray(payload.violations);
+
+      if (isProblemDetails) {
+        const paramList =
+          (Array.isArray(payload.invalid_params) && payload.invalid_params) ||
+          (Array.isArray(payload.invalidParams) && payload.invalidParams) ||
+          (Array.isArray(payload.errors) && payload.errors) ||
+          (Array.isArray(payload.violations) && payload.violations) ||
+          null;
+
+        if (paramList) {
+          for (let i = 0; i < paramList.length; i++) {
+            const entry = paramList[i];
+            if (!entry) continue;
+            if (typeof entry === "string") {
+              result.formErrors.push(entry);
+              continue;
+            }
+            let rawField =
+              entry.name ||
+              entry.field ||
+              entry.propertyPath ||
+              entry.pointer ||
+              entry.path ||
+              "";
+            if (typeof rawField === "string" && rawField.startsWith("/")) {
+              rawField = rawField.slice(1).replace(/\//g, ".");
+            }
+            const msg = String(
+              entry.reason ||
+                entry.message ||
+                entry.detail ||
+                entry.msg ||
+                "Invalid value"
+            );
+            if (rawField) {
+              if (!(rawField in result.fieldErrors)) {
+                result.fieldErrors[rawField] = msg;
+              }
+            } else {
+              result.formErrors.push(msg);
+            }
+          }
+        } else if (
+          payload.errors &&
+          typeof payload.errors === "object" &&
+          !Array.isArray(payload.errors)
+        ) {
+          for (const [k, v] of Object.entries(payload.errors)) {
+            const msg = extractMsg(v);
+            if (!msg) continue;
+            if (k === "_form" || k === "non_field_errors" || k === "__all__") {
+              result.formErrors.push(msg);
+            } else {
+              result.fieldErrors[k] = msg;
+            }
+          }
+        }
+
+        if (typeof payload.detail === "string" && payload.detail) {
+          result.formErrors.push(payload.detail);
+        } else if (
+          result.formErrors.length === 0 &&
+          Object.keys(result.fieldErrors).length === 0 &&
+          result.title
+        ) {
+          result.formErrors.push(result.title);
+        }
+        return result;
+      }
+
+      // 3. Laravel 422: { message, errors: { email: ["..."], "user.name": ["..."] } }
+      if (
+        payload.errors &&
+        typeof payload.errors === "object" &&
+        !Array.isArray(payload.errors)
+      ) {
+        for (const [k, v] of Object.entries(payload.errors)) {
+          const msg = extractMsg(v);
+          if (!msg) continue;
+          if (k === "_form" || k === "non_field_errors" || k === "__all__") {
+            result.formErrors.push(msg);
+          } else {
+            result.fieldErrors[k] = msg;
+          }
+        }
+        if (typeof payload.message === "string" && payload.message) {
+          result.formErrors.push(payload.message);
+        }
+        if (result.status == null) result.status = 422;
+        return result;
+      }
+
+      // 4. Django / DRF & flat Inertia error maps:
+      //    { email: ["Enter a valid email."], non_field_errors: ["..."], detail: "..." }
+      const pushFormValues = (val) => {
+        if (Array.isArray(val)) {
+          for (let i = 0; i < val.length; i++) {
+            const msg = extractMsg(val[i]);
+            if (msg) result.formErrors.push(msg);
+          }
+        } else {
+          const msg = extractMsg(val);
+          if (msg) result.formErrors.push(msg);
+        }
+      };
+
+      if (payload.non_field_errors != null) {
+        pushFormValues(payload.non_field_errors);
+      }
+      if (payload.__all__ != null) {
+        pushFormValues(payload.__all__);
+      }
+      if (typeof payload.detail === "string" && payload.detail) {
+        result.formErrors.push(payload.detail);
+      }
+      if (typeof payload.message === "string" && payload.message) {
+        result.formErrors.push(payload.message);
+      }
+
+      const SKIP_KEYS = new Set([
+        "status",
+        "statusCode",
+        "title",
+        "type",
+        "instance",
+        "code",
+        "error_code",
+        "non_field_errors",
+        "__all__",
+        "detail",
+        "message",
+        "errors"
+      ]);
+
+      const collectNestedFields = (obj, prefix) => {
+        for (const [k, v] of Object.entries(obj)) {
+          if (!prefix && SKIP_KEYS.has(k)) continue;
+          if (v == null) continue;
+          const fullKey = prefix ? `${prefix}.${k}` : k;
+          if (typeof v === "string") {
+            if (v) result.fieldErrors[fullKey] = v;
+          } else if (Array.isArray(v)) {
+            const msg = extractMsg(v);
+            if (msg) result.fieldErrors[fullKey] = msg;
+          } else if (typeof v === "object") {
+            collectNestedFields(v, fullKey);
+          }
+        }
+      };
+
+      collectNestedFields(payload, "");
+      return result;
+    },
+
+    /**
+     * Built-in backend preset registry (`"offset"`, `"laravel"`, `"spring"`, `"drf"`, `"cursor"`).
+     */
+    PRESETS: {
+      offset: {
+        name: "offset",
+        buildQuery(params = {}) {
+          const q = {};
+          const limit = params.limit ?? params.pageSize;
+          if (params.offset != null) {
+            q.offset = Number(params.offset);
+          } else if (params.page != null && limit != null) {
+            q.offset = Math.max(0, (Number(params.page) - 1) * Number(limit));
+          }
+          if (limit != null) {
+            q.limit = Number(limit);
+          }
+          if (params.sortBy) {
+            q.sort = String(params.sortBy);
+            q.order = String(params.sortDir || "asc").toLowerCase();
+          } else if (params.sortDir) {
+            q.order = String(params.sortDir).toLowerCase();
+          }
+          if (params.search != null && params.search !== "") {
+            q.q = String(params.search);
+          }
+          return q;
+        },
+        parseResponse(payload) {
+          return ville.data.DataAdapter.__parseOffsetResponse(payload);
+        },
+        normalizeErrors(payload) {
+          return ville.data.DataAdapter.__autoNormalizeErrors(payload);
+        }
+      },
+
+      laravel: {
+        name: "laravel",
+        buildQuery(params = {}, options = {}) {
+          const q = {};
+          const perPage = params.pageSize ?? params.limit;
+          if (params.page != null) {
+            q.page = Number(params.page);
+          } else if (params.offset != null && perPage) {
+            q.page = Math.floor(Number(params.offset) / Number(perPage)) + 1;
+          }
+          if (perPage != null) {
+            q.per_page = Number(perPage);
+          }
+          if (params.sortBy) {
+            const isDesc =
+              String(params.sortDir || "asc").toLowerCase() === "desc";
+            q.sort = isDesc ? `-${params.sortBy}` : String(params.sortBy);
+          }
+          if (params.search != null && params.search !== "") {
+            const searchKey =
+              params.searchParam || options?.searchParam || "filter[search]";
+            q[searchKey] = String(params.search);
+          }
+          if (params.filters && typeof params.filters === "object") {
+            for (const [k, v] of Object.entries(params.filters)) {
+              if (v !== undefined && v !== null && v !== "") {
+                q[`filter[${k}]`] = String(v);
+              }
+            }
+          }
+          return q;
+        },
+        parseResponse(payload) {
+          return ville.data.DataAdapter.__parseLaravelResponse(payload);
+        },
+        normalizeErrors(payload) {
+          return ville.data.DataAdapter.__autoNormalizeErrors(payload);
+        }
+      },
+
+      spring: {
+        name: "spring",
+        buildQuery(params = {}) {
+          const q = {};
+          const size = params.pageSize ?? params.limit;
+          if (params.page != null) {
+            q.page = Math.max(0, (Number(params.page) || 1) - 1);
+          } else if (params.offset != null && size) {
+            q.page = Math.max(0, Math.floor(Number(params.offset) / Number(size)));
+          }
+          if (size != null) {
+            q.size = Number(size);
+          }
+          if (params.sortBy) {
+            const dir =
+              String(params.sortDir || "asc").toLowerCase() === "desc"
+                ? "desc"
+                : "asc";
+            q.sort = `${params.sortBy},${dir}`;
+          }
+          if (params.search != null && params.search !== "") {
+            q.q = String(params.search);
+          }
+          return q;
+        },
+        parseResponse(payload) {
+          return ville.data.DataAdapter.__parseSpringResponse(payload);
+        },
+        normalizeErrors(payload) {
+          return ville.data.DataAdapter.__autoNormalizeErrors(payload);
+        }
+      },
+
+      drf: {
+        name: "drf",
+        buildQuery(params = {}) {
+          const q = {};
+          const pageSize = params.pageSize ?? params.limit;
+          if (params.page != null) {
+            q.page = Number(params.page);
+          } else if (params.offset != null && pageSize) {
+            q.page = Math.floor(Number(params.offset) / Number(pageSize)) + 1;
+          }
+          if (pageSize != null) {
+            q.page_size = Number(pageSize);
+          }
+          if (params.sortBy) {
+            const isDesc =
+              String(params.sortDir || "asc").toLowerCase() === "desc";
+            q.ordering = isDesc ? `-${params.sortBy}` : String(params.sortBy);
+          }
+          if (params.search != null && params.search !== "") {
+            q.search = String(params.search);
+          }
+          return q;
+        },
+        parseResponse(payload) {
+          return ville.data.DataAdapter.__parseDrfResponse(payload);
+        },
+        normalizeErrors(payload) {
+          return ville.data.DataAdapter.__autoNormalizeErrors(payload);
+        }
+      },
+
+      cursor: {
+        name: "cursor",
+        buildQuery(params = {}) {
+          const q = {};
+          if (params.cursor != null && params.cursor !== "") {
+            q.cursor = String(params.cursor);
+          }
+          const limit = params.limit ?? params.pageSize;
+          if (limit != null) {
+            q.limit = Number(limit);
+          }
+          if (params.sortBy) {
+            q.sort = String(params.sortBy);
+            q.dir = String(params.sortDir || "asc").toLowerCase();
+          } else if (params.sortDir) {
+            q.dir = String(params.sortDir).toLowerCase();
+          }
+          if (params.search != null && params.search !== "") {
+            q.q = String(params.search);
+          }
+          return q;
+        },
+        parseResponse(payload) {
+          return ville.data.DataAdapter.__parseCursorResponse(payload);
+        },
+        normalizeErrors(payload) {
+          return ville.data.DataAdapter.__autoNormalizeErrors(payload);
+        }
+      }
+    },
+
+    /**
+     * Resolves a preset name (`"offset"`, `"laravel"`, `"spring"`, `"drf"`, `"cursor"`,
+     * `"auto"`), `DataAdapter` instance, custom `IDataAdapter` object, or `IErrorNormalizer`
+     * function into a complete adapter descriptor `{ name, buildQuery, parseResponse, normalizeErrors }`.
+     *
+     * @param {string|ville.data.DataAdapter|Object|Function|null} [presetOrAdapter="offset"]
+     * @returns {{ name: string, buildQuery: Function, parseResponse: Function, normalizeErrors: Function }}
+     */
+    resolve(presetOrAdapter = "offset") {
+      if (presetOrAdapter == null) {
+        return ville.data.DataAdapter.PRESETS.offset;
+      }
+      if (presetOrAdapter instanceof ville.data.DataAdapter) {
+        return presetOrAdapter.getAdapter();
+      }
+      if (typeof presetOrAdapter === "string") {
+        const key = presetOrAdapter.toLowerCase();
+        if (key === "auto") {
+          return {
+            name: "auto",
+            buildQuery: ville.data.DataAdapter.PRESETS.offset.buildQuery,
+            parseResponse: ville.data.DataAdapter.__autoParseResponse,
+            normalizeErrors: ville.data.DataAdapter.__autoNormalizeErrors
+          };
+        }
+        const preset = ville.data.DataAdapter.PRESETS[key];
+        if (!preset) {
+          throw new Error(
+            `ville.data.DataAdapter: Unknown preset '${presetOrAdapter}'.`
+          );
+        }
+        return preset;
+      }
+      if (typeof presetOrAdapter === "function") {
+        return {
+          name: "custom",
+          buildQuery: ville.data.DataAdapter.PRESETS.offset.buildQuery,
+          parseResponse: ville.data.DataAdapter.__autoParseResponse,
+          normalizeErrors(payload) {
+            const raw = presetOrAdapter(payload) || {};
+            return {
+              fieldErrors:
+                raw.fieldErrors && typeof raw.fieldErrors === "object"
+                  ? raw.fieldErrors
+                  : {},
+              formErrors: Array.isArray(raw.formErrors) ? raw.formErrors : [],
+              status: typeof raw.status === "number" ? raw.status : null,
+              title: typeof raw.title === "string" ? raw.title : null
+            };
+          }
+        };
+      }
+      if (typeof presetOrAdapter === "object") {
+        return {
+          name: presetOrAdapter.name || "custom",
+          buildQuery:
+            typeof presetOrAdapter.buildQuery === "function"
+              ? presetOrAdapter.buildQuery.bind(presetOrAdapter)
+              : ville.data.DataAdapter.PRESETS.offset.buildQuery,
+          parseResponse:
+            typeof presetOrAdapter.parseResponse === "function"
+              ? presetOrAdapter.parseResponse.bind(presetOrAdapter)
+              : ville.data.DataAdapter.__autoParseResponse,
+          normalizeErrors:
+            typeof presetOrAdapter.normalizeErrors === "function"
+              ? (payload) => {
+                  const raw = presetOrAdapter.normalizeErrors(payload) || {};
+                  return {
+                    fieldErrors:
+                      raw.fieldErrors && typeof raw.fieldErrors === "object"
+                        ? raw.fieldErrors
+                        : {},
+                    formErrors: Array.isArray(raw.formErrors)
+                      ? raw.formErrors
+                      : [],
+                    status: typeof raw.status === "number" ? raw.status : null,
+                    title: typeof raw.title === "string" ? raw.title : null
+                  };
+                }
+              : ville.data.DataAdapter.__autoNormalizeErrors
+        };
+      }
+      return ville.data.DataAdapter.PRESETS.offset;
+    },
+
+    /**
+     * Translates canonical `{ page, pageSize, offset, limit, cursor, sortBy, sortDir, search }`
+     * parameters into backend-specific query parameter maps.
+     *
+     * @param {Object} [params={}] Canonical query parameters.
+     * @param {string|ville.data.DataAdapter|Object} [presetOrAdapter="offset"] Preset or custom adapter.
+     * @param {Object} [options={}] Optional adapter options.
+     * @returns {Object<string, string|number>}
+     */
+    buildQuery(params = {}, presetOrAdapter = "offset", options = {}) {
+      const adapter = ville.data.DataAdapter.resolve(presetOrAdapter);
+      return adapter.buildQuery(params || {}, options || {});
+    },
+
+    /**
+     * Normalizes a backend list response envelope into `{ items, total, page, pageSize,
+     * nextCursor, prevCursor, hasMore, meta }`.
+     *
+     * @param {*} payload Raw JSON response payload.
+     * @param {string|ville.data.DataAdapter|Object} [presetOrAdapter="auto"] Preset or custom adapter.
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     */
+    parseResponse(payload, presetOrAdapter = "auto") {
+      const adapter = ville.data.DataAdapter.resolve(presetOrAdapter);
+      return adapter.parseResponse(payload);
+    },
+
+    /**
+     * Normalizes backend validation error payloads (Laravel 422, RFC 9457 Problem Details,
+     * FastAPI / Pydantic v2, Django / DRF, Inertia error bags, or custom normalizers) into
+     * `{ fieldErrors, formErrors, status, title }`.
+     *
+     * @param {*} payload Raw error payload.
+     * @param {string|ville.data.DataAdapter|Object|Function} [presetOrAdapter="auto"] Preset, adapter, or custom `IErrorNormalizer` function.
+     * @returns {{ fieldErrors: Object<string, string>, formErrors: string[], status: number|null, title: string|null }}
+     */
+    normalizeErrors(payload, presetOrAdapter = "auto") {
+      const adapter = ville.data.DataAdapter.resolve(presetOrAdapter);
+      return adapter.normalizeErrors(payload);
+    }
+  },
+
+  members: {
+    /** @type {Object|null} @private */
+    __adapter: null,
+
+    /** @type {string} @private */
+    __presetName: "offset",
+
+    /** @type {Object|null} @private */
+    __options: null,
+
+    /**
+     * Returns the configured preset name (`"offset"`, `"laravel"`, `"spring"`, `"drf"`, `"cursor"`, or `"custom"`).
+     *
+     * @returns {string}
+     */
+    getPreset() {
+      return this.__presetName;
+    },
+
+    /**
+     * Returns the resolved adapter object `{ name, buildQuery, parseResponse, normalizeErrors }`.
+     *
+     * @returns {Object}
+     */
+    getAdapter() {
+      return this.__adapter;
+    },
+
+    /**
+     * Instance wrapper for `DataAdapter.buildQuery()`.
+     *
+     * @param {Object} [params={}]
+     * @returns {Object<string, string|number>}
+     */
+    buildQuery(params = {}) {
+      return this.__adapter.buildQuery(params || {}, this.__options || {});
+    },
+
+    /**
+     * Instance wrapper for `DataAdapter.parseResponse()`.
+     *
+     * @param {*} payload
+     * @returns {{ items: Array, total: number|null, page: number|null, pageSize: number|null, nextCursor: string|null, prevCursor: string|null, hasMore: boolean, meta: Object|null }}
+     */
+    parseResponse(payload) {
+      return this.__adapter.parseResponse(payload);
+    },
+
+    /**
+     * Instance wrapper for `DataAdapter.normalizeErrors()`.
+     *
+     * @param {*} payload
+     * @returns {{ fieldErrors: Object<string, string>, formErrors: string[], status: number|null, title: string|null }}
+     */
+    normalizeErrors(payload) {
+      return this.__adapter.normalizeErrors(payload);
+    },
+
+    /**
+     * Instance convenience wrapper for `DataAdapter.convertKeys()`.
+     *
+     * @param {*} obj
+     * @param {"snake"|"camel"|"raw"} [mode="raw"]
+     * @returns {*}
+     */
+    convertKeys(obj, mode = "raw") {
+      return ville.data.DataAdapter.convertKeys(obj, mode);
+    }
+  },
+
+  destruct() {
+    this.__adapter = null;
+    this.__options = null;
+  }
+});
+
+
 /* === ville.data.DuckDBService === */
 /**
  * DuckDB-WASM Off-Thread Analytical SQL Engine (`ville.data.DuckDBService` — `STRAT-CORE-12`).
@@ -6941,6 +8410,8 @@ qx.Class.define("ville.data.store.Fetch", {
     this.__requestInit = requestInit ? Object.assign({}, requestInit) : null;
     this.__customHeaders = {};
     this.__fetchImpl = null;
+    this.__etagCache = new Map();
+    this.__lastPageMeta = null;
 
     if (requestInit) {
       if (requestInit.method) {
@@ -6957,6 +8428,21 @@ qx.Class.define("ville.data.store.Fetch", {
       }
       if (requestInit.autoFetch !== undefined) {
         this.setAutoFetch(Boolean(requestInit.autoFetch));
+      }
+      if (requestInit.adapter !== undefined) {
+        this.setAdapter(requestInit.adapter);
+      }
+      if (requestInit.csrfCookie !== undefined) {
+        this.setCsrfCookie(requestInit.csrfCookie);
+      }
+      if (requestInit.csrfHeader !== undefined) {
+        this.setCsrfHeader(requestInit.csrfHeader);
+      }
+      if (requestInit.useEtag !== undefined) {
+        this.setUseEtag(Boolean(requestInit.useEtag));
+      }
+      if (requestInit.autoIdempotency !== undefined) {
+        this.setAutoIdempotency(Boolean(requestInit.autoIdempotency));
       }
     }
 
@@ -7133,6 +8619,56 @@ qx.Class.define("ville.data.store.Fetch", {
       check: "Integer",
       nullable: true,
       init: null
+    },
+
+    /**
+     * Optional backend contract adapter preset (`"offset"`, `"laravel"`, `"spring"`,
+     * `"drf"`, `"cursor"`) or custom `IDataAdapter` / `ville.data.DataAdapter` instance
+     * (`STRAT-CORE-15`). When set, responses are normalized via `DataAdapter.parseResponse()`
+     * and pagination metadata is exposed via `getLastPageMeta()`.
+     */
+    adapter: {
+      nullable: true,
+      init: null,
+      event: "changeAdapter"
+    },
+
+    /**
+     * Optional CSRF cookie name read on mutating HTTP requests (`POST`, `PUT`, `PATCH`,
+     * `DELETE`), e.g. `"XSRF-TOKEN"` (Laravel) or `"csrftoken"` (Django).
+     */
+    csrfCookie: {
+      check: "String",
+      nullable: true,
+      init: null
+    },
+
+    /**
+     * Optional CSRF HTTP request header name paired with `csrfCookie`, e.g.
+     * `"X-XSRF-TOKEN"` (Laravel) or `"X-CSRFToken"` (Django).
+     */
+    csrfHeader: {
+      check: "String",
+      nullable: true,
+      init: null
+    },
+
+    /**
+     * When `true`, caches response `ETag` values per URL, sends `If-None-Match` on
+     * subsequent `GET` requests, and cleanly preserves cached data on `304 Not Modified`.
+     */
+    useEtag: {
+      check: "Boolean",
+      init: false
+    },
+
+    /**
+     * When `true`, automatically attaches a unique `Idempotency-Key` header on `POST`
+     * and `PATCH` requests unless explicitly provided.
+     */
+    autoIdempotency: {
+      check: "Boolean",
+      init: false
     }
   },
 
@@ -7154,6 +8690,148 @@ qx.Class.define("ville.data.store.Fetch", {
 
     /** @type {Function|null} @private */
     __fetchImpl: null,
+
+    /** @type {Map<string, { etag: string, response: any, model: any, pageMeta: Object|null }>|null} @private */
+    __etagCache: null,
+
+    /** @type {Object|null} @private */
+    __lastPageMeta: null,
+
+    /**
+     * Returns pagination metadata extracted from the most recent adapter-normalized
+     * response (`{ total, page, pageSize, nextCursor, prevCursor, hasMore, meta }`),
+     * or `null` when no `adapter` is configured.
+     *
+     * @returns {Object|null}
+     */
+    getLastPageMeta() {
+      return this.__lastPageMeta;
+    },
+
+    /**
+     * Clears cached `ETag` entries (for a single URL or the entire store cache).
+     *
+     * @param {string} [url] Optional URL key to evict.
+     * @returns {this}
+     */
+    clearEtagCache(url) {
+      if (this.__etagCache) {
+        if (url != null) {
+          this.__etagCache.delete(url);
+        } else {
+          this.__etagCache.clear();
+        }
+      }
+      return this;
+    },
+
+    /**
+     * Checks whether a header name is already present in `headers` (case-insensitive).
+     *
+     * @param {Object<string, string>} headers
+     * @param {string} name
+     * @returns {boolean}
+     * @private
+     */
+    __hasHeader(headers, name) {
+      if (!headers || !name) return false;
+      const lower = name.toLowerCase();
+      return Object.keys(headers).some((k) => k.toLowerCase() === lower);
+    },
+
+    /**
+     * Reads and `decodeURIComponent`-decodes a cookie value by name from `cookieSource`
+     * or `document.cookie` (critical for Laravel's URL-encoded `XSRF-TOKEN` cookie).
+     *
+     * @param {string} cookieName
+     * @param {string|null} [cookieSource]
+     * @returns {string|null}
+     * @private
+     */
+    __readCookie(cookieName, cookieSource) {
+      if (!cookieName) return null;
+      const rawCookies =
+        typeof cookieSource === "string"
+          ? cookieSource
+          : typeof document !== "undefined" && typeof document.cookie === "string"
+          ? document.cookie
+          : "";
+      if (!rawCookies) return null;
+      const prefix = `${cookieName}=`;
+      const parts = rawCookies.split(";");
+      for (let i = 0; i < parts.length; i++) {
+        const entry = parts[i].trim();
+        if (entry.startsWith(prefix)) {
+          const val = entry.slice(prefix.length);
+          try {
+            return decodeURIComponent(val);
+          } catch (_) {
+            return val;
+          }
+        }
+      }
+      return null;
+    },
+
+    /**
+     * Generates a UUID v4 idempotency key via `crypto.randomUUID()` with safe fallback.
+     *
+     * @returns {string}
+     * @private
+     */
+    __generateIdempotencyKey() {
+      if (
+        typeof globalThis.crypto !== "undefined" &&
+        typeof globalThis.crypto.randomUUID === "function"
+      ) {
+        return globalThis.crypto.randomUUID();
+      }
+      return `ville-${Date.now().toString(36)}-${Math.random()
+        .toString(36)
+        .slice(2, 12)}`;
+    },
+
+    /**
+     * Looks up a response header case-insensitively across both `Headers` and plain objects.
+     *
+     * @param {Headers|Object|null} headers
+     * @param {string} name
+     * @returns {string|null}
+     * @private
+     */
+    __getResponseHeader(headers, name) {
+      if (!headers || !name) return null;
+      if (typeof headers.get === "function") {
+        return headers.get(name);
+      }
+      if (name in headers) {
+        return headers[name];
+      }
+      const lower = name.toLowerCase();
+      for (const [k, v] of Object.entries(headers)) {
+        if (k.toLowerCase() === lower) {
+          return v;
+        }
+      }
+      return null;
+    },
+
+    /**
+     * Returns `true` if `model` is currently pinned inside the `ETag` cache.
+     *
+     * @param {*} model
+     * @returns {boolean}
+     * @private
+     */
+    __isModelInEtagCache(model) {
+      if (!model || !this.__etagCache) return false;
+      for (const entry of this.__etagCache.values()) {
+        if (entry && entry.model === model) {
+          return true;
+        }
+      }
+      return false;
+    },
 
     /**
      * Injects a custom `fetch(url, init)` implementation (useful for unit testing,
@@ -7362,7 +9040,28 @@ qx.Class.define("ville.data.store.Fetch", {
       if (!rawUrl) {
         throw new Error("ville.data.store.Fetch.request() requires a URL.");
       }
-      const resolvedUrl = this._resolveUrl(rawUrl, options.queryParams);
+      let effectiveQueryParams = options.queryParams;
+      const activeAdapter = options.adapter ?? this.getAdapter();
+      if (options.query && typeof options.query === "object") {
+        const adapted = ville.data.DataAdapter.buildQuery(
+          options.query,
+          activeAdapter || "offset"
+        );
+        if (effectiveQueryParams instanceof URLSearchParams) {
+          const merged = new URLSearchParams(adapted);
+          for (const [k, v] of effectiveQueryParams.entries()) {
+            merged.set(k, v);
+          }
+          effectiveQueryParams = merged;
+        } else {
+          effectiveQueryParams = Object.assign(
+            {},
+            adapted,
+            effectiveQueryParams || {}
+          );
+        }
+      }
+      const resolvedUrl = this._resolveUrl(rawUrl, effectiveQueryParams);
       return this._createRequest(resolvedUrl, options);
     },
 
@@ -7581,6 +9280,60 @@ qx.Class.define("ville.data.store.Fetch", {
         overrideInit?.headers || {}
       );
 
+      // CSRF cookie -> header injection on mutating verbs (`POST`, `PUT`, `PATCH`, `DELETE`)
+      const isMutating =
+        effectiveMethod === "POST" ||
+        effectiveMethod === "PUT" ||
+        effectiveMethod === "PATCH" ||
+        effectiveMethod === "DELETE";
+      const csrfCookieName = overrideInit?.csrfCookie ?? this.getCsrfCookie();
+      if (isMutating && csrfCookieName) {
+        const csrfHeaderName =
+          overrideInit?.csrfHeader ??
+          this.getCsrfHeader() ??
+          (csrfCookieName === "csrftoken" ? "X-CSRFToken" : "X-XSRF-TOKEN");
+        if (!this.__hasHeader(mergedHeaders, csrfHeaderName)) {
+          const csrfToken = this.__readCookie(
+            csrfCookieName,
+            overrideInit?.cookieSource
+          );
+          if (csrfToken) {
+            mergedHeaders[csrfHeaderName] = csrfToken;
+          }
+        }
+      }
+
+      // Idempotency-Key header injection (`idempotencyKey` or `autoIdempotency` on POST/PATCH)
+      const explicitIdempotencyKey = overrideInit?.idempotencyKey;
+      const autoIdem = Boolean(
+        overrideInit?.autoIdempotency ?? this.getAutoIdempotency()
+      );
+      if (
+        explicitIdempotencyKey != null &&
+        explicitIdempotencyKey !== "" &&
+        !this.__hasHeader(mergedHeaders, "Idempotency-Key")
+      ) {
+        mergedHeaders["Idempotency-Key"] = String(explicitIdempotencyKey);
+      } else if (
+        autoIdem &&
+        (effectiveMethod === "POST" || effectiveMethod === "PATCH") &&
+        !this.__hasHeader(mergedHeaders, "Idempotency-Key")
+      ) {
+        mergedHeaders["Idempotency-Key"] = this.__generateIdempotencyKey();
+      }
+
+      // Conditional GET `If-None-Match` ETag header
+      const useEtag = Boolean(overrideInit?.useEtag ?? this.getUseEtag());
+      if (
+        useEtag &&
+        effectiveMethod === "GET" &&
+        this.__etagCache &&
+        this.__etagCache.has(url) &&
+        !this.__hasHeader(mergedHeaders, "If-None-Match")
+      ) {
+        mergedHeaders["If-None-Match"] = this.__etagCache.get(url).etag;
+      }
+
       const rawBody =
         overrideInit && "body" in overrideInit
           ? overrideInit.body
@@ -7604,8 +9357,16 @@ qx.Class.define("ville.data.store.Fetch", {
       );
 
       delete init.queryParams;
+      delete init.query;
       delete init.responseType;
       delete init.autoFetch;
+      delete init.adapter;
+      delete init.csrfCookie;
+      delete init.csrfHeader;
+      delete init.cookieSource;
+      delete init.useEtag;
+      delete init.idempotencyKey;
+      delete init.autoIdempotency;
 
       if (preparedBody !== undefined) {
         init.body = preparedBody;
@@ -7643,6 +9404,27 @@ qx.Class.define("ville.data.store.Fetch", {
           this.setResponseHeaders(Object.fromEntries(response.headers.entries()));
         } else if (response.headers && typeof response.headers === "object") {
           this.setResponseHeaders(Object.assign({}, response.headers));
+        }
+
+        // Clean `304 Not Modified` handling when `useEtag` is enabled
+        if (response.status === 304 && useEtag) {
+          const cached = this.__etagCache ? this.__etagCache.get(url) : null;
+          if (cached) {
+            this.__lastPageMeta = cached.pageMeta ?? null;
+            if (this.getResponse() !== cached.response) {
+              this.setResponse(cached.response);
+            }
+            if (this.getModel() !== cached.model) {
+              this.setModel(cached.model);
+            }
+          }
+          const activeModel = cached ? cached.model : this.getModel();
+          this.__abortController = null;
+          this.setLoading(false);
+          this.setState("completed");
+          this.fireDataEvent("loaded", activeModel);
+          this.fireDataEvent("success", activeModel);
+          return activeModel;
         }
 
         if (!response.ok) {
@@ -7688,18 +9470,60 @@ qx.Class.define("ville.data.store.Fetch", {
           data = this._delegate.manipulateData(data);
         }
 
+        const activeAdapter = overrideInit?.adapter ?? this.getAdapter();
+        let marshalSource = data;
+        if (
+          activeAdapter &&
+          effectiveResponseType === "json" &&
+          data !== null &&
+          typeof data === "object"
+        ) {
+          const normalizedPage = ville.data.DataAdapter.parseResponse(
+            data,
+            activeAdapter
+          );
+          this.__lastPageMeta = {
+            total: normalizedPage.total,
+            page: normalizedPage.page,
+            pageSize: normalizedPage.pageSize,
+            nextCursor: normalizedPage.nextCursor,
+            prevCursor: normalizedPage.prevCursor,
+            hasMore: normalizedPage.hasMore,
+            meta: normalizedPage.meta
+          };
+          marshalSource = normalizedPage.items;
+        } else {
+          this.__lastPageMeta = null;
+        }
+
         this.setResponse(data);
 
         const oldModel = this.getModel();
         const newModel =
-          effectiveResponseType === "json" && data !== null && typeof data === "object"
-            ? this._marshaler.toModel(data, true)
-            : data;
+          effectiveResponseType === "json" &&
+          marshalSource !== null &&
+          typeof marshalSource === "object"
+            ? this._marshaler.toModel(marshalSource, true)
+            : marshalSource;
         this.setModel(newModel);
+
+        // Cache ETag + response/model snapshot for future conditional GETs
+        if (useEtag && effectiveMethod === "GET" && this.__etagCache) {
+          const etagVal = this.__getResponseHeader(response.headers, "etag");
+          if (etagVal) {
+            this.__etagCache.set(url, {
+              etag: String(etagVal),
+              response: data,
+              model: newModel,
+              pageMeta: this.__lastPageMeta
+            });
+          }
+        }
 
         if (
           oldModel &&
           oldModel !== newModel &&
+          !this.__isModelInEtagCache(oldModel) &&
           typeof oldModel.dispose === "function" &&
           !oldModel.isDisposed()
         ) {
@@ -7752,6 +9576,11 @@ qx.Class.define("ville.data.store.Fetch", {
     this.__requestInit = null;
     this.__customHeaders = null;
     this.__fetchImpl = null;
+    if (this.__etagCache) {
+      this.__etagCache.clear();
+      this.__etagCache = null;
+    }
+    this.__lastPageMeta = null;
   }
 });
 
@@ -9583,6 +11412,426 @@ qx.Class.define("ville.html.Element", {
     this.__styleValues = null;
     this.__attribJobs = null;
     this.__styleJobs = null;
+  }
+});
+
+
+/* === ville.html.Hydrator === */
+/**
+ * Progressive Islands Hydrator (`ville.html.Hydrator`) for SSR & SSG pages
+ * emitted by `ville.html.Serializer` (`@villeui/core/ssr`).
+ *
+ * Marks widgets with deterministic island metadata (`markIsland`) prior to
+ * server/static serialization and progressively binds live `ville.ui.core.Widget`
+ * instances onto existing static DOM nodes (`hydrateIsland`, `hydrateAll`) via
+ * `ville.html.Element#useElement()` — preserving existing DOM node identity with
+ * zero node duplication and attaching buffered native DOM listeners in place.
+ *
+ * @ignore(document)
+ */
+qx.Class.define("ville.html.Hydrator", {
+  type: "static",
+
+  statics: {
+    /**
+     * Monotonic counter used to assign deterministic fallback island IDs during SSR/SSG.
+     *
+     * @type {number}
+     * @private
+     */
+    __islandCounter: 0,
+
+    /**
+     * Resets the internal island ID counter (useful for deterministic per-request SSR passes).
+     */
+    resetIslandCounter() {
+      ville.html.Hydrator.__islandCounter = 0;
+    },
+
+    /**
+     * Marks a `ville.ui.core.Widget` (or `ville.html.Element`) as an interactive hydration
+     * island prior to SSR/SSG serialization by assigning:
+     *  - a deterministic `id` (preserving any existing `domId` / `id` attribute),
+     *  - `data-ville-island="<islandName>"`, and
+     *  - optional JSON-serialized `data-ville-props`.
+     *
+     * @param {any} widget Target widget or `ville.html.Element`.
+     * @param {string} islandName Registry key matched during `hydrateAll()`.
+     * @param {Object|Array|string|number|boolean|null} [props=null] Optional JSON-serializable hydration props.
+     * @returns {any} The marked `widget` for fluent chaining.
+     */
+    markIsland(widget, islandName, props = null) {
+      if (!widget || !islandName) {
+        return widget || null;
+      }
+
+      const el =
+        typeof widget.getContentElement === "function"
+          ? widget.getContentElement()
+          : widget;
+
+      if (!el || typeof el.setAttribute !== "function") {
+        return widget;
+      }
+
+      let domId =
+        (typeof widget.getDomId === "function" && widget.getDomId()) ||
+        (typeof el.getAttribute === "function" && el.getAttribute("id")) ||
+        null;
+
+      if (!domId) {
+        const slug =
+          String(islandName)
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "") || "island";
+        ville.html.Hydrator.__islandCounter += 1;
+        domId = `ville-island-${slug}-${ville.html.Hydrator.__islandCounter}`;
+        if (typeof widget.setDomId === "function") {
+          widget.setDomId(domId);
+        } else {
+          el.setAttribute("id", domId);
+        }
+      } else if (typeof el.getAttribute === "function" && !el.getAttribute("id")) {
+        el.setAttribute("id", domId);
+      }
+
+      el.setAttribute("data-ville-island", String(islandName));
+
+      if (props !== null && props !== undefined) {
+        el.setAttribute("data-ville-props", JSON.stringify(props));
+      }
+
+      return widget;
+    },
+
+    /**
+     * Recursively adopts matching child DOM nodes already rendered by SSR/SSG so
+     * nested widgets and text nodes bind in place without `document.createElement`.
+     *
+     * @param {any} vNode Virtual `ville.html.Node` parent already bound to `domNode`.
+     * @param {Node} domNode Existing live DOM node.
+     * @private
+     */
+    __adoptChildren(vNode, domNode) {
+      if (!vNode || !domNode) {
+        return;
+      }
+      const vChildren =
+        typeof vNode.getChildren === "function" ? vNode.getChildren() : null;
+      const domChildren = domNode.childNodes;
+      if (!vChildren || !vChildren.length || !domChildren || !domChildren.length) {
+        return;
+      }
+
+      let domCursor = 0;
+      for (let i = 0; i < vChildren.length; i++) {
+        const vChild = vChildren[i];
+        if (
+          !vChild ||
+          (typeof vChild.getDomElement === "function" && vChild.getDomElement())
+        ) {
+          continue;
+        }
+
+        const expectedName =
+          typeof vChild.getNodeName === "function"
+            ? String(vChild.getNodeName() || "").toLowerCase()
+            : "";
+
+        let matched = null;
+        for (let j = domCursor; j < domChildren.length; j++) {
+          const candidate = domChildren[j];
+          if (!candidate || candidate.$$elementObject) {
+            continue;
+          }
+          const candName = String(candidate.nodeName || "").toLowerCase();
+          if (expectedName === "#text") {
+            if (candidate.nodeType === 3 || candName === "#text") {
+              matched = candidate;
+              domCursor = j + 1;
+              break;
+            }
+          } else if (candName === expectedName) {
+            matched = candidate;
+            domCursor = j + 1;
+            break;
+          }
+        }
+
+        if (!matched) {
+          continue;
+        }
+
+        if (expectedName === "#text") {
+          if (typeof vChild._connectDomNode === "function") {
+            vChild._connectDomNode(matched);
+          }
+        } else if (typeof vChild.useElement === "function") {
+          ville.html.Hydrator.__preserveExistingClasses(vChild, matched);
+          vChild.useElement(matched);
+          ville.html.Hydrator.__adoptChildren(vChild, matched);
+        }
+      }
+    },
+
+    /**
+     * Preserves any SSR-rendered CSS classes already present on `domNode` inside
+     * `vEl`'s buffered class list so appearance sync does not erase static classes.
+     *
+     * @param {any} vEl Virtual `ville.html.Element`.
+     * @param {Element} domNode Existing live DOM element.
+     * @private
+     */
+    __preserveExistingClasses(vEl, domNode) {
+      if (!vEl || !domNode || typeof vEl.addClass !== "function") {
+        return;
+      }
+      const existingClass =
+        (typeof domNode.getAttribute === "function" && domNode.getAttribute("class")) ||
+        (typeof domNode.className === "string" ? domNode.className : "");
+      if (existingClass && existingClass.trim()) {
+        vEl.addClass(existingClass);
+      }
+    },
+
+    /**
+     * Synchronizes appearance and flushes pending attribute/style mutations onto an
+     * adopted subtree without triggering `document.createElement` on unmounted children.
+     *
+     * @param {any} target Root hydrated widget or virtual node.
+     * @private
+     */
+    __syncAdoptedSubtree(target) {
+      if (!target || typeof target !== "object") {
+        return;
+      }
+
+      if (typeof target.syncAppearance === "function" && !target.isDisposed?.()) {
+        target.syncAppearance();
+      }
+
+      const vEl =
+        typeof target.getContentElement === "function"
+          ? target.getContentElement()
+          : target;
+
+      if (vEl && typeof vEl.getDomElement === "function" && vEl.getDomElement()) {
+        if (typeof vEl._syncData === "function") {
+          vEl._syncData();
+        }
+        if (
+          !vEl._modifiedChildren &&
+          typeof vEl.toHashCode === "function" &&
+          ville.html &&
+          ville.html.Element &&
+          ville.html.Element._modified
+        ) {
+          delete ville.html.Element._modified[vEl.toHashCode()];
+        }
+      }
+
+      const children =
+        vEl && typeof vEl.getChildren === "function" ? vEl.getChildren() : null;
+      if (children && children.length > 0) {
+        for (let i = 0; i < children.length; i++) {
+          const child = children[i];
+          if (!child) {
+            continue;
+          }
+          const ownerWidget = child._qxObject;
+          if (ownerWidget && ownerWidget !== target) {
+            ville.html.Hydrator.__syncAdoptedSubtree(ownerWidget);
+          } else if (typeof child.getDomElement === "function" && child.getDomElement()) {
+            ville.html.Hydrator.__syncAdoptedSubtree(child);
+          }
+        }
+      }
+    },
+
+    /**
+     * Hydrates a single static/SSR DOM node with a live `ville.ui.core.Widget` instance
+     * created by `widgetFactory(existingDomId, staticNode, props)` without replacing or
+     * duplicating the existing DOM element.
+     *
+     * @param {string|Element} domIdOrEl Existing DOM element ID string or DOM element reference.
+     * @param {(existingDomId: string|null, staticNode: Element, props?: any) => any} widgetFactory
+     *   Factory creating the widget for this island.
+     * @param {{ props?: any, syncAppearance?: boolean, force?: boolean }} [options={}] Hydration options.
+     * @returns {any|null} The hydrated widget instance, or `null` if the target node was not found.
+     */
+    hydrateIsland(domIdOrEl, widgetFactory, options = {}) {
+      if (!domIdOrEl || typeof widgetFactory !== "function") {
+        return null;
+      }
+
+      const opts = options || {};
+      let staticNode = null;
+      let existingDomId = null;
+
+      if (typeof domIdOrEl === "string") {
+        existingDomId = domIdOrEl;
+        if (typeof document !== "undefined" && document && typeof document.getElementById === "function") {
+          staticNode = document.getElementById(domIdOrEl);
+        }
+      } else if (typeof domIdOrEl === "object") {
+        staticNode = domIdOrEl;
+        existingDomId =
+          (typeof staticNode.getAttribute === "function" && staticNode.getAttribute("id")) ||
+          staticNode.id ||
+          null;
+      }
+
+      if (!staticNode) {
+        return null;
+      }
+
+      // Return existing live widget idempotently if already hydrated
+      if (
+        !opts.force &&
+        staticNode.$$qxObject &&
+        typeof staticNode.$$qxObject.isDisposed === "function" &&
+        !staticNode.$$qxObject.isDisposed()
+      ) {
+        return staticNode.$$qxObject;
+      }
+
+      const widget = widgetFactory(existingDomId, staticNode, opts.props);
+      if (!widget) {
+        return null;
+      }
+
+      const el =
+        typeof widget.getContentElement === "function"
+          ? widget.getContentElement()
+          : widget;
+
+      if (el && typeof el.getDomElement === "function") {
+        const currentDom = el.getDomElement();
+        if (!currentDom) {
+          ville.html.Hydrator.__preserveExistingClasses(el, staticNode);
+          if (typeof el.useElement === "function") {
+            el.useElement(staticNode);
+          }
+        } else if (currentDom === staticNode) {
+          ville.html.Hydrator.__preserveExistingClasses(el, staticNode);
+        }
+
+        // Adopt matching SSR child nodes without calling document.createElement
+        if (el.getDomElement() === staticNode) {
+          ville.html.Hydrator.__adoptChildren(el, staticNode);
+        }
+
+        // Mark standalone hydrated island as a root so subsequent mutations flush cleanly
+        if (
+          typeof el.setRoot === "function" &&
+          typeof el.isInRoot === "function" &&
+          !el.isInRoot() &&
+          (typeof el.getParent !== "function" || !el.getParent())
+        ) {
+          el.setRoot(true);
+        }
+      }
+
+      if (opts.syncAppearance !== false) {
+        ville.html.Hydrator.__syncAdoptedSubtree(widget);
+      }
+
+      if (el && typeof el.setAttribute === "function") {
+        el.setAttribute("data-ville-hydrated", "true", true);
+      } else if (typeof staticNode.setAttribute === "function") {
+        staticNode.setAttribute("data-ville-hydrated", "true");
+      }
+
+      return widget;
+    },
+
+    /**
+     * Scans `[data-ville-island]` elements under `root` (defaults to `document`),
+     * resolves each element's `data-ville-island` name against `registry`, parses
+     * optional JSON props from `data-ville-props`, hydrates each matching island via
+     * `hydrateIsland()`, and returns a `Map` of `{ domId -> widget }`.
+     *
+     * @param {Record<string, (existingDomId: string|null, staticNode: Element, props?: any) => any>} registry
+     *   Map of island names to widget factory functions.
+     * @param {Document|Element} [root] Root DOM container to scan (defaults to `document`).
+     * @returns {Map<string, any>} Map keyed by DOM `id` to hydrated widget instances.
+     */
+    hydrateAll(registry, root) {
+      const hydrated = new Map();
+      if (!registry || typeof registry !== "object") {
+        return hydrated;
+      }
+
+      const scope =
+        root || (typeof document !== "undefined" ? document : null);
+      if (!scope || typeof scope.querySelectorAll !== "function") {
+        return hydrated;
+      }
+
+      const nodes = scope.querySelectorAll("[data-ville-island]");
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+        if (!node) {
+          continue;
+        }
+
+        const islandName =
+          (node.dataset && node.dataset.villeIsland) ||
+          (typeof node.getAttribute === "function" && node.getAttribute("data-ville-island")) ||
+          null;
+
+        if (!islandName) {
+          continue;
+        }
+
+        const factory = registry[islandName];
+        if (typeof factory !== "function") {
+          continue;
+        }
+
+        const rawProps =
+          node.dataset && node.dataset.villeProps !== undefined
+            ? node.dataset.villeProps
+            : typeof node.getAttribute === "function"
+            ? node.getAttribute("data-ville-props")
+            : null;
+
+        let props = null;
+        if (rawProps !== null && rawProps !== undefined && rawProps !== "") {
+          try {
+            props = JSON.parse(rawProps);
+          } catch (err) {
+            if (typeof console !== "undefined" && typeof console.warn === "function") {
+              console.warn(
+                `ville.html.Hydrator: Invalid JSON in data-ville-props for island "${islandName}":`,
+                err
+              );
+            }
+          }
+        }
+
+        const widget = ville.html.Hydrator.hydrateIsland(node, factory, { props });
+        if (!widget) {
+          continue;
+        }
+
+        let domId =
+          (typeof node.getAttribute === "function" && node.getAttribute("id")) ||
+          node.id ||
+          null;
+        if (!domId && typeof widget.getDomId === "function") {
+          domId = widget.getDomId();
+        }
+        if (!domId) {
+          domId = `${islandName}#${i}`;
+        }
+
+        hydrated.set(domId, widget);
+      }
+
+      return hydrated;
+    }
   }
 });
 
@@ -28435,14 +30684,14 @@ qx.Class.define("ville.dom.XPath", {
  *  - **Deterministic Cleanup & Reconnection**: Integrates with `this.getDestroySignal()`
  *    (`AbortController`) and supports exponential-backoff auto-reconnection.
  *
- * @ignore(WebTransport, WebSocket, TextEncoder, TextDecoder)
+ * @ignore(WebTransport, WebSocket, EventSource, fetch, AbortController, TextEncoder, TextDecoder)
  */
 qx.Class.define("ville.io.Transport", {
   extend: qx.core.Object,
 
   /**
-   * @param {string|null} [url=null] Target endpoint (`"https://..."`, `"wss://..."`, or `"loopback://..."`).
-   * @param {{ autoReconnect?: boolean, autoFallback?: boolean, preferEngine?: "auto"|"webtransport"|"websocket", webTransportOptions?: Object, protocols?: string|string[] }} [options={}]
+   * @param {string|null} [url=null] Target endpoint (`"https://..."`, `"wss://..."`, `"loopback://..."`, `"loopback-sse://..."`, or `"loopback-ndjson://..."`).
+   * @param {{ autoReconnect?: boolean, autoFallback?: boolean, preferEngine?: "auto"|"webtransport"|"websocket"|"sse"|"ndjson", webTransportOptions?: Object, protocols?: string|string[], withCredentials?: boolean, headers?: Object<string, string>, method?: string, body?: any, fetchImpl?: Function, eventSourceImpl?: Function }} [options={}]
    */
   construct(url = null, options = {}) {
     this.base(arguments);
@@ -28454,6 +30703,13 @@ qx.Class.define("ville.io.Transport", {
       typeof TextDecoder !== "undefined" ? new TextDecoder() : null;
     this.__webTransportOptions = opts.webTransportOptions || {};
     this.__protocols = opts.protocols || undefined;
+    this.__withCredentials = Boolean(opts.withCredentials);
+    this.__fetchHeaders = opts.headers ? Object.assign({}, opts.headers) : null;
+    this.__fetchMethod = opts.method ? String(opts.method).toUpperCase() : "GET";
+    this.__fetchBody = opts.body !== undefined ? opts.body : undefined;
+    this.__fetchImpl = typeof opts.fetchImpl === "function" ? opts.fetchImpl : null;
+    this.__eventSourceImpl =
+      typeof opts.eventSourceImpl === "function" ? opts.eventSourceImpl : null;
 
     if (url) {
       this.setUrl(url);
@@ -28515,19 +30771,20 @@ qx.Class.define("ville.io.Transport", {
 
     /**
      * Preferred transport tier (`"auto"` chooses `"webtransport"` when `webapi.webTransport`
-     * is `true`, otherwise `"websocket"`).
+     * is `true`, otherwise `"websocket"`; `"sse"` uses Server-Sent Events `EventSource`;
+     * `"ndjson"` streams newline-delimited JSON via `fetch()` + `ReadableStream`).
      */
     preferEngine: {
-      check: ["auto", "webtransport", "websocket"],
+      check: ["auto", "webtransport", "websocket", "sse", "ndjson"],
       init: "auto",
       event: "changePreferEngine"
     },
 
     /**
-     * Active negotiated transport engine (`"webtransport"`, `"websocket"`, or `"none"`).
+     * Active negotiated transport engine (`"webtransport"`, `"websocket"`, `"sse"`, `"ndjson"`, or `"none"`).
      */
     engine: {
-      check: ["none", "webtransport", "websocket"],
+      check: ["none", "webtransport", "websocket", "sse", "ndjson"],
       init: "none",
       event: "changeEngine"
     },
@@ -28611,8 +30868,77 @@ qx.Class.define("ville.io.Transport", {
     /** @type {WebSocket|null} Active `WebSocket` instance @private */
     __ws: null,
 
+    /** @type {EventSource|null} Active `EventSource` (SSE) instance @private */
+    __sse: null,
+
+    /** @type {ReadableStreamDefaultReader|null} Active NDJSON stream reader @private */
+    __ndjsonReader: null,
+
+    /** @type {boolean} Whether credentials/cookies are sent for SSE/NDJSON @private */
+    __withCredentials: false,
+
+    /** @type {Object<string, string>|null} Optional headers for NDJSON fetch @private */
+    __fetchHeaders: null,
+
+    /** @type {string} HTTP method for NDJSON fetch @private */
+    __fetchMethod: "GET",
+
+    /** @type {*} Optional body payload for NDJSON fetch @private */
+    __fetchBody: undefined,
+
+    /** @type {Function|null} Injectable `fetch` implementation for NDJSON testing @private */
+    __fetchImpl: null,
+
+    /** @type {Function|null} Injectable `EventSource` constructor for SSE testing @private */
+    __eventSourceImpl: null,
+
     /** @type {boolean} Whether active connection uses local loopback simulator @private */
     __isLoopback: false,
+
+    /**
+     * Injects a custom `fetch(url, init)` implementation (for offline NDJSON unit testing
+     * or custom interceptor pipelines).
+     *
+     * @param {Function|null} fn
+     * @returns {this}
+     * @protected
+     */
+    _setFetchImpl(fn) {
+      this.__fetchImpl = typeof fn === "function" ? fn : null;
+      return this;
+    },
+
+    /**
+     * Public alias for `_setFetchImpl(fn)`.
+     *
+     * @param {Function|null} fn
+     * @returns {this}
+     */
+    setFetchImpl(fn) {
+      return this._setFetchImpl(fn);
+    },
+
+    /**
+     * Injects a custom `EventSource` constructor (for offline SSE unit testing).
+     *
+     * @param {Function|null} ctor
+     * @returns {this}
+     * @protected
+     */
+    _setEventSourceImpl(ctor) {
+      this.__eventSourceImpl = typeof ctor === "function" ? ctor : null;
+      return this;
+    },
+
+    /**
+     * Public alias for `_setEventSourceImpl(ctor)`.
+     *
+     * @param {Function|null} ctor
+     * @returns {this}
+     */
+    setEventSourceImpl(ctor) {
+      return this._setEventSourceImpl(ctor);
+    },
 
     /** @type {AbortController|null} Per-connection abort controller @private */
     __connAbort: null,
@@ -28627,14 +30953,21 @@ qx.Class.define("ville.io.Transport", {
     __reconnectTimer: null,
 
     /**
-     * Determines which transport tier (`"webtransport"` vs. `"websocket"`) should be
-     * used based on `preferEngine`, URL scheme, and `ville.core.Environment.get("webapi.webTransport")`.
+     * Determines which transport tier (`"webtransport"`, `"websocket"`, `"sse"`, or `"ndjson"`)
+     * should be used based on `preferEngine`, URL scheme, and `ville.core.Environment.get("webapi.webTransport")`.
      *
      * @param {string} targetUrl
-     * @returns {"webtransport"|"websocket"}
+     * @returns {"webtransport"|"websocket"|"sse"|"ndjson"}
      */
     resolveTargetEngine(targetUrl) {
       const pref = this.getPreferEngine();
+      if (pref === "sse" || /^loopback-sse:/i.test(targetUrl)) {
+        return "sse";
+      }
+      if (pref === "ndjson" || /^loopback-ndjson:/i.test(targetUrl)) {
+        return "ndjson";
+      }
+
       const wtSupported = Boolean(
         ville.core.Environment.get("webapi.webTransport")
       );
@@ -28726,9 +31059,23 @@ qx.Class.define("ville.io.Transport", {
         });
       }
 
-      // Built-in local loopback telemetry mode ("loopback://...")
+      // Built-in local loopback telemetry modes ("loopback://...", "loopback-sse://...", "loopback-ndjson://...")
+      if (/^loopback-sse:\/\//i.test(targetUrl)) {
+        return this._connectLoopback(targetUrl, "sse");
+      }
+      if (/^loopback-ndjson:\/\//i.test(targetUrl)) {
+        return this._connectLoopback(targetUrl, "ndjson");
+      }
       if (/^loopback:\/\//i.test(targetUrl)) {
         return this._connectLoopback(targetUrl, chosenEngine);
+      }
+
+      if (chosenEngine === "sse") {
+        return await this._connectSse(targetUrl);
+      }
+
+      if (chosenEngine === "ndjson") {
+        return await this._connectNdjson(targetUrl);
       }
 
       if (chosenEngine === "webtransport") {
@@ -28893,6 +31240,286 @@ qx.Class.define("ville.io.Transport", {
     },
 
     /**
+     * Connects via Server-Sent Events (`EventSource`) for unidirectional HTTP event streams
+     * (`STRAT-CORE-15`). Auto-parses JSON payloads and emits `"message"` events with
+     * `{ data, raw, channel: "sse", engine: "sse", timestamp }`.
+     *
+     * @param {string} url
+     * @returns {Promise<"sse">}
+     * @protected
+     */
+    _connectSse(url) {
+      return new Promise((resolve, reject) => {
+        const EventSourceCtor =
+          this.__eventSourceImpl ||
+          (typeof EventSource === "function" ? EventSource : null);
+        if (!EventSourceCtor) {
+          const err = new Error("EventSource API is not available in this runtime.");
+          this.setState("disconnected");
+          this.setEngine("none");
+          reject(err);
+          return;
+        }
+
+        let settled = false;
+        const es = this.__withCredentials
+          ? new EventSourceCtor(url, { withCredentials: true })
+          : new EventSourceCtor(url);
+        this.__sse = es;
+
+        es.onopen = () => {
+          if (this.isDisposed() || this.__sse !== es) return;
+          settled = true;
+          this.setEngine("sse");
+          this.setState("connected");
+          this.__reconnectAttempts = 0;
+          this.fireDataEvent("open", { engine: "sse", url });
+          resolve("sse");
+        };
+
+        es.onmessage = (evt) => {
+          if (this.isDisposed() || this.__sse !== es) return;
+          const raw = evt && evt.data !== undefined ? evt.data : "";
+          let parsed = raw;
+          if (typeof raw === "string" && raw.length > 0) {
+            try {
+              parsed = JSON.parse(raw);
+            } catch (_) {
+              parsed = raw;
+            }
+          }
+          this.setMessagesReceived(this.getMessagesReceived() + 1);
+          this.fireDataEvent("message", {
+            data: parsed,
+            raw,
+            channel: "sse",
+            engine: "sse",
+            latencyMs: null,
+            timestamp: Date.now()
+          });
+        };
+
+        es.onerror = (evt) => {
+          const err = new Error(`EventSource connection error (${url})`);
+          this.fireDataEvent("error", {
+            engine: "sse",
+            error: evt,
+            message: err.message
+          });
+          if (!settled) {
+            settled = true;
+            try {
+              es.close();
+            } catch (_) {}
+            if (this.__sse === es) {
+              this.__sse = null;
+            }
+            this.setState("disconnected");
+            this.setEngine("none");
+            reject(err);
+          } else if (es.readyState === 2 && !this.__manualClose) {
+            this._handleTransportClosed(
+              "sse",
+              1006,
+              "EventSource connection closed",
+              false
+            );
+          }
+        };
+      });
+    },
+
+    /**
+     * Connects to a newline-delimited JSON (`application/x-ndjson`) HTTP stream using
+     * native `fetch()` + `AbortController` + `ReadableStream` + streaming `TextDecoder`
+     * (`STRAT-CORE-15`).
+     *
+     * @param {string} url
+     * @returns {Promise<"ndjson">}
+     * @protected
+     */
+    async _connectNdjson(url) {
+      const fetchFn =
+        this.__fetchImpl ||
+        (typeof globalThis.fetch === "function" ? globalThis.fetch : null);
+      if (!fetchFn) {
+        const err = new Error("Fetch API is not available in this runtime.");
+        this.setState("disconnected");
+        this.setEngine("none");
+        throw err;
+      }
+
+      const headers = Object.assign(
+        { Accept: "application/x-ndjson, application/ndjson, application/json" },
+        this.__fetchHeaders || {}
+      );
+      const init = {
+        method: this.__fetchMethod || "GET",
+        headers,
+        signal: this.__connAbort ? this.__connAbort.signal : undefined
+      };
+      if (this.__withCredentials) {
+        init.credentials = "include";
+      }
+      if (
+        this.__fetchBody !== undefined &&
+        init.method !== "GET" &&
+        init.method !== "HEAD"
+      ) {
+        init.body =
+          typeof this.__fetchBody === "string"
+            ? this.__fetchBody
+            : JSON.stringify(this.__fetchBody);
+        if (!Object.keys(headers).some((k) => k.toLowerCase() === "content-type")) {
+          headers["Content-Type"] = "application/json";
+        }
+      }
+
+      const response = await fetchFn(url, init);
+      if (this.isDisposed() || this.__manualClose) {
+        return "ndjson";
+      }
+      if (!response || response.ok === false) {
+        const status = response && response.status != null ? response.status : "network";
+        const err = new Error(`NDJSON stream failed with HTTP status ${status} (${url})`);
+        this.setState("disconnected");
+        this.setEngine("none");
+        this.fireDataEvent("error", {
+          engine: "ndjson",
+          error: response || err,
+          message: err.message
+        });
+        throw err;
+      }
+      if (!response.body || typeof response.body.getReader !== "function") {
+        const err = new Error(`NDJSON response body is not a ReadableStream (${url})`);
+        this.setState("disconnected");
+        this.setEngine("none");
+        this.fireDataEvent("error", {
+          engine: "ndjson",
+          error: err,
+          message: err.message
+        });
+        throw err;
+      }
+
+      this.setEngine("ndjson");
+      this.setState("connected");
+      this.__reconnectAttempts = 0;
+      this.fireDataEvent("open", { engine: "ndjson", url });
+
+      this._pumpNdjsonStream(response.body);
+      return "ndjson";
+    },
+
+    /**
+     * Reads UTF-8 byte chunks from an NDJSON `ReadableStream`, preserving partial lines
+     * and multi-byte UTF-8 code points across arbitrary chunk boundaries.
+     *
+     * @param {ReadableStream} readable
+     * @protected
+     */
+    async _pumpNdjsonStream(readable) {
+      const reader = readable.getReader();
+      this.__ndjsonReader = reader;
+      const decoder =
+        typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8") : null;
+      const connAbort = this.__connAbort;
+      let buffer = "";
+
+      const emitLine = (rawLine) => {
+        const trimmed = rawLine.trim();
+        if (!trimmed) return;
+        let parsed = trimmed;
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch (_) {
+          parsed = trimmed;
+        }
+        this.setMessagesReceived(this.getMessagesReceived() + 1);
+        this.fireDataEvent("message", {
+          data: parsed,
+          raw: trimmed,
+          channel: "ndjson",
+          engine: "ndjson",
+          latencyMs: null,
+          timestamp: Date.now()
+        });
+      };
+
+      const isAborted = () =>
+        this.isDisposed() ||
+        this.__manualClose ||
+        Boolean(connAbort && connAbort.signal && connAbort.signal.aborted);
+
+      try {
+        while (!isAborted()) {
+          const { value, done } = await reader.read();
+          if (done) {
+            if (decoder) {
+              buffer += decoder.decode();
+            }
+            break;
+          }
+          if (value !== undefined && value !== null) {
+            const chunkText =
+              typeof value === "string"
+                ? value
+                : decoder
+                ? decoder.decode(value, { stream: true })
+                : String(value);
+            buffer += chunkText;
+
+            let nlIdx;
+            while ((nlIdx = buffer.indexOf("\n")) !== -1) {
+              const line = buffer.slice(0, nlIdx);
+              buffer = buffer.slice(nlIdx + 1);
+              emitLine(line);
+              if (isAborted()) {
+                break;
+              }
+            }
+          }
+        }
+
+        if (!isAborted() && buffer.trim()) {
+          emitLine(buffer);
+          buffer = "";
+        }
+
+        if (!isAborted() && this.getEngine() === "ndjson") {
+          this._handleTransportClosed(
+            "ndjson",
+            1000,
+            "NDJSON stream ended",
+            true
+          );
+        }
+      } catch (err) {
+        if (!isAborted() && err?.name !== "AbortError") {
+          this.fireDataEvent("error", {
+            engine: "ndjson",
+            error: err,
+            message: err && err.message ? err.message : String(err)
+          });
+          this._handleTransportClosed(
+            "ndjson",
+            1006,
+            err && err.message ? err.message : "NDJSON stream error",
+            false
+          );
+        }
+      } finally {
+        if (this.__ndjsonReader === reader) {
+          this.__ndjsonReader = null;
+        }
+        try {
+          reader.releaseLock();
+        } catch (_) {}
+      }
+    },
+
+    /**
      * Connects to the built-in local loopback telemetry responder (`"loopback://..."`)
      * so `WebTransport` vs. `WebSocket` behavior can be tested interactively in the browser
      * without an external HTTP/3 QUIC daemon.
@@ -29009,6 +31636,8 @@ qx.Class.define("ville.io.Transport", {
       const sentAt =
         typeof performance !== "undefined" ? performance.now() : Date.now();
       const engine = this.getEngine();
+      const effectiveChannel =
+        engine === "sse" || engine === "ndjson" ? engine : channel;
 
       let wireString = null;
       let wireBytes = null;
@@ -29019,7 +31648,7 @@ qx.Class.define("ville.io.Transport", {
         wireBytes = new Uint8Array(payload);
       } else if (typeof payload === "object" && payload !== null) {
         const enriched = Object.assign({}, payload, {
-          __villeChannel: channel,
+          __villeChannel: effectiveChannel,
           __villeSentAt: sentAt
         });
         wireString = JSON.stringify(enriched);
@@ -29045,7 +31674,7 @@ qx.Class.define("ville.io.Transport", {
           if (this.isDisposed() || this.getState() !== "connected") return;
           this._handleRawInbound(
             wireBytes || wireString,
-            channel,
+            effectiveChannel,
             engine,
             sentAt
           );
@@ -29162,6 +31791,8 @@ qx.Class.define("ville.io.Transport", {
       this.__wt = null;
       this.__wtStreamWriter = null;
       this.__ws = null;
+      this.__sse = null;
+      this.__ndjsonReader = null;
       this.__isLoopback = false;
 
       if (
@@ -29230,6 +31861,20 @@ qx.Class.define("ville.io.Transport", {
         this.__ws = null;
       }
 
+      if (this.__sse) {
+        try {
+          this.__sse.close();
+        } catch (_) {}
+        this.__sse = null;
+      }
+
+      if (this.__ndjsonReader) {
+        try {
+          this.__ndjsonReader.cancel(reason);
+        } catch (_) {}
+        this.__ndjsonReader = null;
+      }
+
       this.__isLoopback = false;
       this.setState("disconnected");
       this.setEngine("none");
@@ -29249,6 +31894,10 @@ qx.Class.define("ville.io.Transport", {
     this.disconnect(1000, "Transport disposed");
     this.__encoder = null;
     this.__decoder = null;
+    this.__fetchHeaders = null;
+    this.__fetchBody = undefined;
+    this.__fetchImpl = null;
+    this.__eventSourceImpl = null;
   }
 });
 
@@ -40470,23 +43119,50 @@ qx.Class.define("ville.ui.form.Form", {
 
     /*
     ---------------------------------------------------------------------------
-       SERIALIZATION (`toJSON()`, `toFormData()`) & RESET SUPPORT (`STRAT-FORM-01`)
+       SERIALIZATION (`toJSON()`, `toFormData()`, `hydrate()`, `toPatch()`) &
+       SERVER ERROR MAPPING (`STRAT-FORM-01`, `STRAT-CORE-15`)
     ---------------------------------------------------------------------------
     */
+
+    /**
+     * Compares two form field values for dirty-tracking equality (`toPatch()`).
+     *
+     * @param {*} a
+     * @param {*} b
+     * @returns {boolean}
+     * @private
+     */
+    __valuesEqual(a, b) {
+      if (Object.is(a, b)) return true;
+      if (a == null || b == null) return false;
+      if (typeof a === "object" && typeof b === "object") {
+        try {
+          return JSON.stringify(a) === JSON.stringify(b);
+        } catch (_) {
+          return false;
+        }
+      }
+      return false;
+    },
 
     /**
      * Extracts a plain JavaScript object `{ [fieldName]: value }` from all
      * registered form items.
      *
+     * @param {{ keyCase?: "raw"|"snake"|"camel" }|null} [options=null] Optional serialization options.
      * @returns {Object<string, any>}
      */
-    toJSON() {
+    toJSON(options = null) {
       const data = {};
       const items = this.getItems();
       for (const [name, item] of Object.entries(items)) {
         if (item && typeof item.getValue === "function") {
           data[name] = item.getValue();
         }
+      }
+      const keyCase = options && options.keyCase ? options.keyCase : "raw";
+      if (keyCase === "snake" || keyCase === "camel") {
+        return ville.data.DataAdapter.convertKeys(data, keyCase);
       }
       return data;
     },
@@ -40495,17 +43171,186 @@ qx.Class.define("ville.ui.form.Form", {
      * Populates and returns a browser `FormData` instance from all registered
      * form items (`STRAT-FORM-01`).
      *
+     * @param {{ keyCase?: "raw"|"snake"|"camel" }|null} [options=null] Optional serialization options.
      * @returns {FormData}
      */
-    toFormData() {
+    toFormData(options = null) {
       const fd = new FormData();
-      const data = this.toJSON();
+      const data = this.toJSON(options);
       for (const [key, val] of Object.entries(data)) {
         if (val !== undefined && val !== null) {
           fd.append(key, String(val));
         }
       }
       return fd;
+    },
+
+    /**
+     * Populates registered form items from a backend payload, matching exact,
+     * `snake_case`, or `camelCase` field keys, and updates the dirty/reset baseline
+     * unless `options.resetBaseline === false` (`STRAT-CORE-15`).
+     *
+     * @param {Object<string, any>} data Backend payload object.
+     * @param {{ resetBaseline?: boolean }} [options={}]
+     * @returns {this}
+     */
+    hydrate(data, options = {}) {
+      if (!data || typeof data !== "object") {
+        return this;
+      }
+      const opts = options || {};
+      const items = this.getItems();
+      const hasOwn = Object.prototype.hasOwnProperty;
+
+      for (const [name, item] of Object.entries(items)) {
+        if (!item || typeof item.setValue !== "function") continue;
+
+        let matched = false;
+        let incomingVal;
+
+        if (hasOwn.call(data, name)) {
+          matched = true;
+          incomingVal = data[name];
+        } else {
+          const snake = ville.data.DataAdapter.toSnakeCase(name);
+          if (hasOwn.call(data, snake)) {
+            matched = true;
+            incomingVal = data[snake];
+          } else {
+            const camel = ville.data.DataAdapter.toCamelCase(name);
+            if (hasOwn.call(data, camel)) {
+              matched = true;
+              incomingVal = data[camel];
+            }
+          }
+        }
+
+        if (matched) {
+          item.setValue(incomingVal);
+          if (opts.resetBaseline !== false) {
+            this.__initialValues[name] =
+              typeof item.getValue === "function"
+                ? item.getValue()
+                : incomingVal;
+          }
+        }
+      }
+
+      return this;
+    },
+
+    /**
+     * Returns an RFC 7396 dirty-fields-only plain object containing only fields
+     * whose current value differs from the initial/hydrated baseline (`STRAT-CORE-15`).
+     *
+     * @param {{ keyCase?: "raw"|"snake"|"camel" }} [options={}]
+     * @returns {Object<string, any>}
+     */
+    toPatch(options = {}) {
+      const opts = options || {};
+      const patch = {};
+      const items = this.getItems();
+
+      for (const [name, item] of Object.entries(items)) {
+        if (!item || typeof item.getValue !== "function") continue;
+        const current = item.getValue();
+        const initial = this.__initialValues[name];
+        if (!this.__valuesEqual(current, initial)) {
+          patch[name] = current;
+        }
+      }
+
+      const keyCase = opts.keyCase || "raw";
+      if (keyCase === "snake" || keyCase === "camel") {
+        return ville.data.DataAdapter.convertKeys(patch, keyCase);
+      }
+      return patch;
+    },
+
+    /**
+     * Normalizes a backend validation error response via `ville.data.DataAdapter.normalizeErrors()`
+     * (supporting Laravel 422, RFC 9457 Problem Details, FastAPI/Pydantic v2, Django/DRF,
+     * Inertia error maps, or custom normalizers) and applies each field error to the
+     * matching registered form control (exact, `snake_case`, or `camelCase` lookup).
+     *
+     * @param {*} payload Backend error payload.
+     * @param {string|ville.data.DataAdapter|Object|Function} [adapterOrPreset="auto"] Adapter preset, object, or custom `IErrorNormalizer`.
+     * @param {{ clearPrevious?: boolean }} [options={}] Optional behavior overrides.
+     * @returns {{ fieldErrors: Object<string, string>, formErrors: string[], unmatched: Object<string, string> }}
+     */
+    applyServerErrors(payload, adapterOrPreset = "auto", options = {}) {
+      let effectiveAdapter = adapterOrPreset;
+      let opts = options || {};
+      if (
+        adapterOrPreset &&
+        typeof adapterOrPreset === "object" &&
+        !(adapterOrPreset instanceof ville.data.DataAdapter) &&
+        typeof adapterOrPreset.normalizeErrors !== "function" &&
+        typeof adapterOrPreset.buildQuery !== "function" &&
+        typeof adapterOrPreset.parseResponse !== "function" &&
+        "clearPrevious" in adapterOrPreset
+      ) {
+        opts = adapterOrPreset;
+        effectiveAdapter = "auto";
+      }
+
+      const normalized = ville.data.DataAdapter.normalizeErrors(
+        payload,
+        effectiveAdapter
+      );
+      const items = this.getItems();
+
+      if (opts.clearPrevious !== false) {
+        for (const item of Object.values(items)) {
+          if (item) {
+            this.__applyItemValidity(item, "");
+          }
+        }
+      }
+
+      // Build case-normalized lookup index for exact, snake_case, and camelCase matches
+      const aliasMap = new Map();
+      for (const [itemName, item] of Object.entries(items)) {
+        if (!item) continue;
+        aliasMap.set(itemName, item);
+        const snakeName = ville.data.DataAdapter.toSnakeCase(itemName);
+        if (!aliasMap.has(snakeName)) aliasMap.set(snakeName, item);
+        const camelName = ville.data.DataAdapter.toCamelCase(itemName);
+        if (!aliasMap.has(camelName)) aliasMap.set(camelName, item);
+      }
+
+      const unmatched = {};
+      let appliedCount = 0;
+
+      for (const [fieldKey, msg] of Object.entries(normalized.fieldErrors || {})) {
+        const targetItem =
+          aliasMap.get(fieldKey) ||
+          aliasMap.get(ville.data.DataAdapter.toCamelCase(fieldKey)) ||
+          aliasMap.get(ville.data.DataAdapter.toSnakeCase(fieldKey)) ||
+          null;
+
+        if (targetItem) {
+          this.__applyItemValidity(targetItem, msg);
+          appliedCount++;
+        } else {
+          unmatched[fieldKey] = msg;
+        }
+      }
+
+      const hasErrors =
+        appliedCount > 0 ||
+        (normalized.formErrors && normalized.formErrors.length > 0) ||
+        Object.keys(unmatched).length > 0;
+
+      if (hasErrors) {
+        this.fireDataEvent("complete", false);
+      }
+
+      return {
+        fieldErrors: normalized.fieldErrors || {},
+        formErrors: normalized.formErrors || [],
+        unmatched
+      };
     },
 
     /**
@@ -46400,6 +49245,365 @@ qx.Class.define("ville.ui.form.Validator", {
           }
         }
       };
+    },
+
+    /**
+     * Resolves a local JSON Pointer `$ref` (e.g. `#/$defs/Role` or `#/definitions/Role`)
+     * within a root JSON Schema object.
+     *
+     * @param {Object} node
+     * @param {Object} rootSchema
+     * @returns {Object}
+     * @private
+     */
+    __resolveJsonSchemaRef(node, rootSchema) {
+      if (!node || typeof node !== "object" || typeof node.$ref !== "string") {
+        return node;
+      }
+      if (!node.$ref.startsWith("#/")) {
+        return node;
+      }
+      const segments = node.$ref.slice(2).split("/");
+      let curr = rootSchema;
+      for (let i = 0; i < segments.length; i++) {
+        if (curr == null || typeof curr !== "object") {
+          return node;
+        }
+        curr = curr[segments[i]];
+      }
+      if (curr && typeof curr === "object") {
+        return Object.assign({}, curr, node, { $ref: undefined });
+      }
+      return node;
+    },
+
+    /**
+     * Compiles a single JSON Schema property definition into a `ville.ui.form.Validator`.
+     *
+     * @param {Object} rawPropSchema
+     * @param {boolean} isRequired
+     * @param {Object} rootSchema
+     * @returns {ville.ui.form.Validator}
+     * @private
+     */
+    __compileJsonSchemaProp(rawPropSchema, isRequired, rootSchema) {
+      const resolved = ville.ui.form.Validator.__resolveJsonSchemaRef(
+        rawPropSchema || {},
+        rootSchema
+      );
+      let effective = resolved;
+      let isNullable = Boolean(resolved && resolved.nullable === true);
+      let unionBranches = null;
+
+      // Handle `anyOf` / `oneOf` (including Pydantic v2 `Optional[T]` -> `anyOf: [{ type: "string" }, { type: "null" }]`)
+      const branches = Array.isArray(resolved.anyOf)
+        ? resolved.anyOf
+        : Array.isArray(resolved.oneOf)
+        ? resolved.oneOf
+        : null;
+
+      if (branches && branches.length > 0) {
+        const nonNull = [];
+        for (let i = 0; i < branches.length; i++) {
+          const br = ville.ui.form.Validator.__resolveJsonSchemaRef(
+            branches[i],
+            rootSchema
+          );
+          if (br && br.type === "null") {
+            isNullable = true;
+          } else if (br) {
+            nonNull.push(br);
+          }
+        }
+        if (nonNull.length === 1) {
+          effective = Object.assign({}, resolved, nonNull[0]);
+          delete effective.anyOf;
+          delete effective.oneOf;
+        } else if (nonNull.length > 1) {
+          unionBranches = nonNull.map((br) =>
+            ville.ui.form.Validator.__compileJsonSchemaProp(br, false, rootSchema)
+          );
+        }
+      }
+
+      // Normalize `type` (handles OpenAPI 3.1 / JSON Schema 2020-12 `type: ["string", "null"]`)
+      let allowedTypes = [];
+      if (Array.isArray(effective.type)) {
+        for (let i = 0; i < effective.type.length; i++) {
+          if (effective.type[i] === "null") {
+            isNullable = true;
+          } else {
+            allowedTypes.push(effective.type[i]);
+          }
+        }
+      } else if (typeof effective.type === "string") {
+        if (effective.type === "null") {
+          isNullable = true;
+        } else {
+          allowedTypes.push(effective.type);
+        }
+      }
+
+      const rules = [];
+      const primaryType = allowedTypes.length === 1 ? allowedTypes[0] : null;
+
+      // 1. Required check
+      if (isRequired) {
+        rules.push((val) => {
+          if (val === undefined) return "This field is required";
+          if (val === null) {
+            return isNullable ? null : "This field is required";
+          }
+          if (primaryType === "boolean") {
+            return null;
+          }
+          if (val === "") {
+            return "This field is required";
+          }
+          return null;
+        });
+      }
+
+      const isEmpty = (val) => val === undefined || val === null || val === "";
+
+      // 2. Multi-branch `anyOf` / `oneOf` union validation
+      if (unionBranches) {
+        rules.push((val, ctx) => {
+          if (val === undefined || val === null || (!isRequired && val === "")) {
+            return null;
+          }
+          let firstErr = "Invalid value";
+          for (let i = 0; i < unionBranches.length; i++) {
+            const err = unionBranches[i].validate(val, ctx);
+            if (!err) return null;
+            if (i === 0) firstErr = err;
+          }
+          return firstErr;
+        });
+      }
+
+      // 3. Type checks
+      if (allowedTypes.length > 0) {
+        rules.push((val) => {
+          if (primaryType === "boolean") {
+            if (val === undefined || val === null || (!isRequired && val === "")) {
+              return null;
+            }
+          } else if (isEmpty(val)) {
+            return null;
+          }
+
+          for (let i = 0; i < allowedTypes.length; i++) {
+            const t = allowedTypes[i];
+            if (t === "string" && typeof val === "string") return null;
+            if (t === "boolean" && typeof val === "boolean") return null;
+            if (t === "number" && typeof val !== "boolean") {
+              const n = typeof val === "number" ? val : Number(val);
+              if (!Number.isNaN(n) && Number.isFinite(n)) return null;
+            }
+            if (t === "integer" && typeof val !== "boolean") {
+              const n = typeof val === "number" ? val : Number(val);
+              if (!Number.isNaN(n) && Number.isInteger(n)) return null;
+            }
+            if (t === "array" && Array.isArray(val)) return null;
+            if (
+              t === "object" &&
+              val !== null &&
+              typeof val === "object" &&
+              !Array.isArray(val)
+            ) {
+              return null;
+            }
+          }
+
+          if (primaryType === "string") return "Expected a text string";
+          if (primaryType === "integer") return "Expected a whole integer";
+          if (primaryType === "number") return "Expected a valid number";
+          if (primaryType === "boolean") return "Expected a boolean selection";
+          if (primaryType === "array") return "Expected a list";
+          if (primaryType === "object") return "Expected an object";
+          return `Expected type ${allowedTypes.join(" or ")}`;
+        });
+      }
+
+      // 4. String length constraints
+      if (typeof effective.minLength === "number") {
+        const minLen = effective.minLength;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return String(val).length < minLen
+            ? `Must be at least ${minLen} characters`
+            : null;
+        });
+      }
+      if (typeof effective.maxLength === "number") {
+        const maxLen = effective.maxLength;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return String(val).length > maxLen
+            ? `Must be at most ${maxLen} characters`
+            : null;
+        });
+      }
+
+      // 5. Numeric range constraints
+      if (typeof effective.minimum === "number") {
+        const minVal = effective.minimum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) < minVal ? `Must be at least ${minVal}` : null;
+        });
+      }
+      if (typeof effective.maximum === "number") {
+        const maxVal = effective.maximum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) > maxVal ? `Must be at most ${maxVal}` : null;
+        });
+      }
+      if (typeof effective.exclusiveMinimum === "number") {
+        const exMin = effective.exclusiveMinimum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) <= exMin ? `Must be greater than ${exMin}` : null;
+        });
+      }
+      if (typeof effective.exclusiveMaximum === "number") {
+        const exMax = effective.exclusiveMaximum;
+        rules.push((val) => {
+          if (isEmpty(val) || typeof val === "boolean") return null;
+          return Number(val) >= exMax ? `Must be less than ${exMax}` : null;
+        });
+      }
+
+      // 6. Pattern constraint
+      if (typeof effective.pattern === "string" && effective.pattern.length > 0) {
+        let re = null;
+        try {
+          re = new RegExp(effective.pattern);
+        } catch (_) {}
+        if (re) {
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            return re.test(String(val)) ? null : "Format is invalid";
+          });
+        }
+      }
+
+      // 7. Standard string formats (`email`, `uri`, `url`, `uuid`, `date`, `date-time`)
+      if (typeof effective.format === "string") {
+        const fmt = effective.format.toLowerCase();
+        if (fmt === "email") {
+          const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          rules.push((val) =>
+            isEmpty(val) || emailRe.test(String(val))
+              ? null
+              : "Please enter a valid email address"
+          );
+        } else if (fmt === "uri" || fmt === "url") {
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            try {
+              const parsed = new URL(String(val));
+              return parsed.protocol ? null : "Please enter a valid URL";
+            } catch (_) {
+              return "Please enter a valid URL";
+            }
+          });
+        } else if (fmt === "uuid") {
+          const uuidRe =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+          rules.push((val) =>
+            isEmpty(val) || uuidRe.test(String(val))
+              ? null
+              : "Please enter a valid UUID"
+          );
+        } else if (fmt === "date") {
+          const dateRe = /^(\d{4})-(\d{2})-(\d{2})$/;
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            const m = String(val).match(dateRe);
+            if (!m) return "Please enter a valid date (YYYY-MM-DD)";
+            const y = Number(m[1]);
+            const mo = Number(m[2]);
+            const d = Number(m[3]);
+            const dt = new Date(Date.UTC(y, mo - 1, d));
+            const ok =
+              dt.getUTCFullYear() === y &&
+              dt.getUTCMonth() === mo - 1 &&
+              dt.getUTCDate() === d;
+            return ok ? null : "Please enter a valid date (YYYY-MM-DD)";
+          });
+        } else if (fmt === "date-time") {
+          rules.push((val) => {
+            if (isEmpty(val)) return null;
+            const str = String(val);
+            const hasIso = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(str);
+            return hasIso && !Number.isNaN(Date.parse(str))
+              ? null
+              : "Please enter a valid date-time";
+          });
+        }
+      }
+
+      // 8. Enum / const constraints
+      if (Array.isArray(effective.enum)) {
+        const allowed = effective.enum;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return allowed.includes(val)
+            ? null
+            : `Must be one of: ${allowed.join(", ")}`;
+        });
+      }
+      if ("const" in effective) {
+        const expected = effective.const;
+        rules.push((val) => {
+          if (isEmpty(val)) return null;
+          return val === expected ? null : `Must equal ${expected}`;
+        });
+      }
+
+      return new ville.ui.form.Validator(rules);
+    },
+
+    /**
+     * Compiles an OpenAPI 3.1 / Pydantic v2 / JSON Schema Draft 2020-12 object schema
+     * into a `ville.ui.form.Validator.object(shape)` compatible with `form.setSchema(...)`
+     * (`STRAT-CORE-15`).
+     *
+     * Supports `properties`, `required[]`, `type` (`"string"`, `"number"`, `"integer"`,
+     * `"boolean"`, nullable `["string", "null"]`), `minLength`, `maxLength`, `minimum`,
+     * `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `pattern`, `format` (`"email"`,
+     * `"uri"`, `"url"`, `"uuid"`, `"date"`, `"date-time"`), `enum`, `const`, `$defs`/`$ref`,
+     * and `anyOf` (including Pydantic v2 `Optional[T]`).
+     *
+     * @param {Object} schema JSON Schema Draft 2020-12 / OpenAPI 3.1 object schema.
+     * @returns {{ shape: Object<string, ville.ui.form.Validator>, validate: Function, validateAsync: Function }}
+     */
+    fromJsonSchema(schema) {
+      if (!schema || typeof schema !== "object") {
+        return ville.ui.form.Validator.object({});
+      }
+      const rootSchema = schema;
+      const props =
+        schema.properties && typeof schema.properties === "object"
+          ? schema.properties
+          : {};
+      const requiredSet = new Set(
+        Array.isArray(schema.required) ? schema.required : []
+      );
+      const shape = {};
+
+      for (const [propName, propSchema] of Object.entries(props)) {
+        shape[propName] = ville.ui.form.Validator.__compileJsonSchemaProp(
+          propSchema,
+          requiredSet.has(propName),
+          rootSchema
+        );
+      }
+
+      return ville.ui.form.Validator.object(shape);
     }
   },
 
@@ -65339,6 +68543,8 @@ const __qx = globalThis.qx;
 
 const Router = globalThis.ville?.core?.Router;
 
+const Pwa = globalThis.ville?.core?.Pwa;
+
 const WorkerClient = globalThis.ville?.core?.WorkerClient;
 
 const PartLoader = globalThis.ville?.io?.PartLoader;
@@ -65346,6 +68552,8 @@ const PartLoader = globalThis.ville?.io?.PartLoader;
 const Transport = globalThis.ville?.io?.Transport;
 
 const DataArray = globalThis.ville?.data?.Array;
+
+const DataAdapter = globalThis.ville?.data?.DataAdapter;
 
 const DuckDBService = globalThis.ville?.data?.DuckDBService;
 
@@ -65364,6 +68572,8 @@ const LocaleManager = globalThis.ville?.locale?.Manager;
 const JsonMarshal = globalThis.ville?.data?.marshal?.Json;
 
 const Serializer = globalThis.ville?.html?.Serializer;
+
+const Hydrator = globalThis.ville?.html?.Hydrator;
 
 const HtmlElement = globalThis.ville?.html?.Element;
 
@@ -65436,6 +68646,8 @@ const Text = globalThis.ville?.ui?.typography?.Text;
 const Typography = globalThis.ville?.ui?.typography?.Typography;
 
 const Form = globalThis.ville?.ui?.form?.Form;
+
+const Validator = globalThis.ville?.ui?.form?.Validator;
 
 const FormLabel = globalThis.ville?.ui?.form?.Label;
 
@@ -65585,4 +68797,4 @@ const BasicColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Basic;
 
 const ResizeColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Resize;
 
-module.exports = { ville: __ville, qx: __qx, default: __ville, Router, WorkerClient, PartLoader, Transport, DataArray, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, Label, Image, Icon, Avatar, Card, Alert, EmptyState, InlineRoot, Title, Text, Typography, Form, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
+module.exports = { ville: __ville, qx: __qx, default: __ville, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, Label, Image, Icon, Avatar, Card, Alert, EmptyState, InlineRoot, Title, Text, Typography, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
