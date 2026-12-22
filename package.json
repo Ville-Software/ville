@@ -1,9 +1,45 @@
 {
   "name": "@villeui/core",
   "version": "1.0.0",
-  "description": "Ville UI (v1.0.0 Guadalupe) — Zero-qx.* ES2025 Object-Oriented & Reactive-Property Web Standards, SSR & NativeScript UI Framework",
-  "author": "Chris Eskew",
+  "description": "Ville UI (v1.0.0 Guadalupe) — Zero-Compiler ES2025 Object-Oriented & Reactive-Property Web Standards, SSR, SSG, PWA & NativeScript UI Framework",
+  "author": {
+    "name": "Chris Eskew",
+    "url": "https://villesoftware.com"
+  },
   "license": "MIT",
+  "homepage": "https://villeui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ville-Software/ville.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ville-Software/ville/issues"
+  },
+  "keywords": [
+    "villeui",
+    "ui",
+    "framework",
+    "web-standards",
+    "es2025",
+    "oop",
+    "ssr",
+    "ssg",
+    "pwa",
+    "vite",
+    "turbopack",
+    "laravel",
+    "inertia",
+    "nativescript",
+    "qooxdoo",
+    "mcp",
+    "zero-compiler"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/esm/index.js",
   "types": "./dist/index.d.ts",
@@ -21,6 +57,7 @@
   "files": [
     "dist",
     "docs/BUILD_AND_DEPLOY.md",
+    "docs/RELEASE_CHECKLIST.md",
     "source/class/ville",
     "source/resource/ville",
     "llms/migration/QX7_TO_VILLEUI_CLASS_MAP.json",
@@ -46,6 +83,7 @@
     "tools/test-ssg-pwa.js",
     "tools/test-backend-shapes.js",
     "tools/test-mcp.js",
+    "ville-origins.lock.json",
     "AGENTS.md",
     "BRAND_GUIDE.md",
     "DESIGN_TOKENS.json",
@@ -141,7 +179,8 @@
     "audit:budgets": "node tools/check-bundle-budgets.js",
     "icons:gen": "node tools/ville-icons.js",
     "migrate:analyze": "node tools/ville-migrate.js --analyze",
-    "own": "node tools/ville-own.js"
+    "own": "node tools/ville-own.js",
+    "prepublishOnly": "npm run build:core && npm run audit:risk && npm run audit:baseline && npm run audit:budgets && npm run test:kernel && npm run test:ssg-pwa && npm run test:backend && npm run test:mcp"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
