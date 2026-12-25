@@ -1139,6 +1139,46 @@ async function runKernelContractSuite() {
     // TrustedScriptURL wrapping
     const trustedWorkerUrl = TT.createScriptURL("blob:https://example.com/1234");
     check(globalThis.trustedTypes.isScriptURL(trustedWorkerUrl), "createScriptURL returns TrustedScriptURL for valid blob:/relative URLs");
+
+    // 16c. MDataView._getOrBuildRowTemplate() builds <template> purely via DOM nodes (zero innerHTML sinks)
+    const prevDoc = globalThis.document;
+    try {
+      const makeMockNode = (tagName) => {
+        const attrs = {};
+        const children = [];
+        const node = {
+          tagName: tagName.toUpperCase(),
+          className: "",
+          style: {},
+          children,
+          setAttribute(k, v) { attrs[k] = String(v); },
+          getAttribute(k) { return attrs[k]; },
+          append(...els) { children.push(...els); },
+          appendChild(el) { children.push(el); return el; },
+          set innerHTML(_) { throw new TypeError("MDataView template must not touch innerHTML"); }
+        };
+        if (tagName === "template") {
+          node.content = {
+            children: [],
+            appendChild(el) { this.children.push(el); return el; },
+            get firstElementChild() { return this.children[0] || null; }
+          };
+        }
+        return node;
+      };
+      globalThis.document = { createElement: makeMockNode };
+      const dataList = new ville.ui.form.List();
+      const rowTmpl = dataList._getOrBuildRowTemplate();
+      check(Boolean(rowTmpl && rowTmpl.tagName === "TEMPLATE"), "MDataView._getOrBuildRowTemplate() returns HTMLTemplateElement");
+      const rootOpt = rowTmpl && rowTmpl.content && rowTmpl.content.firstElementChild;
+      check(Boolean(rootOpt && rootOpt.getAttribute("role") === "option"), "MDataView row template contains role=\"option\" root element");
+      check(Boolean(rootOpt && rootOpt.children.length === 3), "MDataView row template attaches check, icon, and body slots");
+      check(dataList._getOrBuildRowTemplate() === rowTmpl, "MDataView._getOrBuildRowTemplate() caches compiled template per theme/rowHeight");
+      dataList.dispose();
+    } finally {
+      if (prevDoc === undefined) delete globalThis.document;
+      else globalThis.document = prevDoc;
+    }
   } finally {
     TT.reset();
     if (prevGlobalTT === undefined) delete globalThis.trustedTypes;

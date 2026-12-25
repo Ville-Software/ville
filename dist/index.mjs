@@ -28542,6 +28542,7 @@ qx.Mixin.define("ville.ui.core.MDataView", {
         .join(" ")
         .trim();
 
+      const tmpl = document.createElement("template");
       const rootNode = document.createElement("div");
       rootNode.setAttribute("role", "option");
       if (allClasses) {
@@ -28584,6 +28585,8 @@ qx.Mixin.define("ville.ui.core.MDataView", {
           }
         }
       }
+
+      tmpl.content.appendChild(rootNode);
 
       this.__rowTemplate = tmpl;
       this.__cachedTemplateThemeKey = cacheKey;
