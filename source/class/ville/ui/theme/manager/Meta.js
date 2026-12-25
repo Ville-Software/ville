@@ -1,5 +1,5 @@
 /**
- * Manager for Ville UI meta themes, live 7-Theme (`ville`, `mantine`, `obsidian`, `shadcn`, `fluent`, `carbon`, `mui`)
+ * Manager for Ville UI meta themes, live 8-Theme (`ville`, `clean`, `fluent`, `carbon`, `mui`, `mantine`, `shadcn`, `graphite`)
  * hot-swapping, and unified light/dark color-scheme switching
  * (`STRAT-CSS-06`, `STRAT-BUILD-08`, `STRAT-BUILD-09`).
  */
@@ -19,14 +19,14 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
     },
 
     /**
-     * Active CSS theme engine (`"ville"` Hero-inspired default, `"mantine"`, `"obsidian"`, `"shadcn"`, `"fluent"`, `"carbon"`, or `"mui"`).
+     * Active CSS theme engine (`"ville"`, `"clean"`, `"fluent"`, `"carbon"`, `"mui"`, `"mantine"`, `"shadcn"`, or `"graphite"`, plus legacy `"obsidian"` alias).
      * When `ville.css.bundleAllThemes` is enabled, calling `setVendorTheme(vendor)`
      * hot-swaps the active appearance theme, re-evaluates all live widgets in
      * `ville.core.ObjectRegistry`, and switches `<link rel="stylesheet">` to
      * `bundle.<vendor>.min.css` in the browser without recompiling.
      */
     vendorTheme: {
-      check: ["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean", "clean-raised", "clean-classic"],
+      check: ["ville", "mantine", "graphite", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean", "clean-raised", "clean-classic"],
       init: "ville",
       apply: "_applyVendorTheme",
       event: "changeVendorTheme"
@@ -35,11 +35,11 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
     /**
      * Active color scheme (`"light"` or `"dark"`).
      * Automatically synchronizes all vendor DOM contracts on `<html>` and `<body>`:
-     * - Ville Default, Fluent 2 & shadcn/ui: `.dark` class and `data-theme="light|dark"` on `<html>`
-     * - IBM Carbon v11: `data-carbon-theme="g10|g100"` on `<html>`
-     * - Material UI v9: `data-mui-color-scheme="light|dark"` on `<html>`
+     * - Ville Default, Clean, Fluent & shadcn: `.dark` class and `data-theme="light|dark"` on `<html>`
+     * - Carbon: `data-carbon-theme="g10|g100"` on `<html>`
+     * - MUI: `data-mui-color-scheme="light|dark"` on `<html>`
      * - Mantine: `data-mantine-color-scheme="light|dark"` on `<html>`
-     * - Obsidian: `.theme-dark` / `.theme-light` classes on `<body>`
+     * - Graphite: `.theme-dark` / `.theme-light` classes on `<body>`
      * - Browser native UI: `document.documentElement.style.colorScheme`
      */
     colorScheme: {
@@ -109,6 +109,7 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
       const vendorThemeMap = {
         ville: "ville.theme.ville.Theme",
         mantine: "ville.theme.mantine.Theme",
+        graphite: "ville.theme.obsidian.Theme",
         obsidian: "ville.theme.obsidian.Theme",
         shadcn: "ville.theme.shadcn.Theme",
         fluent: "ville.theme.fluent.Theme",
@@ -132,9 +133,9 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
         const links = document.querySelectorAll('link[rel="stylesheet"]');
         for (let i = 0; i < links.length; i++) {
           const href = links[i].getAttribute("href") || "";
-          if (/bundle(\.(ville|mantine|obsidian|shadcn|fluent|carbon|mui|clean))?\.min\.css/.test(href)) {
+          if (/bundle(\.(ville|mantine|graphite|obsidian|shadcn|fluent|carbon|mui|clean))?\.min\.css/.test(href)) {
             const nextHref = href.replace(
-              /bundle(\.(ville|mantine|obsidian|shadcn|fluent|carbon|mui|clean))?\.min\.css/,
+              /bundle(\.(ville|mantine|graphite|obsidian|shadcn|fluent|carbon|mui|clean))?\.min\.css/,
               `bundle.${cssVendor}.min.css`
             );
             if (nextHref !== href) {
@@ -223,6 +224,7 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
 
         const engineMap = {
           ville: "ville.theme.ville.Theme",
+          graphite: "ville.theme.obsidian.Theme",
           obsidian: "ville.theme.obsidian.Theme",
           shadcn: "ville.theme.shadcn.Theme",
           mantine: "ville.theme.mantine.Theme",
@@ -248,9 +250,9 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
           this.setTheme(obj);
         }
 
-        if (["ville", "mantine", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean", "clean-raised", "clean-classic"].includes(cssEngine)) {
+        if (["ville", "mantine", "graphite", "obsidian", "shadcn", "fluent", "carbon", "mui", "clean", "clean-raised", "clean-classic"].includes(cssEngine)) {
           this.setVendorTheme(
-            /** @type {"ville"|"mantine"|"obsidian"|"shadcn"|"fluent"|"carbon"|"mui"|"clean"|"clean-raised"|"clean-classic"} */ (cssEngine)
+            /** @type {"ville"|"mantine"|"graphite"|"obsidian"|"shadcn"|"fluent"|"carbon"|"mui"|"clean"|"clean-raised"|"clean-classic"} */ (cssEngine)
           );
         }
 
