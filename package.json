@@ -1,6 +1,6 @@
 {
   "name": "@villeui/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ville UI (v1.0.0 Guadalupe) — Zero-Compiler ES2025 Object-Oriented & Reactive-Property Web Standards, SSR, SSG, PWA & NativeScript UI Framework",
   "author": {
     "name": "Chris Eskew",

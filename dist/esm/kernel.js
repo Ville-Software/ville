@@ -1,6 +1,6 @@
-/* @villeui/core/kernel v1.0.0 — Idempotent Tree-Shakeable ESM Kernel */
+/* @villeui/core/kernel v1.0.1 — Idempotent Tree-Shakeable ESM Kernel */
 if (!globalThis.ville || !globalThis.ville.Class) {
-/* @villeui/core/kernel v1.0.0 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
+/* @villeui/core/kernel v1.0.1 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
   var g = typeof globalThis !== "undefined" ? globalThis : window;
   g.qx = g.qx || {};
