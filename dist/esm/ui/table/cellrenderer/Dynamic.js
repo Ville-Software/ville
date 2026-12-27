@@ -7,7 +7,7 @@ export const Dynamic = /*#__PURE__*/ (() => {
 /**
  * Dynamic Per-Row/Per-Cell Table Cell Renderer (`ville.ui.table.cellrenderer.Dynamic` / `qx.ui.table.cellrenderer.Dynamic`).
  */
-qx.Class.define("ville.ui.table.cellrenderer.Dynamic", {
+ville.Class.define("ville.ui.table.cellrenderer.Dynamic", {
   extend: ville.ui.table.cellrenderer.Default,
 
   construct(cellRendererFactoryFunction = null) {

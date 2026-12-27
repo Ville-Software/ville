@@ -29,7 +29,7 @@ export const FieldSet = /*#__PURE__*/ (() => {
  *
  * @childControl legend {ville.ui.typography.Text} Semantic `<legend>` element at index `0`.
  */
-qx.Class.define("ville.ui.form.FieldSet", {
+ville.Class.define("ville.ui.form.FieldSet", {
   extend: ville.ui.core.Box,
   implement: [ville.ui.form.IField, ville.ui.form.IBooleanForm],
 
@@ -117,7 +117,7 @@ qx.Class.define("ville.ui.form.FieldSet", {
 
   events: {
     /** Fired when `checked` / `value` changes (`IBooleanForm` & `CheckGroupBox` contract). */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   properties: {

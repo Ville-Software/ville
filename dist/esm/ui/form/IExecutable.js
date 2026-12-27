@@ -11,12 +11,12 @@ export const IExecutable = /*#__PURE__*/ (() => {
  * `ville.ui.command.Command` instead of pulling `qx.ui.command.Command` (and its
  * `qx.ui.menu.Menu` -> `qx.ui.core.Widget` dependency tree) into the build.
  */
-qx.Interface.define("ville.ui.form.IExecutable", {
+ville.Interface.define("ville.ui.form.IExecutable", {
   events: {
     /**
      * Fired when the widget is executed.
      */
-    execute: "qx.event.type.Event"
+    execute: "ville.event.type.Event"
   },
 
   members: {

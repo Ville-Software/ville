@@ -6,8 +6,8 @@
  * `removeTarget(targetObject, targetProperty, sourceProperty)`) while seamlessly binding both
  * classic `qx.Class.define` models and ES2025 `Proxy`-backed `ville.data.marshal.Json` models.
  */
-qx.Class.define("ville.data.controller.Object", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.controller.Object", {
+  extend: ville.core.Object,
 
   /**
    * @param {qx.core.Object|null} [model=null] Optional initial reactive model instance.

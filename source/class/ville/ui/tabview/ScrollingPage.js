@@ -2,7 +2,7 @@
  * Extension of `{ville.ui.tabview.Page}` that enables native vertical overflow scrolling
  * on the tab panel content.
  */
-qx.Class.define("ville.ui.tabview.ScrollingPage", {
+ville.Class.define("ville.ui.tabview.ScrollingPage", {
   extend: ville.ui.tabview.Page,
 
   construct(label, icon) {

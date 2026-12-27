@@ -11,7 +11,7 @@
  * (`:hover`, `:active`, `:focus-visible`) to native CSS pseudo-classes, and binds a single
  * native `"click"` listener via `getContentElement()`.
  */
-qx.Class.define("ville.ui.core.AbstractButton", {
+ville.Class.define("ville.ui.core.AbstractButton", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.core.MExecutable],
   implement: [ville.ui.form.IExecutable],

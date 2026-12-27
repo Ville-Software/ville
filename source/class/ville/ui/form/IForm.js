@@ -2,7 +2,7 @@
  * Form interface for all form widgets. It includes the API for enabled,
  * required and valid states.
  */
-qx.Interface.define("ville.ui.form.IForm", {
+ville.Interface.define("ville.ui.form.IForm", {
   /*
   *****************************************************************************
      EVENTS
@@ -11,16 +11,16 @@ qx.Interface.define("ville.ui.form.IForm", {
 
   events: {
     /** Fired when the enabled state was modified */
-    changeEnabled: "qx.event.type.Data",
+    changeEnabled: "ville.event.type.Data",
 
     /** Fired when the valid state was modified */
-    changeValid: "qx.event.type.Data",
+    changeValid: "ville.event.type.Data",
 
     /** Fired when the invalidMessage was modified */
-    changeInvalidMessage: "qx.event.type.Data",
+    changeInvalidMessage: "ville.event.type.Data",
 
     /** Fired when the required was modified */
-    changeRequired: "qx.event.type.Data"
+    changeRequired: "ville.event.type.Data"
   },
 
   /*

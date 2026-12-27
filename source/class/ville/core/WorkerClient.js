@@ -24,8 +24,8 @@
  * @ignore(URL)
  * @ignore(DOMException)
  */
-qx.Class.define("ville.core.WorkerClient", {
-  extend: qx.core.Object,
+ville.Class.define("ville.core.WorkerClient", {
+  extend: ville.core.Object,
 
   statics: {
     /**
@@ -130,10 +130,10 @@ qx.Class.define("ville.core.WorkerClient", {
 
   events: {
     /** Fired when an unsolicited message or broadcast arrives from the worker or `BroadcastChannel`. */
-    message: "qx.event.type.Data",
+    message: "ville.event.type.Data",
 
     /** Fired when a worker error occurs. */
-    error: "qx.event.type.Data"
+    error: "ville.event.type.Data"
   },
 
   properties: {

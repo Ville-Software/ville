@@ -11,7 +11,7 @@
  *
  * Zero raw HTML string injection, 100% SSR-safe via `ville.html.Element` & `ville.html.Text`.
  */
-qx.Class.define("ville.ui.overlay.LightBox", {
+ville.Class.define("ville.ui.overlay.LightBox", {
   extend: ville.ui.overlay.Modal,
 
   /**
@@ -70,7 +70,7 @@ qx.Class.define("ville.ui.overlay.LightBox", {
 
   events: {
     /** Fired when the active slide changes; data is `{ index, slide }`. */
-    slideChange: "qx.event.type.Data"
+    slideChange: "ville.event.type.Data"
   },
 
   properties: {

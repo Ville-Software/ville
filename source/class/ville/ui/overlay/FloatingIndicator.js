@@ -1,7 +1,7 @@
 /**
  * 
  */
-qx.Class.define("ville.ui.overlay.FloatingIndicator", {
+ville.Class.define("ville.ui.overlay.FloatingIndicator", {
     
     extend: ville.ui.core.Box,
 

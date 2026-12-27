@@ -15,8 +15,8 @@ export const Tree = /*#__PURE__*/ (() => {
  *    (`createItem`, `bindItem`, `configureItem`, `filter`).
  *  - Helper methods: `bindProperty()`, `bindPropertyReverse()`, `bindDefaultProperties()`, `update()`.
  */
-qx.Class.define("ville.data.controller.Tree", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.controller.Tree", {
+  extend: ville.core.Object,
 
   /**
    * @param {qx.core.Object|Object|null} [model=null] Root reactive model object.

@@ -1,7 +1,7 @@
 /**
  * Overlay
  */
-qx.Class.define("ville.ui.overlay.Overlay", {
+ville.Class.define("ville.ui.overlay.Overlay", {
     
     extend: ville.ui.core.Box,
 

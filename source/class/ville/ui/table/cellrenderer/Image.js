@@ -1,7 +1,7 @@
 /**
  * Image / Icon Table Data Cell Renderer (`ville.ui.table.cellrenderer.Image` / `qx.ui.table.cellrenderer.Image`).
  */
-qx.Class.define("ville.ui.table.cellrenderer.Image", {
+ville.Class.define("ville.ui.table.cellrenderer.Image", {
   extend: ville.ui.table.cellrenderer.Abstract,
 
   construct(width = 16, height = 16) {
@@ -48,8 +48,8 @@ qx.Class.define("ville.ui.table.cellrenderer.Image", {
           glyph.viewBox || "0 0 24 24"
         }" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;">${inner}</svg>`;
       }
-      const resolved = qx.util?.AliasManager
-        ? qx.util.AliasManager.getInstance().resolve(rawUrl)
+      const resolved = ville.util?.AliasManager
+        ? ville.util.AliasManager.getInstance().resolve(rawUrl)
         : rawUrl;
       const titleAttr = info.tooltip ? ` title="${this._escapeHtml(info.tooltip)}"` : "";
       return `<img src="${this._escapeHtml(resolved)}" alt=""${titleAttr} style="width:${

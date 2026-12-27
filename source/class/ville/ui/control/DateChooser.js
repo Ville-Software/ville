@@ -6,7 +6,7 @@
  * `Widget` instances per day cell. Usable both standalone and inside `ville.ui.form.DateField`'s
  * top-layer popover.
  */
-qx.Class.define("ville.ui.control.DateChooser", {
+ville.Class.define("ville.ui.control.DateChooser", {
   extend: ville.ui.core.Box,
   include: [ville.ui.form.MForm],
   implement: [
@@ -51,7 +51,7 @@ qx.Class.define("ville.ui.control.DateChooser", {
 
   events: {
     /** Fired when a date cell is activated/selected by user interaction. */
-    execute: "qx.event.type.Event"
+    execute: "ville.event.type.Event"
   },
 
   properties: {

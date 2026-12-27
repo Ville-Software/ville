@@ -14,8 +14,8 @@ export const Group = /*#__PURE__*/ (() => {
  * editGroup.add("undo", undoCommand);
  * editGroup.setActive(false); // Deactivates all commands in the group
  */
-qx.Class.define("ville.ui.command.Group", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.command.Group", {
+  extend: ville.core.Object,
 
   construct() {
     this.base(arguments);
@@ -64,9 +64,9 @@ qx.Class.define("ville.ui.command.Group", {
      * @returns {boolean} `true` if added; `false` if a command with `key` already exists.
      */
     add(key, command) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertString(key, "Key parameter must be a string.");
-        qx.core.Assert.assertInstance(
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertString(key, "Key parameter must be a string.");
+        ville.core.Assert.assertInstance(
           command,
           ville.ui.command.Command,
           "Given command is not an instance of ville.ui.command.Command"
@@ -89,8 +89,8 @@ qx.Class.define("ville.ui.command.Group", {
      * @returns {ville.ui.command.Command|null} Matching command instance, or `null` if not found.
      */
     get(key) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertString(key, "Key parameter must be a string.");
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertString(key, "Key parameter must be a string.");
       }
       return this._cmds[key] || null;
     },
@@ -102,8 +102,8 @@ qx.Class.define("ville.ui.command.Group", {
      * @returns {boolean} `true` if a command is registered for `key`.
      */
     has(key) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertString(key, "Key parameter must be a string.");
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertString(key, "Key parameter must be a string.");
       }
       return Boolean(this._cmds && this._cmds[key]);
     },
@@ -115,8 +115,8 @@ qx.Class.define("ville.ui.command.Group", {
      * @returns {ville.ui.command.Command|null} Removed command instance, or `null` if not found.
      */
     remove(key) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertString(key, "Key parameter must be a string.");
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertString(key, "Key parameter must be a string.");
       }
       const cmd = this._cmds[key];
       if (!cmd) {

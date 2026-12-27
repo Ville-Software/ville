@@ -17,7 +17,7 @@ export const Application = /*#__PURE__*/ (() => {
  * const root = new ville.ui.root.Application(document);
  * root.add(new ville.ui.form.Button("Click me"));
  */
-qx.Class.define("ville.ui.root.Application", {
+ville.Class.define("ville.ui.root.Application", {
   extend: ville.ui.root.Abstract,
 
   /**

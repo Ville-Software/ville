@@ -8,7 +8,7 @@ export const ICellEditorFactory = /*#__PURE__*/ (() => {
  * Defines the contract for creating inline cell editor widgets (`createCellEditor(cellInfo)`)
  * and extracting their committed value (`getCellEditorValue(cellEditor)`).
  */
-qx.Interface.define("ville.ui.table.ICellEditorFactory", {
+ville.Interface.define("ville.ui.table.ICellEditorFactory", {
   members: {
     createCellEditor(cellInfo) {},
     getCellEditorValue(cellEditor) {}

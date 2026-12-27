@@ -5,8 +5,8 @@
  * (`setHeaderCellRenderer`), cell editor factories (`setCellEditorFactory`), column widths
  * (`setColumnWidth`), visibility (`setColumnVisible`), and column reordering (`moveColumn`, `setColumnsOrder`).
  */
-qx.Class.define("ville.ui.table.columnmodel.Basic", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.columnmodel.Basic", {
+  extend: ville.core.Object,
 
   construct() {
     // @ts-ignore
@@ -22,11 +22,11 @@ qx.Class.define("ville.ui.table.columnmodel.Basic", {
   },
 
   events: {
-    widthChanged: "qx.event.type.Data",
-    visibilityChangedPre: "qx.event.type.Data",
-    visibilityChanged: "qx.event.type.Data",
-    orderChanged: "qx.event.type.Data",
-    headerCellRendererChanged: "qx.event.type.Data"
+    widthChanged: "ville.event.type.Data",
+    visibilityChangedPre: "ville.event.type.Data",
+    visibilityChanged: "ville.event.type.Data",
+    orderChanged: "ville.event.type.Data",
+    headerCellRendererChanged: "ville.event.type.Data"
   },
 
   members: {

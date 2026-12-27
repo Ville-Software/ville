@@ -8,7 +8,7 @@
  *    with a single delegated `"click"` and `"keydown"` (`ArrowUp` / `ArrowDown`) listener.
  *  - Uses native CSS `content-visibility: auto` on `<li>` items for instant C++ rendering.
  */
-qx.Class.define("ville.ui.list.SimpleList", {
+ville.Class.define("ville.ui.list.SimpleList", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -33,7 +33,7 @@ qx.Class.define("ville.ui.list.SimpleList", {
 
   events: {
     /** Fired when an item is clicked or activated via Enter/Space. Data: `{ index, item, value }` */
-    itemClick: "qx.event.type.Data"
+    itemClick: "ville.event.type.Data"
   },
 
   properties: {

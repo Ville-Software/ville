@@ -23,7 +23,7 @@ export const MModelProperty = /*#__PURE__*/ (() => {
  * Can be included for implementing {@link qx.ui.form.IModel}. It only contains
  * a nullable property named 'model' with a 'changeModel' event.
  */
-qx.Mixin.define("ville.ui.form.MModelProperty", {
+ville.Mixin.define("ville.ui.form.MModelProperty", {
   properties: {
     /**
      * Model property for storing additional information for the including

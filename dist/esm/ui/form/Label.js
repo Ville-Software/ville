@@ -25,7 +25,7 @@ export const Label = /*#__PURE__*/ (() => {
  * checkLabel.setLabelPosition("after");
  * checkLabel.add(checkbox);
  */
-qx.Class.define("ville.ui.form.Label", {
+ville.Class.define("ville.ui.form.Label", {
   extend: ville.ui.core.Box,
   implement: [ville.ui.form.IStringForm],
 
@@ -48,7 +48,7 @@ qx.Class.define("ville.ui.form.Label", {
       this.setHtmlFor(htmlFor);
     }
 
-    if (qx.core.Environment.get("qx.dynlocale")) {
+    if (ville.core.Environment.get("ville.dynlocale")) {
       this.__changeLocaleLabelListenerId =
         ville.locale.MTranslation.addChangeLocaleListener(
           this._onChangeLocale,
@@ -87,7 +87,7 @@ qx.Class.define("ville.ui.form.Label", {
      */
     value: {
       check(value) {
-        return qx.lang.Type.isString(value);
+        return ville.lang.Type.isString(value);
       },
       apply: "_applyValue",
       event: "changeValue",
@@ -179,7 +179,7 @@ qx.Class.define("ville.ui.form.Label", {
      * @param {qx.event.type.Data} e Locale change event.
      * @protected
      */
-    _onChangeLocale: qx.core.Environment.select("qx.dynlocale", {
+    _onChangeLocale: ville.core.Environment.select("ville.dynlocale", {
       true(e) {
         const content = this.getValue();
         if (content && content.translate) {
@@ -197,7 +197,7 @@ qx.Class.define("ville.ui.form.Label", {
      * @param {string|qx.locale.LocalizedString|null} value New label text.
      * @protected
      */
-    _applyValue: qx.core.Environment.select("qx.dynlocale", {
+    _applyValue: ville.core.Environment.select("ville.dynlocale", {
       true(value) {
         const resolved = value && value.translate ? value.translate() : value;
         this.__setTextContent(resolved != null ? String(resolved) : "");
@@ -244,7 +244,7 @@ qx.Class.define("ville.ui.form.Label", {
    * Unregisters the locale change listener and disposes the internal `ville.html.Text` node.
    */
   destruct() {
-    if (qx.core.Environment.get("qx.dynlocale") && this.__changeLocaleLabelListenerId) {
+    if (ville.core.Environment.get("ville.dynlocale") && this.__changeLocaleLabelListenerId) {
       ville.locale.MTranslation.removeChangeLocaleListenerById(
         this.__changeLocaleLabelListenerId
       );

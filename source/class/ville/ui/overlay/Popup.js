@@ -8,7 +8,7 @@
  *
  * @ignore(CommandEvent)
  */
-qx.Class.define("ville.ui.overlay.Popup", {
+ville.Class.define("ville.ui.overlay.Popup", {
   extend: ville.ui.core.Box,
   include: [ville.ui.core.MPlacement],
 
@@ -17,7 +17,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
     if (layout) {
       this._setLayout(layout);
     }
-    const appRoot = qx.core.Init.getApplication?.()?.getRoot?.();
+    const appRoot = ville.core.Init.getApplication?.()?.getRoot?.();
     if (appRoot) {
       appRoot.add(this);
     }
@@ -36,10 +36,10 @@ qx.Class.define("ville.ui.overlay.Popup", {
 
   events: {
     /** Fired when the popover opens in `#top-layer`. */
-    open: "qx.event.type.Event",
+    open: "ville.event.type.Event",
 
     /** Fired when the popover closes from `#top-layer`. */
-    close: "qx.event.type.Event"
+    close: "ville.event.type.Event"
   },
 
   properties: {
@@ -90,7 +90,7 @@ qx.Class.define("ville.ui.overlay.Popup", {
     _ensureInDocument() {
       const contentEl = this.getContentElement();
       if (!contentEl.getParent()) {
-        const appRoot = qx.core.Init.getApplication?.()?.getRoot?.();
+        const appRoot = ville.core.Init.getApplication?.()?.getRoot?.();
         if (appRoot) {
           appRoot.add(this);
         }

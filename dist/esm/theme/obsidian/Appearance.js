@@ -10,7 +10,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  * onto Obsidian's bare semantic HTML selectors (`<button>`, `<input>`, `<fieldset>`)
  * and `.mod-*` / `.is-*` modifier classes.
  */
-qx.Theme.define("ville.theme.obsidian.Appearance", {
+ville.Theme.define("ville.theme.obsidian.Appearance", {
   appearances: {
     widget: {},
     root: {},
@@ -998,6 +998,13 @@ qx.Theme.define("ville.theme.obsidian.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-spotlight"
         };
       }
     },

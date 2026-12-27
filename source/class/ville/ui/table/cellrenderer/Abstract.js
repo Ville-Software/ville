@@ -5,8 +5,8 @@
  * `_getCellClass(cellInfo)`, `_getCellStyle(cellInfo)`, `_getCellAttributes(cellInfo)`,
  * `_getContentHtml(cellInfo)`) directly into Ville UI's semantic `<td>` table pipeline.
  */
-qx.Class.define("ville.ui.table.cellrenderer.Abstract", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.cellrenderer.Abstract", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ICellRenderer],
 
   properties: {

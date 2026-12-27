@@ -2,7 +2,7 @@
  * Center
  * 
  */
-qx.Class.define("ville.ui.layout.Center", {    
+ville.Class.define("ville.ui.layout.Center", {    
     extend: ville.ui.core.Box,
 
     construct(component) {

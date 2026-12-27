@@ -4,7 +4,7 @@
  * Implements Qooxdoo's `qx.ui.layout.Flow` API (`spacingX`, `spacingY`, `alignX`,
  * `alignY`, `reversed`) directly on top of native CSS Flexbox with `flex-wrap: wrap`.
  */
-qx.Class.define("ville.ui.layout.Flow", {
+ville.Class.define("ville.ui.layout.Flow", {
   extend: ville.ui.layout.Abstract,
 
   /**

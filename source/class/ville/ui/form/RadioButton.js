@@ -6,7 +6,7 @@
  * shared `name` attributes when grouped in a `ville.ui.form.RadioButtonGroup`
  * (`ville.ui.form.RadioGroup`).
  */
-qx.Class.define("ville.ui.form.RadioButton", {
+ville.Class.define("ville.ui.form.RadioButton", {
   extend: ville.ui.form.CheckBox,
 
   construct(label, model) {

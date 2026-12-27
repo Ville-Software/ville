@@ -44,7 +44,7 @@ export const Table = /*#__PURE__*/ (() => {
  * @childControl table-el {ville.ui.core.Widget} The inner semantic `<table>` element
  * @childControl statusbar {ville.ui.basic.Label} Footer status bar displaying row, column & selection counts
  */
-qx.Class.define("ville.ui.table.Table", {
+ville.Class.define("ville.ui.table.Table", {
   extend: ville.ui.core.Box,
 
   /**
@@ -94,25 +94,25 @@ qx.Class.define("ville.ui.table.Table", {
 
   events: {
     /** Fired when a row is clicked/selected. Data: `{ rowIndex, rowData, selectedIndices }` */
-    rowSelect: "qx.event.type.Data",
+    rowSelect: "ville.event.type.Data",
 
     /** Fired when the selection changes (`changeSelection` compatibility). */
-    changeSelection: "qx.event.type.Data",
+    changeSelection: "ville.event.type.Data",
 
     /** Fired when an editable cell's value is modified by the user. Data: `{ row, col, value, oldValue }` */
-    dataEdited: "qx.event.type.Data",
+    dataEdited: "ville.event.type.Data",
 
     /** Fired when a cell is tapped/clicked. Data: `{ row, col }` */
-    cellTap: "qx.event.type.Data",
+    cellTap: "ville.event.type.Data",
 
     /** Fired when a cell is double-clicked. Data: `{ row, col }` */
-    cellDbltap: "qx.event.type.Data",
+    cellDbltap: "ville.event.type.Data",
 
     /** Fired when column visibility changes. Data: `{ columnIndex, visible }` */
-    columnVisibilityChanged: "qx.event.type.Data",
+    columnVisibilityChanged: "ville.event.type.Data",
 
     /** Fired when a table row is right-clicked (`contextmenu`). Data: `{ rowIndex, colIndex, rowData, nativeEvent }` */
-    rowContextMenu: "qx.event.type.Data"
+    rowContextMenu: "ville.event.type.Data"
   },
 
   properties: {

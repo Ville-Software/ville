@@ -4,16 +4,16 @@
  * Preserves Qooxdoo's timeless `qx.ui.table.ITableModel` contract while decoupling
  * from classic `TableScroller` / `TableClipper` DOM internals.
  */
-qx.Interface.define("ville.ui.table.ITableModel", {
+ville.Interface.define("ville.ui.table.ITableModel", {
   events: {
     /** Fired when the table data changes (`firstRow`, `lastRow`, `firstColumn`, `lastColumn`). */
-    dataChanged: "qx.event.type.Data",
+    dataChanged: "ville.event.type.Data",
 
     /** Fired when column metadata (sort state, editable flags, column headers) changes. */
-    metaDataChanged: "qx.event.type.Event",
+    metaDataChanged: "ville.event.type.Event",
 
     /** Fired when the model is sorted (`columnIndex`, `ascending`). */
-    sorted: "qx.event.type.Data"
+    sorted: "ville.event.type.Data"
   },
 
   members: {

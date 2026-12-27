@@ -289,6 +289,11 @@
       "qx.application": "villeuiapp.Application",
       "qx.theme": "villeuiapp.theme.Theme",
       "qx.headless": typeof document === "undefined",
+      "ville.debug": false,
+      "ville.dynlocale": false,
+      "ville.command.bindEnabled": false,
+      "ville.theme": "villeuiapp.theme.Theme",
+      "ville.headless": typeof document === "undefined",
       "ville.cssLayout": true,
       "ville.cssEngine": "mantine",
       "ville.appType": "web",
@@ -357,19 +362,44 @@
       typeof CSS !== "undefined" && typeof CSS.registerProperty === "function"
   };
 
+  const ENV_COMPAT_MIRRORS = {
+    "ville.debug": "qx.debug",
+    "qx.debug": "ville.debug",
+    "ville.dynlocale": "qx.dynlocale",
+    "qx.dynlocale": "ville.dynlocale",
+    "ville.command.bindEnabled": "qx.command.bindEnabled",
+    "qx.command.bindEnabled": "ville.command.bindEnabled",
+    "ville.theme": "qx.theme",
+    "qx.theme": "ville.theme",
+    "ville.headless": "qx.headless",
+    "qx.headless": "ville.headless"
+  };
+
   const Environment = {
     _checks: envStore,
     _lazyChecks: lazyFeatureChecks,
     get(key) {
-      if (globalScope.qx?.$$environment && key in globalScope.qx.$$environment) {
-        const val = globalScope.qx.$$environment[key];
+      const mirrorKey = ENV_COMPAT_MIRRORS[key];
+      const readFromBag = (bag, k) => {
+        if (!bag || !(k in bag)) return undefined;
+        const val = bag[k];
         if (typeof val === "function") {
           const computed = val();
-          globalScope.qx.$$environment[key] = computed;
-          envStore[key] = computed;
+          bag[k] = computed;
+          envStore[k] = computed;
           return computed;
         }
         return val;
+      };
+      const directVille = readFromBag(globalScope.ville?.$$environment, key);
+      if (directVille !== undefined) return directVille;
+      const directQx = readFromBag(globalScope.qx?.$$environment, key);
+      if (directQx !== undefined) return directQx;
+      if (mirrorKey) {
+        const mirVille = readFromBag(globalScope.ville?.$$environment, mirrorKey);
+        if (mirVille !== undefined) return mirVille;
+        const mirQx = readFromBag(globalScope.qx?.$$environment, mirrorKey);
+        if (mirQx !== undefined) return mirQx;
       }
       if (key in envStore) {
         const val = envStore[key];
@@ -389,8 +419,21 @@
     },
     set(key, value) {
       envStore[key] = value;
+      if (globalScope.ville?.$$environment) {
+        globalScope.ville.$$environment[key] = value;
+      }
       if (globalScope.qx?.$$environment) {
         globalScope.qx.$$environment[key] = value;
+      }
+      const mirrorKey = ENV_COMPAT_MIRRORS[key];
+      if (mirrorKey) {
+        envStore[mirrorKey] = value;
+        if (globalScope.ville?.$$environment) {
+          globalScope.ville.$$environment[mirrorKey] = value;
+        }
+        if (globalScope.qx?.$$environment) {
+          globalScope.qx.$$environment[mirrorKey] = value;
+        }
       }
     },
     add(key, value) {
@@ -2123,7 +2166,7 @@
    * ========================================================================== */
 
   const IListDataIface = Interface.define("ville.data.IListData", {
-    events: { change: "qx.event.type.Data", changeLength: "qx.event.type.Data" },
+    events: { change: "ville.event.type.Data", changeLength: "ville.event.type.Data" },
     members: {
       getItem() {},
       setItem() {},
@@ -2148,8 +2191,8 @@
       this.__autoDisposeItems = false;
     },
     events: {
-      change: "qx.event.type.Data",
-      changeLength: "qx.event.type.Data"
+      change: "ville.event.type.Data",
+      changeLength: "ville.event.type.Data"
     },
     members: {
       __array: null,

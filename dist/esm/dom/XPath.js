@@ -31,7 +31,7 @@ export const XPath = /*#__PURE__*/ (() => {
  * Note: Never use XPath for CSS styling, `Appearance.js`, or linear substring
  * highlighting (`MDataView.applyCssHighlight` uses `TreeWalker`).
  */
-qx.Class.define("ville.dom.XPath", {
+ville.Class.define("ville.dom.XPath", {
   statics: {
     /**
      * Escapes a string for safe inclusion inside an XPath 1.0 literal, using

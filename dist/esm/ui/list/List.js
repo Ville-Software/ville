@@ -25,7 +25,7 @@ export const List = /*#__PURE__*/ (() => {
  *    Tier 2 windowed DOM row-pool recycling (`virtualThreshold`), and W3C `CSS.highlights`
  *    live search highlighting.
  */
-qx.Class.define("ville.ui.list.List", {
+ville.Class.define("ville.ui.list.List", {
   extend: ville.ui.core.Widget,
   include: [
     ville.ui.form.MForm,
@@ -74,10 +74,10 @@ qx.Class.define("ville.ui.list.List", {
 
   events: {
     /** Fired when the selection changes (`ISingleSelection` / `IMultiSelection`). */
-    changeSelection: "qx.event.type.Data",
+    changeSelection: "ville.event.type.Data",
 
     /** Fired when an item row is clicked. Data: `{ index, item, value }` */
-    itemClick: "qx.event.type.Data"
+    itemClick: "ville.event.type.Data"
   },
 
   properties: {
@@ -186,7 +186,7 @@ qx.Class.define("ville.ui.list.List", {
     _readPath(item, path) {
       if (!item || !path) return undefined;
       if (typeof item !== "object") return item;
-      const getter = `get${qx.Bootstrap.firstUp(path)}`;
+      const getter = `get${ville.Bootstrap.firstUp(path)}`;
       if (typeof item[getter] === "function") {
         return item[getter]();
       }
@@ -417,7 +417,7 @@ qx.Class.define("ville.ui.list.List", {
       }
 
       const old = this.__selectedItems ? this.__selectedItems.slice() : [];
-      if (qx.lang.Array.equals(old, resolved)) return;
+      if (ville.lang.Array.equals(old, resolved)) return;
 
       this.__selectedItems = resolved;
       if (!this.__syncingSelection) {

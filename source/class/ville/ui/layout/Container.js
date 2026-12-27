@@ -1,7 +1,7 @@
 /**
  * Mode 3 Container layout (`ville.ui.layout.Container`).
  */
-qx.Class.define("ville.ui.layout.Container", {
+ville.Class.define("ville.ui.layout.Container", {
   extend: ville.ui.core.Box,
 
   /**

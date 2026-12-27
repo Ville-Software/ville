@@ -2,7 +2,7 @@
  * A RepeatButton fires the `"execute"` event repeatedly while the pointer
  * remains pressed down on the button.
  */
-qx.Class.define("ville.ui.form.RepeatButton", {
+ville.Class.define("ville.ui.form.RepeatButton", {
   extend: ville.ui.form.Button,
 
   /**

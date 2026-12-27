@@ -102,6 +102,7 @@ export { Accordion } from "./ui/disclosure/Accordion.js";
 export { Modal } from "./ui/overlay/Modal.js";
 export { AlertDialog } from "./ui/overlay/AlertDialog.js";
 export { LightBox } from "./ui/overlay/LightBox.js";
+export { Spotlight } from "./ui/overlay/Spotlight.js";
 export { Window } from "./ui/overlay/Window.js";
 export { Drawer } from "./ui/overlay/Drawer.js";
 export { Sheet } from "./ui/overlay/Sheet.js";

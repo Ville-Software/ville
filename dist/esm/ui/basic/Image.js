@@ -17,7 +17,7 @@ export const Image = /*#__PURE__*/ (() => {
  * @example
  * const logo = new ville.ui.basic.Image("images/ville_logo.png", "Ville Software Logo", 32, 32);
  */
-qx.Class.define("ville.ui.basic.Image", {
+ville.Class.define("ville.ui.basic.Image", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -57,9 +57,9 @@ qx.Class.define("ville.ui.basic.Image", {
 
   events: {
     /** Fired when the image has finished loading and decoding. */
-    loaded: "qx.event.type.Event",
+    loaded: "ville.event.type.Event",
     /** Fired when the browser fails to load the image resource. */
-    loadingFailed: "qx.event.type.Event"
+    loadingFailed: "ville.event.type.Event"
   },
 
   properties: {
@@ -212,7 +212,7 @@ qx.Class.define("ville.ui.basic.Image", {
      * @protected
      */
     _resolveUri(source) {
-      const rm = qx.util.ResourceManager.getInstance();
+      const rm = ville.util.ResourceManager.getInstance();
       if (rm.has(source)) {
         return rm.toUri(source);
       }
@@ -227,7 +227,7 @@ qx.Class.define("ville.ui.basic.Image", {
         !source.startsWith("../") &&
         !source.startsWith("resource/")
       ) {
-        const app = qx.core.Init.getApplication();
+        const app = ville.core.Init.getApplication();
         if (app && app.classname) {
           const appNs = app.classname.split(".")[0];
           const namespacedId = appNs + "/" + source;

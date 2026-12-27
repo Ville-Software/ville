@@ -17,13 +17,13 @@ export const Menu = /*#__PURE__*/ (() => {
  *
  * @external(ville/ville-menu.css)
  */
-qx.Class.define("ville.ui.menu.Menu", {
+ville.Class.define("ville.ui.menu.Menu", {
   extend: ville.ui.core.Box,
 
   construct() {
     this.base(arguments);
 
-    const app = qx.core.Init.getApplication();
+    const app = ville.core.Init.getApplication();
     const root = app && typeof app.getRoot === "function" ? app.getRoot() : null;
     if (root && typeof root.add === "function") {
       root.add(this);
@@ -45,7 +45,7 @@ qx.Class.define("ville.ui.menu.Menu", {
      * Fired when the native popover `toggle` event transitions between `"open"` and `"closed"`.
      * Data payload: `{ newState: "open"|"closed", oldState: "open"|"closed", open: boolean }`.
      */
-    toggle: "qx.event.type.Data"
+    toggle: "ville.event.type.Data"
   },
 
   properties: {

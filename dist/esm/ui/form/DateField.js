@@ -25,7 +25,7 @@ export const DateField = /*#__PURE__*/ (() => {
  *    hosting a live themed `ville.ui.control.DateChooser` (`list` child control) that
  *    adapts automatically across all 7 Chameleon themes and Light/Dark color schemes.
  */
-qx.Class.define("ville.ui.form.DateField", {
+ville.Class.define("ville.ui.form.DateField", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.form.MForm],
   implement: [

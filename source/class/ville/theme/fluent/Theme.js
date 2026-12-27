@@ -5,7 +5,7 @@
  * `ville.Fluent` semantic parity) with bottom-accented inputs, `3px` brand pill
  * tab indicators, dual-layer ambient/key shadows, and official Ville UI green brand tokens.
  */
-qx.Theme.define("ville.theme.fluent.Theme", {
+ville.Theme.define("ville.theme.fluent.Theme", {
   title: "Fluent 2 (Microsoft Design)",
 
   meta: {

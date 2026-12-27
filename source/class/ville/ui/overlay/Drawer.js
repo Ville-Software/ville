@@ -16,7 +16,7 @@
  *  - **Header Subtitle (`subtitle`) & Sticky Footer (`addFooter(...widgets)`)**: Clean
  *    3-zone `Header -> Scrollable Body (MScrollShadow) -> Footer` anatomy matching Hero UI v3.
  */
-qx.Class.define("ville.ui.overlay.Drawer", {
+ville.Class.define("ville.ui.overlay.Drawer", {
   extend: ville.ui.overlay.Modal,
   include: [ville.ui.core.MScrollShadow],
 

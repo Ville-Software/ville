@@ -5,7 +5,7 @@
  * semantic `<span>` chip used inside `ville.ui.form.CheckedSelectBox` (and standalone
  * filter/status tag bars) with optional icon and removable `×` button.
  */
-qx.Class.define("ville.ui.form.Tag", {
+ville.Class.define("ville.ui.form.Tag", {
   extend: ville.ui.core.Box,
   implement: [ville.ui.form.IModel],
 
@@ -75,7 +75,7 @@ qx.Class.define("ville.ui.form.Tag", {
 
   events: {
     /** Fired when the user clicks the removable `×` button on the tag. */
-    remove: "qx.event.type.Data"
+    remove: "ville.event.type.Data"
   },
 
   properties: {

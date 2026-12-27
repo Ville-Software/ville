@@ -15,7 +15,7 @@ export const HBox = /*#__PURE__*/ (() => {
  * Supports both integer pixel spacing (`new HBox(12)`) and semantic theme tokens
  * (`new HBox("md")`).
  */
-qx.Class.define("ville.ui.layout.HBox", {
+ville.Class.define("ville.ui.layout.HBox", {
   extend: ville.ui.layout.Abstract,
 
   /**

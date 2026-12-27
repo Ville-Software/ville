@@ -2,7 +2,7 @@
  * Mode 3 Menu Opener Button (`ville.ui.form.MenuButton`) that declaratively controls
  * a `ville.ui.menu.Menu` popover via the native HTML `popovertarget` attribute.
  */
-qx.Class.define("ville.ui.form.MenuButton", {
+ville.Class.define("ville.ui.form.MenuButton", {
   extend: ville.ui.form.Button,
 
   /**

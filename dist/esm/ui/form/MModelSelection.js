@@ -9,9 +9,9 @@ export const MModelSelection = /*#__PURE__*/ (() => {
  * with an observable `ville.data.Array` (`getModelSelection()` / `setModelSelection()`) so
  * `ville.data.controller.Form` and `SingleValueBinding` can bind directly to `"modelSelection"`.
  */
-qx.Mixin.define("ville.ui.form.MModelSelection", {
+ville.Mixin.define("ville.ui.form.MModelSelection", {
   construct() {
-    this.__modelSelection = new qx.data.Array();
+    this.__modelSelection = new ville.data.Array();
     this.__modelSelection.addListener(
       "change",
       this.__onModelSelectionArrayChange,
@@ -24,7 +24,7 @@ qx.Mixin.define("ville.ui.form.MModelSelection", {
     /**
      * Pseudo event description used by `SingleValueBinding` when binding `"modelSelection[0]"`.
      */
-    changeModelSelection: "qx.event.type.Data"
+    changeModelSelection: "ville.event.type.Data"
   },
 
   members: {
@@ -117,7 +117,7 @@ qx.Mixin.define("ville.ui.form.MModelSelection", {
       }
 
       const list =
-        modelSelection instanceof qx.data.Array
+        modelSelection instanceof ville.data.Array
           ? modelSelection.toArray().slice()
           : Array.isArray(modelSelection)
           ? modelSelection.slice()

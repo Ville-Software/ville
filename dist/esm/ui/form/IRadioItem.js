@@ -8,10 +8,10 @@ export const IRadioItem = /*#__PURE__*/ (() => {
  * Interface for radio-selectable items (`RadioButton`, `TabButton`,
  * `toolbar.RadioButton`, `menu.RadioButton`) managed by `ville.ui.form.RadioGroup`.
  */
-qx.Interface.define("ville.ui.form.IRadioItem", {
+ville.Interface.define("ville.ui.form.IRadioItem", {
   events: {
     /** Fired when the item was checked or unchecked */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   members: {

@@ -10,7 +10,7 @@
  * Can also be used as a direct container where callers append custom `Box("header")`
  * and `Box("main")` children directly.
  */
-qx.Class.define("ville.ui.layout.AppShell", {
+ville.Class.define("ville.ui.layout.AppShell", {
   extend: ville.ui.core.Box,
 
   /**

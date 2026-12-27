@@ -7,7 +7,7 @@
  * provider-independent modifier states (`variant-*`, `size-*`, `radius-*`, `invalid`),
  * `qx.data` `changeValue` binding support, and bubbling `CustomEvent` dispatch.
  */
-qx.Class.define("ville.ui.form.core.Input", {
+ville.Class.define("ville.ui.form.core.Input", {
   extend: ville.ui.core.Widget,
   implement: [ville.ui.form.IField],
   include: [ville.ui.form.MInputMask],

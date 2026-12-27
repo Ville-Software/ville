@@ -5,7 +5,7 @@
  * Supports numeric `count` with `max` overflow formatting (e.g. `99+`), `dot` mode,
  * severity color semantics, and filled/light/outline variants via 4-Tier `data-*` attributes.
  */
-qx.Class.define("ville.ui.indicator.Badge", {
+ville.Class.define("ville.ui.indicator.Badge", {
   extend: ville.ui.core.Box,
 
   /**

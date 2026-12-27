@@ -18,6 +18,7 @@
     { "id": "aborting", "category": "Web APIs", "usage": "AbortController listener cleanup & request cancellation" },
     { "id": "intl", "category": "Web APIs", "usage": "Locale-aware number/date formatting" },
     { "id": "view-transitions", "category": "Web APIs", "usage": "Guarded document.startViewTransition in TabView" },
+    { "id": "web-locks", "category": "Web APIs", "usage": "ville.core.Pwa.withLock() cross-tab critical-section locking" },
 
     { "id": "flexbox", "category": "CSS", "usage": "HGroup, VStack, Flex layouts" },
     { "id": "grid", "category": "CSS", "usage": "SimpleGrid & dashboard layouts" },

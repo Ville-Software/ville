@@ -5,7 +5,7 @@
  * and edge/corner resizing (`MResizable`), opening via non-modal `<dialog>.show()`
  * by default (or `showModal()` when `modal: true`).
  */
-qx.Class.define("ville.ui.overlay.Window", {
+ville.Class.define("ville.ui.overlay.Window", {
   extend: ville.ui.overlay.Modal,
   include: [ville.ui.core.MMovable, ville.ui.core.MResizable],
 

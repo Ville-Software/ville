@@ -23,7 +23,7 @@ export const Sheet = /*#__PURE__*/ (() => {
  * - **Nested Sheets**: Opening a second `Sheet` inside an active `Sheet` promotes
  *   the child `<dialog>` cleanly above the parent in `#top-layer`.
  */
-qx.Class.define("ville.ui.overlay.Sheet", {
+ville.Class.define("ville.ui.overlay.Sheet", {
   extend: ville.ui.overlay.Drawer,
 
   /**
@@ -49,7 +49,7 @@ qx.Class.define("ville.ui.overlay.Sheet", {
 
   events: {
     /** Fired when the active snap point index changes. Data: `{ index, snapPoint }` */
-    changeSnapIndex: "qx.event.type.Data"
+    changeSnapIndex: "ville.event.type.Data"
   },
 
   properties: {

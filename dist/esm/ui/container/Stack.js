@@ -12,7 +12,7 @@ export const Stack = /*#__PURE__*/ (() => {
  *
  * Uses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (standalone `@villeui/core` runtime).
  */
-qx.Class.define("ville.ui.container.Stack", {
+ville.Class.define("ville.ui.container.Stack", {
   extend: ville.ui.core.Box,
   implement: [ville.ui.core.ISingleSelection],
 
@@ -37,7 +37,7 @@ qx.Class.define("ville.ui.container.Stack", {
 
   events: {
     /** Fires after the selection was modified. Data: `{Array}` of selected widgets. */
-    changeSelection: "qx.event.type.Data"
+    changeSelection: "ville.event.type.Data"
   },
 
   members: {

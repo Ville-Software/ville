@@ -7,7 +7,7 @@
  * `#90caf9` dark), 3-part Umbra/Penumbra/Ambient elevation shadows, OutlinedInput
  * `2px` focus rings, and `data-mui-color-scheme="light|dark"` synchronization.
  */
-qx.Theme.define("ville.theme.mui.Theme", {
+ville.Theme.define("ville.theme.mui.Theme", {
   title: "Material UI (MUI v9 Design)",
 
   meta: {

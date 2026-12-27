@@ -5,8 +5,8 @@
  * API contract without allocating heavy nested `Widget` layout trees per node.
  * Rendered as semantic `<li role="treeitem">` + `<ul role="group">` inside `ville.ui.tree.Tree`.
  */
-qx.Class.define("ville.ui.tree.TreeFolder", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.tree.TreeFolder", {
+  extend: ville.core.Object,
   include: [ville.ui.form.MModelProperty],
 
   /**
@@ -32,7 +32,7 @@ qx.Class.define("ville.ui.tree.TreeFolder", {
 
   events: {
     /** Fired whenever this node or any descendant node mutates (`label`, `open`, `children`). */
-    changeNode: "qx.event.type.Event"
+    changeNode: "ville.event.type.Event"
   },
 
   properties: {

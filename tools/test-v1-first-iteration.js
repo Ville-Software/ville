@@ -191,6 +191,55 @@ function runV1Verification() {
     lightBox.next();
     assert.strictEqual(lightBox.getActiveIndex(), 0, "LightBox.next() loops back to slide 0");
 
+    // Spotlight (`ville.ui.overlay.Spotlight` — Cmd/Ctrl+K command palette) assertions
+    let executedCmd = null;
+    const spotlight = new core.Spotlight(
+      [
+        {
+          id: "go-docs",
+          label: "Open Getting Started",
+          description: "Zero-build & Vite guides",
+          group: "Docs",
+          keywords: ["install", "setup"],
+          shortcut: "G D",
+          onClick: (a) => { executedCmd = a.id; }
+        },
+        {
+          id: "go-trace",
+          label: "Architecture Traceability",
+          description: "Tenets -> STRAT -> CI gates",
+          group: "Architecture",
+          keywords: ["strat-sec-01", "trusted types"],
+          onClick: (a) => { executedCmd = a.id; }
+        },
+        {
+          id: "disabled-cmd",
+          label: "Archived Command",
+          group: "Docs",
+          disabled: true
+        }
+      ],
+      { shortcut: "mod+k", closeOnSelect: false }
+    );
+    assert.strictEqual(spotlight.getFilteredActions().length, 3, "Spotlight initializes with all actions");
+    spotlight.setQuery("trusted");
+    assert.strictEqual(spotlight.getFilteredActions().length, 1, "Spotlight filters by keywords");
+    assert.strictEqual(spotlight.getFilteredActions()[0].id, "go-trace", "Spotlight matches STRAT keyword");
+    let selectedEvtData = null;
+    spotlight.addListener("selectAction", (e) => { selectedEvtData = e.getData(); });
+    spotlight.executeActiveAction();
+    assert.strictEqual(executedCmd, "go-trace", "Spotlight.executeActiveAction invokes onClick");
+    assert.strictEqual(selectedEvtData?.action?.id, "go-trace", "Spotlight fires selectAction event");
+    spotlight.setQuery("");
+    // Grouping orders "Docs" (0: go-docs, 1: disabled-cmd [disabled]) before "Architecture" (2: go-trace)
+    spotlight.moveSelection(1);
+    assert.strictEqual(spotlight.getActiveIndex(), 2, "Spotlight.moveSelection skips disabled item inside group");
+    spotlight.moveSelection(1);
+    assert.strictEqual(spotlight.getActiveIndex(), 0, "Spotlight.moveSelection wraps cleanly back to 0");
+    const parsedModK = core.Spotlight.parseShortcut("mod+k");
+    assert.strictEqual(parsedModK.mod, true, "Spotlight.parseShortcut parses mod modifier");
+    assert.strictEqual(parsedModK.key, "k", "Spotlight.parseShortcut parses key");
+
     stack.add(
       new core.Title(1, "Guadalupe Peak 8,751 ft"),
       new core.Button("Summit v1.0", { variant: "filled" }),
@@ -209,7 +258,8 @@ function runV1Verification() {
       segCtrl,
       emailField,
       emailError,
-      lightBox
+      lightBox,
+      spotlight
     );
     return stack;
   });
@@ -230,6 +280,7 @@ function runV1Verification() {
   assert.ok(ssrHtml.includes("ville-segmented-control") && ssrHtml.includes('role="radiogroup"'), "SSR renders SegmentedControl");
   assert.ok(ssrHtml.includes("ville-field-error") && ssrHtml.includes("Enter a valid email"), "SSR renders FieldError with role=alert");
   assert.ok(ssrHtml.includes("ville-lightbox") && ssrHtml.includes('data-mode="fullscreen"'), "SSR renders full-screen LightBox");
+  assert.ok(ssrHtml.includes("ville-spotlight") && ssrHtml.includes('role="combobox"') && ssrHtml.includes('role="listbox"'), "SSR renders Spotlight command palette");
   assert.ok(!ssrHtml.includes("[object Object]"), "SSR output has zero [object Object]");
   console.log("✅ [2/5] @villeui/core/ssr: Semantic HTML5 renderToString() + Sprints 1–4 (All 14 v1.0 Core Gap Items) verified.");
 

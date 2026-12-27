@@ -17,7 +17,7 @@ export const MExecutable = /*#__PURE__*/ (() => {
  * - Replaces `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`
  *   with `ville.ui.core.Widget#syncAppearance()`.
  */
-qx.Mixin.define("ville.ui.core.MExecutable", {
+ville.Mixin.define("ville.ui.core.MExecutable", {
   /*
   *****************************************************************************
      EVENTS
@@ -28,7 +28,7 @@ qx.Mixin.define("ville.ui.core.MExecutable", {
     /**
      * Fired when the {@link #execute} method is invoked.
      */
-    execute: "qx.event.type.Event"
+    execute: "ville.event.type.Event"
   },
 
   /*
@@ -89,7 +89,7 @@ qx.Mixin.define("ville.ui.core.MExecutable", {
      * @protected
      * @lint ignoreReferenceField(_bindableProperties)
      */
-    _bindableProperties: qx.core.Environment.select("qx.command.bindEnabled", {
+    _bindableProperties: ville.core.Environment.select("ville.command.bindEnabled", {
       true: ["enabled", "label", "icon", "toolTipText", "value", "menu"],
       false: ["label", "icon", "toolTipText", "value", "menu"]
     }),
@@ -177,7 +177,7 @@ qx.Mixin.define("ville.ui.core.MExecutable", {
         }
 
         // Add new binding if the widget defines the target property
-        if (value != null && qx.Class.hasProperty(this.constructor, property)) {
+        if (value != null && ville.Class.hasProperty(this.constructor, property)) {
           let selfPropertyValue = null;
           const cmdPropertyValue = value.get(property);
 

@@ -5,7 +5,7 @@
  * directly on top of native CSS Positioned Layout (`position: relative` container with
  * `position: absolute` children supporting pixel numbers, percentages `"50%"`, and `edge`).
  */
-qx.Class.define("ville.ui.layout.Canvas", {
+ville.Class.define("ville.ui.layout.Canvas", {
   extend: ville.ui.layout.Abstract,
 
   members: {

@@ -17,7 +17,7 @@ export const Inline = /*#__PURE__*/ (() => {
  * const root = new ville.ui.root.Inline(document.getElementById("sidebar-widget"));
  * root.add(new ville.ui.form.Button("Save"));
  */
-qx.Class.define("ville.ui.root.Inline", {
+ville.Class.define("ville.ui.root.Inline", {
   extend: ville.ui.root.Abstract,
 
   /**

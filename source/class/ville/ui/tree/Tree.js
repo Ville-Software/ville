@@ -13,7 +13,7 @@
  * `<svg><use href="#..."></use></svg>` sprites, and all expand/collapse + selection
  * interactions run through a single delegated root `"click"` and `"keydown"` listener!
  */
-qx.Class.define("ville.ui.tree.Tree", {
+ville.Class.define("ville.ui.tree.Tree", {
   extend: ville.ui.core.Widget,
   implement: [ville.ui.core.ISingleSelection, ville.ui.core.IMultiSelection],
 
@@ -46,10 +46,10 @@ qx.Class.define("ville.ui.tree.Tree", {
 
   events: {
     /** Fired when the selected tree node changes. Data: `{ville.ui.tree.TreeFolder[]}` */
-    changeSelection: "qx.event.type.Data",
+    changeSelection: "ville.event.type.Data",
 
     /** Fired when a node is clicked or toggled. Data: `{ node, value, open }` */
-    nodeClick: "qx.event.type.Data"
+    nodeClick: "ville.event.type.Data"
   },
 
   properties: {
@@ -534,7 +534,7 @@ qx.Class.define("ville.ui.tree.Tree", {
         mode === "multi" || mode === "additive" ? resolved : resolved.slice(0, 1);
 
       const old = this.__selectedNodes ? this.__selectedNodes.slice() : [];
-      if (qx.lang.Array.equals(old, finalList)) return;
+      if (ville.lang.Array.equals(old, finalList)) return;
 
       this.__selectedNodes = finalList;
       const first = finalList[0] || null;

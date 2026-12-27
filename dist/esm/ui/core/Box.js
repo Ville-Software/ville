@@ -13,7 +13,7 @@ export const Box = /*#__PURE__*/ (() => {
  * `"aside"`, `"footer"`) and supporting both declarative CSS themes and
  * Standards-Backed `QxLayout` layout managers (`setLayout(new Grid())`, `add(child, options)`).
  */
-qx.Class.define("ville.ui.core.Box", {
+ville.Class.define("ville.ui.core.Box", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.core.MChildrenHandling, ville.ui.core.MLayoutHandling],
 
@@ -33,7 +33,7 @@ qx.Class.define("ville.ui.core.Box", {
       typeof componentOrLayout.connectToWidget === "function"
     ) {
       initialLayout = componentOrLayout;
-    } else if (qx.lang.Type.isPojo(componentOrLayout)) {
+    } else if (ville.lang.Type.isPojo(componentOrLayout)) {
       initialProps = componentOrLayout;
     }
 
@@ -43,7 +43,7 @@ qx.Class.define("ville.ui.core.Box", {
       typeof layoutOrProps.connectToWidget === "function"
     ) {
       initialLayout = /** @type {ville.ui.layout.Abstract} */ (layoutOrProps);
-    } else if (qx.lang.Type.isPojo(layoutOrProps)) {
+    } else if (ville.lang.Type.isPojo(layoutOrProps)) {
       initialProps = layoutOrProps;
     }
 

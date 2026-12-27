@@ -7,7 +7,7 @@
  *  - Fires `changeFiles` with an array of selected browser `File` objects
  *    (`{ files, names, totalBytes }`).
  */
-qx.Class.define("ville.ui.form.FileUpload", {
+ville.Class.define("ville.ui.form.FileUpload", {
   extend: ville.ui.core.Box,
 
   /**
@@ -93,7 +93,7 @@ qx.Class.define("ville.ui.form.FileUpload", {
 
   events: {
     /** Fired when one or more files are selected or dropped. Data: `{ files: File[], names: string[], totalBytes: number }` */
-    changeFiles: "qx.event.type.Data"
+    changeFiles: "ville.event.type.Data"
   },
 
   members: {

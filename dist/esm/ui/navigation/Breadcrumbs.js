@@ -20,7 +20,7 @@ export const Breadcrumbs = /*#__PURE__*/ (() => {
  *   { label: "Guadalupe Mountains", current: true }
  * ]);
  */
-qx.Class.define("ville.ui.navigation.Breadcrumbs", {
+ville.Class.define("ville.ui.navigation.Breadcrumbs", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -50,7 +50,7 @@ qx.Class.define("ville.ui.navigation.Breadcrumbs", {
      * Fired when a non-current breadcrumb link is clicked.
      * Event data: `{ index: number, item: Object, value: string, label: string }`.
      */
-    itemClick: "qx.event.type.Data"
+    itemClick: "ville.event.type.Data"
   },
 
   properties: {

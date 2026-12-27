@@ -2,7 +2,7 @@
  * Mode 3 `<style>` widget (`ville.ui.style.Style`) for injecting CSS custom
  * properties and scoped rules into the document without `innerHTML`.
  */
-qx.Class.define("ville.ui.style.Style", {
+ville.Class.define("ville.ui.style.Style", {
   extend: ville.ui.core.Widget,
 
   /**

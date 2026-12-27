@@ -25,7 +25,7 @@ export const MNativeOverflow = /*#__PURE__*/ (() => {
 /**
  * This mixin is included by all widgets which supports native overflowing.
  */
-qx.Mixin.define("ville.ui.core.MNativeOverflow", {
+ville.Mixin.define("ville.ui.core.MNativeOverflow", {
   /*
   *****************************************************************************
      PROPERTIES

@@ -134,6 +134,7 @@ function runBundleBudgetAudit() {
       () => assert.strictEqual(minimalHas("data/DataAdapter.js"), false, "0 bytes of DataAdapter"),
       () => assert.strictEqual(minimalHas("ui/table/Table.js"), false, "0 bytes of Table"),
       () => assert.strictEqual(minimalHas("ui/overlay/LightBox.js"), false, "0 bytes of LightBox"),
+      () => assert.strictEqual(minimalHas("ui/overlay/Spotlight.js"), false, "0 bytes of Spotlight"),
       () => assert.strictEqual(minimalHas("theme/carbon/"), false, "0 bytes of Carbon theme"),
       () => assert.strictEqual(minimalHas("theme/fluent/"), false, "0 bytes of Fluent theme"),
       () => assert.strictEqual(minimalHas("theme/mantine/"), false, "0 bytes of Mantine theme"),

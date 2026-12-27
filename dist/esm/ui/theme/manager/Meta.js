@@ -9,9 +9,9 @@ export const Meta = /*#__PURE__*/ (() => {
  * hot-swapping, and unified light/dark color-scheme switching
  * (`STRAT-CSS-06`, `STRAT-BUILD-08`, `STRAT-BUILD-09`).
  */
-qx.Class.define("ville.ui.theme.manager.Meta", {
+ville.Class.define("ville.ui.theme.manager.Meta", {
   type: "singleton",
-  extend: qx.core.Object,
+  extend: ville.core.Object,
 
   properties: {
     /**
@@ -226,7 +226,7 @@ qx.Class.define("ville.ui.theme.manager.Meta", {
       try {
         const env = ville.core.Environment;
         const cssEngine = env.get("ville.cssEngine") || "ville";
-        let themeName = env.get("qx.theme");
+        let themeName = env.get("ville.theme");
 
         const engineMap = {
           ville: "ville.theme.ville.Theme",

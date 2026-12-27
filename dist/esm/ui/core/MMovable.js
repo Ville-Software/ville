@@ -14,7 +14,7 @@ export const MMovable = /*#__PURE__*/ (() => {
  *   `Element.getBoundingClientRect()` (`widget.getContentLocation()`).
  * - Zero dependency on `qx.ui.core.Widget`, `qx.ui.window.IDesktop`, or `qx.event.handler.DragDrop`.
  */
-qx.Mixin.define("ville.ui.core.MMovable", {
+ville.Mixin.define("ville.ui.core.MMovable", {
   properties: {
     /** Whether the widget is movable. */
     movable: {

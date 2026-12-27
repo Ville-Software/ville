@@ -22,8 +22,8 @@
  * @ignore(AbortController)
  * @ignore(AbortSignal)
  */
-qx.Class.define("ville.ui.table.model.Remote", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.model.Remote", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ITableModel],
 
   /**
@@ -72,13 +72,13 @@ qx.Class.define("ville.ui.table.model.Remote", {
 
   events: {
     /** Fired when table row/cell data changes (`ITableModel` contract). */
-    dataChanged: "qx.event.type.Data",
+    dataChanged: "ville.event.type.Data",
 
     /** Fired when column metadata or sort state changes (`ITableModel` contract). */
-    metaDataChanged: "qx.event.type.Event",
+    metaDataChanged: "ville.event.type.Event",
 
     /** Fired after sorting changes (`ITableModel` contract). Data: `{ columnIndex, ascending }` */
-    sorted: "qx.event.type.Data"
+    sorted: "ville.event.type.Data"
   },
 
   properties: {
@@ -516,7 +516,7 @@ qx.Class.define("ville.ui.table.model.Remote", {
         sortAscending: this.__sortAscending,
         rowCount: this.__rowCount,
         lruCounter: this.__lruCounter,
-        rowBlockCache: qx.lang.Object.clone(this.__rowBlockCache, true),
+        rowBlockCache: ville.lang.Object.clone(this.__rowBlockCache, true),
         rowBlockCount: this.__rowBlockCount
       };
     },

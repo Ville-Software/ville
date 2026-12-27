@@ -26,7 +26,7 @@ export const Modal = /*#__PURE__*/ (() => {
  *
  * @ignore(CommandEvent)
  */
-qx.Class.define("ville.ui.overlay.Modal", {
+ville.Class.define("ville.ui.overlay.Modal", {
   extend: ville.ui.core.Widget,
   include: [
     ville.ui.core.MRemoteChildrenHandling,
@@ -37,7 +37,7 @@ qx.Class.define("ville.ui.overlay.Modal", {
   construct(caption, icon) {
     this.base(arguments);
 
-    const appRoot = qx.core.Init.getApplication?.()?.getRoot?.();
+    const appRoot = ville.core.Init.getApplication?.()?.getRoot?.();
     if (appRoot) {
       appRoot.add(this);
     }
@@ -78,16 +78,32 @@ qx.Class.define("ville.ui.overlay.Modal", {
       }
     });
 
-    // Optional backdrop click dismissal on `<dialog>` outer box
+    // Optional backdrop click dismissal on `<dialog>` outer box (fallback where `closedby` is unsupported)
     el.addListener("click", (e) => {
       if (!this.getCloseOnClickOutside()) {
         return;
       }
       const nativeEvt = e?.getNativeEvent ? e.getNativeEvent() : e;
       const domEl = el.getDomElement();
-      if (nativeEvt && domEl && nativeEvt.target === domEl) {
-        this.close();
+      if (!nativeEvt || !domEl || nativeEvt.target !== domEl) {
+        return;
       }
+      if (
+        typeof domEl.getBoundingClientRect === "function" &&
+        typeof nativeEvt.clientX === "number" &&
+        typeof nativeEvt.clientY === "number"
+      ) {
+        const rect = domEl.getBoundingClientRect();
+        const inside =
+          rect.top <= nativeEvt.clientY &&
+          nativeEvt.clientY <= rect.top + rect.height &&
+          rect.left <= nativeEvt.clientX &&
+          nativeEvt.clientX <= rect.left + rect.width;
+        if (inside) {
+          return;
+        }
+      }
+      this.close();
     });
 
     // W3C Invoker Commands API (`command="show-modal"` | `"close"`) support
@@ -104,10 +120,10 @@ qx.Class.define("ville.ui.overlay.Modal", {
 
   events: {
     /** Fired when the modal opens in `#top-layer`. */
-    open: "qx.event.type.Event",
+    open: "ville.event.type.Event",
 
     /** Fired when the modal closes, passing `returnValue` as event data. */
-    close: "qx.event.type.Data"
+    close: "ville.event.type.Data"
   },
 
   properties: {
@@ -238,17 +254,30 @@ qx.Class.define("ville.ui.overlay.Modal", {
     _ensureInDocument() {
       const contentEl = this.getContentElement();
       if (!contentEl.getParent()) {
-        const appRoot = qx.core.Init.getApplication?.()?.getRoot?.();
+        const appRoot = ville.core.Init.getApplication?.()?.getRoot?.();
         if (appRoot) {
           appRoot.add(this);
+        } else if (typeof document !== "undefined" && !contentEl.isRoot()) {
+          // Promote standalone top-layer <dialog> to a virtual root so flush()
+          // materializes the subtree and keeps reactive child updates live.
+          contentEl.setRoot(true);
         }
       }
-      ville.html.Element.flush();
-      const domEl = contentEl.getDomElement();
-      if (domEl && !domEl.isConnected && typeof document !== "undefined") {
-        document.body.appendChild(domEl);
+      if (typeof document !== "undefined") {
+        if (typeof this.syncAppearance === "function") {
+          this.syncAppearance();
+        }
+        if (!contentEl.getDomElement()) {
+          contentEl.flush();
+        }
+        ville.html.Element.flush();
+        const domEl = contentEl.getDomElement();
+        if (domEl && !domEl.isConnected && document.body) {
+          document.body.appendChild(domEl);
+        }
+        return domEl;
       }
-      return domEl;
+      return contentEl.getDomElement();
     },
 
     /**
@@ -335,6 +364,17 @@ qx.Class.define("ville.ui.overlay.Modal", {
       } finally {
         this.__syncingDialog = false;
       }
+    }
+  },
+
+  destruct() {
+    const el = this.getContentElement();
+    if (el && typeof el.isRoot === "function" && el.isRoot()) {
+      el.setRoot(false);
+    }
+    const domEl = el && typeof el.getDomElement === "function" ? el.getDomElement() : null;
+    if (domEl && domEl.parentNode && typeof document !== "undefined" && domEl.parentNode === document.body) {
+      domEl.parentNode.removeChild(domEl);
     }
   }
 });

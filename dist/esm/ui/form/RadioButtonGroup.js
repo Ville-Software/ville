@@ -20,7 +20,7 @@ export const RadioButtonGroup = /*#__PURE__*/ (() => {
  *    `resetSelection`, `getSelectables`) and `MModelSelection` (`getModelSelection`,
  *    `setModelSelection`) contracts so `ville.data.controller.Form` binds cleanly.
  */
-qx.Class.define("ville.ui.form.RadioButtonGroup", {
+ville.Class.define("ville.ui.form.RadioButtonGroup", {
   extend: ville.ui.core.Box,
   include: [ville.ui.form.MForm],
   implement: [ville.ui.form.IForm],
@@ -44,10 +44,10 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
 
   events: {
     /** Fired when the selected radio button changes. */
-    changeSelection: "qx.event.type.Data",
+    changeSelection: "ville.event.type.Data",
 
     /** Fired when the selected radio button's value/model changes. */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   properties: {
@@ -194,7 +194,7 @@ qx.Class.define("ville.ui.form.RadioButtonGroup", {
 
     getModelSelection() {
       const val = this.getValue();
-      return new qx.data.Array(val != null ? [val] : []);
+      return new ville.data.Array(val != null ? [val] : []);
     },
 
     setModelSelection(models) {

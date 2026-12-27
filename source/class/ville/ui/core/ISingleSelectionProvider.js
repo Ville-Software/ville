@@ -20,7 +20,7 @@
  *
  * @internal
  */
-qx.Interface.define("ville.ui.core.ISingleSelectionProvider", {
+ville.Interface.define("ville.ui.core.ISingleSelectionProvider", {
   /*
   *****************************************************************************
      MEMBERS

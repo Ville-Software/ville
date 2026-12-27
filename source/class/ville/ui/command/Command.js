@@ -17,9 +17,9 @@
  * saveCmd.addListener("execute", (e) => saveDocument());
  * const saveBtn = new ville.ui.form.Button(null, null, saveCmd);
  */
-qx.Class.define("ville.ui.command.Command", {
-  extend: qx.core.Object,
-  implement: [qx.core.IDisposable],
+ville.Class.define("ville.ui.command.Command", {
+  extend: ville.core.Object,
+  implement: [ville.core.IDisposable],
 
   statics: {
     /**
@@ -118,7 +118,7 @@ qx.Class.define("ville.ui.command.Command", {
      * Fired when the command is executed (either via keyboard shortcut or `execute()`).
      * The event's `getData()` payload contains the originating widget or target object.
      */
-    execute: "qx.event.type.Data"
+    execute: "ville.event.type.Data"
   },
 
   properties: {

@@ -31,7 +31,7 @@
  * phone.getValue();    // "(432) 555-0199"
  * phone.getRawValue(); // "4325550199"
  */
-qx.Mixin.define("ville.ui.form.MInputMask", {
+ville.Mixin.define("ville.ui.form.MInputMask", {
   statics: {
     /**
      * Built-in mask presets keyed by preset name.

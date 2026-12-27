@@ -24,7 +24,7 @@ export const IRange = /*#__PURE__*/ (() => {
  * Form interface for all widgets which deal with ranges. The spinner is a good
  * example for a range using widget.
  */
-qx.Interface.define("ville.ui.form.IRange", {
+ville.Interface.define("ville.ui.form.IRange", {
   /*
   *****************************************************************************
      MEMBERS

@@ -5,7 +5,7 @@
  * icon directly inside the popover element with zero `qx.ui.basic.Atom` or
  * child `Widget` instance overhead.
  */
-qx.Class.define("ville.ui.overlay.ToolTip", {
+ville.Class.define("ville.ui.overlay.ToolTip", {
   extend: ville.ui.overlay.Popup,
 
   construct(label, icon) {

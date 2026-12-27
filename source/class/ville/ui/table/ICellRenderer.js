@@ -5,7 +5,7 @@
  * classic Qooxdoo `createDataCellHtml(cellInfo, htmlArr)` and Ville UI semantic
  * `<td>` hooks (`_getContentHtml`, `_getCellClass`, `_getCellStyle`, `_getCellAttributes`).
  */
-qx.Interface.define("ville.ui.table.ICellRenderer", {
+ville.Interface.define("ville.ui.table.ICellRenderer", {
   members: {
     createDataCellHtml(cellInfo, htmlArr) {}
   }

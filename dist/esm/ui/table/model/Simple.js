@@ -22,8 +22,8 @@ export const Simple = /*#__PURE__*/ (() => {
  * @ignore(Intl)
  * @ignore(Intl.*)
  */
-qx.Class.define("ville.ui.table.model.Simple", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.model.Simple", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ITableModel],
 
   construct() {
@@ -42,13 +42,13 @@ qx.Class.define("ville.ui.table.model.Simple", {
 
   events: {
     /** Fired when table row/cell data changes. */
-    dataChanged: "qx.event.type.Data",
+    dataChanged: "ville.event.type.Data",
 
     /** Fired when column metadata or sort state changes. */
-    metaDataChanged: "qx.event.type.Event",
+    metaDataChanged: "ville.event.type.Event",
 
     /** Fired after sorting completes. Data: `{ columnIndex, ascending }` */
-    sorted: "qx.event.type.Data"
+    sorted: "ville.event.type.Data"
   },
 
   properties: {

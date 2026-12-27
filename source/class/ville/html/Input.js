@@ -5,7 +5,7 @@
  * Replaces `qx.html.Input` and `qx.bom.Input` with direct standard DOM property
  * synchronization (`value`, `checked`, `type`, and HTML5 Constraint Validation APIs).
  */
-qx.Class.define("ville.html.Input", {
+ville.Class.define("ville.html.Input", {
   extend: ville.html.Element,
 
   statics: {
@@ -95,8 +95,8 @@ qx.Class.define("ville.html.Input", {
    * @param {Record<string, any>|null} [attributes] Optional initial HTML attributes.
    */
   construct(type = "text", styles = null, attributes = null) {
-    if (qx.core.Environment.get("qx.debug")) {
-      qx.core.Assert.assertKeyInMap(
+    if (ville.core.Environment.get("ville.debug")) {
+      ville.core.Assert.assertKeyInMap(
         type,
         ville.html.Input.SUPPORTED_TYPES,
         `Unsupported input type: '${type}'.`
@@ -150,8 +150,8 @@ qx.Class.define("ville.html.Input", {
         throw new Error(`Cannot change type on <${this.__type}> element.`);
       }
 
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertKeyInMap(
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertKeyInMap(
           type,
           ville.html.Input.INPUT_TYPES,
           `Invalid <input> type: '${type}'.`

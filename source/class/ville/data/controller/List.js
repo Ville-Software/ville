@@ -9,8 +9,8 @@
  *    `configureItem`, `filter`, `sorter`).
  *  - Helper methods: `bindProperty()`, `bindPropertyReverse()`, `bindDefaultProperties()`, `update()`.
  */
-qx.Class.define("ville.data.controller.List", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.controller.List", {
+  extend: ville.core.Object,
 
   /**
    * @param {ville.data.Array|null} [model=null] Observable data array.

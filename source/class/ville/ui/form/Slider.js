@@ -4,7 +4,7 @@
  * Standards-first counterpart to classic `qx.ui.form.Slider` (which manually computed pixel knob offsets
  * in JS) with a single semantic `<input type="range">` element via `ville.ui.form.core.Input`.
  */
-qx.Class.define("ville.ui.form.Slider", {
+ville.Class.define("ville.ui.form.Slider", {
   extend: ville.ui.form.core.Input,
   include: [ville.ui.form.MForm],
   implement: [

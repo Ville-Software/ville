@@ -20,7 +20,7 @@ export const NavLink = /*#__PURE__*/ (() => {
  * const dashboardLink = new ville.ui.navigation.NavLink("Dashboard", "#dashboard", "DASHBOARD");
  * dashboardLink.setActive(true);
  */
-qx.Class.define("ville.ui.navigation.NavLink", {
+ville.Class.define("ville.ui.navigation.NavLink", {
   extend: ville.ui.core.AbstractButton,
 
   /**

@@ -9,8 +9,8 @@ export const RadioGroup = /*#__PURE__*/ (() => {
  * managing single-selection state across `{ville.ui.form.IRadioItem}` instances
  * (`TabButton`, `toolbar.RadioButton`, `RadioButton`, `menu.RadioButton`).
  */
-qx.Class.define("ville.ui.form.RadioGroup", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.form.RadioGroup", {
+  extend: ville.core.Object,
   implement: [ville.ui.core.ISingleSelection],
 
   /**
@@ -27,10 +27,10 @@ qx.Class.define("ville.ui.form.RadioGroup", {
 
   events: {
     /** Fires after the selection was modified. Data: `{ville.ui.form.IRadioItem[]}` */
-    changeSelection: "qx.event.type.Data",
+    changeSelection: "ville.event.type.Data",
 
     /** Fired when the selected item's value/model changes. */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   properties: {

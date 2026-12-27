@@ -11,7 +11,7 @@ export const Splitter = /*#__PURE__*/ (() => {
  *
  * @childControl knob {ville.ui.core.Widget} Visual grip knob centered inside the splitter
  */
-qx.Class.define("ville.ui.splitpane.Splitter", {
+ville.Class.define("ville.ui.splitpane.Splitter", {
   extend: ville.ui.core.Box,
 
   /**

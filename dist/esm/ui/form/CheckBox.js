@@ -23,7 +23,7 @@ export const CheckBox = /*#__PURE__*/ (() => {
  * Delegates `:checked`, `:indeterminate`, `:disabled`, `:focus-visible`, and
  * `:user-invalid` styling directly to the browser C++ CSS selector engine.
  */
-qx.Class.define("ville.ui.form.CheckBox", {
+ville.Class.define("ville.ui.form.CheckBox", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.form.MForm, ville.ui.form.MModelProperty],
   implement: [

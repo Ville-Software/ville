@@ -5,8 +5,8 @@
  * native HTML5 Constraint Validation + composable `ville.ui.form.Validator`
  * sync/async schema validation, and `toJSON()` / `toFormData()` serialization.
  */
-qx.Class.define("ville.ui.form.Form", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.form.Form", {
+  extend: ville.core.Object,
 
   construct() {
     this.base(arguments);
@@ -22,13 +22,13 @@ qx.Class.define("ville.ui.form.Form", {
 
   events: {
     /** Fired as soon as something changes in the form. */
-    change: "qx.event.type.Event",
+    change: "ville.event.type.Event",
 
     /** Fired when form validation completes (`true` or `false`). */
-    complete: "qx.event.type.Data",
+    complete: "ville.event.type.Data",
 
     /** Fired when the form is validated and submitted, passing `toJSON()` data. */
-    submit: "qx.event.type.Data"
+    submit: "ville.event.type.Data"
   },
 
   properties: {

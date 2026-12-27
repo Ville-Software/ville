@@ -16,7 +16,7 @@ export const Part = /*#__PURE__*/ (() => {
  * @childControl handle {ville.ui.core.Widget} Visual handle indicator of the toolbar part
  * @childControl container {ville.ui.toolbar.PartContainer} Holds the part's buttons
  */
-qx.Class.define("ville.ui.toolbar.Part", {
+ville.Class.define("ville.ui.toolbar.Part", {
   extend: ville.ui.core.Box,
   include: [ville.ui.core.MRemoteChildrenHandling],
 

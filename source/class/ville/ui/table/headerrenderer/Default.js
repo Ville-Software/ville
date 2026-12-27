@@ -1,8 +1,8 @@
 /**
  * Default Table Header Cell Renderer (`ville.ui.table.headerrenderer.Default` / `qx.ui.table.headerrenderer.Default`).
  */
-qx.Class.define("ville.ui.table.headerrenderer.Default", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.headerrenderer.Default", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.IHeaderRenderer],
 
   properties: {

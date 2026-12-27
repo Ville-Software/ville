@@ -6,7 +6,7 @@
  * When `value` is `null`, the `<progress>` element automatically enters the native
  * browser `:indeterminate` animation state.
  */
-qx.Class.define("ville.ui.indicator.ProgressBar", {
+ville.Class.define("ville.ui.indicator.ProgressBar", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -35,10 +35,10 @@ qx.Class.define("ville.ui.indicator.ProgressBar", {
 
   events: {
     /** Fired when `value === maximum`. */
-    complete: "qx.event.type.Event",
+    complete: "ville.event.type.Event",
 
     /** Fired when the completion percentage (0..100) changes. */
-    change: "qx.event.type.Data"
+    change: "ville.event.type.Data"
   },
 
   properties: {

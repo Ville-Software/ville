@@ -7,7 +7,7 @@ export const FileSelectorButton = /*#__PURE__*/ (() => {
 /**
  * A toolbar-aware file selector button backed by a native `<input type="file">` element.
  */
-qx.Class.define("ville.ui.toolbar.FileSelectorButton", {
+ville.Class.define("ville.ui.toolbar.FileSelectorButton", {
   extend: ville.ui.form.FileSelectorButton,
 
   properties: {

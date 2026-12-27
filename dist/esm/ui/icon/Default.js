@@ -22,7 +22,7 @@ export const Default = /*#__PURE__*/ (() => {
  * via a single hidden DOM `<svg id="ville-icon-sprite-sheet"><defs>` block for
  * high-density scalability in `Table`, `Tree`, `List`, `Menu`, and `Form` widgets.
  */
-qx.Class.define("ville.ui.icon.Default", {
+ville.Class.define("ville.ui.icon.Default", {
   statics: {
     /**
      * Global `<defs>` element inside `<svg id="ville-icon-sprite-sheet">`.
@@ -511,10 +511,10 @@ qx.Class.define("ville.ui.icon.Default", {
       if (/^(?:https?:|data:|blob:|\/|\.\.?\/)/.test(source)) {
         return source;
       }
-      const rm = qx.util.ResourceManager.getInstance();
+      const rm = ville.util.ResourceManager.getInstance();
       let resourceId = source;
       if (!rm.has(resourceId)) {
-        const app = qx.core.Init.getApplication();
+        const app = ville.core.Init.getApplication();
         if (app && app.classname) {
           const appNs = app.classname.split(".")[0];
           const prefixed = appNs + "/" + source.replace(/^\/+/, "");

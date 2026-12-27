@@ -3,7 +3,7 @@
  * Paper is the most basic ui component. 
  * Use it to create cards, dropdowns, modals and other components that require background with shadow
  */
-qx.Class.define("ville.ui.core.Paper", {
+ville.Class.define("ville.ui.core.Paper", {
     extend: ville.ui.core.Box,
 
     construct(component) {

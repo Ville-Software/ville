@@ -15,7 +15,7 @@ export const SplitButton = /*#__PURE__*/ (() => {
  * @childControl button {ville.ui.form.Button} Primary action button
  * @childControl arrow {ville.ui.form.MenuButton} Menu trigger arrow button
  */
-qx.Class.define("ville.ui.form.SplitButton", {
+ville.Class.define("ville.ui.form.SplitButton", {
   extend: ville.ui.core.Box,
   implement: [ville.ui.form.IExecutable],
 
@@ -47,7 +47,7 @@ qx.Class.define("ville.ui.form.SplitButton", {
 
   events: {
     /** Fired when the primary button is executed */
-    execute: "qx.event.type.Event"
+    execute: "ville.event.type.Event"
   },
 
   properties: {

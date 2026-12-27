@@ -24,7 +24,7 @@ export const IModelSelection = /*#__PURE__*/ (() => {
  * This interface should be used in all objects managing a set of items
  * implementing {@link qx.ui.form.IModel}.
  */
-qx.Interface.define("ville.ui.form.IModelSelection", {
+ville.Interface.define("ville.ui.form.IModelSelection", {
   /*
   *****************************************************************************
      MEMBERS

@@ -10,8 +10,8 @@
  * Preserves 100% API compatibility with classic Qooxdoo `new ListItem(label, icon, model)`
  * and `MModelSelection` (`getModel()`, `setModel()`).
  */
-qx.Class.define("ville.ui.form.ListItem", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.form.ListItem", {
+  extend: ville.core.Object,
   include: [ville.ui.form.MModelProperty],
 
   /**

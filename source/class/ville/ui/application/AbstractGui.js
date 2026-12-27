@@ -5,10 +5,10 @@
  *
  * @ignore(FontFace)
  */
-qx.Class.define("ville.ui.application.AbstractGui", {
+ville.Class.define("ville.ui.application.AbstractGui", {
   type: "abstract",
-  extend: qx.core.Object,
-  implement: [qx.application.IApplication],
+  extend: ville.core.Object,
+  implement: [ville.application.IApplication],
   include: [ville.locale.MTranslation],
 
   members: {

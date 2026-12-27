@@ -14,7 +14,7 @@ export const EmptyState = /*#__PURE__*/ (() => {
  * Standardized zero-data placeholder surface (`<section role="status">`) with optional icon,
  * title, description, and CTA action slot — reusable standalone or inside `Table` & `Tree`.
  */
-qx.Class.define("ville.ui.feedback.EmptyState", {
+ville.Class.define("ville.ui.feedback.EmptyState", {
   extend: ville.ui.core.Box,
 
   /**

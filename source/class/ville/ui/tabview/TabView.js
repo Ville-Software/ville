@@ -23,7 +23,7 @@
  * @childControl pane {ville.ui.core.Box} Container holding the tab pages
  * @ignore(ResizeObserver)
  */
-qx.Class.define("ville.ui.tabview.TabView", {
+ville.Class.define("ville.ui.tabview.TabView", {
   extend: ville.ui.core.Box,
   implement: [ville.ui.core.ISingleSelection],
   include: [ville.ui.core.MContentPadding, ville.ui.core.MScrollShadow],
@@ -75,7 +75,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
 
   events: {
     /** Fires after the selection was modified. Data: `{ville.ui.tabview.Page[]}` */
-    changeSelection: "qx.event.type.Data"
+    changeSelection: "ville.event.type.Data"
   },
 
   properties: {
@@ -182,7 +182,7 @@ qx.Class.define("ville.ui.tabview.TabView", {
      * @param index {Integer?null} Optional target index
      */
     addAt(page, index = null) {
-      if (qx.core.Environment.get("qx.debug")) {
+      if (ville.core.Environment.get("ville.debug")) {
         if (!(page instanceof ville.ui.tabview.Page)) {
           throw new Error("Incompatible child for TabView: " + page);
         }

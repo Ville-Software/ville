@@ -5,7 +5,7 @@
  * and `set(col, { width, minWidth, maxWidth })`, translating Qooxdoo relative `"1*"` / `"25%"` / pixel
  * column widths into semantic CSS column widths on `ville.ui.table.columnmodel.Resize`.
  */
-qx.Class.define("ville.ui.table.columnmodel.resizebehavior.Default", {
+ville.Class.define("ville.ui.table.columnmodel.resizebehavior.Default", {
   extend: ville.ui.table.columnmodel.resizebehavior.Abstract,
 
   construct() {

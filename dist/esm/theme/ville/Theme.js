@@ -11,7 +11,7 @@ export const Theme = /*#__PURE__*/ (() => {
  * 10-stop green palette, tactile `scale(0.97)` press physics, and full
  * Web + Desktop PWA widget coverage.
  */
-qx.Theme.define("ville.theme.ville.Theme", {
+ville.Theme.define("ville.theme.ville.Theme", {
   title: "Ville UI Default",
 
   meta: {

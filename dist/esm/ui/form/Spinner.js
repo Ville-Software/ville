@@ -15,7 +15,7 @@ export const Spinner = /*#__PURE__*/ (() => {
  * Extends `ville.ui.form.core.Input` (`<input type="number">`) with native
  * `min`, `max`, `step`, `stepUp()`, `stepDown()`, and numeric `value` coercion.
  */
-qx.Class.define("ville.ui.form.Spinner", {
+ville.Class.define("ville.ui.form.Spinner", {
   extend: ville.ui.form.core.Input,
   include: [ville.ui.form.MForm],
   implement: [

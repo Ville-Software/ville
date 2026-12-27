@@ -12,7 +12,7 @@ export const Skeleton = /*#__PURE__*/ (() => {
  * Pure CSS shimmer placeholder (`aria-hidden="true"`, `prefers-reduced-motion: reduce` safe)
  * supporting `"rect"`, `"text"` (single or multi-line stack), and `"circle"` shapes.
  */
-qx.Class.define("ville.ui.indicator.Skeleton", {
+ville.Class.define("ville.ui.indicator.Skeleton", {
   extend: ville.ui.core.Box,
 
   /**

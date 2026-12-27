@@ -27,7 +27,7 @@ export const Abstract = /*#__PURE__*/ (() => {
  *  4. Automatically sets `type="submit"` on the primary form submit button when added
  *     via `addButton(button, { type: "submit" })`.
  */
-qx.Class.define("ville.ui.form.renderer.Abstract", {
+ville.Class.define("ville.ui.form.renderer.Abstract", {
   type: "abstract",
   extend: ville.ui.layout.VStack,
   implement: [ville.ui.form.IFormRenderer],

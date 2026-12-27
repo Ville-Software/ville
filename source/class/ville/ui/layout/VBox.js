@@ -5,7 +5,7 @@
  * `reversed`, and per-child `{ flex, height, width, alignX }`) directly on top of
  * the browser's C++ CSS Flexible Box Layout engine (`display: flex; flex-direction: column`).
  */
-qx.Class.define("ville.ui.layout.VBox", {
+ville.Class.define("ville.ui.layout.VBox", {
   extend: ville.ui.layout.Abstract,
 
   /**

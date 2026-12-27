@@ -8,8 +8,8 @@ export const AbstractField = /*#__PURE__*/ (() => {
 /**
  * Abstract TextField-Based Table Cell Editor Factory (`ville.ui.table.celleditor.AbstractField` / `qx.ui.table.celleditor.AbstractField`).
  */
-qx.Class.define("ville.ui.table.celleditor.AbstractField", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.celleditor.AbstractField", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ICellEditorFactory],
 
   properties: {

@@ -12,7 +12,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  * `gap-*`, `justify-*`, `align-*`) onto Material UI deterministic slot classes (`.Mui*`)
  * and `.ville-*` semantic hooks backed by `source/resource/ville/css/vendors/mui/{tokens,components}.css`.
  */
-qx.Theme.define("ville.theme.mui.Appearance", {
+ville.Theme.define("ville.theme.mui.Appearance", {
   extend: ville.theme.ville.Appearance,
 
   appearances: {
@@ -1119,6 +1119,13 @@ qx.Theme.define("ville.theme.mui.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "MuiDialog-paper ville-modal ville-spotlight"
         };
       }
     },

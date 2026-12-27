@@ -25,7 +25,7 @@
  * <code>_getContentPaddingTarget</code>, which must return the widget on which
  * the padding should be applied.
  */
-qx.Mixin.define("ville.ui.core.MContentPadding", {
+ville.Mixin.define("ville.ui.core.MContentPadding", {
   /*
   *****************************************************************************
      PROPERTIES

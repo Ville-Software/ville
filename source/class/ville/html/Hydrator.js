@@ -10,7 +10,7 @@
  *
  * @ignore(document)
  */
-qx.Class.define("ville.html.Hydrator", {
+ville.Class.define("ville.html.Hydrator", {
   type: "static",
 
   statics: {

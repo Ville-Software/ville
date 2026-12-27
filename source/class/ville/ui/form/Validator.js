@@ -7,8 +7,8 @@
  * `Validator.number()`, `Validator.boolean()`, `Validator.object()`, or
  * external Standard Schema / Zod `.safeParseAsync()` schemas).
  */
-qx.Class.define("ville.ui.form.Validator", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.form.Validator", {
+  extend: ville.core.Object,
 
   construct(rules = []) {
     this.base(arguments);

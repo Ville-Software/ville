@@ -9,7 +9,7 @@
  * const settingsBtn = new ville.ui.form.ActionIcon("CHECK", "subtle");
  * settingsBtn.setAriaLabel("Confirm");
  */
-qx.Class.define("ville.ui.form.ActionIcon", {
+ville.Class.define("ville.ui.form.ActionIcon", {
   extend: ville.ui.form.Button,
 
   /**

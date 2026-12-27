@@ -34,27 +34,27 @@
  *
  * @ignore(queueMicrotask, IntersectionObserver)
  */
-qx.Class.define("ville.ui.core.Widget", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.core.Widget", {
+  extend: ville.core.Object,
   include: [ville.locale.MTranslation],
-  implement: [qx.core.IDisposable],
+  implement: [ville.core.IDisposable],
 
   events: {
     /**
      * Fired when the widget enters the viewport or becomes visible in the document
      * (backed by a shared `IntersectionObserver` — `STRAT-EVENT-01`).
      */
-    appear: "qx.event.type.Event",
+    appear: "ville.event.type.Event",
 
     /**
      * Fired when the widget leaves the viewport or is hidden/detached.
      */
-    disappear: "qx.event.type.Event",
+    disappear: "ville.event.type.Event",
 
     /**
      * Fired when the widget's content box dimensions change (when observed).
      */
-    resize: "qx.event.type.Data"
+    resize: "ville.event.type.Data"
   },
 
   statics: {
@@ -229,7 +229,7 @@ qx.Class.define("ville.ui.core.Widget", {
 
     if (typeof existingDomIdOrProps === "string") {
       this.__existingDomId = existingDomIdOrProps;
-    } else if (qx.lang.Type.isPojo(existingDomIdOrProps)) {
+    } else if (ville.lang.Type.isPojo(existingDomIdOrProps)) {
       this.__pendingProps = existingDomIdOrProps;
     }
 
@@ -665,7 +665,7 @@ qx.Class.define("ville.ui.core.Widget", {
       if (type === "appear" || type === "disappear") {
         this.__enableAppearObserver();
       }
-      if (qx.Class.supportsEvent(this.constructor, type)) {
+      if (ville.Class.supportsEvent(this.constructor, type)) {
         return this.base(arguments, type, listener, self, capture);
       }
       return this.getContentElement().addListener(type, listener, self, capture);
@@ -682,7 +682,7 @@ qx.Class.define("ville.ui.core.Widget", {
      * @returns {boolean} `true` if the listener was found and removed.
      */
     removeListener(type, listener, self, capture) {
-      if (qx.Class.supportsEvent(this.constructor, type)) {
+      if (ville.Class.supportsEvent(this.constructor, type)) {
         return this.base(arguments, type, listener, self, capture);
       }
       return this.getContentElement().removeListener(type, listener, self, capture);
@@ -696,7 +696,7 @@ qx.Class.define("ville.ui.core.Widget", {
      * @returns {boolean} `true` if a matching listener exists.
      */
     hasListener(type, capture) {
-      if (qx.Class.supportsEvent(this.constructor, type)) {
+      if (ville.Class.supportsEvent(this.constructor, type)) {
         return this.base(arguments, type, capture);
       }
       const el = this.getContentElement();
@@ -1034,7 +1034,7 @@ qx.Class.define("ville.ui.core.Widget", {
 
       if (
         ville.core.Environment.get("ville.debug.domAttributes") ||
-        ville.core.Environment.get("qx.debug")
+        ville.core.Environment.get("ville.debug")
       ) {
         el.setAttribute("villeClass", this.classname);
         const originDesc = this.constructor && this.constructor.$$villeOrigin;
@@ -1234,7 +1234,7 @@ qx.Class.define("ville.ui.core.Widget", {
         return;
       }
 
-      const styles = qx.theme.manager.Appearance.getInstance().styleFrom(
+      const styles = ville.theme.manager.Appearance.getInstance().styleFrom(
         selector,
         this.__states,
         null,
@@ -1261,7 +1261,7 @@ qx.Class.define("ville.ui.core.Widget", {
             "setThemed" + prop.charAt(0).toUpperCase() + prop.slice(1);
           if (typeof this[setMethod] === "function") {
             this[setMethod](styles[prop]);
-          } else if (qx.core.Environment.get("qx.debug")) {
+          } else if (ville.core.Environment.get("ville.debug")) {
             this.warn(
               `Appearance property '${prop}' is not themeable on ${this.classname}. Add 'themeable: true' to the property definition.`
             );
@@ -1924,7 +1924,7 @@ qx.Class.define("ville.ui.core.Widget", {
      * @returns {ville.ui.core.Widget|null} Application root widget.
      */
     getApplicationRoot() {
-      const app = qx.core.Init?.getApplication?.();
+      const app = ville.core.Init?.getApplication?.();
       return app && typeof app.getRoot === "function" ? app.getRoot() : null;
     },
 
@@ -2009,7 +2009,7 @@ qx.Class.define("ville.ui.core.Widget", {
      * @protected
      */
     _addAt(childWidget, index, options) {
-      qx.core.Assert.assertInteger(index);
+      ville.core.Assert.assertInteger(index);
       if (childWidget.getParent()) {
         childWidget.getParent()._remove(childWidget);
       }
@@ -2095,7 +2095,7 @@ qx.Class.define("ville.ui.core.Widget", {
      * @protected
      */
     _removeAt(index) {
-      qx.core.Assert.assertInteger(index);
+      ville.core.Assert.assertInteger(index);
       const child = this.__children[index];
       if (!child) {
         return null;
@@ -2150,7 +2150,7 @@ qx.Class.define("ville.ui.core.Widget", {
 
           if (
             ville.core.Environment.get("ville.debug.domAttributes") ||
-            ville.core.Environment.get("qx.debug")
+            ville.core.Environment.get("ville.debug")
           ) {
             control
               .getContentElement()

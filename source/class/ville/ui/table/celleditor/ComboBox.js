@@ -1,8 +1,8 @@
 /**
  * ComboBox Table Cell Editor Factory (`ville.ui.table.celleditor.ComboBox` / `qx.ui.table.celleditor.ComboBox`).
  */
-qx.Class.define("ville.ui.table.celleditor.ComboBox", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.celleditor.ComboBox", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ICellEditorFactory],
 
   properties: {

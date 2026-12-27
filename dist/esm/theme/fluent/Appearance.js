@@ -13,7 +13,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  * classes (`.fui-*`) and `.ville-*` semantic hooks backed by
  * `source/resource/ville/css/vendors/fluent/{tokens,components}.css`.
  */
-qx.Theme.define("ville.theme.fluent.Appearance", {
+ville.Theme.define("ville.theme.fluent.Appearance", {
   extend: ville.theme.ville.Appearance,
 
   appearances: {
@@ -1096,6 +1096,13 @@ qx.Theme.define("ville.theme.fluent.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "fui-DialogSurface ville-modal ville-spotlight"
         };
       }
     },

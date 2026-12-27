@@ -14,6 +14,7 @@ export const Pwa = /*#__PURE__*/ (() => {
  *     matching `source/resource/ville/css/mechanics/pwa-shell.css`).
  *  5. Cross-tab `BroadcastChannel` messaging with graceful headless fallback
  *     (`createCrossTabChannel`).
+ *  6. Cross-tab Web Locks critical-section coordination (`withLock`).
  *
  * Every method feature-detects browser APIs so it executes safely in headless Node.js
  * SSR/SSG environments and pre-PWA browsers.
@@ -23,7 +24,7 @@ export const Pwa = /*#__PURE__*/ (() => {
  * @ignore(window)
  * @ignore(document)
  */
-qx.Class.define("ville.core.Pwa", {
+ville.Class.define("ville.core.Pwa", {
   type: "static",
 
   statics: {
@@ -359,6 +360,54 @@ qx.Class.define("ville.core.Pwa", {
           }
         }
       };
+    },
+
+    /**
+     * Acquires a named Web Lock (`navigator.locks.request`) to serialize cross-tab
+     * critical sections (such as IndexedDB / OPFS writes, token refreshes, or
+     * offline sync queues), with a graceful direct-execution fallback when the
+     * Web Locks API is unavailable (e.g., headless Node.js SSR or restricted contexts).
+     *
+     * @param {string} name Lock resource identifier shared across same-origin tabs/workers.
+     * @param {(lock: { name: string, mode: string }|null) => any|Promise<any>} callback
+     *   Sync or async work executed while the lock is held. Receives `null` when
+     *   `ifAvailable: true` cannot immediately acquire the lock or in headless fallback mode.
+     * @param {{
+     *   mode?: "exclusive"|"shared",
+     *   ifAvailable?: boolean,
+     *   steal?: boolean,
+     *   signal?: AbortSignal
+     * }} [options={}] Web Locks request options.
+     * @returns {Promise<*>} Resolves with the callback's return value.
+     */
+    async withLock(name, callback, options = {}) {
+      if (typeof callback !== "function") {
+        throw new TypeError("ville.core.Pwa.withLock() requires a callback function.");
+      }
+      const lockName = String(name || "ville-lock");
+      const opts = options || {};
+      const lockManager =
+        typeof navigator !== "undefined" && navigator ? navigator.locks : null;
+
+      if (!lockManager || typeof lockManager.request !== "function") {
+        return await callback(null);
+      }
+
+      const reqOptions = {};
+      if (opts.mode === "shared" || opts.mode === "exclusive") {
+        reqOptions.mode = opts.mode;
+      }
+      if (opts.ifAvailable === true) {
+        reqOptions.ifAvailable = true;
+      }
+      if (opts.steal === true) {
+        reqOptions.steal = true;
+      }
+      if (opts.signal) {
+        reqOptions.signal = opts.signal;
+      }
+
+      return await lockManager.request(lockName, reqOptions, callback);
     }
   }
 });

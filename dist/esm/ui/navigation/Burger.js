@@ -19,7 +19,7 @@ export const Burger = /*#__PURE__*/ (() => {
  * const burger = new ville.ui.navigation.Burger();
  * burger.bind("value", appShell, "navbarCollapsed", { converter: (v) => !v });
  */
-qx.Class.define("ville.ui.navigation.Burger", {
+ville.Class.define("ville.ui.navigation.Burger", {
   extend: ville.ui.form.ToggleButton,
 
   /**

@@ -22,7 +22,7 @@
  *   </ul>
  * `);
  */
-qx.Class.define("ville.ui.typography.Typography", {
+ville.Class.define("ville.ui.typography.Typography", {
   extend: ville.ui.core.Widget,
 
   /**

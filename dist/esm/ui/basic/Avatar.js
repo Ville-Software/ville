@@ -14,7 +14,7 @@ export const Avatar = /*#__PURE__*/ (() => {
  * fallback from `name` (including automatic fallback if the image fails to load), size/radius
  * scales, and an optional presence status indicator dot.
  */
-qx.Class.define("ville.ui.basic.Avatar", {
+ville.Class.define("ville.ui.basic.Avatar", {
   extend: ville.ui.core.Box,
 
   statics: {

@@ -35,9 +35,9 @@ export const DuckDBService = /*#__PURE__*/ (() => {
  * @ignore(performance)
  * @ignore(fetch)
  */
-qx.Class.define("ville.data.DuckDBService", {
+ville.Class.define("ville.data.DuckDBService", {
   type: "singleton",
-  extend: qx.core.Object,
+  extend: ville.core.Object,
 
   construct() {
     this.base(arguments);
@@ -47,9 +47,9 @@ qx.Class.define("ville.data.DuckDBService", {
 
   events: {
     /** Fired when DuckDB-WASM finishes initializing or updates its status. */
-    changeStatus: "qx.event.type.Data",
+    changeStatus: "ville.event.type.Data",
     /** Fired after every SQL query execution with `{ sql, durationMs, rowCount, engine }`. */
-    queryExecuted: "qx.event.type.Data"
+    queryExecuted: "ville.event.type.Data"
   },
 
   properties: {

@@ -4,7 +4,7 @@
  * Lightweight semantic `<hr role="separator">` menu divider extending
  * `ville.ui.core.Divider`.
  */
-qx.Class.define("ville.ui.menu.Separator", {
+ville.Class.define("ville.ui.menu.Separator", {
   extend: ville.ui.core.Divider,
 
   properties: {

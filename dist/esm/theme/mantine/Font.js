@@ -9,7 +9,7 @@ export const Font = /*#__PURE__*/ (() => {
         const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
         console.log(rootFontSize);
  */
-qx.Theme.define("ville.theme.mantine.Font", {
+ville.Theme.define("ville.theme.mantine.Font", {
   fonts: {
        
     /*"default-family": {

@@ -15,7 +15,7 @@ export const Divider = /*#__PURE__*/ (() => {
  * divider.setLabelPosition("center");
  * divider.setVariant("dashed");
  */
-qx.Class.define("ville.ui.core.Divider", {
+ville.Class.define("ville.ui.core.Divider", {
   extend: ville.ui.core.Widget,
 
   /**

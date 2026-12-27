@@ -4,7 +4,7 @@
  *
  * Replaces `qx.html.Text` without pulling in `qx.html.*` or `qx.util.DeferredCall`.
  */
-qx.Class.define("ville.html.Text", {
+ville.Class.define("ville.html.Text", {
   extend: ville.html.Node,
 
   /**

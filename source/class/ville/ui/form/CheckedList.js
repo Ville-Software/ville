@@ -11,7 +11,7 @@
  *    `setSelection(items)`, `getModelSelection()`, `setModelSelection()`, plus modern
  *    `setItems([...])`, `setModel(new ville.data.Array([...]))`, and `filterText` (`CSS.highlights`).
  */
-qx.Class.define("ville.ui.form.CheckedList", {
+ville.Class.define("ville.ui.form.CheckedList", {
   extend: ville.ui.list.List,
   implement: [
     ville.ui.core.IMultiSelection,
@@ -50,7 +50,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
 
   events: {
     /** Fired whenever the checked item set changes (`CheckedList` contract). */
-    changeChecked: "qx.event.type.Data"
+    changeChecked: "ville.event.type.Data"
   },
 
   members: {
@@ -231,7 +231,7 @@ qx.Class.define("ville.ui.form.CheckedList", {
       }
 
       const old = this.getSelection();
-      if (qx.lang.Array.equals(old, resolved)) return;
+      if (ville.lang.Array.equals(old, resolved)) return;
 
       this._checkedItems = resolved;
       if (!this._syncingChecked) {

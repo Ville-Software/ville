@@ -5,7 +5,7 @@
  * (which renders its caption and icon with zero child `Widget` overhead), plus
  * `aria-selected`, `data-active`, and an optional close button element.
  */
-qx.Class.define("ville.ui.tabview.TabButton", {
+ville.Class.define("ville.ui.tabview.TabButton", {
   extend: ville.ui.core.AbstractButton,
   implement: [ville.ui.form.IRadioItem],
 
@@ -28,10 +28,10 @@ qx.Class.define("ville.ui.tabview.TabButton", {
      * Fired by `{ville.ui.tabview.Page}` if the close button is tapped.
      * Event data: the `{ville.ui.tabview.TabButton}` instance.
      */
-    close: "qx.event.type.Data",
+    close: "ville.event.type.Data",
 
     /** Fired when the active selection value changes. */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   properties: {

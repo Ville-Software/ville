@@ -7,7 +7,7 @@
  * synchronously resolving theme appearances (`cssUtilityClass`, `cssStates`), attributes,
  * inline styles, form control state (`value`, `checked`), raw `setHtml()` markup, and children.
  */
-qx.Class.define("ville.html.Serializer", {
+ville.Class.define("ville.html.Serializer", {
   statics: {
     /**
      * Standard HTML5 void elements serialized without a closing tag.

@@ -8,12 +8,12 @@ export const IColorForm = /*#__PURE__*/ (() => {
  * Form interface for all form widgets which have a color string as their
  * primary data type like a colorchooser.
  */
-qx.Interface.define("ville.ui.form.IColorForm", {
+ville.Interface.define("ville.ui.form.IColorForm", {
   extend: ville.ui.form.IField,
 
   events: {
     /** Fired when the value was modified */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   members: {

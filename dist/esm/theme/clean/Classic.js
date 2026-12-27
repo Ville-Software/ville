@@ -10,7 +10,7 @@ export const Classic = /*#__PURE__*/ (() => {
  * Semantic UI-inspired classic tactile variant with subtle vertical gradients,
  * inset bevel highlights, recessed input depth, and Light & Dark mode support.
  */
-qx.Theme.define("ville.theme.clean.Classic", {
+ville.Theme.define("ville.theme.clean.Classic", {
   title: "Clean - Classic (ville.Clean)",
 
   meta: {

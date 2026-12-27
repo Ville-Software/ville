@@ -4,7 +4,7 @@
  * Semantic `role="group"` container that visually joins buttons horizontally or vertically
  * with collapsed interior borders and shared corner radii (`attached: true` by default).
  */
-qx.Class.define("ville.ui.form.ButtonGroup", {
+ville.Class.define("ville.ui.form.ButtonGroup", {
   extend: ville.ui.core.Box,
 
   /**

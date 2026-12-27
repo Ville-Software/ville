@@ -8,7 +8,7 @@ export const FileSelectorButton = /*#__PURE__*/ (() => {
 /**
  * A file selector button backed by a native `<input type="file">` element.
  */
-qx.Class.define("ville.ui.form.FileSelectorButton", {
+ville.Class.define("ville.ui.form.FileSelectorButton", {
   extend: ville.ui.form.Button,
 
   /**
@@ -51,7 +51,7 @@ qx.Class.define("ville.ui.form.FileSelectorButton", {
 
   events: {
     /** Fired when the user selects one or more files. Data: `{FileList}` */
-    changeFileSelection: "qx.event.type.Data"
+    changeFileSelection: "ville.event.type.Data"
   },
 
   properties: {

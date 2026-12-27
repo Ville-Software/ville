@@ -10,7 +10,7 @@
  *
  * @childControl button {ville.ui.tabview.TabButton} Tab button for the TabView bar
  */
-qx.Class.define("ville.ui.tabview.Page", {
+ville.Class.define("ville.ui.tabview.Page", {
   extend: ville.ui.core.Box,
 
   /**
@@ -49,13 +49,13 @@ qx.Class.define("ville.ui.tabview.Page", {
 
   events: {
     /** Fired when the close button of the TabButton is tapped. */
-    close: "qx.event.type.Event",
+    close: "ville.event.type.Event",
 
     /**
      * Fired when the browser's Find-in-Page (`Ctrl+F`) matches text inside this
      * inactive `hidden="until-found"` tab panel.
      */
-    beforeMatch: "qx.event.type.Event"
+    beforeMatch: "ville.event.type.Event"
   },
 
   properties: {

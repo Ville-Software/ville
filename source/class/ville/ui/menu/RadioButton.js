@@ -5,7 +5,7 @@
  * `ville.ui.form.RadioGroup`, syncing `aria-checked` and `CHECK` sprite indicator
  * without `qx.ui.menu.AbstractButton` wrapper overhead.
  */
-qx.Class.define("ville.ui.menu.RadioButton", {
+ville.Class.define("ville.ui.menu.RadioButton", {
   extend: ville.ui.menu.Button,
   include: [ville.ui.form.MModelProperty],
   implement: [

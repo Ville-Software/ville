@@ -2,7 +2,7 @@
  * Exposes public `setLayout(layout)` and `getLayout()` methods on container widgets
  * (`ville.ui.core.Box`, `ville.ui.container.Composite` — `STRAT-LAYOUT-01`).
  */
-qx.Mixin.define("ville.ui.core.MLayoutHandling", {
+ville.Mixin.define("ville.ui.core.MLayoutHandling", {
   members: {
     /**
      * Sets the Standards-Backed `QxLayout` manager (`HBox`, `VBox`, `Grid`, `Dock`,

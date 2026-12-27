@@ -27,9 +27,9 @@ export const Router = /*#__PURE__*/ (() => {
  * @ignore(URLPattern)
  * @ignore(AbortController)
  */
-qx.Class.define("ville.core.Router", {
+ville.Class.define("ville.core.Router", {
   type: "singleton",
-  extend: qx.core.Object,
+  extend: ville.core.Object,
 
   construct() {
     this.base(arguments);
@@ -43,7 +43,7 @@ qx.Class.define("ville.core.Router", {
      * Fired whenever a route matches and activates.
      * Event data: `{ name, path, params, query, state, signal, engine, navigationType }`
      */
-    changeRoute: "qx.event.type.Data"
+    changeRoute: "ville.event.type.Data"
   },
 
   properties: {

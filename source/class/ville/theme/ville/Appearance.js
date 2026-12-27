@@ -6,7 +6,7 @@
  * onto Ville UI's original `.ville-*` semantic OKLCH classes and `data-*` attributes
  * defined in `source/resource/ville/css/vendors/ville/{tokens,components}.css`.
  */
-qx.Theme.define("ville.theme.ville.Appearance", {
+ville.Theme.define("ville.theme.ville.Appearance", {
   appearances: {
     widget: {},
     root: {},
@@ -1019,6 +1019,13 @@ qx.Theme.define("ville.theme.ville.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-spotlight"
         };
       }
     },

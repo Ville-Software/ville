@@ -5,8 +5,8 @@
  * (for example, switching active shortcut contexts between views or modals)
  * and provides global `block()` / `unblock()` controls.
  */
-qx.Class.define("ville.ui.command.GroupManager", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.command.GroupManager", {
+  extend: ville.core.Object,
 
   construct() {
     this.base(arguments);
@@ -28,8 +28,8 @@ qx.Class.define("ville.ui.command.GroupManager", {
      * @returns {boolean} `true` if added; `false` if already registered.
      */
     add(group) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertInstance(
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertInstance(
           group,
           ville.ui.command.Group,
           "Given group is not an instance of ville.ui.command.Group"
@@ -52,8 +52,8 @@ qx.Class.define("ville.ui.command.GroupManager", {
      * @returns {boolean} `true` if the group is registered.
      */
     has(group) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertInstance(
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertInstance(
           group,
           ville.ui.command.Group,
           "Given group is not an instance of ville.ui.command.Group"
@@ -70,8 +70,8 @@ qx.Class.define("ville.ui.command.GroupManager", {
      * @returns {ville.ui.command.Group|null} The removed command group, or `null` if not found.
      */
     remove(group) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertInstance(
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertInstance(
           group,
           ville.ui.command.Group,
           "Group must be an instance of ville.ui.command.Group"
@@ -99,8 +99,8 @@ qx.Class.define("ville.ui.command.GroupManager", {
      * @returns {boolean} `true` if activated; `false` if the group is not registered.
      */
     setActive(group) {
-      if (qx.core.Environment.get("qx.debug")) {
-        qx.core.Assert.assertInstance(
+      if (ville.core.Environment.get("ville.debug")) {
+        ville.core.Assert.assertInstance(
           group,
           ville.ui.command.Group,
           "Given group is not an instance of ville.ui.command.Group"

@@ -11,7 +11,7 @@ export const TextArea = /*#__PURE__*/ (() => {
  * `ville.ui.form.core.Input` directly with a `<textarea>` root tag, supporting
  * `rows`, `wrap`, and CSS `field-sizing: content` (`autoSize`).
  */
-qx.Class.define("ville.ui.form.TextArea", {
+ville.Class.define("ville.ui.form.TextArea", {
   extend: ville.ui.form.core.Input,
 
   construct(value) {

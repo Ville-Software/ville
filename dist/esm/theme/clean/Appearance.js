@@ -15,7 +15,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  * all three variants (`Clean - Default`, `Clean - Raised`, `Clean - Classic`) in
  * both Light and Dark modes.
  */
-qx.Theme.define("ville.theme.clean.Appearance", {
+ville.Theme.define("ville.theme.clean.Appearance", {
   extend: ville.theme.ville.Appearance,
 
   appearances: {
@@ -1094,6 +1094,13 @@ qx.Theme.define("ville.theme.clean.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "ui-Dialog ville-modal ville-spotlight"
         };
       }
     },

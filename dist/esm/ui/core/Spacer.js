@@ -8,7 +8,7 @@ export const Spacer = /*#__PURE__*/ (() => {
  * A Spacer is a lightweight empty widget used inside layouts (`HBox`, `VBox`, `Grid`, `ToolBar`)
  * to occupy flexible or fixed empty space.
  */
-qx.Class.define("ville.ui.core.Spacer", {
+ville.Class.define("ville.ui.core.Spacer", {
   extend: ville.ui.core.Widget,
 
   /**

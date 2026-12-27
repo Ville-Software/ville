@@ -10,9 +10,9 @@ export const Node = /*#__PURE__*/ (() => {
  * completely omits `qx.event.Registration`, `qx.event.Manager`, `qx.html.Factory`,
  * `qx.html.Serializer`, `qx.html.Iframe`, `qx.html.Input`, and `qx.bom.element.Attribute`.
  */
-qx.Class.define("ville.html.Node", {
-  extend: qx.core.Object,
-  implement: [qx.core.IDisposable],
+ville.Class.define("ville.html.Node", {
+  extend: ville.core.Object,
+  implement: [ville.core.IDisposable],
 
   statics: {
     /**
@@ -947,7 +947,7 @@ qx.Class.define("ville.html.Node", {
         return null;
       }
 
-      if (qx.Class.supportsEvent(this.constructor, type)) {
+      if (ville.Class.supportsEvent(this.constructor, type)) {
         return this.base(arguments, type, listener, self, capture);
       }
 
@@ -1003,7 +1003,7 @@ qx.Class.define("ville.html.Node", {
         return null;
       }
 
-      if (qx.Class.supportsEvent(this.constructor, type)) {
+      if (ville.Class.supportsEvent(this.constructor, type)) {
         this.base(arguments, type, listener, self, capture);
         return this;
       }
@@ -1072,7 +1072,7 @@ qx.Class.define("ville.html.Node", {
         return false;
       }
 
-      if (qx.Class.supportsEvent(this.constructor, type) && this.base(arguments, type, capture)) {
+      if (ville.Class.supportsEvent(this.constructor, type) && this.base(arguments, type, capture)) {
         return true;
       }
 
@@ -1111,7 +1111,7 @@ qx.Class.define("ville.html.Node", {
       delete el.$$qxObject;
     }
 
-    if (!qx.core.ObjectRegistry.inShutDown) {
+    if (!ville.core.ObjectRegistry.inShutDown) {
       const parent = this._parent;
       if (parent && !parent.$$disposed) {
         parent.remove(this);

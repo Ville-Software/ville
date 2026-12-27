@@ -15,8 +15,8 @@
  * or test environments, `flush()` materializes deterministic `VilleNativeViewNode`
  * objects with 1:1 `className`, `style`, property, and `"tap"` event parity.
  */
-qx.Class.define("ville.native.Element", {
-  extend: qx.core.Object,
+ville.Class.define("ville.native.Element", {
+  extend: ville.core.Object,
 
   statics: {
     /**

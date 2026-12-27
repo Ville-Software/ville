@@ -21,8 +21,8 @@ export const Json = /*#__PURE__*/ (() => {
  *   work out of the box with zero runtime class-registry pollution.
  * - Can also be used as a 100% drop-in Qooxdoo v7 plugin (`@villeui/qx7-proxy-marshal`, `STRAT-QX7-01`).
  */
-qx.Class.define("ville.data.marshal.Json", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.marshal.Json", {
+  extend: ville.core.Object,
 
   /**
    * @param {Object} [delegate] Optional marshaler delegate (`ignore`, `getPropertyMapping`, `getValidationRule`).
@@ -131,12 +131,12 @@ qx.Class.define("ville.data.marshal.Json", {
         return value;
       }
 
-      if (value.$$isVilleProxyModel || value instanceof qx.core.Object) {
+      if (value.$$isVilleProxyModel || value instanceof ville.core.Object) {
         return value;
       }
 
       if (Array.isArray(value)) {
-        const arr = new qx.data.Array();
+        const arr = new ville.data.Array();
         arr.setAutoDisposeItems(true);
         for (let i = 0; i < value.length; i++) {
           arr.push(
@@ -175,7 +175,7 @@ qx.Class.define("ville.data.marshal.Json", {
       const marshaler = this;
       const store = {};
       const childListenerIds = {};
-      const backingObj = new qx.core.Object();
+      const backingObj = new ville.core.Object();
 
       const attachChildBubble = (propKey, childVal) => {
         if (!bubble || !childVal || typeof childVal.addListener !== "function") {

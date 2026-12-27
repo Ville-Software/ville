@@ -6,8 +6,8 @@
  * interval operations (`setSelectionInterval`, `addSelectionInterval`, `removeSelectionInterval`),
  * `iterateSelection(fn, ctx)`, `getSelectedRanges()`, and `changeSelection` events.
  */
-qx.Class.define("ville.ui.table.selection.Model", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.selection.Model", {
+  extend: ville.core.Object,
 
   construct() {
     // @ts-ignore
@@ -29,7 +29,7 @@ qx.Class.define("ville.ui.table.selection.Model", {
 
   events: {
     /** Fired when the row selection changes. */
-    changeSelection: "qx.event.type.Event"
+    changeSelection: "ville.event.type.Event"
   },
 
   properties: {
@@ -148,7 +148,7 @@ qx.Class.define("ville.ui.table.selection.Model", {
       this.__leadIndex = toIndex;
 
       const nextIndices = this.getSelectedIndices();
-      if (!qx.lang.Array.equals(prevIndices, nextIndices)) {
+      if (!ville.lang.Array.equals(prevIndices, nextIndices)) {
         this._fireChangeSelection();
       }
     },

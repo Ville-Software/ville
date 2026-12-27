@@ -31,8 +31,8 @@ export const Fetch = /*#__PURE__*/ (() => {
  * @ignore(AbortSignal.any)
  * @ignore(AbortSignal.timeout)
  */
-qx.Class.define("ville.data.store.Fetch", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.store.Fetch", {
+  extend: ville.core.Object,
 
   /**
    * @param {string|null} [url=null] Optional URL to configure or fetch on construction.
@@ -104,22 +104,22 @@ qx.Class.define("ville.data.store.Fetch", {
     /**
      * Fired after the response payload has been marshaled into a reactive `model`.
      */
-    loaded: "qx.event.type.Data",
+    loaded: "ville.event.type.Data",
 
     /**
      * Fired when a request completes with a 2xx status (`qx.io.request.Xhr` compatibility).
      */
-    success: "qx.event.type.Data",
+    success: "ville.event.type.Data",
 
     /**
      * Fired when JSON parsing fails.
      */
-    parseError: "qx.event.type.Data",
+    parseError: "ville.event.type.Data",
 
     /**
      * Fired when a network, HTTP status, timeout, or abort error occurs.
      */
-    error: "qx.event.type.Data"
+    error: "ville.event.type.Data"
   },
 
   properties: {
@@ -584,11 +584,11 @@ qx.Class.define("ville.data.store.Fetch", {
      */
     _resolveUrl(rawUrl, queryParams) {
       let resolvedUrl = rawUrl;
-      if (qx.util?.AliasManager) {
-        resolvedUrl = qx.util.AliasManager.getInstance().resolve(resolvedUrl);
+      if (ville.util?.AliasManager) {
+        resolvedUrl = ville.util.AliasManager.getInstance().resolve(resolvedUrl);
       }
-      if (qx.util?.ResourceManager) {
-        resolvedUrl = qx.util.ResourceManager.getInstance().toUri(resolvedUrl);
+      if (ville.util?.ResourceManager) {
+        resolvedUrl = ville.util.ResourceManager.getInstance().toUri(resolvedUrl);
       }
       if (queryParams && typeof queryParams === "object") {
         const params =

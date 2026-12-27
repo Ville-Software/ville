@@ -8,7 +8,7 @@
  * 2. Modern variadic child addition (`STRAT-BUILD-06`): `container.add(child1, child2, child3)`
  *    (returning `this` for method chaining).
  */
-qx.Mixin.define("ville.ui.core.MChildrenHandling", {
+ville.Mixin.define("ville.ui.core.MChildrenHandling", {
   members: {
     /**
      * Returns the ordered list of child widgets.

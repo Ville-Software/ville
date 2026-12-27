@@ -13,7 +13,7 @@ export const Abstract = /*#__PURE__*/ (() => {
  * `remove`, `removeAt`, `removeAll`, `getChildren`, `hasChildren`, `indexOf`)
  * for mounting top-level widgets without JS layout or focus-handler queues.
  */
-qx.Class.define("ville.ui.root.Abstract", {
+ville.Class.define("ville.ui.root.Abstract", {
   type: "abstract",
   extend: ville.ui.core.Widget,
   include: [ville.ui.core.MChildrenHandling],

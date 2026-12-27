@@ -11,7 +11,7 @@
  *    * `"surface"`: Unified bordered surface card containing all disclosures.
  *    * `"splitted"`: Individual elevated cards separated by vertical gap (Hero UI `splitted`).
  */
-qx.Class.define("ville.ui.disclosure.Accordion", {
+ville.Class.define("ville.ui.disclosure.Accordion", {
   extend: ville.ui.core.Box,
 
   /**

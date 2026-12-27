@@ -5,7 +5,7 @@
  * element for scalar measurements within a known range (e.g., disk usage, CPU load,
  * password strength, quota consumption).
  */
-qx.Class.define("ville.ui.indicator.Meter", {
+ville.Class.define("ville.ui.indicator.Meter", {
   extend: ville.ui.core.Widget,
 
   /**

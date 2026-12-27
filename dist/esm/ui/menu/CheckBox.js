@@ -12,7 +12,7 @@ export const CheckBox = /*#__PURE__*/ (() => {
  * boolean `value` property, `aria-checked` state, and `<svg><use>` `CHECK` sprite icon
  * when checked—using semantic HTML instead of `qx.ui.menu.AbstractButton` and `ButtonLayout`.
  */
-qx.Class.define("ville.ui.menu.CheckBox", {
+ville.Class.define("ville.ui.menu.CheckBox", {
   extend: ville.ui.menu.Button,
   implement: [ville.ui.form.IBooleanForm],
 

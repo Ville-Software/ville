@@ -25,7 +25,7 @@
  * The including class must implement the method <code>getChildrenContainer</code>,
  * which has to return the widget, to which the child widgets should be added.
  */
-qx.Mixin.define("ville.ui.core.MRemoteChildrenHandling", {
+ville.Mixin.define("ville.ui.core.MRemoteChildrenHandling", {
   /*
   *****************************************************************************
      MEMBERS

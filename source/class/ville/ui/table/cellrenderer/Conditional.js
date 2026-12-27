@@ -7,7 +7,7 @@
  * - `addBetweenCondition(cond, value1, value2, align, color, style, weight, target)`
  * - `addRegex(regex, align, color, style, weight, target)`
  */
-qx.Class.define("ville.ui.table.cellrenderer.Conditional", {
+ville.Class.define("ville.ui.table.cellrenderer.Conditional", {
   extend: ville.ui.table.cellrenderer.Default,
 
   /**

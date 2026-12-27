@@ -5,7 +5,7 @@
  * Uses semantic `role="status"`, `aria-live="polite"`, `aria-busy="true"`, a visually hidden
  * accessible label, and respects `prefers-reduced-motion: reduce`.
  */
-qx.Class.define("ville.ui.indicator.Loader", {
+ville.Class.define("ville.ui.indicator.Loader", {
   extend: ville.ui.core.Box,
 
   /**

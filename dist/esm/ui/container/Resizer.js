@@ -9,7 +9,7 @@ export const Resizer = /*#__PURE__*/ (() => {
  * The Resizer is a resizable container widget built on `ville.ui.core.Box`
  * and `ville.ui.core.MResizable`.
  */
-qx.Class.define("ville.ui.container.Resizer", {
+ville.Class.define("ville.ui.container.Resizer", {
   extend: ville.ui.core.Box,
   include: [ville.ui.core.MResizable],
 

@@ -33,7 +33,7 @@ export const MDataView = /*#__PURE__*/ (() => {
  *
  * @ignore(Highlight)
  */
-qx.Mixin.define("ville.ui.core.MDataView", {
+ville.Mixin.define("ville.ui.core.MDataView", {
   statics: {
     /**
      * Applies zero-DOM-mutation text highlighting inside `containerEl` using the

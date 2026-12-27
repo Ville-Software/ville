@@ -5,7 +5,7 @@
  * CSS `@container` responsiveness, and 4-Tier `data-*` styling (distinct from bare `core.Paper`).
  * Calling `card.add(child)` populates the inner `body` container cleanly.
  */
-qx.Class.define("ville.ui.container.Card", {
+ville.Class.define("ville.ui.container.Card", {
   extend: ville.ui.core.Widget,
   include: [
     ville.ui.core.MRemoteChildrenHandling,

@@ -4,7 +4,7 @@
  * Accessible `role="radiogroup"` pill switcher with roving ArrowLeft/ArrowRight keyboard
  * navigation and `role="radio"` / `aria-checked` state attributes.
  */
-qx.Class.define("ville.ui.form.SegmentedControl", {
+ville.Class.define("ville.ui.form.SegmentedControl", {
   extend: ville.ui.core.Box,
 
   /**

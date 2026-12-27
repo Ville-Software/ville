@@ -1,7 +1,7 @@
 /**
  * The container used by `{ville.ui.toolbar.Part}` to store the actual toolbar buttons.
  */
-qx.Class.define("ville.ui.toolbar.PartContainer", {
+ville.Class.define("ville.ui.toolbar.PartContainer", {
   extend: ville.ui.core.Box,
 
   construct() {
@@ -11,7 +11,7 @@ qx.Class.define("ville.ui.toolbar.PartContainer", {
 
   events: {
     /** Fired whenever a child is added or removed */
-    changeChildren: "qx.event.type.Event"
+    changeChildren: "ville.event.type.Event"
   },
 
   properties: {

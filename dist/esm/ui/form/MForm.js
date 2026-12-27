@@ -6,7 +6,7 @@ export const MForm = /*#__PURE__*/ (() => {
  * Path B Mixin handling the `valid`, `required`, `invalidMessage`, and
  * `requiredInvalidMessage` properties for form widgets (`STRAT-FORM-01`).
  */
-qx.Mixin.define("ville.ui.form.MForm", {
+ville.Mixin.define("ville.ui.form.MForm", {
   properties: {
     /**
      * Flag signaling if a widget is valid. If a widget is invalid, an `"invalid"`

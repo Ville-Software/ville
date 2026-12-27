@@ -4,7 +4,7 @@
  * Semantic UI-inspired tactile elevated variant with layered soft drop-shadows,
  * subtle button bottom-edge depth, and Light & Dark mode support.
  */
-qx.Theme.define("ville.theme.clean.Raised", {
+ville.Theme.define("ville.theme.clean.Raised", {
   title: "Clean - Raised (ville.Clean)",
 
   meta: {

@@ -1,7 +1,7 @@
 /**
  * A toolbar button that opens an attached `{ville.ui.menu.Menu}`.
  */
-qx.Class.define("ville.ui.toolbar.MenuButton", {
+ville.Class.define("ville.ui.toolbar.MenuButton", {
   extend: ville.ui.form.MenuButton,
 
   properties: {

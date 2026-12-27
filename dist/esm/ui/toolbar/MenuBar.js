@@ -7,7 +7,7 @@ export const MenuBar = /*#__PURE__*/ (() => {
 /**
  * A MenuBar is a specialized `{ville.ui.toolbar.ToolBar}` with `role="menubar"`.
  */
-qx.Class.define("ville.ui.toolbar.MenuBar", {
+ville.Class.define("ville.ui.toolbar.MenuBar", {
   extend: ville.ui.toolbar.ToolBar,
 
   construct() {

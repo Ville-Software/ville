@@ -7,7 +7,7 @@ export const Flex = /*#__PURE__*/ (() => {
 /**
  * Mode 3 Flex container (`ville.ui.layout.Flex`).
  */
-qx.Class.define("ville.ui.layout.Flex", {
+ville.Class.define("ville.ui.layout.Flex", {
   extend: ville.ui.core.Box,
 
   /**

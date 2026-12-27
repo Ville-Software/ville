@@ -9,7 +9,7 @@ export const TreeFile = /*#__PURE__*/ (() => {
  *
  * Extends `{ville.ui.tree.TreeFolder}` as a leaf node (`isFolder() === false`, default icon `"FILE"`).
  */
-qx.Class.define("ville.ui.tree.TreeFile", {
+ville.Class.define("ville.ui.tree.TreeFile", {
   extend: ville.ui.tree.TreeFolder,
 
   /**

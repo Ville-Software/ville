@@ -22,8 +22,8 @@
  *   status, title }`.
  * - **Key-Casing Utilities**: `toSnakeCase()`, `toCamelCase()`, and deep `convertKeys()`.
  */
-qx.Class.define("ville.data.DataAdapter", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.DataAdapter", {
+  extend: ville.core.Object,
 
   /**
    * @param {string|Object|Function} [presetOrAdapter="offset"] Built-in preset name (`"offset"`, `"laravel"`, `"spring"`, `"drf"`, `"cursor"`, `"auto"`), custom `IDataAdapter` object, or `IErrorNormalizer` function.

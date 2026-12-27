@@ -13,7 +13,7 @@ export const Theme = /*#__PURE__*/ (() => {
  * typography scale, `0px` sharp architectural geometry, bottom-bordered `--cds-field-01`
  * form inputs, and `2px` inset focus rings.
  */
-qx.Theme.define("ville.theme.carbon.Theme", {
+ville.Theme.define("ville.theme.carbon.Theme", {
   title: "IBM Carbon v11 (Design System)",
 
   meta: {

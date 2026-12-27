@@ -4,7 +4,7 @@
  * Wraps `ville.ui.control.ColorSelector` inside a Top-Layer `ville.ui.overlay.Popup`
  * (`popover="auto"`) positioned via CSS Anchor Positioning (`MPlacement`).
  */
-qx.Class.define("ville.ui.control.ColorPopup", {
+ville.Class.define("ville.ui.control.ColorPopup", {
   extend: ville.ui.overlay.Popup,
   include: [ville.ui.form.MForm],
   implement: [

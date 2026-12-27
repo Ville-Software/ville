@@ -25,7 +25,7 @@ export const ISingleSelection = /*#__PURE__*/ (() => {
  * Each object, which should support single selection have to
  * implement this interface.
  */
-qx.Interface.define("ville.ui.core.ISingleSelection", {
+ville.Interface.define("ville.ui.core.ISingleSelection", {
   /*
   *****************************************************************************
      EVENTS
@@ -34,7 +34,7 @@ qx.Interface.define("ville.ui.core.ISingleSelection", {
 
   events: {
     /** Fires after the selection was modified */
-    changeSelection: "qx.event.type.Data"
+    changeSelection: "ville.event.type.Data"
   },
 
   /*

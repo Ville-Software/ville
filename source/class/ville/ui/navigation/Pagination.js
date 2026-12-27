@@ -4,7 +4,7 @@
  * Accessible `<nav aria-label="Pagination"><ol>` control with smart ellipsis calculation,
  * `aria-current="page"`, Prev/Next + optional First/Last controls, and zero external dependencies.
  */
-qx.Class.define("ville.ui.navigation.Pagination", {
+ville.Class.define("ville.ui.navigation.Pagination", {
   extend: ville.ui.core.Box,
 
   statics: {
@@ -89,7 +89,7 @@ qx.Class.define("ville.ui.navigation.Pagination", {
 
   events: {
     /** Fired whenever the user selects a new page (data = 1-based page number). */
-    pageChange: "qx.event.type.Data"
+    pageChange: "ville.event.type.Data"
   },
 
   properties: {

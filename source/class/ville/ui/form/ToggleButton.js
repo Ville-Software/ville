@@ -9,7 +9,7 @@
  * const pinBtn = new ville.ui.form.ToggleButton("Pin Sidebar", "CHECK");
  * pinBtn.addListener("changeValue", (e) => console.log("Pinned:", e.getData()));
  */
-qx.Class.define("ville.ui.form.ToggleButton", {
+ville.Class.define("ville.ui.form.ToggleButton", {
   extend: ville.ui.form.Button,
   implement: [ville.ui.form.IBooleanForm, ville.ui.form.IField],
 

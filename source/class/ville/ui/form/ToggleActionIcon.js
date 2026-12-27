@@ -10,7 +10,7 @@
  * const themeToggle = new ville.ui.form.ToggleActionIcon("SUN", "MOON", "default");
  * themeToggle.addListener("changeValue", (e) => { ... });
  */
-qx.Class.define("ville.ui.form.ToggleActionIcon", {
+ville.Class.define("ville.ui.form.ToggleActionIcon", {
   extend: ville.ui.form.ToggleButton,
 
   /**

@@ -4,7 +4,7 @@
  *
  * Replaces `qx.html.Root` with zero dependencies on `qx.html.*`.
  */
-qx.Class.define("ville.html.Root", {
+ville.Class.define("ville.html.Root", {
   extend: ville.html.Element,
 
   /**

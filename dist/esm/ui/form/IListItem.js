@@ -24,7 +24,7 @@ export const IListItem = /*#__PURE__*/ (() => {
  * This is a marker interface for classes which can act as a children of
  * {@link qx.ui.form.List}
  */
-qx.Interface.define("ville.ui.form.IListItem", {
+ville.Interface.define("ville.ui.form.IListItem", {
     /*
   *****************************************************************************
      EVENTS
@@ -33,7 +33,7 @@ qx.Interface.define("ville.ui.form.IListItem", {
 
   events: {
     /** Fired when the value was modified */
-    changeReadOnly: "qx.event.type.Data"
+    changeReadOnly: "ville.event.type.Data"
   },
 
   /*

@@ -14,7 +14,7 @@ export const Title = /*#__PURE__*/ (() => {
  * @example
  * const heading = new ville.ui.typography.Title(2, "Section Heading");
  */
-qx.Class.define("ville.ui.typography.Title", {
+ville.Class.define("ville.ui.typography.Title", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -75,7 +75,7 @@ qx.Class.define("ville.ui.typography.Title", {
      */
     text: {
       check(value) {
-        return qx.lang.Type.isString(value);
+        return ville.lang.Type.isString(value);
       },
       apply: "_applyText",
       event: "changeText",

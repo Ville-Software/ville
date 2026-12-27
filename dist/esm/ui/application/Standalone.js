@@ -25,7 +25,7 @@ export const Standalone = /*#__PURE__*/ (() => {
  *   }
  * });
  */
-qx.Class.define("ville.ui.application.Standalone", {
+ville.Class.define("ville.ui.application.Standalone", {
   extend: ville.ui.application.AbstractGui,
 
   environment: {
@@ -40,7 +40,7 @@ qx.Class.define("ville.ui.application.Standalone", {
      * @this {ville.ui.application.Standalone}
      */
     main() {
-      if (qx.core.Environment.get("ville.cssEngine") == "mantine") {
+      if (ville.core.Environment.get("ville.cssEngine") == "mantine") {
         // Hook for optional Mantine-specific application initialization
       }
 

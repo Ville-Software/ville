@@ -6,7 +6,7 @@
  * so the active Appearance theme can map them to Mantine CSS variables, Tailwind/UnoCSS
  * utility classes, or Carbon/Tabler styles.
  */
-qx.Class.define("ville.ui.layout.HGroup", {
+ville.Class.define("ville.ui.layout.HGroup", {
   extend: ville.ui.core.Box,
 
   /**

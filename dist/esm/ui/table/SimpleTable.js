@@ -20,7 +20,7 @@ export const SimpleTable = /*#__PURE__*/ (() => {
  *    and optional row selection (`selectable: true`, updating `data-selected="true"` and firing `rowSelect`).
  *  - Applies `content-visibility: auto` on `<tbody>` rows for C++ rendering speed.
  */
-qx.Class.define("ville.ui.table.SimpleTable", {
+ville.Class.define("ville.ui.table.SimpleTable", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -50,10 +50,10 @@ qx.Class.define("ville.ui.table.SimpleTable", {
 
   events: {
     /** Fired when a data row is clicked. Data: `{ index, row, rowKey }` */
-    rowSelect: "qx.event.type.Data",
+    rowSelect: "ville.event.type.Data",
 
     /** Fired when a sortable column header (`<th>`) is clicked. Data: `{ column, direction }` */
-    changeSort: "qx.event.type.Data"
+    changeSort: "ville.event.type.Data"
   },
 
   properties: {

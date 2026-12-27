@@ -104,6 +104,7 @@ export declare const Accordion: any;
 export declare const Modal: any;
 export declare const AlertDialog: any;
 export declare const LightBox: any;
+export declare const Spotlight: any;
 export declare const Window: any;
 export declare const Drawer: any;
 export declare const Sheet: any;

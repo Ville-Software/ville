@@ -21,7 +21,7 @@ export const Icon = /*#__PURE__*/ (() => {
  * const checkIcon = new ville.ui.basic.Icon("CHECK", 20);
  * const planeIcon = new ville.ui.basic.Icon("i-fluent-airplane-20-regular", 24);
  */
-qx.Class.define("ville.ui.basic.Icon", {
+ville.Class.define("ville.ui.basic.Icon", {
   extend: ville.ui.core.Widget,
 
   /**

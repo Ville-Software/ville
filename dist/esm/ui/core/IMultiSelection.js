@@ -8,7 +8,7 @@ export const IMultiSelection = /*#__PURE__*/ (() => {
  * Each object, which should support multi selection has to
  * implement this interface.
  */
-qx.Interface.define("ville.ui.core.IMultiSelection", {
+ville.Interface.define("ville.ui.core.IMultiSelection", {
   extend: ville.ui.core.ISingleSelection,
 
   members: {

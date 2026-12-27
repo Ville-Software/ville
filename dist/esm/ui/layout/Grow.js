@@ -11,7 +11,7 @@ export const Grow = /*#__PURE__*/ (() => {
  * 100% of the container's available width and height) directly on top of native
  * CSS Grid (`display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr)`).
  */
-qx.Class.define("ville.ui.layout.Grow", {
+ville.Class.define("ville.ui.layout.Grow", {
   extend: ville.ui.layout.Abstract,
 
   members: {

@@ -9,7 +9,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  * `invalid`, `variant-*`, `size-*`, `radius-*`, `gap-*`, `justify-*`, `align-*`)
  * onto shadcn/ui OKLCH token utilities (`tokens.css` + `utilities.css`).
  */
-qx.Theme.define("ville.theme.shadcn.Appearance", {
+ville.Theme.define("ville.theme.shadcn.Appearance", {
   appearances: {
     widget: {},
     root: {},
@@ -1006,6 +1006,13 @@ qx.Theme.define("ville.theme.shadcn.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-spotlight"
         };
       }
     },

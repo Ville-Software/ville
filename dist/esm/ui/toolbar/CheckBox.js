@@ -7,7 +7,7 @@ export const CheckBox = /*#__PURE__*/ (() => {
 /**
  * A toggle button inside a `{ville.ui.toolbar.ToolBar}`.
  */
-qx.Class.define("ville.ui.toolbar.CheckBox", {
+ville.Class.define("ville.ui.toolbar.CheckBox", {
   extend: ville.ui.form.ToggleButton,
 
   construct(label, icon) {

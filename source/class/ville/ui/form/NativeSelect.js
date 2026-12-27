@@ -8,7 +8,7 @@
  *    or explicit `<optgroup>` definitions (`[{ group: "Targets", items: [...] }]`).
  *  - Uses the active vendor theme's input/select styling (`ville`, `mantine`, `obsidian`, `shadcn`).
  */
-qx.Class.define("ville.ui.form.NativeSelect", {
+ville.Class.define("ville.ui.form.NativeSelect", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.form.MForm],
   implement: [

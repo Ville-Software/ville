@@ -12,7 +12,7 @@ export const Resize = /*#__PURE__*/ (() => {
  * (`ville.ui.table.columnmodel.resizebehavior.Default`) supporting proportional
  * `"1*"`, percentage `"25%"`, and min/max pixel column width constraints.
  */
-qx.Class.define("ville.ui.table.columnmodel.Resize", {
+ville.Class.define("ville.ui.table.columnmodel.Resize", {
   extend: ville.ui.table.columnmodel.Basic,
 
   construct() {

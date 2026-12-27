@@ -5,7 +5,7 @@
  * `{ edge: "north" | "south" | "west" | "east" | "center", width, height }`) directly
  * on top of native CSS Grid Template Areas (`grid-template-areas`).
  */
-qx.Class.define("ville.ui.layout.Dock", {
+ville.Class.define("ville.ui.layout.Dock", {
   extend: ville.ui.layout.Abstract,
 
   /**

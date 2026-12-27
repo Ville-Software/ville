@@ -1,8 +1,8 @@
 /**
  * CheckBox Table Cell Editor Factory (`ville.ui.table.celleditor.CheckBox` / `qx.ui.table.celleditor.CheckBox`).
  */
-qx.Class.define("ville.ui.table.celleditor.CheckBox", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.celleditor.CheckBox", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ICellEditorFactory],
 
   members: {

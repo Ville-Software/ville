@@ -1,7 +1,7 @@
 /**
  * Default Table Data Cell Renderer (`ville.ui.table.cellrenderer.Default` / `qx.ui.table.cellrenderer.Default`).
  */
-qx.Class.define("ville.ui.table.cellrenderer.Default", {
+ville.Class.define("ville.ui.table.cellrenderer.Default", {
   extend: ville.ui.table.cellrenderer.Abstract,
 
   statics: {

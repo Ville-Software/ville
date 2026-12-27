@@ -12,7 +12,7 @@ export const Composite = /*#__PURE__*/ (() => {
  * or `new Composite(new HBox(10))` and call `comp.add(child, options)` with 0ms
  * JS layout-queue overhead.
  */
-qx.Class.define("ville.ui.container.Composite", {
+ville.Class.define("ville.ui.container.Composite", {
   extend: ville.ui.core.Box,
 
   /**

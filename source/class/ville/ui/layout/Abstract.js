@@ -15,9 +15,9 @@
  *
  * @ignore(ResizeObserver, queueMicrotask)
  */
-qx.Class.define("ville.ui.layout.Abstract", {
+ville.Class.define("ville.ui.layout.Abstract", {
   type: "abstract",
-  extend: qx.core.Object,
+  extend: ville.core.Object,
 
   statics: {
     /**

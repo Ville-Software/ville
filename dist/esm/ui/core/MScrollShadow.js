@@ -16,7 +16,7 @@ export const MScrollShadow = /*#__PURE__*/ (() => {
  *
  * @ignore(ResizeObserver)
  */
-qx.Mixin.define("ville.ui.core.MScrollShadow", {
+ville.Mixin.define("ville.ui.core.MScrollShadow", {
   properties: {
     /**
      * Whether edge scroll-shadow gradient masks are enabled when the container overflows.

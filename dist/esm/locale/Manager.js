@@ -14,9 +14,9 @@ export const Manager = /*#__PURE__*/ (() => {
  * while delegating all pluralization and formatting to our lightweight `Intl`-powered
  * `ville.locale.MTranslation` engine.
  */
-qx.Class.define("ville.locale.Manager", {
+ville.Class.define("ville.locale.Manager", {
   type: "singleton",
-  extend: qx.core.Object,
+  extend: ville.core.Object,
   include: [ville.locale.MTranslation],
 
   construct() {

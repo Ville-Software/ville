@@ -9,8 +9,8 @@ export const SelectBox = /*#__PURE__*/ (() => {
 /**
  * SelectBox Table Cell Editor Factory (`ville.ui.table.celleditor.SelectBox` / `qx.ui.table.celleditor.SelectBox`).
  */
-qx.Class.define("ville.ui.table.celleditor.SelectBox", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.celleditor.SelectBox", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ICellEditorFactory],
 
   properties: {

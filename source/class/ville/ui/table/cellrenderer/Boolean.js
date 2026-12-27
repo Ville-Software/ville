@@ -4,7 +4,7 @@
  * Renders boolean values as a centered semantic `<input type="checkbox" disabled>` indicator
  * inside `<td>` with no image sprites required.
  */
-qx.Class.define("ville.ui.table.cellrenderer.Boolean", {
+ville.Class.define("ville.ui.table.cellrenderer.Boolean", {
   extend: ville.ui.table.cellrenderer.Abstract,
 
   properties: {

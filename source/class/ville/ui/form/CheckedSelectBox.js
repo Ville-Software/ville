@@ -22,7 +22,7 @@
  * @childControl all-none {ville.ui.core.Box} Header utility bar inside popup with Select All / Clear buttons
  * @childControl list {ville.ui.form.CheckedList} Embedded Path B checkable list inside popup
  */
-qx.Class.define("ville.ui.form.CheckedSelectBox", {
+ville.Class.define("ville.ui.form.CheckedSelectBox", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.form.MForm, ville.ui.form.MModelSelection],
   implement: [
@@ -65,22 +65,22 @@ qx.Class.define("ville.ui.form.CheckedSelectBox", {
 
   events: {
     /** Fired when the selection changes (`IMultiSelection` contract). */
-    changeSelection: "qx.event.type.Data",
+    changeSelection: "ville.event.type.Data",
 
     /** Fired when the checked items change (`CheckedSelectBox` contract). */
-    changeChecked: "qx.event.type.Data",
+    changeChecked: "ville.event.type.Data",
 
     /**
      * Fired when a `ville.ui.form.Tag` chip is created and attached to the trigger bar.
      * Data: `{ tagWidget, item, itemModel }` (Qooxdoo v7.9 `CheckedSelectBox` parity).
      */
-    attachResultsTag: "qx.event.type.Data",
+    attachResultsTag: "ville.event.type.Data",
 
     /**
      * Fired when a `ville.ui.form.Tag` chip is detached from the trigger bar.
      * Data: `{ tagWidget, item, itemModel }` (Qooxdoo v7.9 `CheckedSelectBox` parity).
      */
-    detachResultsTag: "qx.event.type.Data"
+    detachResultsTag: "ville.event.type.Data"
   },
 
   properties: {

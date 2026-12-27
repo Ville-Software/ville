@@ -20,7 +20,7 @@ export const ColorSelector = /*#__PURE__*/ (() => {
  * `"#rrggbb"` strings as well as `red`, `green`, `blue` integer properties for
  * classic Qooxdoo compatibility).
  */
-qx.Class.define("ville.ui.control.ColorSelector", {
+ville.Class.define("ville.ui.control.ColorSelector", {
   extend: ville.ui.layout.HGroup,
   include: [ville.ui.form.MForm],
   implement: [
@@ -48,7 +48,7 @@ qx.Class.define("ville.ui.control.ColorSelector", {
 
   events: {
     /** Fired when the user commits a color change. */
-    dialogok: "qx.event.type.Event"
+    dialogok: "ville.event.type.Event"
   },
 
   properties: {

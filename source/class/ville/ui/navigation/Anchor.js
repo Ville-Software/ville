@@ -11,7 +11,7 @@
  * link.setUnderline("hover");
  * link.addListener("execute", () => console.log("Anchor activated"));
  */
-qx.Class.define("ville.ui.navigation.Anchor", {
+ville.Class.define("ville.ui.navigation.Anchor", {
   extend: ville.ui.form.Button,
 
   /**
@@ -23,8 +23,8 @@ qx.Class.define("ville.ui.navigation.Anchor", {
   construct(label, component) {
     const tag = component || "a";
 
-    if (qx.core.Environment.get("qx.debug")) {
-      qx.core.Assert.assertInArray(
+    if (ville.core.Environment.get("ville.debug")) {
+      ville.core.Assert.assertInArray(
         tag,
         ["a", "button", "span"],
         `Invalid component tag '${tag}'. Allowed tags are 'a', 'button', or 'span'.`

@@ -157,6 +157,7 @@ const NAMED_EXPORT_MAP = {
   Modal: "ville.ui.overlay.Modal",
   AlertDialog: "ville.ui.overlay.AlertDialog",
   LightBox: "ville.ui.overlay.LightBox",
+  Spotlight: "ville.ui.overlay.Spotlight",
   Window: "ville.ui.overlay.Window",
   Drawer: "ville.ui.overlay.Drawer",
   Sheet: "ville.ui.overlay.Sheet",
@@ -277,7 +278,7 @@ function transpileRawVilleSource(srcText) {
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/\/\/.*$/gm, "");
   const extMatch = stripped.match(/\bextend\s*:\s*([a-zA-Z0-9_.]+)/);
-  const superClass = extMatch ? extMatch[1] : "qx.core.Object";
+  const superClass = extMatch ? extMatch[1] : "ville.core.Object";
 
   let res = replaceBalancedSuperCalls(
     srcText,

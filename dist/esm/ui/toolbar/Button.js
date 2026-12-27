@@ -7,7 +7,7 @@ export const Button = /*#__PURE__*/ (() => {
 /**
  * Toolbar buttons are specialized `{ville.ui.form.Button}` instances styled for `{ville.ui.toolbar.ToolBar}`.
  */
-qx.Class.define("ville.ui.toolbar.Button", {
+ville.Class.define("ville.ui.toolbar.Button", {
   extend: ville.ui.form.Button,
 
   construct(label, icon, command) {

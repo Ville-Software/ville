@@ -1,7 +1,7 @@
 /**
  * shadcn/ui Vendor Meta Theme (`ville.theme.shadcn.Theme` — `STRAT-CSS-06`).
  */
-qx.Theme.define("ville.theme.shadcn.Theme", {
+ville.Theme.define("ville.theme.shadcn.Theme", {
   title: "shadcn/ui",
 
   meta: {

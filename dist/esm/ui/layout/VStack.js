@@ -11,7 +11,7 @@ export const VStack = /*#__PURE__*/ (() => {
  * widget states (`align-*`, `justify-*`, `gap-*`) so the active Appearance theme
  * can map them to Mantine CSS variables, Tailwind/UnoCSS utility classes, or Carbon/Tabler styles.
  */
-qx.Class.define("ville.ui.layout.VStack", {
+ville.Class.define("ville.ui.layout.VStack", {
   extend: ville.ui.core.Box,
 
   /**

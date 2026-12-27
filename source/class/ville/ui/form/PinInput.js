@@ -13,7 +13,7 @@
  *  - Implements `IField`, `IForm`, and `IStringForm` so `ville.ui.form.Form` validates
  *    and reads `PinInput` like any standard form field.
  */
-qx.Class.define("ville.ui.form.PinInput", {
+ville.Class.define("ville.ui.form.PinInput", {
   extend: ville.ui.core.Box,
   implement: [
     ville.ui.form.IField,
@@ -50,10 +50,10 @@ qx.Class.define("ville.ui.form.PinInput", {
 
   events: {
     /** Fired whenever the combined PIN value changes. */
-    changeValue: "qx.event.type.Data",
+    changeValue: "ville.event.type.Data",
 
     /** Fired when all `length` PIN cells have been filled. Data: `string` (complete PIN). */
-    complete: "qx.event.type.Data"
+    complete: "ville.event.type.Data"
   },
 
   properties: {

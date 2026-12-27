@@ -9,7 +9,7 @@ export const Element = /*#__PURE__*/ (() => {
  * Used as a base component or as a replacement for HTML elements
  * 
  */
-qx.Class.define("ville.ui.basic.Element", {
+ville.Class.define("ville.ui.basic.Element", {
     
     extend: ville.ui.core.Widget,
 

@@ -16,7 +16,7 @@
 
 ************************************************************************* */
 
-qx.Theme.define("ville.theme.mantine.Appearance", {
+ville.Theme.define("ville.theme.mantine.Appearance", {
 
   appearances: {
 
@@ -96,7 +96,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     overlay: {
       style() {
         return {
-          cssUtilityClass: `m_9814e45f${qx.core.Environment.get("qx.debug") ? ' mantine-Overlay-root' : ''}`
+          cssUtilityClass: `m_9814e45f${ville.core.Environment.get("ville.debug") ? ' mantine-Overlay-root' : ''}`
         };
       }
     },
@@ -104,7 +104,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     affix: {
       style() {
         return {
-          cssUtilityClass: `m_7f854edf${qx.core.Environment.get("qx.debug") ? ' mantine-Affix-root' : ''}`
+          cssUtilityClass: `m_7f854edf${ville.core.Environment.get("ville.debug") ? ' mantine-Affix-root' : ''}`
         };
       }
     },
@@ -112,7 +112,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     floatingindicator: {
       style() {
         return {
-          cssUtilityClass: `m_f9a45e7b m_96b553a6${qx.core.Environment.get("qx.debug") ? ' mantine-FloatingIndicator-root' : ''}`
+          cssUtilityClass: `m_f9a45e7b m_96b553a6${ville.core.Environment.get("ville.debug") ? ' mantine-FloatingIndicator-root' : ''}`
         };
       }
     },
@@ -182,7 +182,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     paper: {
       style() {
         return {
-          cssUtilityClass: `m_1b7284a3${qx.core.Environment.get("qx.debug") ? ' mantine-Paper-root' : ''}`
+          cssUtilityClass: `m_1b7284a3${ville.core.Environment.get("ville.debug") ? ' mantine-Paper-root' : ''}`
         };
       }
     },
@@ -225,7 +225,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_4081bf90${qx.core.Environment.get("qx.debug") ? ' mantine-Group-root' : ''}`,
+          cssUtilityClass: `m_4081bf90${ville.core.Environment.get("ville.debug") ? ' mantine-Group-root' : ''}`,
           cssStates: {
             "set-attributes": setAttrs,
             "set-styles": setStyles
@@ -260,7 +260,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_6d731127${qx.core.Environment.get("qx.debug") ? ' mantine-Stack-root' : ''}`,
+          cssUtilityClass: `m_6d731127${ville.core.Environment.get("ville.debug") ? ' mantine-Stack-root' : ''}`,
           cssStates: {
             "set-styles": setStyles
           }
@@ -280,7 +280,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_4451eb3a${qx.core.Environment.get("qx.debug") ? ' mantine-Center-root' : ''}`,
+          cssUtilityClass: `m_4451eb3a${ville.core.Environment.get("ville.debug") ? ' mantine-Center-root' : ''}`,
           cssStates: {
             "set-attributes": attrs,
             "set-classes": classes,
@@ -308,7 +308,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_7485cace${qx.core.Environment.get("qx.debug") ? ' mantine-Container-root' : ''}`,
+          cssUtilityClass: `m_7485cace${ville.core.Environment.get("ville.debug") ? ' mantine-Container-root' : ''}`,
           cssStates: {
             "set-attributes": setAttrs,
             "set-styles": setStyles
@@ -320,7 +320,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     simplegrid : {
       style() {
         return {
-          cssUtilityClass: `m_2415a157${qx.core.Environment.get("qx.debug") ? ' mantine-SimpleGrid-root' : ''}`
+          cssUtilityClass: `m_2415a157${ville.core.Environment.get("ville.debug") ? ' mantine-SimpleGrid-root' : ''}`
         };
       }
     },
@@ -328,7 +328,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     "typography-title": {
       style() {
         return {
-          cssUtilityClass: `m_8a5d1357${qx.core.Environment.get("qx.debug") ? ' mantine-Title-root' : ''}`
+          cssUtilityClass: `m_8a5d1357${ville.core.Environment.get("ville.debug") ? ' mantine-Title-root' : ''}`
         };
       }
     },
@@ -401,7 +401,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         let baseClasses;
-        if (qx.core.Environment.get("qx.debug")) {
+        if (ville.core.Environment.get("ville.debug")) {
           baseClasses = [
             "mantine-focus-auto",
             "m_849cf0da",
@@ -449,7 +449,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_e9408a47${qx.core.Environment.get("qx.debug") ? ' mantine-Fieldset-root' : ''}`,
+          cssUtilityClass: `m_e9408a47${ville.core.Environment.get("ville.debug") ? ' mantine-Fieldset-root' : ''}`,
           cssStates: {
             "set-classes": setClasses,
             "set-styles": setStyles
@@ -466,7 +466,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_90794832${qx.core.Environment.get("qx.debug") ? ' mantine-Fieldset-legend' : ''}`,
+          cssUtilityClass: `m_90794832${ville.core.Environment.get("ville.debug") ? ' mantine-Fieldset-legend' : ''}`,
           cssStates: {
             "set-classes": setClasses
           }
@@ -503,7 +503,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     "layout-flex": {
       style() {
         return {
-          cssUtilityClass: `m_8bffd616${qx.core.Environment.get("qx.debug") ? ' mantine-Flex-root' : ''}`
+          cssUtilityClass: `m_8bffd616${ville.core.Environment.get("ville.debug") ? ' mantine-Flex-root' : ''}`
         };
       }
     },
@@ -522,7 +522,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     image: {
       style() {
         return {
-          cssUtilityClass: `m_9e117634${qx.core.Environment.get("qx.debug") ? ' mantine-Image-root' : ''}`
+          cssUtilityClass: `m_9e117634${ville.core.Environment.get("ville.debug") ? ' mantine-Image-root' : ''}`
         };
       }
     },
@@ -536,7 +536,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     popup: {
       style() {
         return {
-          cssUtilityClass: qx.core.Environment.get("ville.cssLayout") ? "ville-popover" : ""
+          cssUtilityClass: ville.core.Environment.get("ville.cssLayout") ? "ville-popover" : ""
         };
       }
     },
@@ -686,7 +686,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     menu: {
       style(states) {
         return {
-          cssUtilityClass: `m_38a85659${qx.core.Environment.get("qx.debug") ? ' mantine-Menu-dropdown' : ''} m_dc9b7c9f ville-menu-dropdown`,
+          cssUtilityClass: `m_38a85659${ville.core.Environment.get("ville.debug") ? ' mantine-Menu-dropdown' : ''} m_dc9b7c9f ville-menu-dropdown`,
           cssStates: {
             "set-attributes": {
               "data-open": states.open ? "true" : null,
@@ -732,7 +732,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
 
         // mantine-focus-auto m_99ac2aa1 mantine-Menu-item m_87cf2631 mantine-UnstyledButton-root ville-menu-item
 
-        const cssucs = `mantine-focus-auto m_99ac2aa1${qx.core.Environment.get("qx.debug") ? ' mantine-Menu-item' : ''} m_87cf2631${qx.core.Environment.get("qx.debug") ? ' mantine-UnstyledButton-root' : ''} ville-menu-item`;
+        const cssucs = `mantine-focus-auto m_99ac2aa1${ville.core.Environment.get("ville.debug") ? ' mantine-Menu-item' : ''} m_87cf2631${ville.core.Environment.get("ville.debug") ? ' mantine-UnstyledButton-root' : ''} ville-menu-item`;
 
         return {
           cssUtilityClass: cssucs,
@@ -913,7 +913,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
 
         return {
-          cssUtilityClass: `m_8fb7ebe7${qx.core.Environment.get("qx.debug") ? ' mantine-Input-input mantine-TextInput-input' : ''}`,
+          cssUtilityClass: `m_8fb7ebe7${ville.core.Environment.get("ville.debug") ? ' mantine-Input-input mantine-TextInput-input' : ''}`,
           cssStates: {
             "set-attributes": setAttrs,
             "set-styles": setStyles
@@ -964,7 +964,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     "checkbox/label": {
       style() {
         return {
-          cssUtilityClass: `m_8ee546b8${qx.core.Environment.get("qx.debug") ? ' mantine-Checkbox-label' : ''}`
+          cssUtilityClass: `m_8ee546b8${ville.core.Environment.get("ville.debug") ? ' mantine-Checkbox-label' : ''}`
         };
       }
     },
@@ -1080,7 +1080,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
       style(states) {
         let baseClasses;
 
-        if (qx.core.Environment.get("qx.debug")) {
+        if (ville.core.Environment.get("ville.debug")) {
             baseClasses = [
               "mantine-focus-auto",
               "m_77c9d27d",
@@ -1305,7 +1305,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
             "set-attributes": attrs,
             "set-styles": styles
           },
-          cssUtilityClass: `mantine-focus-auto m_ba2e839b${qx.core.Environment.get("qx.debug") ? ' mantine-Toggle-root' : ''}`
+          cssUtilityClass: `mantine-focus-auto m_ba2e839b${ville.core.Environment.get("ville.debug") ? ' mantine-Toggle-root' : ''}`
         };
       }
     },
@@ -1722,7 +1722,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
         }
         attrs["data-variant"] = variant;
 
-        const baseClasses = qx.core.Environment.get("qx.debug")
+        const baseClasses = ville.core.Environment.get("ville.debug")
           ? "mantine-focus-auto m_8d3f4000 mantine-ActionIcon-root m_87cf2631 mantine-UnstyledButton-root"
           : "mantine-focus-auto m_8d3f4000 m_87cf2631";
 
@@ -2009,7 +2009,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
       include: "input",
       style() {
         return {
-          cssUtilityClass: `m_8fb7ebe7${qx.core.Environment.get("qx.debug") ? " mantine-Input-input mantine-NativeSelect-input" : ""} ville-nativeselect`
+          cssUtilityClass: `m_8fb7ebe7${ville.core.Environment.get("ville.debug") ? " mantine-Input-input mantine-NativeSelect-input" : ""} ville-nativeselect`
         };
       }
     },
@@ -2023,7 +2023,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     simpletable: {
       style() {
         return {
-          cssUtilityClass: `m_b23fa0ef${qx.core.Environment.get("qx.debug") ? " mantine-Table-table" : ""} ville-simpletable`
+          cssUtilityClass: `m_b23fa0ef${ville.core.Environment.get("ville.debug") ? " mantine-Table-table" : ""} ville-simpletable`
         };
       }
     },
@@ -2062,7 +2062,7 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
     tree: {
       style() {
         return {
-          cssUtilityClass: `m_f698e191${qx.core.Environment.get("qx.debug") ? " mantine-Tree-root" : ""} ville-tree`
+          cssUtilityClass: `m_f698e191${ville.core.Environment.get("ville.debug") ? " mantine-Tree-root" : ""} ville-tree`
         };
       }
     },
@@ -2163,6 +2163,13 @@ qx.Theme.define("ville.theme.mantine.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "ville-modal ville-spotlight"
         };
       }
     },

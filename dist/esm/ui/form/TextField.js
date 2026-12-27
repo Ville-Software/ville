@@ -13,7 +13,7 @@ export const TextField = /*#__PURE__*/ (() => {
  * const username = new ville.ui.form.TextField("", "Enter username");
  * username.setRequired(true);
  */
-qx.Class.define("ville.ui.form.TextField", {
+ville.Class.define("ville.ui.form.TextField", {
   extend: ville.ui.form.core.Input,
   implement: [ville.ui.form.IStringForm],
 

@@ -11,8 +11,8 @@ export const Form = /*#__PURE__*/ (() => {
  * `createModel()`, `updateModel()`, `addBindingOptions()`) while leveraging
  * `ville.data.marshal.Json` (`Proxy`-backed reactive JSON models) and `ville.ui.form.Form`.
  */
-qx.Class.define("ville.data.controller.Form", {
-  extend: qx.core.Object,
+ville.Class.define("ville.data.controller.Form", {
+  extend: ville.core.Object,
 
   /**
    * @param {qx.core.Object|null} [model=null] Reactive model instance.

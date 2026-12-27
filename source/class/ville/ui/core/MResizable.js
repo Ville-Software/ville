@@ -6,7 +6,7 @@
  *   `Element.getBoundingClientRect()` (`this.getContentLocation()`).
  * - Zero dependency on `qx.ui.core.Widget` or `qx.event.handler.DragDrop`.
  */
-qx.Mixin.define("ville.ui.core.MResizable", {
+ville.Mixin.define("ville.ui.core.MResizable", {
   construct() {
     const content = this.getContentElement();
     content.addListener("pointerdown", this.__onResizePointerDown, this, true);

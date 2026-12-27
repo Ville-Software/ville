@@ -152,6 +152,27 @@ function runRiskAudit() {
       : `Leaks detected: ${leakingFiles.join("; ")}`
   );
 
+  // STRAT-CORE-10: Core classes in source/class/ville/** use canonical ville.{Class,Mixin,Interface,Theme}.define
+  const qxDefineRegex = /\bqx\.(Class|Mixin|Interface|Theme)\.define\b/;
+  const qxDefineFiles = [];
+  for (const file of villeClassFiles) {
+    const content = fs.readFileSync(file, "utf8");
+    const stripped = content
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*$/gm, "");
+    if (qxDefineRegex.test(stripped)) {
+      qxDefineFiles.push(path.relative(ROOT, file));
+    }
+  }
+  record(
+    "Pillar 2: Zero Legacy Leaks",
+    "Canonical ville.* definitions in source/class/ville (STRAT-CORE-10: 0 qx.{Class,Mixin,Interface,Theme}.define)",
+    qxDefineFiles.length === 0,
+    qxDefineFiles.length === 0
+      ? `Verified ${villeClassFiles.length} Path B classes — 100% canonical ville.* definitions (qx.* kept strictly as user compat alias)`
+      : `Non-canonical qx.*.define found in: ${qxDefineFiles.join(", ")}`
+  );
+
   const compileJsonPath = path.join(ROOT, "compile.json");
   const hasCompileJson = fs.existsSync(compileJsonPath);
   let compileClean = true;

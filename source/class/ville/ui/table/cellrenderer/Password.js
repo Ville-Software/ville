@@ -1,7 +1,7 @@
 /**
  * Password Table Data Cell Renderer (`ville.ui.table.cellrenderer.Password` / `qx.ui.table.cellrenderer.Password`).
  */
-qx.Class.define("ville.ui.table.cellrenderer.Password", {
+ville.Class.define("ville.ui.table.cellrenderer.Password", {
   extend: ville.ui.table.cellrenderer.Default,
 
   members: {

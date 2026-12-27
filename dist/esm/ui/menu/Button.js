@@ -18,7 +18,7 @@ export const Button = /*#__PURE__*/ (() => {
  * `<span class="ville-menu-item-shortcut">` element for keyboard shortcuts—eliminating
  * child `Widget` instance overhead per menu item.
  */
-qx.Class.define("ville.ui.menu.Button", {
+ville.Class.define("ville.ui.menu.Button", {
   extend: ville.ui.core.AbstractButton,
 
   /**
@@ -286,7 +286,7 @@ qx.Class.define("ville.ui.menu.Button", {
     _onChangeCommand(e) {
       const command = e.getData();
 
-      if (qx.core.Environment.get("qx.dynlocale")) {
+      if (ville.core.Environment.get("ville.dynlocale")) {
         const oldCommand = e.getOldData();
         if (command && !oldCommand) {
           this.__changeLocaleCommandListenerId =
@@ -332,7 +332,7 @@ qx.Class.define("ville.ui.menu.Button", {
     /**
      * Updates the shortcut label on locale changes.
      */
-    _onChangeLocale: qx.core.Environment.select("qx.dynlocale", {
+    _onChangeLocale: ville.core.Environment.select("ville.dynlocale", {
       true() {
         const command = this.getCommand();
         if (command != null && this.__shortcutElement) {
@@ -346,7 +346,7 @@ qx.Class.define("ville.ui.menu.Button", {
 
   destruct() {
     if (
-      qx.core.Environment.get("qx.dynlocale") &&
+      ville.core.Environment.get("ville.dynlocale") &&
       this.__changeLocaleCommandListenerId
     ) {
       ville.locale.MTranslation.removeChangeLocaleListenerById(

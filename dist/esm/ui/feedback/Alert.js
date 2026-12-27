@@ -15,7 +15,7 @@ export const Alert = /*#__PURE__*/ (() => {
  * or `role="status"` (for info/success), 4-Tier `data-*` state attributes, optional icon glyph,
  * title/message slots, and an accessible dismiss button.
  */
-qx.Class.define("ville.ui.feedback.Alert", {
+ville.Class.define("ville.ui.feedback.Alert", {
   extend: ville.ui.core.Box,
 
   /**
@@ -96,7 +96,7 @@ qx.Class.define("ville.ui.feedback.Alert", {
 
   events: {
     /** Fired when the user dismisses the alert via the close button or `dismiss()`. */
-    close: "qx.event.type.Event"
+    close: "ville.event.type.Event"
   },
 
   properties: {

@@ -76,7 +76,8 @@ class MockElement {
   constructor(tagName, initialAttrs = {}) {
     this.nodeName = String(tagName || "div").toUpperCase();
     this.nodeType = 1;
-    this.isConnected = true;
+    this.isConnected = false;
+    this.open = false;
     this.parentNode = null;
     this.childNodes = [];
     this._attrs = new Map();
@@ -159,10 +160,40 @@ class MockElement {
 
   appendChild(child) {
     if (child) {
+      if (child.nodeName === "#DOCUMENT-FRAGMENT") {
+        for (const sub of child.childNodes.slice()) {
+          this.appendChild(sub);
+        }
+        child.childNodes.length = 0;
+        return child;
+      }
       child.parentNode = this;
+      child.isConnected = this.isConnected;
       this.childNodes.push(child);
     }
     return child;
+  }
+
+  insertBefore(child, ref) {
+    if (!ref) return this.appendChild(child);
+    const idx = this.childNodes.indexOf(ref);
+    if (idx === -1) return this.appendChild(child);
+    child.parentNode = this;
+    child.isConnected = this.isConnected;
+    this.childNodes.splice(idx, 0, child);
+    return child;
+  }
+
+  showModal() {
+    this.open = true;
+    this.setAttribute("open", "");
+  }
+
+  close(val) {
+    this.open = false;
+    if (val !== undefined) this.returnValue = String(val);
+    this.removeAttribute("open");
+    this.dispatchEvent({ type: "close", target: this });
   }
 
   removeChild(child) {
@@ -218,18 +249,27 @@ class MockElement {
 }
 
 function createMockDocument(elements = []) {
+  const bodyEl = new MockElement("body");
+  bodyEl.isConnected = true;
+  const docEl = new MockElement("html");
+  docEl.isConnected = true;
   const doc = {
     createElementCalls: 0,
     createTextNodeCalls: 0,
-    documentElement: new MockElement("html"),
+    documentElement: docEl,
+    body: bodyEl,
     elements: elements.slice(),
     register(el) {
+      el.isConnected = true;
       this.elements.push(el);
       return el;
     },
     createElement(tag) {
       this.createElementCalls += 1;
       return new MockElement(tag);
+    },
+    createDocumentFragment() {
+      return new MockElement("#document-fragment");
     },
     createTextNode(text) {
       this.createTextNodeCalls += 1;
@@ -289,6 +329,22 @@ async function testPwaUtilities(core) {
     noopCh.post({ hello: true });
     unsub();
     noopCh.dispose();
+
+    let headlessLockArg = "unset";
+    const headlessLockVal = await Pwa.withLock("headless-sync", async (lock) => {
+      headlessLockArg = lock;
+      return "fallback-ok";
+    });
+    assert.strictEqual(headlessLockArg, null, "withLock passes null lock in headless fallback");
+    assert.strictEqual(headlessLockVal, "fallback-ok", "withLock resolves callback value in headless fallback");
+
+    let threwBadCallback = false;
+    try {
+      await Pwa.withLock("bad-cb", null);
+    } catch (err) {
+      threwBadCallback = err instanceof TypeError;
+    }
+    assert.strictEqual(threwBadCallback, true, "withLock rejects non-function callback with TypeError");
   } finally {
     restoreHeadless();
   }
@@ -395,8 +451,29 @@ async function testPwaUtilities(core) {
     }
   }
 
+  const heldLocks = new Set();
+  const lockCalls = [];
+  const mockLocks = {
+    async request(name, optsOrCb, maybeCb) {
+      const opts = typeof optsOrCb === "function" ? {} : optsOrCb || {};
+      const cb = typeof optsOrCb === "function" ? optsOrCb : maybeCb;
+      const mode = opts.mode === "shared" ? "shared" : "exclusive";
+      lockCalls.push({ name, opts: Object.assign({}, opts) });
+      if (opts.ifAvailable && heldLocks.has(name) && mode === "exclusive") {
+        return await cb(null);
+      }
+      heldLocks.add(name);
+      try {
+        return await cb({ name, mode });
+      } finally {
+        heldLocks.delete(name);
+      }
+    }
+  };
+
   const mockNav = {
     serviceWorker: mockSwContainer,
+    locks: mockLocks,
     standalone: false
   };
 
@@ -537,13 +614,38 @@ async function testPwaUtilities(core) {
     assert.strictEqual(received.length, 1, "onMessage unsubscribe stops message delivery");
     chA.dispose();
     chB.dispose();
+
+    // withLock (Web Locks API)
+    const lockRes = await Pwa.withLock(
+      "ville-idb-sync",
+      async (lock) => {
+        assert.deepStrictEqual(lock, { name: "ville-idb-sync", mode: "exclusive" });
+        // Nested ifAvailable check while exclusive lock is held -> receives null
+        const contended = await Pwa.withLock(
+          "ville-idb-sync",
+          (innerLock) => (innerLock === null ? "busy" : "acquired"),
+          { ifAvailable: true }
+        );
+        assert.strictEqual(contended, "busy", "withLock honors ifAvailable contention");
+        return "synced-ok";
+      }
+    );
+    assert.strictEqual(lockRes, "synced-ok", "withLock returns callback result");
+
+    const sharedRes = await Pwa.withLock(
+      "ville-cache-read",
+      (lock) => lock.mode,
+      { mode: "shared" }
+    );
+    assert.strictEqual(sharedRes, "shared", "withLock forwards mode: 'shared'");
+    assert.strictEqual(lockCalls.length, 3, "withLock delegated all 3 requests to navigator.locks.request");
   } finally {
     TrustedTypes.createScriptURL = origCreateScriptURL;
     TrustedTypes.reset();
     restoreMocked();
   }
 
-  console.log("✅ [1/4] ville.core.Pwa: TrustedTypes SW registration, lifecycle, standalone, install prompt, app profile & BroadcastChannel verified.");
+  console.log("✅ [1/4] ville.core.Pwa: TrustedTypes SW registration, lifecycle, standalone, install prompt, app profile, BroadcastChannel & Web Locks verified.");
 }
 
 async function testHydrator(core) {
@@ -706,6 +808,28 @@ async function testHydrator(core) {
       0,
       `Expected 0 document.createElement calls during hydration, observed ${mockDoc.createElementCalls}`
     );
+
+    // Standalone Spotlight/Modal mounted on a hydrated page without an Application root
+    const Spotlight = core.Spotlight || core.ville.ui.overlay.Spotlight;
+    const standaloneSpot = new Spotlight(
+      [
+        { id: "alpha", label: "Alpha Command", group: "Docs" },
+        { id: "beta", label: "Beta Traceability", group: "Architecture" }
+      ],
+      { shortcut: null }
+    );
+    widgetsToDispose.push(standaloneSpot);
+    standaloneSpot.open();
+    const spotDom = standaloneSpot.getContentElement().getDomElement();
+    assert.ok(spotDom, "Standalone Spotlight materializes <dialog> DOM element without an Application root");
+    assert.strictEqual(spotDom.parentNode, mockDoc.body, "Standalone Spotlight appends <dialog> to document.body");
+    assert.strictEqual(spotDom.open, true, "Standalone Spotlight calls native showModal()");
+    assert.strictEqual(standaloneSpot.getContentElement().isRoot(), true, "Standalone Spotlight promotes itself to virtual root");
+    standaloneSpot.setQuery("beta");
+    await Promise.resolve();
+    assert.strictEqual(standaloneSpot.getFilteredActions().length, 1, "Standalone Spotlight filters live on hydrated pages");
+    standaloneSpot.close();
+    assert.strictEqual(spotDom.open, false, "Standalone Spotlight closes cleanly");
   } finally {
     for (const w of widgetsToDispose) {
       if (w && typeof w.dispose === "function" && !w.isDisposed()) {

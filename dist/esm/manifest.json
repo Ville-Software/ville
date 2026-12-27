@@ -1,6 +1,6 @@
 {
   "version": "1.0.1",
-  "totalClasses": 260,
+  "totalClasses": 261,
   "classes": {
     "ville.core.Pwa": "core/Pwa.js",
     "ville.core.Router": "core/Router.js",
@@ -196,6 +196,7 @@
     "ville.ui.overlay.Notification": "ui/overlay/Notification.js",
     "ville.ui.overlay.Overlay": "ui/overlay/Overlay.js",
     "ville.ui.overlay.Sheet": "ui/overlay/Sheet.js",
+    "ville.ui.overlay.Spotlight": "ui/overlay/Spotlight.js",
     "ville.ui.overlay.ToolTip": "ui/overlay/ToolTip.js",
     "ville.ui.overlay.Window": "ui/overlay/Window.js",
     "ville.ui.root.Abstract": "ui/root/Abstract.js",

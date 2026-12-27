@@ -10,7 +10,7 @@ export const Number = /*#__PURE__*/ (() => {
  * Supports both Qooxdoo `qx.util.format.NumberFormat`-compatible objects (`format(num)`)
  * and standard ECMAScript `Intl.NumberFormat` options.
  */
-qx.Class.define("ville.ui.table.cellrenderer.Number", {
+ville.Class.define("ville.ui.table.cellrenderer.Number", {
   extend: ville.ui.table.cellrenderer.Conditional,
 
   properties: {

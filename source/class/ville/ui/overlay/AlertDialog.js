@@ -5,7 +5,7 @@
  * with non-dismissible backdrop by default, structured message body, severity semantics,
  * and dedicated Cancel / Confirm actions emitting `"confirm"` and `"cancel"` events.
  */
-qx.Class.define("ville.ui.overlay.AlertDialog", {
+ville.Class.define("ville.ui.overlay.AlertDialog", {
   extend: ville.ui.overlay.Modal,
 
   /**
@@ -58,10 +58,10 @@ qx.Class.define("ville.ui.overlay.AlertDialog", {
 
   events: {
     /** Fired when the user confirms the dialog action. */
-    confirm: "qx.event.type.Event",
+    confirm: "ville.event.type.Event",
 
     /** Fired when the user cancels the dialog action. */
-    cancel: "qx.event.type.Event"
+    cancel: "ville.event.type.Event"
   },
 
   properties: {

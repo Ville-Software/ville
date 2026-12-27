@@ -10,7 +10,7 @@ export const List = /*#__PURE__*/ (() => {
  * Ensures both `new ville.ui.form.List()` and `new ville.ui.list.List()` share
  * the exact same non-virtual `MDataView` + `<template>` cloning engine.
  */
-qx.Class.define("ville.ui.form.List", {
+ville.Class.define("ville.ui.form.List", {
   extend: ville.ui.list.List
 });
 

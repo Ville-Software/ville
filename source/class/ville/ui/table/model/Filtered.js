@@ -5,7 +5,7 @@
  * and `resetFilter()`, `Filtered` extends `Simple` directly and adds `addNumericFilter()`
  * and `addBetweenFilter()` helpers for existing Qooxdoo applications.
  */
-qx.Class.define("ville.ui.table.model.Filtered", {
+ville.Class.define("ville.ui.table.model.Filtered", {
   extend: ville.ui.table.model.Simple,
 
   construct() {

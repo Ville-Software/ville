@@ -24,12 +24,12 @@
  *    SVG icons (`BELL`, `INFO`, `CHECK_CIRCLE`, `ALERT_TRIANGLE`, `ALERT_CIRCLE`,
  *    animated `SPINNER`, or any custom `icon` / `indicator` glyph name).
  */
-qx.Class.define("ville.ui.overlay.Notification", {
+ville.Class.define("ville.ui.overlay.Notification", {
   type: "singleton",
-  extend: qx.core.Object,
+  extend: ville.core.Object,
 
   construct() {
-    qx.core.Object.call(this);
+    ville.core.Object.call(this);
     this.__hosts = {};
     this.__records = new Map();
     this.__queues = {};

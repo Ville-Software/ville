@@ -21,7 +21,7 @@ export const Single = /*#__PURE__*/ (() => {
  *    for password-only forms (e.g., Confirm Password / Update Password) to satisfy
  *    browser password-manager accessibility heuristics.
  */
-qx.Class.define("ville.ui.form.renderer.Single", {
+ville.Class.define("ville.ui.form.renderer.Single", {
   extend: ville.ui.form.renderer.Abstract,
 
   /**

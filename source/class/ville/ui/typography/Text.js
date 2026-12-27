@@ -19,7 +19,7 @@
  * const inlineBadgeText = new ville.ui.typography.Text("Status", "span");
  * inlineBadgeText.setTruncate("end");
  */
-qx.Class.define("ville.ui.typography.Text", {
+ville.Class.define("ville.ui.typography.Text", {
   extend: ville.ui.core.Widget,
 
   /**
@@ -29,8 +29,8 @@ qx.Class.define("ville.ui.typography.Text", {
    * @param {"p"|"span"|"div"|"label"|"legend"|"a"|"strong"|"em"|"small"} [component="p"] Root HTML tag to render.
    */
   construct(text, component) {
-    if (qx.core.Environment.get("qx.debug") && component !== undefined) {
-      qx.core.Assert.assertInArray(
+    if (ville.core.Environment.get("ville.debug") && component !== undefined) {
+      ville.core.Assert.assertInArray(
         component,
         ["p", "span", "div", "label", "legend", "a", "strong", "em", "small"],
         `Invalid component tag '${component}'. Allowed tags are 'p', 'span', 'div', 'label', 'legend', 'a', 'strong', 'em', or 'small'.`
@@ -72,7 +72,7 @@ qx.Class.define("ville.ui.typography.Text", {
      */
     text: {
       check(value) {
-        return qx.lang.Type.isString(value);
+        return ville.lang.Type.isString(value);
       },
       apply: "_applyText",
       event: "changeText",

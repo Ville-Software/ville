@@ -13,7 +13,7 @@ export const Appearance = /*#__PURE__*/ (() => {
  * deterministic classes (`.cds--*`) and `.ville-*` semantic hooks backed by
  * `source/resource/ville/css/vendors/carbon/{tokens,components}.css`.
  */
-qx.Theme.define("ville.theme.carbon.Appearance", {
+ville.Theme.define("ville.theme.carbon.Appearance", {
   extend: ville.theme.ville.Appearance,
 
   appearances: {
@@ -1084,6 +1084,13 @@ qx.Theme.define("ville.theme.carbon.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-lightbox"
+        };
+      }
+    },
+    spotlight: {
+      style() {
+        return {
+          cssUtilityClass: "cds--modal-container ville-modal ville-spotlight"
         };
       }
     },

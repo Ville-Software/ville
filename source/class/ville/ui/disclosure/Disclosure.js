@@ -9,7 +9,7 @@
  *  - Supports the Baseline HTML5 `<details name="...">` attribute for zero-JS exclusive
  *    accordion grouping.
  */
-qx.Class.define("ville.ui.disclosure.Disclosure", {
+ville.Class.define("ville.ui.disclosure.Disclosure", {
   extend: ville.ui.core.Box,
 
   /**
@@ -73,7 +73,7 @@ qx.Class.define("ville.ui.disclosure.Disclosure", {
 
   events: {
     /** Fired when the disclosure expands or collapses. Data: `boolean` */
-    changeOpen: "qx.event.type.Data"
+    changeOpen: "ville.event.type.Data"
   },
 
   properties: {

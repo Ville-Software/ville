@@ -13,7 +13,7 @@ export const SearchField = /*#__PURE__*/ (() => {
  * Native `<input type="search">` wrapped with a leading search indicator, accessible clear
  * button (`Escape`-to-clear), IME composition guard, and optional debounced `"search"` event.
  */
-qx.Class.define("ville.ui.form.SearchField", {
+ville.Class.define("ville.ui.form.SearchField", {
   extend: ville.ui.core.Box,
 
   /**
@@ -91,10 +91,10 @@ qx.Class.define("ville.ui.form.SearchField", {
 
   events: {
     /** Fired on Enter or after `debounceMs` following input changes. */
-    search: "qx.event.type.Data",
+    search: "ville.event.type.Data",
 
     /** Fired when the user clears the search query. */
-    clear: "qx.event.type.Event"
+    clear: "ville.event.type.Event"
   },
 
   properties: {

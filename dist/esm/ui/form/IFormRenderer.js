@@ -6,7 +6,7 @@ export const IFormRenderer = /*#__PURE__*/ (() => {
  * This interface defines the necessary features a form renderer should have.
  * Keep in mind that all renderers have to be widgets.
  */
-qx.Interface.define("ville.ui.form.IFormRenderer", {
+ville.Interface.define("ville.ui.form.IFormRenderer", {
   members: {
     /**
      * Add a group of form items with the corresponding names. The names should

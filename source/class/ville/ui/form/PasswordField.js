@@ -6,7 +6,7 @@
  * const password = new ville.ui.form.PasswordField("", "Enter password");
  * password.setRequired(true);
  */
-qx.Class.define("ville.ui.form.PasswordField", {
+ville.Class.define("ville.ui.form.PasswordField", {
   extend: ville.ui.form.core.Input,
   implement: [ville.ui.form.IStringForm],
 

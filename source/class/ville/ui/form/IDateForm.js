@@ -2,12 +2,12 @@
  * Form interface for all form widgets which have date as their primary
  * data type like datechooser's.
  */
-qx.Interface.define("ville.ui.form.IDateForm", {
+ville.Interface.define("ville.ui.form.IDateForm", {
   extend: ville.ui.form.IField,
 
   events: {
     /** Fired when the value was modified */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   members: {

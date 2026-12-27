@@ -26,7 +26,7 @@ export const InputGroup = /*#__PURE__*/ (() => {
  *    and focus directly to the inner `Input` widget so `ville.ui.form.Form` and
  *    `ville.ui.form.renderer.Abstract` work with `InputGroup` transparently.
  */
-qx.Class.define("ville.ui.form.InputGroup", {
+ville.Class.define("ville.ui.form.InputGroup", {
   extend: ville.ui.core.Box,
   implement: [
     ville.ui.form.IField,
@@ -83,10 +83,10 @@ qx.Class.define("ville.ui.form.InputGroup", {
 
   events: {
     /** Fired when the inner input's value changes. */
-    changeValue: "qx.event.type.Data",
+    changeValue: "ville.event.type.Data",
 
     /** Fired on live keystroke input. */
-    input: "qx.event.type.Data"
+    input: "ville.event.type.Data"
   },
 
   properties: {

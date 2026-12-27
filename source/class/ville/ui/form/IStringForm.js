@@ -4,14 +4,14 @@
  *
  * Replaces `qx.ui.form.IStringForm` so Mode 3 classes have zero `qx.ui.*` dependencies.
  */
-qx.Interface.define("ville.ui.form.IStringForm", {
+ville.Interface.define("ville.ui.form.IStringForm", {
   extend: ville.ui.form.IField,
 
   events: {
     /**
      * Fired when the string value is modified.
      */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   members: {

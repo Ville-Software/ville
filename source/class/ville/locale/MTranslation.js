@@ -12,7 +12,7 @@
  *
  * @ignore(Intl, Intl.*)
  */
-qx.Mixin.define("ville.locale.MTranslation", {
+ville.Mixin.define("ville.locale.MTranslation", {
   statics: {
     /**
      * Active BCP 47 locale tag (defaults to browser `navigator.language` or `"en-US"`).

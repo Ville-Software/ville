@@ -9,7 +9,7 @@
  * @childControl button-backward {ville.ui.form.Button} Button to step backward
  * @childControl content {ville.ui.core.Box} Scrollable inner container holding child widgets
  */
-qx.Class.define("ville.ui.container.SlideBar", {
+ville.Class.define("ville.ui.container.SlideBar", {
   extend: ville.ui.core.Box,
   include: [ville.ui.core.MRemoteChildrenHandling, ville.ui.core.MRemoteLayoutHandling],
 
@@ -33,10 +33,10 @@ qx.Class.define("ville.ui.container.SlideBar", {
 
   events: {
     /** Fired on scroll movement */
-    scroll: "qx.event.type.Data",
+    scroll: "ville.event.type.Data",
 
     /** Fired when scrolling finishes (native `scrollend`) */
-    scrollEnd: "qx.event.type.Data"
+    scrollEnd: "ville.event.type.Data"
   },
 
   properties: {

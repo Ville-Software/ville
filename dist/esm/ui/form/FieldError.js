@@ -12,7 +12,7 @@ export const FieldError = /*#__PURE__*/ (() => {
  * Accessible inline validation message (`<span role="alert" aria-live="polite">`) that
  * automatically hides when empty and pairs cleanly with `ville.ui.form.Validator.bindField()`.
  */
-qx.Class.define("ville.ui.form.FieldError", {
+ville.Class.define("ville.ui.form.FieldError", {
   extend: ville.ui.core.Box,
 
   statics: {

@@ -1,4 +1,4 @@
-qx.Theme.define("ville.theme.mantine.Theme",
+ville.Theme.define("ville.theme.mantine.Theme",
 {  
   title: "Mantine",
 

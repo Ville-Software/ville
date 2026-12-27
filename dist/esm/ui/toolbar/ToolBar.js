@@ -15,7 +15,7 @@ export const ToolBar = /*#__PURE__*/ (() => {
  * It sits on `ville.ui.core.Box` with an `HBox` layout and semantic `role="toolbar"`,
  * supporting buttons, parts, separators, spacers, and optional overflow handling.
  */
-qx.Class.define("ville.ui.toolbar.ToolBar", {
+ville.Class.define("ville.ui.toolbar.ToolBar", {
   extend: ville.ui.core.Box,
 
   construct() {
@@ -75,10 +75,10 @@ qx.Class.define("ville.ui.toolbar.ToolBar", {
 
   events: {
     /** Fired if an item will be hidden by the overflow handling */
-    hideItem: "qx.event.type.Data",
+    hideItem: "ville.event.type.Data",
 
     /** Fired if an item will be shown by the overflow handling */
-    showItem: "qx.event.type.Data"
+    showItem: "ville.event.type.Data"
   },
 
   members: {

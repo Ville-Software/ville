@@ -9,7 +9,7 @@ export const Date = /*#__PURE__*/ (() => {
  *
  * Supports both Qooxdoo `DateFormat` instances (`format(date)`) and standard `Intl.DateTimeFormat` options.
  */
-qx.Class.define("ville.ui.table.cellrenderer.Date", {
+ville.Class.define("ville.ui.table.cellrenderer.Date", {
   extend: ville.ui.table.cellrenderer.Conditional,
 
   properties: {

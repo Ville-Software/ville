@@ -21,7 +21,7 @@ export const Pane = /*#__PURE__*/ (() => {
  * @childControl splitter {ville.ui.splitpane.Splitter} Draggable divider between the two child widgets
  * @childControl slider {ville.ui.splitpane.Slider} Optional ghost slider shown during non-live drag
  */
-qx.Class.define("ville.ui.splitpane.Pane", {
+ville.Class.define("ville.ui.splitpane.Pane", {
   extend: ville.ui.core.Box,
 
   /**
@@ -45,7 +45,7 @@ qx.Class.define("ville.ui.splitpane.Pane", {
 
   events: {
     /** Fired when the user drags the splitter (`data`: `{ firstFlex, secondFlex, firstSizePx }`). */
-    changeSplit: "qx.event.type.Data"
+    changeSplit: "ville.event.type.Data"
   },
 
   properties: {

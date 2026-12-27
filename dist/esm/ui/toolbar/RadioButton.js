@@ -10,7 +10,7 @@ export const RadioButton = /*#__PURE__*/ (() => {
 /**
  * Radio buttons are used to manage a single selection among multiple toolbar buttons.
  */
-qx.Class.define("ville.ui.toolbar.RadioButton", {
+ville.Class.define("ville.ui.toolbar.RadioButton", {
   extend: ville.ui.toolbar.CheckBox,
   implement: [ville.ui.form.IRadioItem, ville.ui.form.IModel],
   include: [ville.ui.form.MModelProperty],

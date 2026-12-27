@@ -13,7 +13,7 @@
  *  - Full keyboard navigation (`ArrowDown`, `ArrowUp`, `Enter`, `Escape`) and support for
  *    both `setItems([...])` and `add(new ville.ui.form.ListItem(...))`.
  */
-qx.Class.define("ville.ui.form.ComboBox", {
+ville.Class.define("ville.ui.form.ComboBox", {
   extend: ville.ui.core.Widget,
   include: [ville.ui.form.MForm, ville.ui.core.MDataView],
   implement: [

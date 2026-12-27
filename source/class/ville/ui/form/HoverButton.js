@@ -2,7 +2,7 @@
  * A HoverButton fires the `"execute"` event repeatedly while the pointer
  * hovers over the button.
  */
-qx.Class.define("ville.ui.form.HoverButton", {
+ville.Class.define("ville.ui.form.HoverButton", {
   extend: ville.ui.form.Button,
 
   /**

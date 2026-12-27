@@ -33,8 +33,8 @@ export const Transport = /*#__PURE__*/ (() => {
  *
  * @ignore(WebTransport, WebSocket, EventSource, fetch, AbortController, TextEncoder, TextDecoder)
  */
-qx.Class.define("ville.io.Transport", {
-  extend: qx.core.Object,
+ville.Class.define("ville.io.Transport", {
+  extend: ville.core.Object,
 
   /**
    * @param {string|null} [url=null] Target endpoint (`"https://..."`, `"wss://..."`, `"loopback://..."`, `"loopback-sse://..."`, or `"loopback-ndjson://..."`).
@@ -74,25 +74,25 @@ qx.Class.define("ville.io.Transport", {
 
   events: {
     /** Fired when the transport connection is established. Data: `{ engine, url }` */
-    open: "qx.event.type.Data",
+    open: "ville.event.type.Data",
 
     /** Fired when the transport connection closes. Data: `{ engine, code, reason, clean }` */
-    close: "qx.event.type.Data",
+    close: "ville.event.type.Data",
 
     /**
      * Fired when a message arrives over either a reliable stream or a datagram channel.
      * Data: `{ data: any, raw: Uint8Array|string, channel: "stream"|"datagram", engine: "webtransport"|"websocket", latencyMs: number|null, timestamp: number }`
      */
-    message: "qx.event.type.Data",
+    message: "ville.event.type.Data",
 
     /**
      * Fired when Tier 1 (`WebTransport`) automatically falls back to Tier 2 (`WebSocket`).
      * Data: `{ from: "webtransport", to: "websocket", reason: string, fallbackUrl: string }`
      */
-    fallback: "qx.event.type.Data",
+    fallback: "ville.event.type.Data",
 
     /** Fired on transport error. Data: `{ engine, error, message }` */
-    error: "qx.event.type.Data"
+    error: "ville.event.type.Data"
   },
 
   properties: {

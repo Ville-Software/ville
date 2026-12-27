@@ -5,7 +5,7 @@
  * two-scrollbar child controls with hardware-accelerated native browser overflow
  * scrolling (`overflow-x` / `overflow-y`, `scroll-behavior`, `overscroll-behavior`).
  */
-qx.Class.define("ville.ui.container.Scroll", {
+ville.Class.define("ville.ui.container.Scroll", {
   extend: ville.ui.core.Box,
   include: [ville.ui.core.MContentPadding],
 
@@ -26,13 +26,13 @@ qx.Class.define("ville.ui.container.Scroll", {
 
   events: {
     /** Fired continuously during scrolling. Data: `{ scrollLeft, scrollTop }` */
-    scroll: "qx.event.type.Data",
+    scroll: "ville.event.type.Data",
 
     /**
      * Baseline 2025 native `scrollend` event fired when scrolling has completed
      * (including momentum/smooth scroll completion). Data: `{ scrollLeft, scrollTop }`
      */
-    scrollEnd: "qx.event.type.Data"
+    scrollEnd: "ville.event.type.Data"
   },
 
   properties: {

@@ -31,7 +31,7 @@ export const SelectBox = /*#__PURE__*/ (() => {
  *  - Full compatibility with both modern `setItems([{ label, value, icon }])` / `getValue()` / `setValue()`
  *    and classic Qooxdoo `add(new ville.ui.form.ListItem(...))` / `getSelection()` / `getModelSelection()`.
  */
-qx.Class.define("ville.ui.form.SelectBox", {
+ville.Class.define("ville.ui.form.SelectBox", {
   extend: ville.ui.core.Widget,
   include: [
     ville.ui.form.MForm,
@@ -80,7 +80,7 @@ qx.Class.define("ville.ui.form.SelectBox", {
 
   events: {
     /** Fired when the selected option changes (`ISingleSelection` contract). */
-    changeSelection: "qx.event.type.Data"
+    changeSelection: "ville.event.type.Data"
   },
 
   properties: {

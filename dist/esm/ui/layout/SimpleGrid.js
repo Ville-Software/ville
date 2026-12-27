@@ -7,7 +7,7 @@ export const SimpleGrid = /*#__PURE__*/ (() => {
 /**
  * Mode 3 SimpleGrid layout (`ville.ui.layout.SimpleGrid`).
  */
-qx.Class.define("ville.ui.layout.SimpleGrid", {
+ville.Class.define("ville.ui.layout.SimpleGrid", {
   extend: ville.ui.core.Box,
 
   /**

@@ -13,7 +13,7 @@ export const MPlacement = /*#__PURE__*/ (() => {
  *
  * @ignore(CSS, CSS.*)
  */
-qx.Mixin.define("ville.ui.core.MPlacement", {
+ville.Mixin.define("ville.ui.core.MPlacement", {
   properties: {
     /**
      * Placement position relative to the anchor target.

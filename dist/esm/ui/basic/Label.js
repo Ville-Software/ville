@@ -19,7 +19,7 @@ export const Label = /*#__PURE__*/ (() => {
  * const label = new ville.ui.basic.Label("Username");
  * label.setValue("Email Address");
  */
-qx.Class.define("ville.ui.basic.Label", {
+ville.Class.define("ville.ui.basic.Label", {
   extend: ville.ui.core.Widget,
   implement: [ville.ui.form.IStringForm],
 
@@ -30,9 +30,9 @@ qx.Class.define("ville.ui.basic.Label", {
    * @param {"span"|"div"} [component="span"] Root HTML tag to render (`"span"` or `"div"`).
    */
   construct(text, component) {
-    if (qx.core.Environment.get("qx.debug")) {
+    if (ville.core.Environment.get("ville.debug")) {
       if (component !== undefined) {
-        qx.core.Assert.assertInArray(
+        ville.core.Assert.assertInArray(
           component,
           ["span", "div"],
           `Invalid component tag '${component}'. Allowed tags are 'span' or 'div'.`
@@ -50,7 +50,7 @@ qx.Class.define("ville.ui.basic.Label", {
       this.setValue(text);
     }
 
-    if (qx.core.Environment.get("qx.dynlocale")) {
+    if (ville.core.Environment.get("ville.dynlocale")) {
       this.__changeLocaleLabelListenerId =
         ville.locale.MTranslation.addChangeLocaleListener(
           this._onChangeLocale,
@@ -76,7 +76,7 @@ qx.Class.define("ville.ui.basic.Label", {
      */
     value: {
       check(value) {
-        return qx.lang.Type.isString(value);
+        return ville.lang.Type.isString(value);
       },
       apply: "_applyValue",
       event: "changeValue",
@@ -112,7 +112,7 @@ qx.Class.define("ville.ui.basic.Label", {
      * @param {qx.event.type.Data} e Locale change event.
      * @protected
      */
-    _onChangeLocale: qx.core.Environment.select("qx.dynlocale", {
+    _onChangeLocale: ville.core.Environment.select("ville.dynlocale", {
       true(e) {
         const content = this.getValue();
         if (content && content.translate) {
@@ -130,7 +130,7 @@ qx.Class.define("ville.ui.basic.Label", {
      * @param {string|qx.locale.LocalizedString|null} value New text or localized string.
      * @protected
      */
-    _applyValue: qx.core.Environment.select("qx.dynlocale", {
+    _applyValue: ville.core.Environment.select("ville.dynlocale", {
       true(value) {
         const resolved = value && value.translate ? value.translate() : value;
         this.__setTextContent(resolved != null ? String(resolved) : "");
@@ -160,7 +160,7 @@ qx.Class.define("ville.ui.basic.Label", {
    * Unregisters the locale change listener and disposes the internal `ville.html.Text` node.
    */
   destruct() {
-    if (qx.core.Environment.get("qx.dynlocale") && this.__changeLocaleLabelListenerId) {
+    if (ville.core.Environment.get("ville.dynlocale") && this.__changeLocaleLabelListenerId) {
       ville.locale.MTranslation.removeChangeLocaleListenerById(
         this.__changeLocaleLabelListenerId
       );

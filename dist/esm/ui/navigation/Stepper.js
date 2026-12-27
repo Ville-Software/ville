@@ -14,7 +14,7 @@ export const Stepper = /*#__PURE__*/ (() => {
  * completed/active/pending/error states, horizontal or vertical orientation, and optional
  * non-linear step click navigation.
  */
-qx.Class.define("ville.ui.navigation.Stepper", {
+ville.Class.define("ville.ui.navigation.Stepper", {
   extend: ville.ui.core.Box,
 
   /**
@@ -36,7 +36,7 @@ qx.Class.define("ville.ui.navigation.Stepper", {
 
   events: {
     /** Fired when a clickable step is activated (data = `{ index, step }`). */
-    stepClick: "qx.event.type.Data"
+    stepClick: "ville.event.type.Data"
   },
 
   properties: {

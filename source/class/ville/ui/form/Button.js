@@ -7,7 +7,7 @@
  * btn.setSize("md");
  * btn.addListener("execute", () => console.log("Saved!"));
  */
-qx.Class.define("ville.ui.form.Button", {
+ville.Class.define("ville.ui.form.Button", {
   extend: ville.ui.core.AbstractButton,
 
   /**

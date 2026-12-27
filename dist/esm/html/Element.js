@@ -16,7 +16,7 @@ export const Element = /*#__PURE__*/ (() => {
  *
  * @ignore(queueMicrotask)
  */
-qx.Class.define("ville.html.Element", {
+ville.Class.define("ville.html.Element", {
   extend: ville.html.Node,
 
   /**

@@ -4,7 +4,7 @@
  * Extends `ville.ui.form.CheckBox` with `role="switch"` on the inner
  * `<input type="checkbox" role="switch">` and a CSS track/thumb indicator.
  */
-qx.Class.define("ville.ui.form.Switch", {
+ville.Class.define("ville.ui.form.Switch", {
   extend: ville.ui.form.CheckBox,
 
   construct(label) {

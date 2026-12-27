@@ -1,7 +1,7 @@
 /**
  * Icon Table Header Cell Renderer (`ville.ui.table.headerrenderer.Icon` / `qx.ui.table.headerrenderer.Icon`).
  */
-qx.Class.define("ville.ui.table.headerrenderer.Icon", {
+ville.Class.define("ville.ui.table.headerrenderer.Icon", {
   extend: ville.ui.table.headerrenderer.Default,
 
   /**
@@ -49,8 +49,8 @@ qx.Class.define("ville.ui.table.headerrenderer.Icon", {
           glyph.viewBox || "0 0 24 24"
         }" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:4px;">${inner}</svg>`;
       } else if (rawIcon) {
-        const resolved = qx.util?.AliasManager
-          ? qx.util.AliasManager.getInstance().resolve(rawIcon)
+        const resolved = ville.util?.AliasManager
+          ? ville.util.AliasManager.getInstance().resolve(rawIcon)
           : rawIcon;
         iconHtml = `<img src="${escape(resolved)}" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;" />`;
       }

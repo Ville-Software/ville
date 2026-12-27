@@ -1,8 +1,8 @@
 /**
  * Dynamic Per-Cell Table Cell Editor Factory (`ville.ui.table.celleditor.Dynamic` / `qx.ui.table.celleditor.Dynamic`).
  */
-qx.Class.define("ville.ui.table.celleditor.Dynamic", {
-  extend: qx.core.Object,
+ville.Class.define("ville.ui.table.celleditor.Dynamic", {
+  extend: ville.core.Object,
   implement: [ville.ui.table.ICellEditorFactory],
 
   construct(cellEditorFactoryFunction = null) {

@@ -1,7 +1,7 @@
 /**
  * Value-Replacing Table Data Cell Renderer (`ville.ui.table.cellrenderer.Replace` / `qx.ui.table.cellrenderer.Replace`).
  */
-qx.Class.define("ville.ui.table.cellrenderer.Replace", {
+ville.Class.define("ville.ui.table.cellrenderer.Replace", {
   extend: ville.ui.table.cellrenderer.Default,
 
   properties: {

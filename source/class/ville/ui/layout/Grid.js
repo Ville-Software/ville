@@ -7,7 +7,7 @@
  * `{ row, column, rowSpan, colSpan }`) directly on top of the browser's C++ CSS Grid
  * Layout engine (`display: grid`).
  */
-qx.Class.define("ville.ui.layout.Grid", {
+ville.Class.define("ville.ui.layout.Grid", {
   extend: ville.ui.layout.Abstract,
 
   /**

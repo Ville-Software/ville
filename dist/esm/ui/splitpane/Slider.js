@@ -7,7 +7,7 @@ export const Slider = /*#__PURE__*/ (() => {
 /**
  * Ghost slider indicator used when `{ville.ui.splitpane.Pane}` is dragged in non-live mode.
  */
-qx.Class.define("ville.ui.splitpane.Slider", {
+ville.Class.define("ville.ui.splitpane.Slider", {
   extend: ville.ui.core.Widget,
 
   properties: {

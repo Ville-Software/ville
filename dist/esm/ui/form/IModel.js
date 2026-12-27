@@ -24,7 +24,7 @@ export const IModel = /*#__PURE__*/ (() => {
  * Each object which wants to store data representative for the real item
  * should implement this interface.
  */
-qx.Interface.define("ville.ui.form.IModel", {
+ville.Interface.define("ville.ui.form.IModel", {
   /*
   *****************************************************************************
      EVENTS
@@ -33,7 +33,7 @@ qx.Interface.define("ville.ui.form.IModel", {
 
   events: {
     /** Fired when the model data changes */
-    changeModel: "qx.event.type.Data"
+    changeModel: "ville.event.type.Data"
   },
 
   /*

@@ -1,12 +1,12 @@
 /**
  * Form interface for all form widgets which have arrays as their primary data type.
  */
-qx.Interface.define("ville.ui.form.IArrayForm", {
+ville.Interface.define("ville.ui.form.IArrayForm", {
   extend: ville.ui.form.IField,
 
   events: {
     /** Fired when the value was modified */
-    changeValue: "qx.event.type.Data"
+    changeValue: "ville.event.type.Data"
   },
 
   members: {
