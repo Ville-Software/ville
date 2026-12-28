@@ -98,3 +98,17 @@ Steps:
 4. Add `@asset(<our-namespace>/icons/iconify/*)` where appropriate and add the generated folder to `.gitignore` if we want deterministic build-time generation.
 5. Verify with `npx qx compile` that an example `qx.ui.form.Button` renders the generated SVG icon cleanly.
 ```
+
+---
+
+## 7. Audit & Tree-Shake Unused Theme Entries With `qx-theme-shaker.js`
+
+```text
+Use `qx-theme-shaker.js` to audit unused Appearance, Decoration, Font, and Color entries in our Qooxdoo project before emitting a lean production build theme.
+
+Steps:
+1. Run `qx-theme-shaker.js` in read-only mode (`--scan ./source/class/<app>` + our theme files, including `--color-dark` if we ship a dark palette).
+2. Summarize the kept vs. pruned counts and estimated byte savings across Appearances, Decorations, Fonts, and Colors.
+3. Inspect any dynamic `setAppearance(...)` warnings reported by the tool and recommend exact `--safelist` globs for dynamic states or third-party `qx_packages` widgets.
+4. Once approved, run `--emit` into a dedicated `theme/lean` namespace, point our build target in `compile.json` at the generated lean theme, and verify with `npx qx compile`.
+```
