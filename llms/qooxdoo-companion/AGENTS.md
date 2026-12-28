@@ -105,7 +105,7 @@ Keep these verified upstream Qooxdoo 8.0 milestones in mind when maintaining v7 
 3. Avoid private property internals (`$$user_*`, `$$init_*`, `$$theme_*`) ahead of v8's redesigned native property system and Property Registry.
 4. Keep custom `compile.js` hooks cleanly separated for review against the rebuilt v8 CLI.
 5. Plan migration from legacy `.eslintrc.*` files to **ESLint 9** flat configuration (`eslint.config.js`).
-6. Test upstream `qx migrate` on a branch and review `migration.log` (including any lingering `qooxdoo/deprecated.qx.io.remote` dependencies).
+6. Set `"qx.data.marshal.Json.breakOnNonPojos": true` in `compile.json` to adopt v8's POJO-only JSON marshaling early, test upstream `qx migrate` on a branch, and review `migration.log` (including any lingering `qooxdoo/deprecated.qx.io.remote` dependencies).
 
 ## 7. Verification Before Reporting Done
 

@@ -65,7 +65,7 @@ Scan and report counts + file paths for these 6 areas:
 3. Direct references to undocumented property internals (`$$user_*`, `$$init_*`, `$$theme_*`) ahead of Qooxdoo 8.0's redesigned native property system and Property Registry.
 4. Custom `compile.js` `CompilerApi` hooks or CLI scripts that should be tested against Qooxdoo 8.0's rebuilt CLI.
 5. Legacy `.eslintrc.*` files and custom Qooxdoo lint globals that need migration to ESLint 9 flat config (`eslint.config.js`).
-6. Deprecated packages or patterns (such as `qooxdoo/deprecated.qx.io.remote`) to resolve alongside a dry-run of upstream `qx migrate` (`migration.log`).
+6. Deprecated packages or v7.9 -> v8 flags (such as `qooxdoo/deprecated.qx.io.remote` and setting `"qx.data.marshal.Json.breakOnNonPojos": true` in `compile.json`) to resolve alongside a dry-run of upstream `qx migrate` (`migration.log`).
 
 Return an actionable, risk-ranked checklist (Quick Wins vs. Medium Refactors) without editing files yet.
 ```
