@@ -460,6 +460,123 @@ function buildStandaloneThemeCss(cwd, distDir) {
   return emitted;
 }
 
+function inferDtcgType(name, value) {
+  const n = name.toLowerCase();
+  const v = value.trim();
+  if (/^var\(/i.test(v)) {
+    if (/(shadow)/i.test(n)) return "shadow";
+    if (/(radius|spacing|width|height|gap|size|offset)/i.test(n) && !/font-size/i.test(n)) return "dimension";
+    if (/(font-sans|font-mono|font-display|font-family|fontfamily)/i.test(n)) return "fontFamily";
+    if (/(duration)/i.test(n)) return "duration";
+    return "color";
+  }
+  if (/^(#[0-9a-f]{3,8}|oklch\(|rgb\(|rgba\(|hsl\(|hsla\(|color-mix\(|light-dark\(|transparent$)/i.test(v)) {
+    return "color";
+  }
+  if (/(shadow)/i.test(n)) return "shadow";
+  if (/(font-sans|font-mono|font-display|font-family|fontfamily)/i.test(n)) return "fontFamily";
+  if (/^cubic-bezier\(/i.test(v)) return "cubicBezier";
+  if (/^\d+(?:\.\d+)?(ms|s)$/.test(v) || /(duration)/i.test(n)) return "duration";
+  if (/^-?\d*(?:\.\d+)?(px|rem|em|vh|vw|dvh|ch|%)$/.test(v)) return "dimension";
+  if (/^-?\d+(?:\.\d+)?$/.test(v)) return "number";
+  return "other";
+}
+
+function parseCssCustomPropsByScheme(cssText) {
+  const cleaned = String(cssText || "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const light = {};
+  const dark = {};
+
+  // Match simple rule blocks (handles @media (prefers-color-scheme: dark) wrappers too)
+  const blockRe = /([^{}@][^{}]*)\{([^{}]+)\}/g;
+  let m;
+  while ((m = blockRe.exec(cleaned)) !== null) {
+    const selector = m[1].trim();
+    const body = m[2];
+    const preceding = cleaned.slice(Math.max(0, m.index - 120), m.index);
+    const isDark =
+      /prefers-color-scheme\s*:\s*dark/i.test(preceding) ||
+      /(?:^|[\s,.[])(?:dark|theme-dark)(?:[\s,.\]]|$)|color-scheme\s*=\s*["']?dark|data-theme\s*=\s*["']?dark/i.test(selector);
+    const target = isDark ? dark : light;
+
+    const declRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/g;
+    let d;
+    while ((d = declRe.exec(body)) !== null) {
+      const propName = d[1].trim();
+      const rawVal = d[2].replace(/\s+/g, " ").trim();
+      const key = propName.replace(/^--/, "");
+      const tokenType = inferDtcgType(key, rawVal);
+      const entry = {
+        $value: rawVal,
+        $extensions: { "com.villesoftware.cssVar": propName }
+      };
+      if (tokenType !== "other") {
+        entry.$type = tokenType;
+      }
+      target[key] = entry;
+    }
+  }
+  return { light, dark };
+}
+
+function buildDtcgThemeTokens(cwd, distDir, pkgVersion) {
+  const tokensDir = path.join(distDir, "tokens");
+  fs.mkdirSync(tokensDir, { recursive: true });
+  const catalog = [];
+
+  for (const vendor of VENDORS) {
+    const publicName = COMPAT_ALIAS_MAP[vendor] || vendor;
+    const isCore = CORE_THEMES.includes(vendor);
+    let tokenFiles = [];
+
+    if (vendor === "mantine") {
+      const localVars = path.resolve(cwd, "source/resource/mantine/core/styles/default-css-variables.css");
+      const nmVars = path.resolve(cwd, "node_modules/@mantine/core/styles/default-css-variables.css");
+      if (fs.existsSync(localVars)) tokenFiles.push(localVars);
+      else if (fs.existsSync(nmVars)) tokenFiles.push(nmVars);
+      else tokenFiles = resolveThemeVendorInputs(cwd, vendor).filter((f) => f.endsWith(".css"));
+    } else {
+      const tokPath = path.resolve(cwd, `source/resource/ville/css/vendors/${vendor}/tokens.css`);
+      if (fs.existsSync(tokPath)) tokenFiles.push(tokPath);
+    }
+
+    const cssCombined = tokenFiles.map((f) => fs.readFileSync(f, "utf8")).join("\n\n");
+    const { light, dark } = parseCssCustomPropsByScheme(cssCombined);
+
+    const dtcgDoc = {
+      $schema: "https://tr.designtokens.org/format/",
+      $description: `Ville UI v${pkgVersion} — W3C DTCG Design Tokens for the "${publicName}" theme (${isCore ? "Tier 1 First-Party MIT" : "Tier 2 Ecosystem Compatibility"}).`,
+      $extensions: {
+        "com.villesoftware.villeui": {
+          theme: publicName,
+          tier: isCore ? "core" : "compat",
+          cssImport: isCore ? `@villeui/core/themes/${publicName}.css` : `@villeui/core/themes/compat/${publicName}.css`,
+          version: pkgVersion
+        }
+      },
+      light,
+      dark
+    };
+
+    const outFile = path.join(tokensDir, `${publicName}.tokens.json`);
+    fs.writeFileSync(outFile, `${JSON.stringify(dtcgDoc, null, 2)}\n`, "utf8");
+    catalog.push({
+      theme: publicName,
+      tier: isCore ? "core" : "compat",
+      file: `tokens/${publicName}.tokens.json`,
+      lightTokens: Object.keys(light).length,
+      darkTokens: Object.keys(dark).length
+    });
+  }
+
+  fs.writeFileSync(
+    path.join(tokensDir, "index.json"),
+    `${JSON.stringify({ format: "W3C-DTCG", version: pkgVersion, themes: catalog }, null, 2)}\n`,
+    "utf8"
+  );
+  return catalog;
+}
+
 function buildCorePackage() {
   const cwd = process.cwd();
   const distDir = path.resolve(cwd, "dist");
@@ -917,11 +1034,17 @@ function buildCorePackage() {
   // 5. Standalone 8-Theme CSS Stylesheets (`dist/villeui.css`, `dist/themes/*.css` & `dist/themes/compat/*.css`)
   const emittedThemes = buildStandaloneThemeCss(cwd, distDir);
 
+  // 6. W3C DTCG Design Tokens Export across all 8 Themes (`dist/tokens/*.tokens.json`)
+  const emittedTokens = buildDtcgThemeTokens(cwd, distDir, pkgVersion);
+
   console.log(
     `✅ [@villeui/core v${pkgVersion}] Built dist/{index,kernel,ssr,nativescript}.{mjs,cjs,d.ts} + Gear 1 minified (${minifiedOk ? "esbuild + sourcemaps" : "unminified"}) + Gear 2 dist/esm/** (${orderedClasses.length} modular Path B classes, 0 qx.* files)`
   );
   console.log(
     `✅ [@villeui/core v${pkgVersion}] Built dist/villeui.css & ${emittedThemes.length} standalone vendor stylesheets (${emittedThemes.join(", ")})`
+  );
+  console.log(
+    `✅ [@villeui/core v${pkgVersion}] Exported ${emittedTokens.length} W3C DTCG token manifests (dist/tokens/*.tokens.json)`
   );
 }
 

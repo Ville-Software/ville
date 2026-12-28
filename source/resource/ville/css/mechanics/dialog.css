@@ -2194,10 +2194,13 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
   border: 1px solid transparent;
 }
 .ville-badge[data-severity="neutral"] { --_badge-accent: #495057; }
-.ville-badge[data-severity="info"]    { --_badge-accent: var(--ville-accent, #228be6); }
-.ville-badge[data-severity="success"] { --_badge-accent: var(--ville-success, #2f9e44); }
-.ville-badge[data-severity="warning"] { --_badge-accent: var(--ville-warning, #e67700); }
-.ville-badge[data-severity="error"]   { --_badge-accent: var(--ville-danger, #e03131); }
+.ville-badge[data-severity="info"]    { --_badge-accent: var(--ville-accent, #1565c0); }
+.ville-badge[data-severity="success"] { --_badge-accent: var(--ville-success, #1b7420); }
+.ville-badge[data-severity="warning"] {
+  --_badge-accent: var(--ville-warning, #f59f00);
+  color: #18181b;
+}
+.ville-badge[data-severity="error"]   { --_badge-accent: var(--ville-danger, #c92a2a); }
 .ville-badge[data-variant="light"] {
   background: color-mix(in srgb, var(--_badge-accent) 16%, transparent);
   color: var(--_badge-accent);
@@ -2206,6 +2209,11 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
   background: transparent;
   border-color: var(--_badge-accent);
   color: var(--_badge-accent);
+}
+.ville-badge[data-severity="warning"][data-variant="light"],
+.ville-badge[data-severity="warning"][data-variant="outline"] {
+  color: light-dark(#92400e, #fbbf24);
+  border-color: light-dark(#b45309, #fbbf24);
 }
 .ville-badge[data-size="xs"] { min-width: 1rem; height: 1rem; font-size: 0.65rem; padding-inline: 0.32rem; }
 .ville-badge[data-size="md"] { min-width: 1.5rem; height: 1.5rem; font-size: 0.78rem; padding-inline: 0.55rem; }

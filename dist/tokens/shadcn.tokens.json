@@ -1,0 +1,506 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Ville UI v1.0.2 — W3C DTCG Design Tokens for the \"shadcn\" theme (Tier 2 Ecosystem Compatibility).",
+  "$extensions": {
+    "com.villesoftware.villeui": {
+      "theme": "shadcn",
+      "tier": "compat",
+      "cssImport": "@villeui/core/themes/compat/shadcn.css",
+      "version": "1.0.2"
+    }
+  },
+  "light": {
+    "villeui-color-0": {
+      "$value": "#effbef",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-0"
+      },
+      "$type": "color"
+    },
+    "villeui-color-1": {
+      "$value": "#ddf4de",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-1"
+      },
+      "$type": "color"
+    },
+    "villeui-color-2": {
+      "$value": "#b5eab7",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-2"
+      },
+      "$type": "color"
+    },
+    "villeui-color-3": {
+      "$value": "#8bdf8e",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-3"
+      },
+      "$type": "color"
+    },
+    "villeui-color-4": {
+      "$value": "#69d66c",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-4"
+      },
+      "$type": "color"
+    },
+    "villeui-color-5": {
+      "$value": "#54d056",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-5"
+      },
+      "$type": "color"
+    },
+    "villeui-color-6": {
+      "$value": "#48cd4a",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-6"
+      },
+      "$type": "color"
+    },
+    "villeui-color-7": {
+      "$value": "#3ab53c",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-7"
+      },
+      "$type": "color"
+    },
+    "villeui-color-8": {
+      "$value": "#30a133",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-8"
+      },
+      "$type": "color"
+    },
+    "villeui-color-9": {
+      "$value": "#25962b",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-9"
+      },
+      "$type": "color"
+    },
+    "villeui-color-text": {
+      "$value": "var(--villeui-color-filled)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-text"
+      },
+      "$type": "color"
+    },
+    "villeui-color-filled": {
+      "$value": "var(--villeui-color-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-filled"
+      },
+      "$type": "color"
+    },
+    "villeui-color-filled-hover": {
+      "$value": "var(--villeui-color-7)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-filled-hover"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light": {
+      "$value": "#40c0571a",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light-hover": {
+      "$value": "#40c0571f",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light-hover"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light-color": {
+      "$value": "var(--villeui-color-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light-color"
+      },
+      "$type": "color"
+    },
+    "villeui-color-outline": {
+      "$value": "var(--villeui-color-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-outline"
+      },
+      "$type": "color"
+    },
+    "villeui-color-outline-hover": {
+      "$value": "#40bf570d",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-outline-hover"
+      },
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "0.5rem",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--radius"
+      },
+      "$type": "dimension"
+    },
+    "background": {
+      "$value": "oklch(1 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--background"
+      },
+      "$type": "color"
+    },
+    "foreground": {
+      "$value": "oklch(0.145 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--foreground"
+      },
+      "$type": "color"
+    },
+    "card": {
+      "$value": "oklch(1 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--card"
+      },
+      "$type": "color"
+    },
+    "card-foreground": {
+      "$value": "oklch(0.145 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--card-foreground"
+      },
+      "$type": "color"
+    },
+    "popover": {
+      "$value": "oklch(1 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--popover"
+      },
+      "$type": "color"
+    },
+    "popover-foreground": {
+      "$value": "oklch(0.145 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--popover-foreground"
+      },
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "var(--villeui-color-filled)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary"
+      },
+      "$type": "color"
+    },
+    "primary-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary-foreground"
+      },
+      "$type": "color"
+    },
+    "secondary": {
+      "$value": "oklch(0.97 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--secondary"
+      },
+      "$type": "color"
+    },
+    "secondary-foreground": {
+      "$value": "oklch(0.205 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--secondary-foreground"
+      },
+      "$type": "color"
+    },
+    "muted": {
+      "$value": "oklch(0.97 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted"
+      },
+      "$type": "color"
+    },
+    "muted-foreground": {
+      "$value": "oklch(0.556 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted-foreground"
+      },
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "var(--villeui-color-light)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--accent"
+      },
+      "$type": "color"
+    },
+    "accent-foreground": {
+      "$value": "oklch(0.145 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--accent-foreground"
+      },
+      "$type": "color"
+    },
+    "destructive": {
+      "$value": "oklch(0.577 0.245 27.325)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--destructive"
+      },
+      "$type": "color"
+    },
+    "destructive-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--destructive-foreground"
+      },
+      "$type": "color"
+    },
+    "border": {
+      "$value": "oklch(0.922 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--border"
+      },
+      "$type": "color"
+    },
+    "input": {
+      "$value": "oklch(0.922 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--input"
+      },
+      "$type": "color"
+    },
+    "ring": {
+      "$value": "var(--villeui-color-outline)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ring"
+      },
+      "$type": "color"
+    },
+    "ville-spacing-xs": {
+      "$value": "0.5rem",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-spacing-xs"
+      },
+      "$type": "dimension"
+    },
+    "ville-spacing-sm": {
+      "$value": "0.75rem",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-spacing-sm"
+      },
+      "$type": "dimension"
+    },
+    "ville-spacing-md": {
+      "$value": "1rem",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-spacing-md"
+      },
+      "$type": "dimension"
+    },
+    "ville-spacing-lg": {
+      "$value": "1.5rem",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-spacing-lg"
+      },
+      "$type": "dimension"
+    },
+    "ville-spacing-xl": {
+      "$value": "2rem",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-spacing-xl"
+      },
+      "$type": "dimension"
+    }
+  },
+  "dark": {
+    "villeui-color-text": {
+      "$value": "var(--villeui-color-4)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-text"
+      },
+      "$type": "color"
+    },
+    "villeui-color-filled": {
+      "$value": "var(--villeui-color-8)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-filled"
+      },
+      "$type": "color"
+    },
+    "villeui-color-filled-hover": {
+      "$value": "var(--villeui-color-9)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-filled-hover"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light": {
+      "$value": "#40c05726",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light-hover": {
+      "$value": "#40c05733",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light-hover"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light-color": {
+      "$value": "var(--villeui-color-3)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light-color"
+      },
+      "$type": "color"
+    },
+    "villeui-color-outline": {
+      "$value": "var(--villeui-color-4)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-outline"
+      },
+      "$type": "color"
+    },
+    "villeui-color-outline-hover": {
+      "$value": "#69db7c0d",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-outline-hover"
+      },
+      "$type": "color"
+    },
+    "background": {
+      "$value": "oklch(0.145 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--background"
+      },
+      "$type": "color"
+    },
+    "foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--foreground"
+      },
+      "$type": "color"
+    },
+    "card": {
+      "$value": "oklch(0.205 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--card"
+      },
+      "$type": "color"
+    },
+    "card-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--card-foreground"
+      },
+      "$type": "color"
+    },
+    "popover": {
+      "$value": "oklch(0.205 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--popover"
+      },
+      "$type": "color"
+    },
+    "popover-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--popover-foreground"
+      },
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "var(--villeui-color-filled)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary"
+      },
+      "$type": "color"
+    },
+    "primary-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary-foreground"
+      },
+      "$type": "color"
+    },
+    "secondary": {
+      "$value": "oklch(0.269 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--secondary"
+      },
+      "$type": "color"
+    },
+    "secondary-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--secondary-foreground"
+      },
+      "$type": "color"
+    },
+    "muted": {
+      "$value": "oklch(0.269 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted"
+      },
+      "$type": "color"
+    },
+    "muted-foreground": {
+      "$value": "oklch(0.708 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted-foreground"
+      },
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "var(--villeui-color-light)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--accent"
+      },
+      "$type": "color"
+    },
+    "accent-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--accent-foreground"
+      },
+      "$type": "color"
+    },
+    "destructive": {
+      "$value": "oklch(0.704 0.191 22.216)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--destructive"
+      },
+      "$type": "color"
+    },
+    "destructive-foreground": {
+      "$value": "oklch(0.985 0 0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--destructive-foreground"
+      },
+      "$type": "color"
+    },
+    "border": {
+      "$value": "oklch(1 0 0 / 10%)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--border"
+      },
+      "$type": "color"
+    },
+    "input": {
+      "$value": "oklch(1 0 0 / 15%)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--input"
+      },
+      "$type": "color"
+    },
+    "ring": {
+      "$value": "var(--villeui-color-outline)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ring"
+      },
+      "$type": "color"
+    }
+  }
+}

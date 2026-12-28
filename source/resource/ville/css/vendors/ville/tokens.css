@@ -101,7 +101,7 @@ html[data-theme="light"] {
   --accent-foreground: var(--ville-dark-fg);
 
   /* --- 7. Status Colors (`--success`, `--warning`, `--danger`) --- */
-  --success: var(--villeui-color-8);
+  --success: #1f7a24;
   --success-foreground: var(--ville-light-fg);
 
   --warning: oklch(0.76 0.145 78);
@@ -186,8 +186,8 @@ html[data-theme="dark"] {
   color-scheme: dark;
 
   --villeui-color-text: var(--villeui-color-4);
-  --villeui-color-filled: var(--villeui-color-8);
-  --villeui-color-filled-hover: var(--villeui-color-9);
+  --villeui-color-filled: #1f7a24;
+  --villeui-color-filled-hover: #18631d;
   --villeui-color-light: color-mix(in oklab, var(--villeui-color-4) 15%, transparent);
   --villeui-color-light-hover: color-mix(in oklab, var(--villeui-color-4) 22%, transparent);
   --villeui-color-light-color: var(--villeui-color-3);
@@ -218,7 +218,7 @@ html[data-theme="dark"] {
   --accent-soft-hover: var(--villeui-color-light-hover);
   --accent-soft-foreground: var(--villeui-color-light-color);
 
-  --success: var(--villeui-color-8);
+  --success: #1f7a24;
   --success-foreground: var(--ville-light-fg);
 
   --warning: oklch(0.80 0.135 80);

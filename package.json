@@ -1,6 +1,6 @@
 {
   "name": "@villeui/core",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Ville UI (v1.0.0 Guadalupe) — Zero-Compiler ES2025 Object-Oriented & Reactive-Property Web Standards, SSR, SSG, PWA & NativeScript UI Framework",
   "author": {
     "name": "Chris Eskew",
@@ -44,6 +44,8 @@
   "module": "./dist/esm/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
+    "villeui": "./tools/villeui-cli.js",
+    "create-villeui": "./tools/villeui-cli.js",
     "villeui-mcp": "./tools/villeui-mcp.js"
   },
   "sideEffects": [
@@ -66,6 +68,7 @@
     "tools/build-core-package.js",
     "tools/vite-plugin-villeui.js",
     "tools/turbopack-loader-villeui.js",
+    "tools/villeui-cli.js",
     "tools/villeui-mcp.js",
     "tools/testing-contracts.js",
     "tools/check-bundle-budgets.js",
@@ -147,6 +150,9 @@
       "import": "./dist/esm/themes/*.js",
       "default": "./dist/esm/themes/*.js"
     },
+    "./tokens/*.tokens.json": "./dist/tokens/*.tokens.json",
+    "./tokens/index.json": "./dist/tokens/index.json",
+    "./cli": "./tools/villeui-cli.js",
     "./vite": "./tools/vite-plugin-villeui.js",
     "./turbopack": "./tools/turbopack-loader-villeui.js",
     "./mcp": "./tools/villeui-mcp.js",
@@ -177,6 +183,7 @@
     "audit:risk": "node tools/check-ville-risk.js",
     "audit:baseline": "node tools/check-baseline.js",
     "audit:budgets": "node tools/check-bundle-budgets.js",
+    "audit:all": "node tools/villeui-cli.js audit .",
     "icons:gen": "node tools/ville-icons.js",
     "migrate:analyze": "node tools/ville-migrate.js --analyze",
     "own": "node tools/ville-own.js",

@@ -8,6 +8,8 @@ Write clean, readable object-oriented JavaScript once, switch between **8 light/
 
 ```bash
 npm install @villeui/core
+# Or scaffold a new project (web | pwa | ssg | zero-build) with any of the 8 themes:
+npx villeui create my-app --type web --theme ville
 ```
 
 ### Bundled App — Modular ES2025 ESM (Vite 6+, Turbopack, Webpack 5, esbuild)
@@ -47,10 +49,11 @@ Load `@villeui/core/full` (`dist/index.min.mjs`) and `dist/themes/ville.css` dir
   - `@villeui/core/ssr` (`renderToString`, `Serializer`, `Hydrator`), `@villeui/core/ssg` (`buildStaticSite`, `renderStaticPage`), `@villeui/core/pwa` (`emitPwaAssets` + `ville.core.Pwa` with `Pwa.withLock()` Web Locks), `@villeui/core/vite`, `@villeui/core/turbopack`, and `@villeui/core/nativescript` (Preview).
 - **Backend-Agnostic Shapes (`STRAT-CORE-15` — see [`llms/backend-integration.md`](./llms/backend-integration.md)):**
   - `DataAdapter` presets (`offset`, `laravel`, `spring`, `drf`, `cursor`), `Form#hydrate` / `toPatch` / `keyCase: "snake"` / `applyServerErrors` (**Laravel 422**, **RFC 9457**, **FastAPI/Pydantic v2**, **Django/DRF**), `Validator.fromJsonSchema` (OpenAPI 3.1), `FetchStore` (CSRF cookie/header, `ETag`/304, `Idempotency-Key`), and `Transport` (`webtransport`, `websocket`, `sse`, `ndjson`).
-- **AI Design Intelligence & Self-Verifying Contracts:**
+- **AI Design Intelligence, CLI & Self-Verifying Contracts:**
+  - `npx villeui create` / `npx villeui audit` / `npx villeui tokens` (`@villeui/core/cli`): zero-dependency project scaffolder (`web`, `pwa`, `ssg`, `zero-build`), unified risk/baseline/budgets/MWG/HTML a11y+SEO auditor, and W3C DTCG token inspector.
   - `npx villeui-mcp` (`@villeui/core/mcp`): zero-dependency MCP JSON-RPC 2.0 stdio server exposing 7 tools & 4 resources.
   - `@villeui/core/testing`: thin `node:test` harnesses (`verifyDataAdapter`, `verifyErrorNormalizer`, `withEnvironment`, `renderHtml`) + portable `AGENTS.md` and `.agents/skills/adapt-villeui-backend/SKILL.md`.
-- **2-Tier 8-Theme CSS Foundry (`dist/themes/*.css` & `dist/themes/compat/*.css`):**
+- **2-Tier 8-Theme CSS Foundry (`dist/themes/*.css`, `dist/themes/compat/*.css` & W3C DTCG `dist/tokens/*.tokens.json`):**
   - **Tier 1 First-Party Core (MIT):** `ville` (Flagship Green) and `clean` (`Default` / `Raised` / `Classic`).
   - **Tier 2 Optional Compatibility Presets:** `fluent` (Fluent 2), `carbon` (Carbon v11, Apache-2.0 file-scoped), `mui` (MUI v9), `mantine` (Mantine v9), `shadcn` (Tailwind v4 / OKLCH), and `graphite` (clean-room desktop workspace).
 

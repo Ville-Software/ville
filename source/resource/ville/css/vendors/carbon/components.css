@@ -300,10 +300,9 @@ html[data-ville-theme="carbon"] .sixman-header-navlink {
   min-height: 2.25rem;
   width: 100%;
   border-radius: 0px;
-  border-top: 1px solid transparent;
-  border-left: 1px solid transparent;
-  border-right: 1px solid transparent;
-  border-bottom: 1px solid var(--cds-border-strong-01);
+  border-block-start: 1px solid transparent;
+  border-inline: 1px solid transparent;
+  border-block-end: 1px solid var(--cds-border-strong-01);
   background-color: var(--cds-field-01);
   padding: 0 0.875rem;
   font-family: var(--cds-font-sans);
@@ -381,27 +380,27 @@ html[data-ville-theme="carbon"] .sixman-header-navlink {
 
 html[data-ville-theme="carbon"] .ville-navlink {
   border-radius: 0px !important;
-  border-left: 3px solid transparent;
+  border-inline-start: 3px solid transparent;
   transition:
     background-color var(--cds-duration-fast-01) var(--cds-motion-standard-productive),
     border-color var(--cds-duration-fast-01) var(--cds-motion-standard-productive);
 }
 
 html[data-ville-theme="carbon"] .sixman-header-navlink.ville-navlink {
-  border-left: none;
-  border-bottom: 3px solid transparent;
+  border-inline-start: none;
+  border-block-end: 3px solid transparent;
 }
 
 html[data-ville-theme="carbon"] .ville-navlink[data-active="true"] {
   background-color: var(--cds-layer-selected-01) !important;
   color: var(--cds-text-primary) !important;
-  border-left-color: var(--cds-interactive);
+  border-inline-start-color: var(--cds-interactive);
   font-weight: 600 !important;
 }
 
 html[data-ville-theme="carbon"] .sixman-header-navlink.ville-navlink[data-active="true"] {
-  border-left-color: transparent;
-  border-bottom-color: var(--cds-interactive);
+  border-inline-start-color: transparent;
+  border-block-end-color: var(--cds-interactive);
 }
 
 html[data-ville-theme="carbon"] .ville-tabview-bar {
@@ -646,10 +645,9 @@ html[data-ville-theme="carbon"] .ville-input-group {
   display: flex;
   align-items: center;
   background-color: var(--cds-field-01);
-  border-top: 1px solid transparent;
-  border-left: 1px solid transparent;
-  border-right: 1px solid transparent;
-  border-bottom: 1px solid var(--cds-border-strong-01);
+  border-block-start: 1px solid transparent;
+  border-inline: 1px solid transparent;
+  border-block-end: 1px solid var(--cds-border-strong-01);
 }
 
 html[data-ville-theme="carbon"] .ville-input-group:focus-within {
@@ -680,7 +678,7 @@ html[data-ville-theme="carbon"] .ville-disclosure {
 }
 
 html[data-ville-theme="carbon"] .ville-toast-card {
-  border-left: 3px solid var(--cds-interactive);
+  border-inline-start: 3px solid var(--cds-interactive);
   background-color: var(--cds-layer-01);
   color: var(--cds-text-primary);
   box-shadow: var(--cds-shadow);
@@ -693,7 +691,7 @@ html[data-ville-theme="carbon"] .ville-simplelist-item:hover {
 
 html[data-ville-theme="carbon"] .ville-dataview-item[aria-selected="true"] {
   background-color: var(--cds-layer-selected-01);
-  border-left: 3px solid var(--cds-interactive);
+  border-inline-start: 3px solid var(--cds-interactive);
 }
 
 html[data-ville-theme="carbon"] progress.ville-progressbar {

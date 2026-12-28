@@ -280,10 +280,9 @@ body {
   min-height: 2rem;
   width: 100%;
   border-radius: var(--borderRadiusMedium);
-  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-  border-left: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-  border-right: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-inline: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
   background-color: var(--colorNeutralBackground1);
   background-image: linear-gradient(
     var(--colorCompoundBrandStroke),
@@ -312,10 +311,9 @@ body {
 @media (hover: hover) {
   .fui-Input:hover:not(:focus):not([disabled]),
   .ville-input:hover:not(:focus):not([disabled]) {
-    border-top-color: var(--colorNeutralStroke1Hover);
-    border-left-color: var(--colorNeutralStroke1Hover);
-    border-right-color: var(--colorNeutralStroke1Hover);
-    border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+    border-block-start-color: var(--colorNeutralStroke1Hover);
+    border-inline-color: var(--colorNeutralStroke1Hover);
+    border-block-end-color: var(--colorNeutralStrokeAccessibleHover);
   }
 }
 
@@ -324,10 +322,9 @@ body {
 .fui-Input:focus-visible,
 .ville-input:focus,
 .ville-input:focus-visible {
-  border-top-color: var(--colorNeutralStroke1Pressed);
-  border-left-color: var(--colorNeutralStroke1Pressed);
-  border-right-color: var(--colorNeutralStroke1Pressed);
-  border-bottom-color: var(--colorCompoundBrandStroke);
+  border-block-start-color: var(--colorNeutralStroke1Pressed);
+  border-inline-color: var(--colorNeutralStroke1Pressed);
+  border-block-end-color: var(--colorCompoundBrandStroke);
   background-size: 100% var(--strokeWidthThick);
   outline: none;
   transition:
@@ -883,10 +880,9 @@ html[data-ville-theme="fluent"] .ville-input-group {
   display: flex;
   align-items: center;
   border-radius: var(--borderRadiusMedium);
-  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-  border-left: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-  border-right: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-inline: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
   background-color: var(--colorNeutralBackground1);
 }
 

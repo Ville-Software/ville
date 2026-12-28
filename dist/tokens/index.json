@@ -1,0 +1,62 @@
+{
+  "format": "W3C-DTCG",
+  "version": "1.0.2",
+  "themes": [
+    {
+      "theme": "ville",
+      "tier": "core",
+      "file": "tokens/ville.tokens.json",
+      "lightTokens": 115,
+      "darkTokens": 47
+    },
+    {
+      "theme": "clean",
+      "tier": "core",
+      "file": "tokens/clean.tokens.json",
+      "lightTokens": 118,
+      "darkTokens": 61
+    },
+    {
+      "theme": "fluent",
+      "tier": "compat",
+      "file": "tokens/fluent.tokens.json",
+      "lightTokens": 272,
+      "darkTokens": 90
+    },
+    {
+      "theme": "carbon",
+      "tier": "compat",
+      "file": "tokens/carbon.tokens.json",
+      "lightTokens": 154,
+      "darkTokens": 82
+    },
+    {
+      "theme": "mui",
+      "tier": "compat",
+      "file": "tokens/mui.tokens.json",
+      "lightTokens": 96,
+      "darkTokens": 53
+    },
+    {
+      "theme": "mantine",
+      "tier": "compat",
+      "file": "tokens/mantine.tokens.json",
+      "lightTokens": 371,
+      "darkTokens": 142
+    },
+    {
+      "theme": "shadcn",
+      "tier": "compat",
+      "file": "tokens/shadcn.tokens.json",
+      "lightTokens": 43,
+      "darkTokens": 27
+    },
+    {
+      "theme": "graphite",
+      "tier": "compat",
+      "file": "tokens/graphite.tokens.json",
+      "lightTokens": 80,
+      "darkTokens": 33
+    }
+  ]
+}

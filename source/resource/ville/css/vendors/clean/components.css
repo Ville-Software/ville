@@ -45,13 +45,13 @@ body {
 .ui-VerticalMenu,
 .ville-appshell-navbar {
   background-color: var(--clean-surface);
-  border-right: 1px solid var(--clean-border);
+  border-inline-end: 1px solid var(--clean-border);
 }
 
 .ui-Rail,
 .ville-appshell-aside {
   background-color: var(--clean-surface);
-  border-left: 1px solid var(--clean-border);
+  border-inline-start: 1px solid var(--clean-border);
 }
 
 .ui-FooterSegment,
@@ -541,10 +541,9 @@ html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--su
 .ville-tabview > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button:hover:not([data-active="true"]) {
   background: transparent !important;
   color: var(--clean-text-strong);
-  border-top-color: var(--clean-border);
-  border-left-color: var(--clean-border);
-  border-right-color: var(--clean-border);
-  border-bottom-color: transparent !important;
+  border-block-start-color: var(--clean-border);
+  border-inline-color: var(--clean-border);
+  border-block-end-color: transparent !important;
   box-shadow: none !important;
 }
 
@@ -601,10 +600,9 @@ html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--su
 }
 .ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem:hover:not([data-active="true"]),
 .ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button:hover:not([data-active="true"]) {
-  border-top-color: transparent !important;
-  border-left-color: var(--clean-border);
-  border-right-color: var(--clean-border);
-  border-bottom-color: var(--clean-border) !important;
+  border-block-start-color: transparent !important;
+  border-inline-color: var(--clean-border);
+  border-block-end-color: var(--clean-border) !important;
 }
 .ui-TabView[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ui-TabularMenu > .ui-TabItem[data-active="true"],
 .ville-tabview[data-bar-position="bottom"] > .ville-tabview-bar-shell > .ville-tabview-bar > .ville-tabview-button[data-active="true"] {
@@ -748,8 +746,8 @@ html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--su
 
 /* Overflow menu button inside TabView bar */
 .ville-tabview-overflow-btn {
-  margin-bottom: 0.2rem;
-  margin-left: auto;
+  margin-block-end: 0.2rem;
+  margin-inline-start: auto;
   flex-shrink: 0;
 }
 
