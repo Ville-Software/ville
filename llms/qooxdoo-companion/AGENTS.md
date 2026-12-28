@@ -1,6 +1,6 @@
 # AGENTS.md — Portable AI Coding Guide for Qooxdoo v7 & v8 Applications
 
-> Drop this file into the root of any **Qooxdoo v7.x or v8.x** repository to help AI coding agents (Claude, Codex, Cursor, Gemini, Google Antigravity, Copilot) follow current Qooxdoo v7/v8 APIs, conventions, and build tooling instead of mixing older v3/v5 patterns or generic browser/npm assumptions.
+> Drop this file into the root of any **Qooxdoo v7.x or v8.x** repository — or fold useful sections into your team's existing AI setup — to share a concise set of Qooxdoo conventions, lifecycle patterns, and upstream v8 readiness habits gathered along the way while building Ville UI.
 >
 > MIT License — Published as a free standalone community resource by [Ville Software](https://villesoftware.com) ([Qooxdoo v7/v8 Companion Hub](https://villeui.com/qooxdoo.html)). Requires zero Ville UI dependencies.
 
