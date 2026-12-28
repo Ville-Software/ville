@@ -27,32 +27,35 @@ Your primary goal is ensuring that branding, style, and messaging flow cohesivel
     2. **Durable Full-Stack & Data Systems** — Laravel + Inertia, Python cloud analytics, DuckDB-WASM high-density views, and zero-bloat web platforms.
     3. **Verification-First AI Engineering Workflows** — Portable `AGENTS.md` contracts, Google Antigravity pipelines, CI bundle budgets, W3C Baseline gates, and CSP Trusted Types checks.
 - **Ville UI (Flagship Product & Living Proof of Craft):** Demonstrates in open-source code how Ville Software engineers durable, standards-based web systems.
-  - **Recommended Product Hero:** *Pure ES2025 OOP UI. Built on Semantic HTML5 and W3C Baseline 2025–2026.*
-  - **Product Subhead:** *Zero compilers, zero JSX, zero build lock-in. Two-Gear delivery (zero-build ESM or ~33–40 KB gzip Vite bundle) with 8 hot-swappable CSS design systems.*
-  - **Site Cross-Linking Rule:** On `villesoftware.com`, place an *"Open Source Stewardship"* band below core services linking to `villeui.com`. On `villeui.com`, link back to `villesoftware.com` in 3 high-intent spots: *"Maintained by Ville Software"* badge, Legacy Modernization docs, and Enterprise Support / Architecture Reviews.
+  - **Recommended Product Hero:** *Pure ES2025 JavaScript UI. Built on Semantic HTML5, Modern CSS & W3C Web Standards.*
+  - **Product Subhead:** *Zero JSX, zero virtual DOM diffing, zero mandatory build toolchain. Drop straight into plain HTML or tree-shake down to ~33–42 KB gzip in Vite or Turbopack, with 8 switchable light/dark themes.*
+  - **Site Cross-Linking Rule:** On `villesoftware.com`, place an *"Open Source Stewardship"* band below core services linking to `villeui.com`. On `villeui.com`, link back to `villesoftware.com` in 3 high-intent spots: *"Maintained by Ville Software"* badge, Incremental Migration docs, and Enterprise Support / Architecture Reviews.
+  - **Qooxdoo Community Companion Hub (`villeui.com/qooxdoo.html`):** Keep Qooxdoo-specific resources hosted on the dedicated **Qooxdoo v7 & v8 Community Companion Hub** (Qooxdoo themes `ville.Clean` & `ville.Fluent`, Iconify `compile.js` hook, upstream-aligned v8 checklist, standalone `AGENTS.md`, `STRAT-QX7-01` enhancements, and optional coexistence) — written peer-to-peer with zero condescension and zero migration pressure.
 
 ## 3. Verified Technical Facts (Never Use Outdated Counts)
 
 Consult `references/brand-facts-and-tokens.md` for full matrices and color tokens. Always ground technical claims in these verified facts:
 
-- **Zero-Compiler Path B ES2025 Runtime:** Pure ES2025 `.js` + JSDoc (~15 KB core kernel), zero `.ts` source files, zero `@qooxdoo/framework` or `@qooxdoo/compiler` runtime dependencies, zero Browserify/CommonJS, strict-mode `this.base(arguments)` across 257 core classes.
-- **Two-Gear Delivery:**
-  - *Gear 1 (Zero-Build Drop-In):* Minified ESM bundle (`@villeui/core/full`, `164.7 KB` gzip) for prototypes, static HTML, and Strangler-Fig embeds (`ville.ui.root.Inline`).
-  - *Gear 2 (Bundler-Native Enterprise Production):* Modular tree-shakeable ESM (`33–40 KB` gzip minimal app) + `@villeui/core/vite` plugin for ambient zero-`import` QxDX and Vite/Rolldown tree-shaking.
-- **Web Standards & Security:** Semantic HTML5 (`<dialog>`, `<button>`, `<fieldset>`, `<table>`), **34** W3C `web-features` Baseline `<= 2025` capabilities verified offline (`npm run audit:baseline`), plus guarded Baseline 2026 **Trusted Types API** (`STRAT-SEC-01`, 0 raw `.innerHTML` writes).
-- **8 Hot-Swappable CSS Design Systems:** `ville` (HeroUI v3 heritage + Ville Green), `fluent` (Microsoft Fluent 2), `carbon` (IBM Carbon v11), `mui` (Material UI), `mantine` (Mantine v8/v9), `shadcn` (shadcn/ui OKLCH), `obsidian` (Obsidian Desktop/PWA), and `clean` (Semantic UI / `ville.Clean` — Default, Raised, Classic). *(Never say "4 themes.")*
-- **Ecosystem & Verification:** 198-symbol Qooxdoo v7 class map + zero-skip migration scanner (`ville-migrate.js`), Node.js SSR/SSG, NativeScript mobile bridge, Laravel 13 + Inertia v3 starter kit, MIT-licensed core (`audit:risk` 4-pillar gate), and 151 strict kernel contract assertions.
+- **Zero-Compiler Pure ES2025 Runtime:** Pure ES2025 `.js` + JSDoc (`12.8 KB` gzip core kernel), zero `.ts` source files, zero `@qooxdoo/framework` or `@qooxdoo/compiler` runtime dependencies, zero Browserify/CommonJS, strict-mode `this.base(arguments)`, and **261** canonical `ville.*` Path B classes (**108** visual `ville.ui` components including `Spotlight` Cmd/Ctrl+K, **295** total API Viewer definitions).
+- **Flexible Delivery (Zero-Build or Bundler-Native):**
+  - *Zero-Build Drop-In (No Bundler):* Minified ESM bundle (`@villeui/core/full`, `178.4 KB` gzip) for prototypes, static HTML, and incremental `InlineRoot` embeds.
+  - *Bundler-Native Enterprise Production:* Modular tree-shakeable ESM (`~33–42 KB` gzip minimal app) + `@villeui/core/vite` and `@villeui/core/turbopack` plugins.
+- **Web Standards, Security & Traceability:** Semantic HTML5 (`<dialog>`, `<button>`, `<fieldset>`, `<table>`), **35** W3C `web-features` Baseline `<= 2025` capabilities verified offline (`npm run audit:baseline`, including `Pwa.withLock()` Web Locks), guarded Baseline 2026 **Trusted Types API** (`STRAT-SEC-01`, 0 raw `.innerHTML` writes), and live interactive Architecture Traceability (`villeui.com/traceability.html` — 5 Tenets → 24 `STRAT-*` decisions → 55 disk-verified files → CI gates).
+- **2-Tier 8-Theme Switchable CSS Foundry:**
+  - *Tier 1 First-Party Core (MIT):* `ville` (Flagship mineral-neutral + Ville Green, 0 third-party references) and `clean` (Semantic bordered clarity — Default, Raised, Classic).
+  - *Tier 2 Optional Compatibility Presets:* `fluent` (Fluent 2), `carbon` (Carbon v11, Apache-2.0 file-scoped), `mui` (MUI v9), `mantine` (Mantine v9), `shadcn` (Tailwind v4 / OKLCH), and `graphite` (clean-room desktop workspace; never say `obsidian` in public copy). *(Never say "4 themes" or "7 themes.")*
+- **Ecosystem & Verification:** Laravel 13 + Inertia v3 starter kit (Packagist), NativeScript 9 + Vite 8 mobile showcase (WTM), Node.js SSR/SSG + selective `Hydrator`, Backend Shapes (`DataAdapter`, Laravel 422 / RFC 9457 / FastAPI / DRF), `npx villeui-mcp`, MIT-licensed core (`audit:risk` **10/10** checks), **155** kernel contract assertions, and dedicated Qooxdoo v7 & v8 Community Companion assets (`llms/qooxdoo-companion/` + 198-symbol map).
 
 ## 4. Voice, Tone & Anti-Cliché Guardrails
 
 - **Lead purely technical and direct:** State what the architecture does, why it matters, and what complexity it removes.
 - **Keep regional inspiration behind the scenes:** Do **not** put West Texas/regional slogans, poetry, or founder biography into primary headlines, taglines, or external marketing copy. Release codenames (such as `Guadalupe`) may appear strictly as release labels.
 - **Banned Clichés (Always Replace With Verifiable Facts):**
-  - Never say *"blazing fast" / "lightning fast"* → cite **`~33–40 KB gzip (Gear 2); zero-build native ESM (Gear 1); zero virtual DOM diffing`**.
+  - Never say *"blazing fast" / "lightning fast"* → cite **`~33–42 KB gzip minimal Vite app; zero-build native ESM option; zero virtual DOM diffing`**.
   - Never say *"next-generation" / "revolutionary" / "future-proof"* → cite **`W3C Baseline 2025–2026 APIs` / `standard-aligned Semantic HTML5 and decoupled CSS`**.
   - Never say *"AI-powered" / "10x productivity"* → cite **`verification-first AI workflows with explicit AGENTS.md contracts and CI gates`**.
   - Never say *"seamless migration" / "drop-in replacement"* → cite **`incremental coexistence: mount ES2025 modules alongside legacy shells view-by-view`**.
-  - Never say *"DX first"* → cite **`zero compiler lock-in, readable ES2025 classes, and MIT clean-room provenance`**.
+  - Never say *"DX first"*, *"Gear 1 / Gear 2"*, *"Dogfooded"*, *"QxDX"*, *"Obsidian"* (use `Graphite`), or *"love bombing"* in public-facing copy → use plain engineering language (`zero-build ESM`, `Vite/Turbopack bundle`, `created with`, `Graphite`).
 - **No framework bashing:** Contrast against *framework churn* and *accidental complexity* — never insult React, Vue, Angular, or their communities.
 - **Respect the audience:** Tailor framing cleanly for (a) Qooxdoo/legacy OOP engineering leads, (b) non-Qooxdoo enterprise/full-stack architects and AI evaluators, or (c) consultancy clients.
 

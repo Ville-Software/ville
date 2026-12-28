@@ -6,9 +6,9 @@
 
 | Audience | Core Pain Point | Lead With This | Proof Points to Cite |
 | :--- | :--- | :--- | :--- |
-| **Qooxdoo Maintainers & Dev Leads** | Aging enterprise UI stack; high risk of multi-year React rewrites destroying OOP productivity. | Keep structured OOP classes, reactive properties, and data bindings while moving onto native ES2025, Vite, Node.js SSR, and 8 modern CSS themes. | 198-symbol `qx.*` class map, zero-skip `ville-migrate.js`, strict-mode `this.base(arguments)`, `@villeui/core/vite` ambient QxDX. |
-| **Enterprise & Full-Stack Architects** *(Non-Qooxdoo / Laravel / AI Evaluators)* | JS framework churn, bundler lock-in, accessibility debt, CSP Trusted Types compliance, opaque runtimes. | Clean-room MIT framework built on browser standards that stays small, tree-shakes in Vite, enforces W3C Baseline + CSP Trusted Types in CI, and decouples widgets from CSS vendors. | `33–40 KB` gzip Gear 2 apps, 34 W3C `web-features` Baseline `<= 2025` checks (`Chrome/Edge 135 · Firefox 144 · Safari 26.2`), 0 raw `.innerHTML`, Laravel 13 + Inertia v3 starter kit, LLM Evaluation Kit. |
-| **Consultancy Clients** | Need senior architectural clarity to modernize complex web apps or operationalize AI coding agents without creating tech debt. | Ville UI is our open-source proof of engineering discipline — we apply the same standards-first architecture and verification-gated agent workflows to client systems. | 11+ years enterprise consulting (ex-Deloitte), automated 4-pillar risk/IP/budget/Baseline CI gates, production starter kits & demos. |
+| **General Web & Full-Stack Developers** *(Primary Audience — JS, Laravel, Python, Enterprise)* | Framework churn, mandatory JSX/build toolchains, virtual DOM overhead, accessibility debt, CSP Trusted Types compliance. | Pure ES2025 JavaScript UI built directly on Semantic HTML5, modern CSS, and Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory bundler, and 8 switchable light/dark themes. | `~33–42 KB` gzip minimal Vite/Turbopack apps (or zero-build ESM), 108 UI components (295 API definitions), 35 W3C `web-features` Baseline `<= 2025` checks, 0 raw `.innerHTML`, live Traceability Map, Laravel 13 + Inertia v3 starter kit. |
+| **Consultancy Clients** | Need senior architectural clarity to modernize complex web apps or operationalize AI coding agents without creating tech debt. | Ville UI is our open-source proof of engineering discipline — we apply the same standards-first architecture and verification-gated agent workflows to client systems. | 15+ years enterprise consulting (ex-Deloitte), automated 10-check risk/IP/budget/Baseline CI gates, production starter kits & demos. |
+| **Qooxdoo v7 & v8 Community** *(Dedicated Companion Hub)* | Need modern web-standards patterns, cleaner themes, on-demand icons, upstream v8 readiness checks, and accurate AI agent guidance for Qooxdoo apps. | Standalone MIT tools built directly for Qooxdoo v7 & v8 repos, plus optional incremental coexistence whenever needed. | Dedicated Companion Hub (`villeui.com/qooxdoo.html`), Qooxdoo `ville.Clean` & `ville.Fluent` themes, Iconify `compile.js` hook, upstream v8 readiness checklist, standalone `llms/qooxdoo-companion/AGENTS.md`, 198-symbol map. |
 
 ## 2. Canonical Brand Tokens & Logo Rules
 
@@ -31,13 +31,13 @@
 
 ## 3. Eight Swappable CSS Themes (`ville.cssEngine`)
 
-| Key | Vendor Origin | Default Aesthetic | License |
+| Key | Tier / Origin | Default Aesthetic | License |
 | :--- | :--- | :--- | :--- |
-| `ville` | HeroUI v3 Heritage + Ville Green | Contemporary polish out of the box; calm OKLCH surfaces, 8px/12px radii | MIT |
-| `fluent` | Microsoft Fluent 2 Web | Cohesive, light-aware enterprise craft; neutral grey ramps, dual-layer shadows | MIT |
-| `carbon` | IBM Carbon v11 | Swiss-modernist precision; 0px sharp corners, flat tonal layering (`g10`/`g100`) | Apache-2.0 |
-| `mui` | Google Material Design | Tactile paper-and-ink 24-step elevation shadows, bold blue/purple cues, 4px radii | MIT |
-| `mantine` | Mantine v8 / v9 | Neutral modern pragmatism; crisp 1px borders, balanced canvas free of corporate lock-in | MIT |
-| `shadcn` | shadcn/ui (OKLCH Atomic) | Razor-sharp monochrome minimalism; hairline borders, tight editorial type | MIT |
-| `obsidian` | Obsidian Desktop / PWA | Quiet low-chrome workspace panes built for long-session focus | MIT Clean-Room |
-| `clean` | Semantic UI / `ville.Clean` | Human-friendly clarity; bordered segments across Default, Raised, and Classic modes | MIT |
+| `ville` | Tier 1 First-Party Core | Original mineral-neutral surfaces, tactile depth, Ville Green accents, 8px/12px radii | MIT (Clean-Room) |
+| `clean` | Tier 1 First-Party Core | Human-friendly clarity; bordered segments across Default, Raised, and Classic modes | MIT (Clean-Room) |
+| `fluent` | Tier 2 Compat (Fluent 2) | Cohesive, light-aware enterprise craft; neutral grey ramps, dual-layer shadows | MIT |
+| `carbon` | Tier 2 Compat (Carbon v11) | Swiss-modernist precision; 0px sharp corners, flat tonal layering (`g10`/`g100`) | Apache-2.0 (File-Scoped) |
+| `mui` | Tier 2 Compat (MUI v9) | Tactile paper-and-ink elevation shadows, bold accent cues, 4px radii | MIT |
+| `mantine` | Tier 2 Compat (Mantine v9) | Neutral modern pragmatism; crisp 1px borders, balanced canvas | MIT |
+| `shadcn` | Tier 2 Compat (Tailwind v4 / OKLCH) | Razor-sharp monochrome minimalism; hairline borders, tight editorial type | MIT |
+| `graphite` | Tier 2 Compat (Desktop Workspace) | Low-chrome focused desktop workspace panes built for long sessions | MIT (Clean-Room) |
