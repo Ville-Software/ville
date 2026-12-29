@@ -5077,3 +5077,169 @@ code.ville-code {
   background: var(--villeui-color-filled, var(--primary, #25962b));
   color: #ffffff;
 }
+
+/* ============================================================================
+ * VILLE UI v1.1 SPRINT 5 — TIER B+ TABLE & TREE UPGRADES
+ * ============================================================================ */
+
+/* --- Table Density, Expansion, Column Filter Popover, Loading & Pagination --- */
+.ville-table[data-density="compact"] .ville-simpletable-td,
+.ville-table[data-density="compact"] .ville-simpletable-th {
+  padding-block: 0.28rem;
+  font-size: 0.8rem;
+}
+
+.ville-table[data-density="comfortable"] .ville-simpletable-td,
+.ville-table[data-density="comfortable"] .ville-simpletable-th {
+  padding-block: 0.72rem;
+  font-size: 0.92rem;
+}
+
+.ville-table-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 0;
+  border-radius: var(--radius-sm, 0.25rem);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ville-table-expand-btn:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.ville-table-detail-row {
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.ville-table-detail-cell {
+  padding: 0.75rem 1rem 0.85rem 2.75rem;
+}
+
+.ville-table-col-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 0.3rem;
+  padding: 0.08rem 0.28rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.ville-table-col-filter-btn[data-active="true"] {
+  opacity: 1;
+  color: var(--villeui-color-filled, var(--primary, #25962b));
+  background: color-mix(in srgb, var(--villeui-color-filled, var(--primary, #25962b)) 14%, transparent);
+}
+
+.ville-table-filter-popover {
+  padding: 0.65rem;
+  min-inline-size: 13rem;
+  border-radius: var(--radius, var(--radius-md, 0.5rem));
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.28)));
+  background: var(--surface, var(--card, #ffffff));
+  color: var(--foreground, inherit);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.ville-table-filter-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ville-table-filter-title {
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.ville-table-filter-input {
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm, 0.3rem);
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.32));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.ville-table-filter-clear {
+  align-self: flex-end;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm, 0.25rem);
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.28));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.ville-table-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.45rem 0.75rem;
+  border-block-start: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.18)));
+}
+
+.ville-table-loading-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.5rem 1rem;
+  font-size: 0.86rem;
+  opacity: 0.8;
+}
+
+.ville-table-loading-spinner {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: var(--villeui-color-filled, var(--primary, #25962b));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ville-table-loading-spinner,
+  .ville-tree-loading-spinner {
+    animation: ville-spin 0.75s linear infinite;
+  }
+}
+
+@keyframes ville-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ville-simpletable-th[data-reorderable="true"] {
+  cursor: grab;
+}
+
+.ville-simpletable-th[data-dragging="true"] {
+  opacity: 0.55;
+}
+
+/* --- Tree Drag-and-Drop Drop Indicators --- */
+.ville-tree-label[data-drop-position="before"] {
+  box-shadow: inset 0 2px 0 0 var(--villeui-color-filled, var(--primary, #25962b));
+}
+
+.ville-tree-label[data-drop-position="after"] {
+  box-shadow: inset 0 -2px 0 0 var(--villeui-color-filled, var(--primary, #25962b));
+}
+
+.ville-tree-label[data-drop-position="inside"] {
+  outline: 2px solid var(--villeui-color-filled, var(--primary, #25962b));
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--villeui-color-filled, var(--primary, #25962b)) 12%, transparent);
+}

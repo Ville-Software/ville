@@ -1,18 +1,21 @@
 import { ville, qx } from "../../kernel.js";
-import __dep_0 from "../basic/Label.js";
-import __dep_1 from "../core/Box.js";
-import __dep_2 from "../core/MDataView.js";
-import __dep_3 from "../core/Widget.js";
-import __dep_4 from "../form/Button.js";
-import __dep_5 from "../icon/Default.js";
-import __dep_6 from "../layout/VBox.js";
-import __dep_7 from "./columnmodel/Resize.js";
-import __dep_8 from "./model/Simple.js";
-import __dep_9 from "./selection/Model.js";
-import __dep_10 from "../theme/manager/Meta.js";
+import __dep_0 from "../../html/Element.js";
+import __dep_1 from "../../html/Serializer.js";
+import __dep_2 from "../basic/Label.js";
+import __dep_3 from "../core/Box.js";
+import __dep_4 from "../core/MDataView.js";
+import __dep_5 from "../core/Widget.js";
+import __dep_6 from "../form/Button.js";
+import __dep_7 from "../icon/Default.js";
+import __dep_8 from "../layout/VBox.js";
+import __dep_9 from "../navigation/Pagination.js";
+import __dep_10 from "./columnmodel/Resize.js";
+import __dep_11 from "./model/Simple.js";
+import __dep_12 from "./selection/Model.js";
+import __dep_13 from "../theme/manager/Meta.js";
 
 export const Table = /*#__PURE__*/ (() => {
-  qx.$$keep(__dep_0, __dep_1, __dep_2, __dep_3, __dep_4, __dep_5, __dep_6, __dep_7, __dep_8, __dep_9, __dep_10);
+  qx.$$keep(__dep_0, __dep_1, __dep_2, __dep_3, __dep_4, __dep_5, __dep_6, __dep_7, __dep_8, __dep_9, __dep_10, __dep_11, __dep_12, __dep_13);
   if (!globalThis.ville?.ui?.table?.Table) {
 /**
  * Ville UI's `QxLayout`-Style Take on `qx.ui.table.Table` (`ville.ui.table.Table` — `STRAT-WIDGET-08`, `STRAT-CORE-07`, `STRAT-CORE-09`).
@@ -66,6 +69,11 @@ ville.Class.define("ville.ui.table.Table", {
     this.__focusedRow = 0;
     this.__activeEditContext = null;
     this.__syncingSelectionModel = false;
+    this.__expandedRows = new Set();
+    this.__columnOrder = null;
+    this.__emptyWidget = null;
+    this.__filterPopoverEl = null;
+    this.__dragColState = null;
 
     const sm = new ville.ui.table.selection.Model();
     this.setSelectionModel(sm);
@@ -112,7 +120,13 @@ ville.Class.define("ville.ui.table.Table", {
     columnVisibilityChanged: "ville.event.type.Data",
 
     /** Fired when a table row is right-clicked (`contextmenu`). Data: `{ rowIndex, colIndex, rowData, nativeEvent }` */
-    rowContextMenu: "ville.event.type.Data"
+    rowContextMenu: "ville.event.type.Data",
+
+    /** Fired when a row is expanded or collapsed (`v1.1` Sprint 5). Data: `{ rowIndex, expanded, expandedRows }` */
+    rowExpandChange: "ville.event.type.Data",
+
+    /** Fired when visible columns are reordered (`v1.1` Sprint 5). Data: `{ order, from, to }` */
+    columnOrderChanged: "ville.event.type.Data"
   },
 
   properties: {
@@ -304,6 +318,80 @@ ville.Class.define("ville.ui.table.Table", {
       nullable: true,
       init: null,
       event: "changeContextMenu"
+    },
+
+    /** Row density preset (`"compact"`, `"normal"`, `"comfortable"` — `v1.1` Sprint 5). */
+    density: {
+      check: ["compact", "normal", "comfortable"],
+      init: "normal",
+      themeable: true,
+      apply: "_applyDensity",
+      event: "changeDensity"
+    },
+
+    /** Loading shimmer / overlay state (`aria-busy="true"` — `v1.1` Sprint 5). */
+    loading: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyLoading",
+      event: "changeLoading"
+    },
+
+    /** Optional page size for built-in pagination (`null` = unpaginated — `v1.1` Sprint 5). */
+    pageSize: {
+      check: "Integer",
+      nullable: true,
+      init: null,
+      apply: "_applyPaginationConfig",
+      event: "changePageSize"
+    },
+
+    /** Active 1-based page number when `pageSize` is active (`v1.1` Sprint 5). */
+    currentPage: {
+      check: "Integer",
+      init: 1,
+      apply: "_applyCurrentPage",
+      event: "changeCurrentPage"
+    },
+
+    /** Show inline row expansion chevrons and detail sub-rows (`v1.1` Sprint 5). */
+    expandableRows: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeExpandableRows"
+    },
+
+    /** Callback `(rowMap, rowIndex, table) => Widget|Element|string` rendered inside expanded detail rows. */
+    rowDetailRenderer: {
+      check: "Function",
+      nullable: true,
+      init: null,
+      apply: "_scheduleTableRender"
+    },
+
+    /** Enable Shift+click multi-column sorting (`v1.1` Sprint 5). */
+    multiSort: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeMultiSort"
+    },
+
+    /** Show per-column filter trigger buttons and popovers in `<thead>` (`v1.1` Sprint 5). */
+    filterableColumns: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeFilterableColumns"
+    },
+
+    /** Enable pointer/drag column reordering with `Escape` cancel (`v1.1` Sprint 5). */
+    reorderableColumns: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeReorderableColumns"
     }
   },
 
@@ -409,6 +497,26 @@ ville.Class.define("ville.ui.table.Table", {
           tblEl.addListener("contextmenu", this._onTableContextMenu, this);
           tblEl.addListener("keydown", this._onTableKeyDown, this);
           tblEl.addListener("pointerdown", this._onHeaderResizePointerDown, this);
+          tblEl.addListener("dragstart", this._onHeaderDragStart, this);
+          tblEl.addListener("dragover", this._onHeaderDragOver, this);
+          tblEl.addListener("drop", this._onHeaderDrop, this);
+          tblEl.addListener("dragend", this._onHeaderDragEnd, this);
+          break;
+        }
+
+        case "pagination-bar": {
+          control = new ville.ui.core.Box("div");
+          control.addClass("ville-table-pagination-bar");
+          const pager = new ville.ui.navigation.Pagination(1, 1);
+          pager.addListener("changeValue", (e) => {
+            const nextP = e && typeof e.getData === "function" ? e.getData() : 1;
+            if (nextP !== this.getCurrentPage()) {
+              this.setCurrentPage(nextP);
+            }
+          });
+          this.__paginationWidget = pager;
+          control.add(pager);
+          this._add(control);
           break;
         }
 
@@ -817,6 +925,361 @@ ville.Class.define("ville.ui.table.Table", {
       this._scheduleTableRender();
     },
 
+    /*
+    ---------------------------------------------------------------------------
+      v1.1 SPRINT 5 TIER B+ UPGRADES (DENSITY, LOADING, EMPTY SLOT, PAGINATION,
+      AUTO-FIT, COLUMN REORDER, ROW EXPANSION, COLUMN FILTERS, ACTIONBAR)
+    ---------------------------------------------------------------------------
+    */
+
+    _applyDensity(value) {
+      const mode = value || "normal";
+      this._setAttribute("data-density", mode);
+      const tableWidget = this.getChildControl("table-el", true);
+      if (tableWidget) {
+        tableWidget.setAttribute("data-density", mode);
+      }
+      const nextH = mode === "compact" ? 28 : mode === "comfortable" ? 44 : 34;
+      this.setRowHeight(nextH);
+      this._scheduleTableRender();
+    },
+
+    _applyLoading(value) {
+      this._setAttribute("data-loading", value ? "true" : null);
+      this._setAttribute("aria-busy", value ? "true" : null);
+      this._scheduleTableRender();
+    },
+
+    /**
+     * Supply a custom `EmptyState` (or any Ville UI `Widget`) rendered when `rowCount === 0`.
+     *
+     * @param {ville.ui.core.Widget|null} widget
+     * @returns {this}
+     */
+    setEmptyWidget(widget) {
+      this.__emptyWidget = widget || null;
+      this._scheduleTableRender();
+      return this;
+    },
+
+    /** @returns {ville.ui.core.Widget|null} */
+    getEmptyWidget() {
+      return this.__emptyWidget;
+    },
+
+    /**
+     * Returns total page count when `pageSize` is configured (or `1` when unpaginated).
+     *
+     * @returns {number}
+     */
+    getTotalPages() {
+      const model = this.getTableModel();
+      const ps = this.getPageSize();
+      if (!model || !ps || ps <= 0) return 1;
+      return Math.max(1, Math.ceil(model.getRowCount() / ps));
+    },
+
+    /**
+     * Returns the visible `[startRow, endRow)` range for the active page (or full model).
+     *
+     * @returns {{ startRow: number, endRow: number, totalRows: number }}
+     */
+    getVisibleRowRange() {
+      const model = this.getTableModel();
+      const totalRows = model ? model.getRowCount() : 0;
+      const ps = this.getPageSize();
+      if (!ps || ps <= 0) {
+        return { startRow: 0, endRow: totalRows, totalRows };
+      }
+      const totalPages = Math.max(1, Math.ceil(totalRows / ps));
+      const page = Math.max(1, Math.min(totalPages, this.getCurrentPage() || 1));
+      const startRow = (page - 1) * ps;
+      const endRow = Math.min(totalRows, startRow + ps);
+      return { startRow, endRow, totalRows };
+    },
+
+    _applyPaginationConfig() {
+      const ps = this.getPageSize();
+      if (ps && ps > 0) {
+        this.getChildControl("pagination-bar").show();
+      } else {
+        const bar = this.getChildControl("pagination-bar", true);
+        if (bar) bar.exclude();
+      }
+      this._scheduleTableRender();
+    },
+
+    _applyCurrentPage() {
+      this.__scrollTop = 0;
+      this._scheduleTableRender();
+    },
+
+    /** Expand an inline detail sub-row for `rowIndex`. */
+    expandRow(rowIndex) {
+      this.__expandedRows.add(rowIndex);
+      this._scheduleTableRender();
+      this.fireDataEvent("rowExpandChange", {
+        rowIndex,
+        expanded: true,
+        expandedRows: this.getExpandedRows()
+      });
+      return this;
+    },
+
+    /** Collapse an inline detail sub-row for `rowIndex`. */
+    collapseRow(rowIndex) {
+      this.__expandedRows.delete(rowIndex);
+      this._scheduleTableRender();
+      this.fireDataEvent("rowExpandChange", {
+        rowIndex,
+        expanded: false,
+        expandedRows: this.getExpandedRows()
+      });
+      return this;
+    },
+
+    /** Toggle expansion state for `rowIndex`. */
+    toggleRowExpanded(rowIndex) {
+      return this.isRowExpanded(rowIndex)
+        ? this.collapseRow(rowIndex)
+        : this.expandRow(rowIndex);
+    },
+
+    /** @returns {boolean} */
+    isRowExpanded(rowIndex) {
+      return Boolean(this.__expandedRows && this.__expandedRows.has(rowIndex));
+    },
+
+    /** @returns {number[]} */
+    getExpandedRows() {
+      return Array.from(this.__expandedRows || []).sort((a, b) => a - b);
+    },
+
+    /**
+     * Auto-fits a column's width based on header label + longest visible cell value
+     * (triggered on resizer double-click or programmatically).
+     *
+     * @param {number} colIdx Model column index.
+     * @returns {number} Computed width in pixels.
+     */
+    autoFitColumn(colIdx) {
+      const model = this.getTableModel();
+      if (!model || colIdx < 0 || colIdx >= model.getColumnCount()) return 115;
+      let maxChars = String(model.getColumnName(colIdx) || "").length + 4;
+      const rowCount = Math.min(model.getRowCount(), 200);
+      for (let r = 0; r < rowCount; r++) {
+        const val = model.getValue(colIdx, r);
+        const len = String(val == null ? "" : val).length;
+        if (len > maxChars) maxChars = len;
+      }
+      const fitted = Math.max(72, Math.min(420, Math.round(maxChars * 8.2 + 28)));
+      this.setColumnWidth(colIdx, fitted);
+      return fitted;
+    },
+
+    /** Returns the explicit column order array (or natural `[0..N-1]` order). */
+    getColumnOrder() {
+      const model = this.getTableModel();
+      const total = model ? model.getColumnCount() : 0;
+      if (Array.isArray(this.__columnOrder) && this.__columnOrder.length === total) {
+        return this.__columnOrder.slice();
+      }
+      return Array.from({ length: total }, (_, i) => i);
+    },
+
+    /** Sets explicit column display order by model column indices. */
+    setColumnOrder(orderArr) {
+      if (!Array.isArray(orderArr)) {
+        this.__columnOrder = null;
+      } else {
+        this.__columnOrder = orderArr.slice();
+      }
+      this._scheduleTableRender();
+      return this;
+    },
+
+    /**
+     * Moves a column from visible index `fromVisIdx` to `toVisIdx`.
+     *
+     * @param {number} fromVisIdx
+     * @param {number} toVisIdx
+     * @returns {boolean} `true` if reordered.
+     */
+    moveColumn(fromVisIdx, toVisIdx) {
+      const order = this.getColumnOrder();
+      const visible = order.filter((c) => !this.__hiddenColumns.has(c));
+      if (
+        fromVisIdx < 0 ||
+        toVisIdx < 0 ||
+        fromVisIdx >= visible.length ||
+        toVisIdx >= visible.length ||
+        fromVisIdx === toVisIdx
+      ) {
+        return false;
+      }
+      const [movedCol] = visible.splice(fromVisIdx, 1);
+      visible.splice(toVisIdx, 0, movedCol);
+      const hidden = order.filter((c) => this.__hiddenColumns.has(c));
+      this.__columnOrder = visible.concat(hidden);
+      this._scheduleTableRender();
+      this.fireDataEvent("columnOrderChanged", {
+        order: this.__columnOrder.slice(),
+        from: fromVisIdx,
+        to: toVisIdx
+      });
+      return true;
+    },
+
+    /**
+     * Set or clear a per-column filter on the underlying model (`v1.1` Sprint 5).
+     *
+     * @param {number} colIdx
+     * @param {string|Function|null} queryOrPredicate
+     */
+    setColumnFilter(colIdx, queryOrPredicate) {
+      const model = this.getTableModel();
+      if (model && typeof model.setColumnFilter === "function") {
+        model.setColumnFilter(colIdx, queryOrPredicate);
+        if (this.getPageSize()) this.setCurrentPage(1);
+        this._scheduleTableRender();
+      }
+      return this;
+    },
+
+    /** @param {number} colIdx */
+    getColumnFilter(colIdx) {
+      const model = this.getTableModel();
+      return model && typeof model.getColumnFilter === "function"
+        ? model.getColumnFilter(colIdx)
+        : null;
+    },
+
+    /** Clear all active per-column filters. */
+    clearColumnFilters() {
+      const model = this.getTableModel();
+      if (model && typeof model.clearColumnFilters === "function") {
+        model.clearColumnFilters();
+        this._scheduleTableRender();
+      }
+      return this;
+    },
+
+    /**
+     * Pairs a `ville.ui.overlay.ActionBar` with this table's multi-selection state.
+     *
+     * @param {ville.ui.overlay.ActionBar} actionBar
+     * @returns {ville.ui.overlay.ActionBar}
+     */
+    attachActionBar(actionBar) {
+      if (actionBar && typeof actionBar.bindToSelection === "function") {
+        actionBar.bindToSelection(this);
+      }
+      return actionBar;
+    },
+
+    _openColumnFilterPopover(colIdx, anchorBtn) {
+      if (typeof document === "undefined") return;
+      const model = this.getTableModel();
+      if (!model || typeof model.setColumnFilter !== "function") return;
+      if (this.__filterPopoverEl && this.__filterPopoverEl.isConnected) {
+        this.__filterPopoverEl.remove();
+      }
+      const pop = document.createElement("div");
+      pop.className = "ville-table-filter-popover";
+      pop.setAttribute("popover", "auto");
+
+      const title = document.createElement("div");
+      title.className = "ville-table-filter-title";
+      title.textContent = `Filter: ${model.getColumnName(colIdx) || `Col ${colIdx + 1}`}`;
+
+      const input = document.createElement("input");
+      input.type = "search";
+      input.className = "ville-table-filter-input";
+      input.placeholder = "Contains...";
+      const cur = model.getColumnFilter(colIdx);
+      input.value = typeof cur === "string" ? cur : "";
+      input.addEventListener("input", () => {
+        this.setColumnFilter(colIdx, input.value);
+      });
+
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "ville-table-filter-clear";
+      clearBtn.textContent = "Clear";
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        this.setColumnFilter(colIdx, null);
+        if (typeof pop.hidePopover === "function") {
+          try {
+            pop.hidePopover();
+          } catch (_) {}
+        }
+      });
+
+      pop.appendChild(title);
+      pop.appendChild(input);
+      pop.appendChild(clearBtn);
+      document.body.appendChild(pop);
+      this.__filterPopoverEl = pop;
+
+      if (anchorBtn && typeof anchorBtn.getBoundingClientRect === "function") {
+        const rect = anchorBtn.getBoundingClientRect();
+        pop.style.position = "fixed";
+        pop.style.top = `${Math.round(rect.bottom + 6)}px`;
+        pop.style.left = `${Math.round(Math.max(8, rect.left - 80))}px`;
+        pop.style.margin = "0";
+      }
+      if (typeof pop.showPopover === "function") {
+        try {
+          pop.showPopover();
+        } catch (_) {}
+      }
+      input.focus();
+    },
+
+    _onHeaderDragStart(e) {
+      if (!this.getReorderableColumns()) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const th = target && typeof target.closest === "function" ? target.closest("th[data-vis-index]") : null;
+      if (!th) return;
+      const fromVis = Number(th.getAttribute("data-vis-index"));
+      this.__dragColState = { fromVis, originalOrder: this.getColumnOrder() };
+      if (nativeEvt && nativeEvt.dataTransfer) {
+        nativeEvt.dataTransfer.effectAllowed = "move";
+        try {
+          nativeEvt.dataTransfer.setData("text/plain", String(fromVis));
+        } catch (_) {}
+      }
+      th.setAttribute("data-dragging", "true");
+    },
+
+    _onHeaderDragOver(e) {
+      if (!this.getReorderableColumns() || !this.__dragColState) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      if (target && typeof target.closest === "function" && target.closest("th[data-vis-index]")) {
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      }
+    },
+
+    _onHeaderDrop(e) {
+      if (!this.getReorderableColumns() || !this.__dragColState) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const th = target && typeof target.closest === "function" ? target.closest("th[data-vis-index]") : null;
+      if (!th) return;
+      if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      const toVis = Number(th.getAttribute("data-vis-index"));
+      const fromVis = this.__dragColState.fromVis;
+      this.__dragColState = null;
+      this.moveColumn(fromVis, toVis);
+    },
+
+    _onHeaderDragEnd() {
+      this.__dragColState = null;
+    },
+
     /**
      * Generates the inline SVG markup for the built-in Empty State icon (`this.getEmptyIcon()`).
      *
@@ -860,6 +1323,8 @@ ville.Class.define("ville.ui.table.Table", {
       this.__modelListenerIds = [];
       this.__selectedRowIndices.clear();
       this.__hiddenColumns.clear();
+      this.__expandedRows.clear();
+      this.__columnOrder = null;
       this.__scrollTop = 0;
 
       if (value) {
@@ -1059,7 +1524,12 @@ ville.Class.define("ville.ui.table.Table", {
       if (tcm && tcm.getOverallColumnCount() !== totalCols) {
         tcm.init(totalCols, this);
       }
-      const orderedVisible = tcm ? tcm.getVisibleColumns() : [];
+      const orderedVisible =
+        Array.isArray(this.__columnOrder) && this.__columnOrder.length === totalCols
+          ? this.__columnOrder
+          : tcm
+            ? tcm.getVisibleColumns()
+            : [];
       const visibleCols = [];
       if (orderedVisible.length > 0) {
         for (const c of orderedVisible) {
@@ -1137,6 +1607,24 @@ ville.Class.define("ville.ui.table.Table", {
           : rowCount;
       const sortCol = model.getSortColumnIndex();
       const sortAsc = model.isSortAscending();
+      const sortDescriptors =
+        typeof model.getSortDescriptors === "function" ? model.getSortDescriptors() : [];
+      const expandable = Boolean(this.getExpandableRows());
+      const filterable = Boolean(this.getFilterableColumns());
+      const reorderable = Boolean(this.getReorderableColumns());
+      const totalColSpan = Math.max(1, visibleCols.length + (expandable ? 1 : 0));
+
+      // Sync built-in pagination widget when `pageSize` is configured
+      const pageSize = this.getPageSize();
+      const isPaginated = Boolean(pageSize && pageSize > 0);
+      if (isPaginated && this.__paginationWidget) {
+        const totalPages = this.getTotalPages();
+        const clampedPage = Math.max(1, Math.min(totalPages, this.getCurrentPage() || 1));
+        this.__paginationWidget.setTotal(totalPages);
+        if (this.__paginationWidget.getValue() !== clampedPage) {
+          this.__paginationWidget.setValue(clampedPage);
+        }
+      }
 
       const escape = (str) =>
         String(str ?? "")
@@ -1186,20 +1674,27 @@ ville.Class.define("ville.ui.table.Table", {
         parts.push(`<thead class="${theadCls}" data-sticky="true">`);
         parts.push(`<tr class="${trCls}"${rowBorderAttr}>`);
 
+        if (expandable) {
+          parts.push(
+            `<th scope="col" class="${thCls} ville-table-expand-th"${colBorderAttr} aria-label="Expand row" style="width:36px;min-width:36px;"></th>`
+          );
+        }
+
         for (let v = 0; v < visibleCols.length; v++) {
           const c = visibleCols[v];
           const colName = model.getColumnName(c) || "";
           const sortable = model.isColumnSortable(c);
           const editable = model.isColumnEditable(c);
-          const isSorted = sortCol === c;
+          const descIdx = sortDescriptors.findIndex((d) => d.columnIndex === c);
+          const isSorted = descIdx !== -1 || sortCol === c;
+          const colAsc = descIdx !== -1 ? sortDescriptors[descIdx].ascending : sortAsc;
           const ariaSort = isSorted
-            ? ` aria-sort="${sortAsc ? "ascending" : "descending"}"`
+            ? ` aria-sort="${colAsc ? "ascending" : "descending"}"`
             : "";
+          const sortOrderSuffix = sortDescriptors.length > 1 && descIdx !== -1 ? String(descIdx + 1) : "";
           const sortIndicator = sortable
             ? isSorted
-              ? sortAsc
-                ? " ▲"
-                : " ▼"
+              ? (colAsc ? " ▲" : " ▼") + sortOrderSuffix
               : " ⇅"
             : "";
           const editBadge = editable ? " ✎" : "";
@@ -1236,7 +1731,7 @@ ville.Class.define("ville.ui.table.Table", {
             name: colName,
             editable,
             sorted: isSorted,
-            sortedAscending: sortAsc
+            sortedAscending: colAsc
           };
           const headerLabelHtml =
             headerRenderer && typeof headerRenderer.createHeaderCellHtml === "function"
@@ -1246,14 +1741,23 @@ ville.Class.define("ville.ui.table.Table", {
             headerRenderer && typeof headerRenderer.getToolTip === "function" && headerRenderer.getToolTip()
               ? ` title="${escape(headerRenderer.getToolTip())}"`
               : "";
+          const activeFilter =
+            filterable && typeof model.getColumnFilter === "function" ? model.getColumnFilter(c) : null;
+          const filterBtnHtml = filterable
+            ? `<button type="button" class="ville-table-col-filter-btn" data-filter-col="${c}" data-active="${
+                activeFilter ? "true" : "false"
+              }" aria-label="Filter ${escape(colName)}">⧩</button>`
+            : "";
+          const dragAttr = reorderable ? ' draggable="true" data-reorderable="true"' : "";
 
           parts.push(
-            `<th scope="col" class="${thCls}" data-col-index="${c}" data-vis-index="${v}"${pinAttrs}${
+            `<th scope="col" class="${thCls}" data-col-index="${c}" data-vis-index="${v}"${pinAttrs}${dragAttr}${
               sortable ? ' data-sortable="true" tabindex="0"' : ""
             }${colBorderAttr}${ariaSort}${headerToolTip} style="text-align:${align};${widthStyle}${pinStyles}${cursorStyle}">` +
               headerLabelHtml +
               `<span class="ville-simpletable-sort-icon" aria-hidden="true">${sortIndicator}</span>` +
-              `<span class="ville-table-col-resizer" data-resize-col="${c}" style="position:absolute;top:0;right:0;bottom:0;width:6px;cursor:col-resize;"></span>` +
+              filterBtnHtml +
+              `<span class="ville-table-col-resizer" data-resize-col="${c}" title="Drag to resize, double-click to auto-fit" style="position:absolute;top:0;right:0;bottom:0;width:6px;cursor:col-resize;"></span>` +
             `</th>`
           );
         }
@@ -1269,39 +1773,62 @@ ville.Class.define("ville.ui.table.Table", {
       const isRemoteModel = typeof model.prefetchRows === "function";
       const useTier2 = rowCount >= threshold || isRemoteModel;
 
-      let startRow = 0;
-      let endRow = rowCount;
+      const pageRange = this.getVisibleRowRange();
+      let startRow = pageRange.startRow;
+      let endRow = pageRange.endRow;
 
-      if (rowCount === 0 || visibleCols.length === 0) {
-        const isBusyRemote =
-          isRemoteModel &&
-          typeof model.getBusy === "function" &&
-          model.getBusy();
-        const iconSvg = this._getEmptyStateIconSvg();
-        const emptyTitle = escape(
-          isBusyRemote
-            ? "Loading remote dataset..."
-            : this.getEmptyTitle() || "No records found"
-        );
-        const emptySub =
-          !isBusyRemote && this.getEmptySubtitle()
-            ? `<div class="ville-table-empty-subtitle">${escape(
-                this.getEmptySubtitle()
-              )}</div>`
-            : "";
+      if (this.getLoading()) {
         parts.push(
-          `<tr class="ville-table-empty-row">` +
-            `<td colspan="${Math.max(1, visibleCols.length)}" class="ville-table-empty-cell">` +
-              `<div class="ville-table-empty-state">` +
-                `<div class="ville-table-empty-icon-box">${iconSvg}</div>` +
-                `<div class="ville-table-empty-title">${emptyTitle}</div>` +
-                `${emptySub}` +
+          `<tr class="ville-table-loading-row">` +
+            `<td colspan="${totalColSpan}" class="ville-table-empty-cell">` +
+              `<div class="ville-table-loading-state" role="status" aria-live="polite">` +
+                `<span class="ville-table-loading-spinner" aria-hidden="true"></span>` +
+                `<span>Loading data...</span>` +
               `</div>` +
             `</td>` +
           `</tr>`
         );
+      } else if (rowCount === 0 || visibleCols.length === 0) {
+        const isBusyRemote =
+          isRemoteModel &&
+          typeof model.getBusy === "function" &&
+          model.getBusy();
+        if (this.__emptyWidget && !isBusyRemote && ville.html && ville.html.Serializer) {
+          const customEmptyHtml = ville.html.Serializer.serialize(this.__emptyWidget, {
+            autoInitTheme: false
+          });
+          parts.push(
+            `<tr class="ville-table-empty-row">` +
+              `<td colspan="${totalColSpan}" class="ville-table-empty-cell">${customEmptyHtml}</td>` +
+            `</tr>`
+          );
+        } else {
+          const iconSvg = this._getEmptyStateIconSvg();
+          const emptyTitle = escape(
+            isBusyRemote
+              ? "Loading remote dataset..."
+              : this.getEmptyTitle() || "No records found"
+          );
+          const emptySub =
+            !isBusyRemote && this.getEmptySubtitle()
+              ? `<div class="ville-table-empty-subtitle">${escape(
+                  this.getEmptySubtitle()
+                )}</div>`
+              : "";
+          parts.push(
+            `<tr class="ville-table-empty-row">` +
+              `<td colspan="${totalColSpan}" class="ville-table-empty-cell">` +
+                `<div class="ville-table-empty-state">` +
+                  `<div class="ville-table-empty-icon-box">${iconSvg}</div>` +
+                  `<div class="ville-table-empty-title">${emptyTitle}</div>` +
+                  `${emptySub}` +
+                `</div>` +
+              `</td>` +
+            `</tr>`
+          );
+        }
       } else {
-        if (useTier2) {
+        if (useTier2 && !isPaginated) {
           const vp = this.getChildControl("scroll-viewport", true);
           const vpDom = vp ? vp.getContentElement().getDomElement() : null;
           const scrollTop = vpDom ? vpDom.scrollTop : this.__scrollTop;
@@ -1321,17 +1848,19 @@ ville.Class.define("ville.ui.table.Table", {
           model.prefetchRows(startRow, Math.max(startRow, endRow - 1));
         }
 
-        if (useTier2 && startRow > 0) {
+        if (useTier2 && !isPaginated && startRow > 0) {
           parts.push(
             `<tr class="ville-table-spacer-top" aria-hidden="true" style="height:${
               startRow * rowH
-            }px;"><td colspan="${Math.max(1, visibleCols.length)}" style="padding:0;border:0;"></td></tr>`
+            }px;"><td colspan="${totalColSpan}" style="padding:0;border:0;"></td></tr>`
           );
         }
 
         const rowClassCb = this.getRowClassCallback();
+        const detailRenderer = this.getRowDetailRenderer();
         for (let r = startRow; r < endRow; r++) {
           const isSelected = this.__selectedRowIndices.has(r);
+          const isExpanded = expandable && this.__expandedRows.has(r);
           const rowLoaded =
             !isRemoteModel ||
             typeof model.isRowLoaded !== "function" ||
@@ -1340,7 +1869,7 @@ ville.Class.define("ville.ui.table.Table", {
             ? ' data-selected="true" aria-selected="true"'
             : ' aria-selected="false"';
           const loadingAttr = !rowLoaded ? ' data-loading="true"' : "";
-          const cvStyle = useTier2
+          const cvStyle = useTier2 && !isPaginated
             ? `height:${rowH}px;`
             : `content-visibility:auto;contain-intrinsic-size:auto ${rowH}px;`;
           let extraRowCls = "";
@@ -1358,6 +1887,18 @@ ville.Class.define("ville.ui.table.Table", {
           parts.push(
             `<tr class="${trCls}${extraRowCls}" data-row-index="${r}" tabindex="0"${rowBorderAttr}${hoverAttr}${stripedAttr}${selAttr}${loadingAttr} style="${cvStyle}">`
           );
+
+          if (expandable) {
+            parts.push(
+              `<td class="${tdCls} ville-table-expand-td"${colBorderAttr} style="width:36px;text-align:center;">` +
+                `<button type="button" class="ville-table-expand-btn" data-expand-row="${r}" aria-expanded="${
+                  isExpanded ? "true" : "false"
+                }" aria-label="${isExpanded ? "Collapse" : "Expand"} row ${r + 1}">${
+                  isExpanded ? "▾" : "▸"
+                }</button>` +
+              `</td>`
+            );
+          }
 
           for (let v = 0; v < visibleCols.length; v++) {
             const c = visibleCols[v];
@@ -1443,13 +1984,36 @@ ville.Class.define("ville.ui.table.Table", {
           }
 
           parts.push(`</tr>`);
+
+          if (isExpanded) {
+            let detailHtml = "";
+            if (typeof detailRenderer === "function") {
+              const rowMap =
+                typeof model.getRowDataAsMap === "function"
+                  ? model.getRowDataAsMap(r)
+                  : model.getRowData(r);
+              const rendered = detailRenderer(rowMap, r, this);
+              if (rendered && typeof rendered.getContentElement === "function" && ville.html && ville.html.Serializer) {
+                detailHtml = ville.html.Serializer.serialize(rendered, { autoInitTheme: false });
+              } else if (rendered instanceof ville.html.Element && ville.html && ville.html.Serializer) {
+                detailHtml = ville.html.Serializer.serialize(rendered, { autoInitTheme: false });
+              } else if (rendered != null) {
+                detailHtml = escape(String(rendered));
+              }
+            }
+            parts.push(
+              `<tr class="ville-table-detail-row" data-detail-for="${r}">` +
+                `<td colspan="${totalColSpan}" class="ville-table-detail-cell">${detailHtml}</td>` +
+              `</tr>`
+            );
+          }
         }
 
-        if (useTier2 && endRow < rowCount) {
+        if (useTier2 && !isPaginated && endRow < rowCount) {
           parts.push(
             `<tr class="ville-table-spacer-bottom" aria-hidden="true" style="height:${
               (rowCount - endRow) * rowH
-            }px;"><td colspan="${Math.max(1, visibleCols.length)}" style="padding:0;border:0;"></td></tr>`
+            }px;"><td colspan="${totalColSpan}" style="padding:0;border:0;"></td></tr>`
           );
         }
       }
@@ -1575,13 +2139,31 @@ ville.Class.define("ville.ui.table.Table", {
         return;
       }
 
+      const expandBtn = target.closest("[data-expand-row]");
+      if (expandBtn) {
+        const expRow = Number(expandBtn.getAttribute("data-expand-row"));
+        this.toggleRowExpanded(expRow);
+        return;
+      }
+
+      const filterBtn = target.closest("[data-filter-col]");
+      if (filterBtn) {
+        const fCol = Number(filterBtn.getAttribute("data-filter-col"));
+        this._openColumnFilterPopover(fCol, /** @type {HTMLElement} */ (filterBtn));
+        return;
+      }
+
       const th = target.closest("th[data-col-index]");
       if (th) {
         const colIdx = Number(th.getAttribute("data-col-index"));
         if (model.isColumnSortable(colIdx)) {
-          const nextAsc =
-            model.getSortColumnIndex() === colIdx ? !model.isSortAscending() : true;
-          model.sortByColumn(colIdx, nextAsc);
+          if (this.getMultiSort() && typeof model.toggleSortColumn === "function") {
+            model.toggleSortColumn(colIdx, Boolean(nativeEvt && nativeEvt.shiftKey));
+          } else {
+            const nextAsc =
+              model.getSortColumnIndex() === colIdx ? !model.isSortAscending() : true;
+            model.sortByColumn(colIdx, nextAsc);
+          }
         }
         return;
       }
@@ -1617,12 +2199,12 @@ ville.Class.define("ville.ui.table.Table", {
           this.__selectedRowIndices.add(rowIdx);
         }
 
-        this._renderTableDom();
+        const selIndices = this.getSelectedRowIndices();
+        this.setSelectedRowIndices(selIndices);
         const rowData =
           typeof model.getRowDataAsMap === "function"
             ? model.getRowDataAsMap(rowIdx)
             : model.getRowData(rowIdx);
-        const selIndices = this.getSelectedRowIndices();
         this.fireDataEvent("rowSelect", {
           rowIndex: rowIdx,
           rowData,
@@ -1689,6 +2271,13 @@ ville.Class.define("ville.ui.table.Table", {
       const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
       const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
       if (!target || typeof target.closest !== "function") return;
+
+      const resizerHandle = target.closest("[data-resize-col]");
+      if (resizerHandle) {
+        const rCol = Number(resizerHandle.getAttribute("data-resize-col"));
+        this.autoFitColumn(rCol);
+        return;
+      }
 
       const td = /** @type {HTMLElement|null} */ (
         target.closest("td[data-row-index][data-col-index]")
@@ -1817,6 +2406,14 @@ ville.Class.define("ville.ui.table.Table", {
 
       const key = typeof e.getKey === "function" ? e.getKey() : nativeEvt.key;
 
+      if (key === "Escape" && this.__dragColState) {
+        if (this.__dragColState.originalOrder) {
+          this.setColumnOrder(this.__dragColState.originalOrder);
+        }
+        this.__dragColState = null;
+        return;
+      }
+
       const th = target.closest("th[data-col-index]");
       if (th && (key === "Enter" || key === " " || key === "Spacebar")) {
         if (typeof e.preventDefault === "function") e.preventDefault();
@@ -1885,6 +2482,14 @@ ville.Class.define("ville.ui.table.Table", {
       this.__colMenuPopoverEl.remove();
       this.__colMenuPopoverEl = null;
     }
+    if (this.__filterPopoverEl && this.__filterPopoverEl.isConnected) {
+      this.__filterPopoverEl.remove();
+      this.__filterPopoverEl = null;
+    }
+    this.__expandedRows = null;
+    this.__columnOrder = null;
+    this.__emptyWidget = null;
+    this.__dragColState = null;
     if (this.__vendorThemeListenerId) {
       ville.ui.theme.manager.Meta.getInstance().removeListenerById(
         this.__vendorThemeListenerId

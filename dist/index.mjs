@@ -69977,6 +69977,8 @@ ville.Class.define("ville.ui.table.model.Simple", {
     this.__rawRowArr = [];
     this.__viewRowArr = [];
     this.__rememberMaps = false;
+    this.__sortDescriptors = [];
+    this.__columnFilters = {};
   },
 
   events: {
@@ -70062,6 +70064,12 @@ ville.Class.define("ville.ui.table.model.Simple", {
 
     /** @type {boolean} @private */
     __sortAscending: true,
+
+    /** @type {Array<{columnIndex:number, ascending:boolean}>} @private */
+    __sortDescriptors: null,
+
+    /** @type {Object<number, string|Function>} @private */
+    __columnFilters: null,
 
     /** @type {Function|null} @private */
     __filterPredicate: null,
@@ -70160,6 +70168,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       this.__rawRowArr = Array.isArray(rowArr) ? rowArr.slice() : [];
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -70187,6 +70196,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       this.__rawRowArr = list.map((map) => this._mapToRowArray(map));
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -70291,6 +70301,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       }
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -70309,6 +70320,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       this.__rawRowArr = this.__rawRowArr.filter((r) => !removeSet.has(r));
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -70323,14 +70335,111 @@ ville.Class.define("ville.ui.table.model.Simple", {
       if (!this.isColumnSortable(columnIndex)) return;
       this.__sortColumnIndex = columnIndex;
       this.__sortAscending = Boolean(ascending);
+      this.__sortDescriptors = [{ columnIndex, ascending: Boolean(ascending) }];
       this._recomputeViewData(true);
     },
 
-    clearSorting() {
-      if (this.__sortColumnIndex !== -1) {
+    /**
+     * Configures multi-column sorting descriptors in priority order (`v1.1` Sprint 5).
+     *
+     * @param {Array<{columnIndex:number, ascending?:boolean}>} descriptors
+     */
+    setSortDescriptors(descriptors) {
+      const clean = [];
+      if (Array.isArray(descriptors)) {
+        for (const d of descriptors) {
+          if (!d || typeof d.columnIndex !== "number") continue;
+          if (!this.isColumnSortable(d.columnIndex)) continue;
+          if (clean.some((x) => x.columnIndex === d.columnIndex)) continue;
+          clean.push({ columnIndex: d.columnIndex, ascending: d.ascending !== false });
+        }
+      }
+      this.__sortDescriptors = clean;
+      if (clean.length > 0) {
+        this.__sortColumnIndex = clean[0].columnIndex;
+        this.__sortAscending = clean[0].ascending;
+      } else {
         this.__sortColumnIndex = -1;
+        this.__sortAscending = true;
+      }
+      this._recomputeViewData(true);
+    },
+
+    /**
+     * Returns active sort descriptors (`[{ columnIndex, ascending }, ...]`).
+     *
+     * @returns {Array<{columnIndex:number, ascending:boolean}>}
+     */
+    getSortDescriptors() {
+      return this.__sortDescriptors ? this.__sortDescriptors.map((d) => ({ ...d })) : [];
+    },
+
+    /**
+     * Toggles sorting for `columnIndex`. When `multi` is `true` (e.g. Shift+click), cycles
+     * the column through ascending -> descending -> removed while preserving other sorted columns.
+     *
+     * @param {number} columnIndex
+     * @param {boolean} [multi=false]
+     */
+    toggleSortColumn(columnIndex, multi = false) {
+      if (!this.isColumnSortable(columnIndex)) return;
+      const current = this.getSortDescriptors();
+      const idx = current.findIndex((d) => d.columnIndex === columnIndex);
+      if (!multi) {
+        const nextAsc = idx === 0 && current.length === 1 ? !current[0].ascending : true;
+        this.sortByColumn(columnIndex, nextAsc);
+        return;
+      }
+      if (idx === -1) {
+        current.push({ columnIndex, ascending: true });
+      } else if (current[idx].ascending) {
+        current[idx].ascending = false;
+      } else {
+        current.splice(idx, 1);
+      }
+      this.setSortDescriptors(current);
+    },
+
+    clearSorting() {
+      if (this.__sortColumnIndex !== -1 || (this.__sortDescriptors && this.__sortDescriptors.length > 0)) {
+        this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
         this._recomputeViewData(true);
       }
+    },
+
+    /**
+     * Sets or clears a per-column filter substring or predicate (`(value, rowMap) => boolean`).
+     *
+     * @param {number} columnIndex
+     * @param {string|Function|null} queryOrPredicate
+     */
+    setColumnFilter(columnIndex, queryOrPredicate) {
+      if (!this.__columnFilters) this.__columnFilters = {};
+      if (queryOrPredicate == null || (typeof queryOrPredicate === "string" && queryOrPredicate.trim() === "")) {
+        delete this.__columnFilters[columnIndex];
+      } else {
+        this.__columnFilters[columnIndex] = queryOrPredicate;
+      }
+      this._recomputeViewData();
+    },
+
+    /** @param {number} columnIndex */
+    getColumnFilter(columnIndex) {
+      return this.__columnFilters && columnIndex in this.__columnFilters
+        ? this.__columnFilters[columnIndex]
+        : null;
+    },
+
+    /** @returns {Object<number, string|Function>} */
+    getColumnFilters() {
+      return Object.assign({}, this.__columnFilters || {});
+    },
+
+    /** Clears all per-column filters. */
+    clearColumnFilters() {
+      this.__columnFilters = {};
+      this._recomputeViewData();
     },
 
     getSortColumnIndex() {
@@ -70361,6 +70470,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
      */
     resetFilter() {
       this.__filterPredicate = null;
+      this.__columnFilters = {};
       this.setSearchQuery(null);
       this._recomputeViewData();
     },
@@ -70396,7 +70506,9 @@ ville.Class.define("ville.ui.table.model.Simple", {
       const colIdx = this.__sortColumnIndex;
       const asc = this.__sortAscending;
 
-      if (this.getUseWorker() && !this.__filterPredicate && raw.length > 0) {
+      const hasColFilters = this.__columnFilters && Object.keys(this.__columnFilters).length > 0;
+      const isMultiSort = this.__sortDescriptors && this.__sortDescriptors.length > 1;
+      if (this.getUseWorker() && !this.__filterPredicate && !hasColFilters && !isMultiSort && raw.length > 0) {
         const worker = this.getWorkerClient();
         // Strip non-cloneable originalMap references if needed or pass pure arrays
         const pureRows = raw.map((r, i) => ({ __idx: i, cells: Array.from(r) }));
@@ -70442,6 +70554,28 @@ ville.Class.define("ville.ui.table.model.Simple", {
         );
       }
 
+      if (this.__columnFilters) {
+        const filterEntries = Object.entries(this.__columnFilters);
+        if (filterEntries.length > 0) {
+          filtered = filtered.filter((row) => {
+            for (let i = 0; i < filterEntries.length; i++) {
+              const cIdx = Number(filterEntries[i][0]);
+              const cond = filterEntries[i][1];
+              const cellVal = row[cIdx];
+              if (typeof cond === "function") {
+                if (!cond(cellVal, this._rowToMap(row))) return false;
+              } else {
+                const needle = String(cond).trim().toLowerCase();
+                if (needle && !String(cellVal ?? "").toLowerCase().includes(needle)) {
+                  return false;
+                }
+              }
+            }
+            return true;
+          });
+        }
+      }
+
       if (query) {
         const q = query.toLowerCase();
         filtered = filtered.filter((row) => {
@@ -70454,20 +70588,36 @@ ville.Class.define("ville.ui.table.model.Simple", {
         });
       }
 
-      if (colIdx >= 0 && colIdx < this.getColumnCount()) {
-        const dir = asc ? 1 : -1;
+      const descriptors =
+        this.__sortDescriptors && this.__sortDescriptors.length > 0
+          ? this.__sortDescriptors
+          : colIdx >= 0 && colIdx < this.getColumnCount()
+            ? [{ columnIndex: colIdx, ascending: asc }]
+            : [];
+
+      if (descriptors.length > 0) {
         const caseSensitive = this.getCaseSensitiveSorting();
         const collator = new Intl.Collator(undefined, {
           numeric: true,
           sensitivity: caseSensitive ? "variant" : "base"
         });
+        const maxCol = this.getColumnCount();
         filtered.sort((a, b) => {
-          const va = a[colIdx];
-          const vb = b[colIdx];
-          if (typeof va === "number" && typeof vb === "number") {
-            return (va - vb) * dir;
+          for (let i = 0; i < descriptors.length; i++) {
+            const desc = descriptors[i];
+            if (desc.columnIndex < 0 || desc.columnIndex >= maxCol) continue;
+            const dir = desc.ascending ? 1 : -1;
+            const va = a[desc.columnIndex];
+            const vb = b[desc.columnIndex];
+            let cmp;
+            if (typeof va === "number" && typeof vb === "number") {
+              cmp = va - vb;
+            } else {
+              cmp = collator.compare(String(va ?? ""), String(vb ?? ""));
+            }
+            if (cmp !== 0) return cmp * dir;
           }
-          return collator.compare(String(va ?? ""), String(vb ?? "")) * dir;
+          return 0;
         });
       }
 
@@ -70510,6 +70660,8 @@ ville.Class.define("ville.ui.table.model.Simple", {
     this.__rawRowArr = null;
     this.__viewRowArr = null;
     this.__filterPredicate = null;
+    this.__sortDescriptors = null;
+    this.__columnFilters = null;
   }
 });
 
@@ -72467,6 +72619,11 @@ ville.Class.define("ville.ui.table.Table", {
     this.__focusedRow = 0;
     this.__activeEditContext = null;
     this.__syncingSelectionModel = false;
+    this.__expandedRows = new Set();
+    this.__columnOrder = null;
+    this.__emptyWidget = null;
+    this.__filterPopoverEl = null;
+    this.__dragColState = null;
 
     const sm = new ville.ui.table.selection.Model();
     this.setSelectionModel(sm);
@@ -72513,7 +72670,13 @@ ville.Class.define("ville.ui.table.Table", {
     columnVisibilityChanged: "ville.event.type.Data",
 
     /** Fired when a table row is right-clicked (`contextmenu`). Data: `{ rowIndex, colIndex, rowData, nativeEvent }` */
-    rowContextMenu: "ville.event.type.Data"
+    rowContextMenu: "ville.event.type.Data",
+
+    /** Fired when a row is expanded or collapsed (`v1.1` Sprint 5). Data: `{ rowIndex, expanded, expandedRows }` */
+    rowExpandChange: "ville.event.type.Data",
+
+    /** Fired when visible columns are reordered (`v1.1` Sprint 5). Data: `{ order, from, to }` */
+    columnOrderChanged: "ville.event.type.Data"
   },
 
   properties: {
@@ -72705,6 +72868,80 @@ ville.Class.define("ville.ui.table.Table", {
       nullable: true,
       init: null,
       event: "changeContextMenu"
+    },
+
+    /** Row density preset (`"compact"`, `"normal"`, `"comfortable"` — `v1.1` Sprint 5). */
+    density: {
+      check: ["compact", "normal", "comfortable"],
+      init: "normal",
+      themeable: true,
+      apply: "_applyDensity",
+      event: "changeDensity"
+    },
+
+    /** Loading shimmer / overlay state (`aria-busy="true"` — `v1.1` Sprint 5). */
+    loading: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyLoading",
+      event: "changeLoading"
+    },
+
+    /** Optional page size for built-in pagination (`null` = unpaginated — `v1.1` Sprint 5). */
+    pageSize: {
+      check: "Integer",
+      nullable: true,
+      init: null,
+      apply: "_applyPaginationConfig",
+      event: "changePageSize"
+    },
+
+    /** Active 1-based page number when `pageSize` is active (`v1.1` Sprint 5). */
+    currentPage: {
+      check: "Integer",
+      init: 1,
+      apply: "_applyCurrentPage",
+      event: "changeCurrentPage"
+    },
+
+    /** Show inline row expansion chevrons and detail sub-rows (`v1.1` Sprint 5). */
+    expandableRows: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeExpandableRows"
+    },
+
+    /** Callback `(rowMap, rowIndex, table) => Widget|Element|string` rendered inside expanded detail rows. */
+    rowDetailRenderer: {
+      check: "Function",
+      nullable: true,
+      init: null,
+      apply: "_scheduleTableRender"
+    },
+
+    /** Enable Shift+click multi-column sorting (`v1.1` Sprint 5). */
+    multiSort: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeMultiSort"
+    },
+
+    /** Show per-column filter trigger buttons and popovers in `<thead>` (`v1.1` Sprint 5). */
+    filterableColumns: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeFilterableColumns"
+    },
+
+    /** Enable pointer/drag column reordering with `Escape` cancel (`v1.1` Sprint 5). */
+    reorderableColumns: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTableRender",
+      event: "changeReorderableColumns"
     }
   },
 
@@ -72810,6 +73047,26 @@ ville.Class.define("ville.ui.table.Table", {
           tblEl.addListener("contextmenu", this._onTableContextMenu, this);
           tblEl.addListener("keydown", this._onTableKeyDown, this);
           tblEl.addListener("pointerdown", this._onHeaderResizePointerDown, this);
+          tblEl.addListener("dragstart", this._onHeaderDragStart, this);
+          tblEl.addListener("dragover", this._onHeaderDragOver, this);
+          tblEl.addListener("drop", this._onHeaderDrop, this);
+          tblEl.addListener("dragend", this._onHeaderDragEnd, this);
+          break;
+        }
+
+        case "pagination-bar": {
+          control = new ville.ui.core.Box("div");
+          control.addClass("ville-table-pagination-bar");
+          const pager = new ville.ui.navigation.Pagination(1, 1);
+          pager.addListener("changeValue", (e) => {
+            const nextP = e && typeof e.getData === "function" ? e.getData() : 1;
+            if (nextP !== this.getCurrentPage()) {
+              this.setCurrentPage(nextP);
+            }
+          });
+          this.__paginationWidget = pager;
+          control.add(pager);
+          this._add(control);
           break;
         }
 
@@ -73218,6 +73475,361 @@ ville.Class.define("ville.ui.table.Table", {
       this._scheduleTableRender();
     },
 
+    /*
+    ---------------------------------------------------------------------------
+      v1.1 SPRINT 5 TIER B+ UPGRADES (DENSITY, LOADING, EMPTY SLOT, PAGINATION,
+      AUTO-FIT, COLUMN REORDER, ROW EXPANSION, COLUMN FILTERS, ACTIONBAR)
+    ---------------------------------------------------------------------------
+    */
+
+    _applyDensity(value) {
+      const mode = value || "normal";
+      this._setAttribute("data-density", mode);
+      const tableWidget = this.getChildControl("table-el", true);
+      if (tableWidget) {
+        tableWidget.setAttribute("data-density", mode);
+      }
+      const nextH = mode === "compact" ? 28 : mode === "comfortable" ? 44 : 34;
+      this.setRowHeight(nextH);
+      this._scheduleTableRender();
+    },
+
+    _applyLoading(value) {
+      this._setAttribute("data-loading", value ? "true" : null);
+      this._setAttribute("aria-busy", value ? "true" : null);
+      this._scheduleTableRender();
+    },
+
+    /**
+     * Supply a custom `EmptyState` (or any Ville UI `Widget`) rendered when `rowCount === 0`.
+     *
+     * @param {ville.ui.core.Widget|null} widget
+     * @returns {this}
+     */
+    setEmptyWidget(widget) {
+      this.__emptyWidget = widget || null;
+      this._scheduleTableRender();
+      return this;
+    },
+
+    /** @returns {ville.ui.core.Widget|null} */
+    getEmptyWidget() {
+      return this.__emptyWidget;
+    },
+
+    /**
+     * Returns total page count when `pageSize` is configured (or `1` when unpaginated).
+     *
+     * @returns {number}
+     */
+    getTotalPages() {
+      const model = this.getTableModel();
+      const ps = this.getPageSize();
+      if (!model || !ps || ps <= 0) return 1;
+      return Math.max(1, Math.ceil(model.getRowCount() / ps));
+    },
+
+    /**
+     * Returns the visible `[startRow, endRow)` range for the active page (or full model).
+     *
+     * @returns {{ startRow: number, endRow: number, totalRows: number }}
+     */
+    getVisibleRowRange() {
+      const model = this.getTableModel();
+      const totalRows = model ? model.getRowCount() : 0;
+      const ps = this.getPageSize();
+      if (!ps || ps <= 0) {
+        return { startRow: 0, endRow: totalRows, totalRows };
+      }
+      const totalPages = Math.max(1, Math.ceil(totalRows / ps));
+      const page = Math.max(1, Math.min(totalPages, this.getCurrentPage() || 1));
+      const startRow = (page - 1) * ps;
+      const endRow = Math.min(totalRows, startRow + ps);
+      return { startRow, endRow, totalRows };
+    },
+
+    _applyPaginationConfig() {
+      const ps = this.getPageSize();
+      if (ps && ps > 0) {
+        this.getChildControl("pagination-bar").show();
+      } else {
+        const bar = this.getChildControl("pagination-bar", true);
+        if (bar) bar.exclude();
+      }
+      this._scheduleTableRender();
+    },
+
+    _applyCurrentPage() {
+      this.__scrollTop = 0;
+      this._scheduleTableRender();
+    },
+
+    /** Expand an inline detail sub-row for `rowIndex`. */
+    expandRow(rowIndex) {
+      this.__expandedRows.add(rowIndex);
+      this._scheduleTableRender();
+      this.fireDataEvent("rowExpandChange", {
+        rowIndex,
+        expanded: true,
+        expandedRows: this.getExpandedRows()
+      });
+      return this;
+    },
+
+    /** Collapse an inline detail sub-row for `rowIndex`. */
+    collapseRow(rowIndex) {
+      this.__expandedRows.delete(rowIndex);
+      this._scheduleTableRender();
+      this.fireDataEvent("rowExpandChange", {
+        rowIndex,
+        expanded: false,
+        expandedRows: this.getExpandedRows()
+      });
+      return this;
+    },
+
+    /** Toggle expansion state for `rowIndex`. */
+    toggleRowExpanded(rowIndex) {
+      return this.isRowExpanded(rowIndex)
+        ? this.collapseRow(rowIndex)
+        : this.expandRow(rowIndex);
+    },
+
+    /** @returns {boolean} */
+    isRowExpanded(rowIndex) {
+      return Boolean(this.__expandedRows && this.__expandedRows.has(rowIndex));
+    },
+
+    /** @returns {number[]} */
+    getExpandedRows() {
+      return Array.from(this.__expandedRows || []).sort((a, b) => a - b);
+    },
+
+    /**
+     * Auto-fits a column's width based on header label + longest visible cell value
+     * (triggered on resizer double-click or programmatically).
+     *
+     * @param {number} colIdx Model column index.
+     * @returns {number} Computed width in pixels.
+     */
+    autoFitColumn(colIdx) {
+      const model = this.getTableModel();
+      if (!model || colIdx < 0 || colIdx >= model.getColumnCount()) return 115;
+      let maxChars = String(model.getColumnName(colIdx) || "").length + 4;
+      const rowCount = Math.min(model.getRowCount(), 200);
+      for (let r = 0; r < rowCount; r++) {
+        const val = model.getValue(colIdx, r);
+        const len = String(val == null ? "" : val).length;
+        if (len > maxChars) maxChars = len;
+      }
+      const fitted = Math.max(72, Math.min(420, Math.round(maxChars * 8.2 + 28)));
+      this.setColumnWidth(colIdx, fitted);
+      return fitted;
+    },
+
+    /** Returns the explicit column order array (or natural `[0..N-1]` order). */
+    getColumnOrder() {
+      const model = this.getTableModel();
+      const total = model ? model.getColumnCount() : 0;
+      if (Array.isArray(this.__columnOrder) && this.__columnOrder.length === total) {
+        return this.__columnOrder.slice();
+      }
+      return Array.from({ length: total }, (_, i) => i);
+    },
+
+    /** Sets explicit column display order by model column indices. */
+    setColumnOrder(orderArr) {
+      if (!Array.isArray(orderArr)) {
+        this.__columnOrder = null;
+      } else {
+        this.__columnOrder = orderArr.slice();
+      }
+      this._scheduleTableRender();
+      return this;
+    },
+
+    /**
+     * Moves a column from visible index `fromVisIdx` to `toVisIdx`.
+     *
+     * @param {number} fromVisIdx
+     * @param {number} toVisIdx
+     * @returns {boolean} `true` if reordered.
+     */
+    moveColumn(fromVisIdx, toVisIdx) {
+      const order = this.getColumnOrder();
+      const visible = order.filter((c) => !this.__hiddenColumns.has(c));
+      if (
+        fromVisIdx < 0 ||
+        toVisIdx < 0 ||
+        fromVisIdx >= visible.length ||
+        toVisIdx >= visible.length ||
+        fromVisIdx === toVisIdx
+      ) {
+        return false;
+      }
+      const [movedCol] = visible.splice(fromVisIdx, 1);
+      visible.splice(toVisIdx, 0, movedCol);
+      const hidden = order.filter((c) => this.__hiddenColumns.has(c));
+      this.__columnOrder = visible.concat(hidden);
+      this._scheduleTableRender();
+      this.fireDataEvent("columnOrderChanged", {
+        order: this.__columnOrder.slice(),
+        from: fromVisIdx,
+        to: toVisIdx
+      });
+      return true;
+    },
+
+    /**
+     * Set or clear a per-column filter on the underlying model (`v1.1` Sprint 5).
+     *
+     * @param {number} colIdx
+     * @param {string|Function|null} queryOrPredicate
+     */
+    setColumnFilter(colIdx, queryOrPredicate) {
+      const model = this.getTableModel();
+      if (model && typeof model.setColumnFilter === "function") {
+        model.setColumnFilter(colIdx, queryOrPredicate);
+        if (this.getPageSize()) this.setCurrentPage(1);
+        this._scheduleTableRender();
+      }
+      return this;
+    },
+
+    /** @param {number} colIdx */
+    getColumnFilter(colIdx) {
+      const model = this.getTableModel();
+      return model && typeof model.getColumnFilter === "function"
+        ? model.getColumnFilter(colIdx)
+        : null;
+    },
+
+    /** Clear all active per-column filters. */
+    clearColumnFilters() {
+      const model = this.getTableModel();
+      if (model && typeof model.clearColumnFilters === "function") {
+        model.clearColumnFilters();
+        this._scheduleTableRender();
+      }
+      return this;
+    },
+
+    /**
+     * Pairs a `ville.ui.overlay.ActionBar` with this table's multi-selection state.
+     *
+     * @param {ville.ui.overlay.ActionBar} actionBar
+     * @returns {ville.ui.overlay.ActionBar}
+     */
+    attachActionBar(actionBar) {
+      if (actionBar && typeof actionBar.bindToSelection === "function") {
+        actionBar.bindToSelection(this);
+      }
+      return actionBar;
+    },
+
+    _openColumnFilterPopover(colIdx, anchorBtn) {
+      if (typeof document === "undefined") return;
+      const model = this.getTableModel();
+      if (!model || typeof model.setColumnFilter !== "function") return;
+      if (this.__filterPopoverEl && this.__filterPopoverEl.isConnected) {
+        this.__filterPopoverEl.remove();
+      }
+      const pop = document.createElement("div");
+      pop.className = "ville-table-filter-popover";
+      pop.setAttribute("popover", "auto");
+
+      const title = document.createElement("div");
+      title.className = "ville-table-filter-title";
+      title.textContent = `Filter: ${model.getColumnName(colIdx) || `Col ${colIdx + 1}`}`;
+
+      const input = document.createElement("input");
+      input.type = "search";
+      input.className = "ville-table-filter-input";
+      input.placeholder = "Contains...";
+      const cur = model.getColumnFilter(colIdx);
+      input.value = typeof cur === "string" ? cur : "";
+      input.addEventListener("input", () => {
+        this.setColumnFilter(colIdx, input.value);
+      });
+
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "ville-table-filter-clear";
+      clearBtn.textContent = "Clear";
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        this.setColumnFilter(colIdx, null);
+        if (typeof pop.hidePopover === "function") {
+          try {
+            pop.hidePopover();
+          } catch (_) {}
+        }
+      });
+
+      pop.appendChild(title);
+      pop.appendChild(input);
+      pop.appendChild(clearBtn);
+      document.body.appendChild(pop);
+      this.__filterPopoverEl = pop;
+
+      if (anchorBtn && typeof anchorBtn.getBoundingClientRect === "function") {
+        const rect = anchorBtn.getBoundingClientRect();
+        pop.style.position = "fixed";
+        pop.style.top = `${Math.round(rect.bottom + 6)}px`;
+        pop.style.left = `${Math.round(Math.max(8, rect.left - 80))}px`;
+        pop.style.margin = "0";
+      }
+      if (typeof pop.showPopover === "function") {
+        try {
+          pop.showPopover();
+        } catch (_) {}
+      }
+      input.focus();
+    },
+
+    _onHeaderDragStart(e) {
+      if (!this.getReorderableColumns()) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const th = target && typeof target.closest === "function" ? target.closest("th[data-vis-index]") : null;
+      if (!th) return;
+      const fromVis = Number(th.getAttribute("data-vis-index"));
+      this.__dragColState = { fromVis, originalOrder: this.getColumnOrder() };
+      if (nativeEvt && nativeEvt.dataTransfer) {
+        nativeEvt.dataTransfer.effectAllowed = "move";
+        try {
+          nativeEvt.dataTransfer.setData("text/plain", String(fromVis));
+        } catch (_) {}
+      }
+      th.setAttribute("data-dragging", "true");
+    },
+
+    _onHeaderDragOver(e) {
+      if (!this.getReorderableColumns() || !this.__dragColState) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      if (target && typeof target.closest === "function" && target.closest("th[data-vis-index]")) {
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      }
+    },
+
+    _onHeaderDrop(e) {
+      if (!this.getReorderableColumns() || !this.__dragColState) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const th = target && typeof target.closest === "function" ? target.closest("th[data-vis-index]") : null;
+      if (!th) return;
+      if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      const toVis = Number(th.getAttribute("data-vis-index"));
+      const fromVis = this.__dragColState.fromVis;
+      this.__dragColState = null;
+      this.moveColumn(fromVis, toVis);
+    },
+
+    _onHeaderDragEnd() {
+      this.__dragColState = null;
+    },
+
     /**
      * Generates the inline SVG markup for the built-in Empty State icon (`this.getEmptyIcon()`).
      *
@@ -73261,6 +73873,8 @@ ville.Class.define("ville.ui.table.Table", {
       this.__modelListenerIds = [];
       this.__selectedRowIndices.clear();
       this.__hiddenColumns.clear();
+      this.__expandedRows.clear();
+      this.__columnOrder = null;
       this.__scrollTop = 0;
 
       if (value) {
@@ -73460,7 +74074,12 @@ ville.Class.define("ville.ui.table.Table", {
       if (tcm && tcm.getOverallColumnCount() !== totalCols) {
         tcm.init(totalCols, this);
       }
-      const orderedVisible = tcm ? tcm.getVisibleColumns() : [];
+      const orderedVisible =
+        Array.isArray(this.__columnOrder) && this.__columnOrder.length === totalCols
+          ? this.__columnOrder
+          : tcm
+            ? tcm.getVisibleColumns()
+            : [];
       const visibleCols = [];
       if (orderedVisible.length > 0) {
         for (const c of orderedVisible) {
@@ -73538,6 +74157,24 @@ ville.Class.define("ville.ui.table.Table", {
           : rowCount;
       const sortCol = model.getSortColumnIndex();
       const sortAsc = model.isSortAscending();
+      const sortDescriptors =
+        typeof model.getSortDescriptors === "function" ? model.getSortDescriptors() : [];
+      const expandable = Boolean(this.getExpandableRows());
+      const filterable = Boolean(this.getFilterableColumns());
+      const reorderable = Boolean(this.getReorderableColumns());
+      const totalColSpan = Math.max(1, visibleCols.length + (expandable ? 1 : 0));
+
+      // Sync built-in pagination widget when `pageSize` is configured
+      const pageSize = this.getPageSize();
+      const isPaginated = Boolean(pageSize && pageSize > 0);
+      if (isPaginated && this.__paginationWidget) {
+        const totalPages = this.getTotalPages();
+        const clampedPage = Math.max(1, Math.min(totalPages, this.getCurrentPage() || 1));
+        this.__paginationWidget.setTotal(totalPages);
+        if (this.__paginationWidget.getValue() !== clampedPage) {
+          this.__paginationWidget.setValue(clampedPage);
+        }
+      }
 
       const escape = (str) =>
         String(str ?? "")
@@ -73587,20 +74224,27 @@ ville.Class.define("ville.ui.table.Table", {
         parts.push(`<thead class="${theadCls}" data-sticky="true">`);
         parts.push(`<tr class="${trCls}"${rowBorderAttr}>`);
 
+        if (expandable) {
+          parts.push(
+            `<th scope="col" class="${thCls} ville-table-expand-th"${colBorderAttr} aria-label="Expand row" style="width:36px;min-width:36px;"></th>`
+          );
+        }
+
         for (let v = 0; v < visibleCols.length; v++) {
           const c = visibleCols[v];
           const colName = model.getColumnName(c) || "";
           const sortable = model.isColumnSortable(c);
           const editable = model.isColumnEditable(c);
-          const isSorted = sortCol === c;
+          const descIdx = sortDescriptors.findIndex((d) => d.columnIndex === c);
+          const isSorted = descIdx !== -1 || sortCol === c;
+          const colAsc = descIdx !== -1 ? sortDescriptors[descIdx].ascending : sortAsc;
           const ariaSort = isSorted
-            ? ` aria-sort="${sortAsc ? "ascending" : "descending"}"`
+            ? ` aria-sort="${colAsc ? "ascending" : "descending"}"`
             : "";
+          const sortOrderSuffix = sortDescriptors.length > 1 && descIdx !== -1 ? String(descIdx + 1) : "";
           const sortIndicator = sortable
             ? isSorted
-              ? sortAsc
-                ? " ▲"
-                : " ▼"
+              ? (colAsc ? " ▲" : " ▼") + sortOrderSuffix
               : " ⇅"
             : "";
           const editBadge = editable ? " ✎" : "";
@@ -73637,7 +74281,7 @@ ville.Class.define("ville.ui.table.Table", {
             name: colName,
             editable,
             sorted: isSorted,
-            sortedAscending: sortAsc
+            sortedAscending: colAsc
           };
           const headerLabelHtml =
             headerRenderer && typeof headerRenderer.createHeaderCellHtml === "function"
@@ -73647,14 +74291,23 @@ ville.Class.define("ville.ui.table.Table", {
             headerRenderer && typeof headerRenderer.getToolTip === "function" && headerRenderer.getToolTip()
               ? ` title="${escape(headerRenderer.getToolTip())}"`
               : "";
+          const activeFilter =
+            filterable && typeof model.getColumnFilter === "function" ? model.getColumnFilter(c) : null;
+          const filterBtnHtml = filterable
+            ? `<button type="button" class="ville-table-col-filter-btn" data-filter-col="${c}" data-active="${
+                activeFilter ? "true" : "false"
+              }" aria-label="Filter ${escape(colName)}">⧩</button>`
+            : "";
+          const dragAttr = reorderable ? ' draggable="true" data-reorderable="true"' : "";
 
           parts.push(
-            `<th scope="col" class="${thCls}" data-col-index="${c}" data-vis-index="${v}"${pinAttrs}${
+            `<th scope="col" class="${thCls}" data-col-index="${c}" data-vis-index="${v}"${pinAttrs}${dragAttr}${
               sortable ? ' data-sortable="true" tabindex="0"' : ""
             }${colBorderAttr}${ariaSort}${headerToolTip} style="text-align:${align};${widthStyle}${pinStyles}${cursorStyle}">` +
               headerLabelHtml +
               `<span class="ville-simpletable-sort-icon" aria-hidden="true">${sortIndicator}</span>` +
-              `<span class="ville-table-col-resizer" data-resize-col="${c}" style="position:absolute;top:0;right:0;bottom:0;width:6px;cursor:col-resize;"></span>` +
+              filterBtnHtml +
+              `<span class="ville-table-col-resizer" data-resize-col="${c}" title="Drag to resize, double-click to auto-fit" style="position:absolute;top:0;right:0;bottom:0;width:6px;cursor:col-resize;"></span>` +
             `</th>`
           );
         }
@@ -73670,39 +74323,62 @@ ville.Class.define("ville.ui.table.Table", {
       const isRemoteModel = typeof model.prefetchRows === "function";
       const useTier2 = rowCount >= threshold || isRemoteModel;
 
-      let startRow = 0;
-      let endRow = rowCount;
+      const pageRange = this.getVisibleRowRange();
+      let startRow = pageRange.startRow;
+      let endRow = pageRange.endRow;
 
-      if (rowCount === 0 || visibleCols.length === 0) {
-        const isBusyRemote =
-          isRemoteModel &&
-          typeof model.getBusy === "function" &&
-          model.getBusy();
-        const iconSvg = this._getEmptyStateIconSvg();
-        const emptyTitle = escape(
-          isBusyRemote
-            ? "Loading remote dataset..."
-            : this.getEmptyTitle() || "No records found"
-        );
-        const emptySub =
-          !isBusyRemote && this.getEmptySubtitle()
-            ? `<div class="ville-table-empty-subtitle">${escape(
-                this.getEmptySubtitle()
-              )}</div>`
-            : "";
+      if (this.getLoading()) {
         parts.push(
-          `<tr class="ville-table-empty-row">` +
-            `<td colspan="${Math.max(1, visibleCols.length)}" class="ville-table-empty-cell">` +
-              `<div class="ville-table-empty-state">` +
-                `<div class="ville-table-empty-icon-box">${iconSvg}</div>` +
-                `<div class="ville-table-empty-title">${emptyTitle}</div>` +
-                `${emptySub}` +
+          `<tr class="ville-table-loading-row">` +
+            `<td colspan="${totalColSpan}" class="ville-table-empty-cell">` +
+              `<div class="ville-table-loading-state" role="status" aria-live="polite">` +
+                `<span class="ville-table-loading-spinner" aria-hidden="true"></span>` +
+                `<span>Loading data...</span>` +
               `</div>` +
             `</td>` +
           `</tr>`
         );
+      } else if (rowCount === 0 || visibleCols.length === 0) {
+        const isBusyRemote =
+          isRemoteModel &&
+          typeof model.getBusy === "function" &&
+          model.getBusy();
+        if (this.__emptyWidget && !isBusyRemote && ville.html && ville.html.Serializer) {
+          const customEmptyHtml = ville.html.Serializer.serialize(this.__emptyWidget, {
+            autoInitTheme: false
+          });
+          parts.push(
+            `<tr class="ville-table-empty-row">` +
+              `<td colspan="${totalColSpan}" class="ville-table-empty-cell">${customEmptyHtml}</td>` +
+            `</tr>`
+          );
+        } else {
+          const iconSvg = this._getEmptyStateIconSvg();
+          const emptyTitle = escape(
+            isBusyRemote
+              ? "Loading remote dataset..."
+              : this.getEmptyTitle() || "No records found"
+          );
+          const emptySub =
+            !isBusyRemote && this.getEmptySubtitle()
+              ? `<div class="ville-table-empty-subtitle">${escape(
+                  this.getEmptySubtitle()
+                )}</div>`
+              : "";
+          parts.push(
+            `<tr class="ville-table-empty-row">` +
+              `<td colspan="${totalColSpan}" class="ville-table-empty-cell">` +
+                `<div class="ville-table-empty-state">` +
+                  `<div class="ville-table-empty-icon-box">${iconSvg}</div>` +
+                  `<div class="ville-table-empty-title">${emptyTitle}</div>` +
+                  `${emptySub}` +
+                `</div>` +
+              `</td>` +
+            `</tr>`
+          );
+        }
       } else {
-        if (useTier2) {
+        if (useTier2 && !isPaginated) {
           const vp = this.getChildControl("scroll-viewport", true);
           const vpDom = vp ? vp.getContentElement().getDomElement() : null;
           const scrollTop = vpDom ? vpDom.scrollTop : this.__scrollTop;
@@ -73722,17 +74398,19 @@ ville.Class.define("ville.ui.table.Table", {
           model.prefetchRows(startRow, Math.max(startRow, endRow - 1));
         }
 
-        if (useTier2 && startRow > 0) {
+        if (useTier2 && !isPaginated && startRow > 0) {
           parts.push(
             `<tr class="ville-table-spacer-top" aria-hidden="true" style="height:${
               startRow * rowH
-            }px;"><td colspan="${Math.max(1, visibleCols.length)}" style="padding:0;border:0;"></td></tr>`
+            }px;"><td colspan="${totalColSpan}" style="padding:0;border:0;"></td></tr>`
           );
         }
 
         const rowClassCb = this.getRowClassCallback();
+        const detailRenderer = this.getRowDetailRenderer();
         for (let r = startRow; r < endRow; r++) {
           const isSelected = this.__selectedRowIndices.has(r);
+          const isExpanded = expandable && this.__expandedRows.has(r);
           const rowLoaded =
             !isRemoteModel ||
             typeof model.isRowLoaded !== "function" ||
@@ -73741,7 +74419,7 @@ ville.Class.define("ville.ui.table.Table", {
             ? ' data-selected="true" aria-selected="true"'
             : ' aria-selected="false"';
           const loadingAttr = !rowLoaded ? ' data-loading="true"' : "";
-          const cvStyle = useTier2
+          const cvStyle = useTier2 && !isPaginated
             ? `height:${rowH}px;`
             : `content-visibility:auto;contain-intrinsic-size:auto ${rowH}px;`;
           let extraRowCls = "";
@@ -73759,6 +74437,18 @@ ville.Class.define("ville.ui.table.Table", {
           parts.push(
             `<tr class="${trCls}${extraRowCls}" data-row-index="${r}" tabindex="0"${rowBorderAttr}${hoverAttr}${stripedAttr}${selAttr}${loadingAttr} style="${cvStyle}">`
           );
+
+          if (expandable) {
+            parts.push(
+              `<td class="${tdCls} ville-table-expand-td"${colBorderAttr} style="width:36px;text-align:center;">` +
+                `<button type="button" class="ville-table-expand-btn" data-expand-row="${r}" aria-expanded="${
+                  isExpanded ? "true" : "false"
+                }" aria-label="${isExpanded ? "Collapse" : "Expand"} row ${r + 1}">${
+                  isExpanded ? "▾" : "▸"
+                }</button>` +
+              `</td>`
+            );
+          }
 
           for (let v = 0; v < visibleCols.length; v++) {
             const c = visibleCols[v];
@@ -73844,13 +74534,36 @@ ville.Class.define("ville.ui.table.Table", {
           }
 
           parts.push(`</tr>`);
+
+          if (isExpanded) {
+            let detailHtml = "";
+            if (typeof detailRenderer === "function") {
+              const rowMap =
+                typeof model.getRowDataAsMap === "function"
+                  ? model.getRowDataAsMap(r)
+                  : model.getRowData(r);
+              const rendered = detailRenderer(rowMap, r, this);
+              if (rendered && typeof rendered.getContentElement === "function" && ville.html && ville.html.Serializer) {
+                detailHtml = ville.html.Serializer.serialize(rendered, { autoInitTheme: false });
+              } else if (rendered instanceof ville.html.Element && ville.html && ville.html.Serializer) {
+                detailHtml = ville.html.Serializer.serialize(rendered, { autoInitTheme: false });
+              } else if (rendered != null) {
+                detailHtml = escape(String(rendered));
+              }
+            }
+            parts.push(
+              `<tr class="ville-table-detail-row" data-detail-for="${r}">` +
+                `<td colspan="${totalColSpan}" class="ville-table-detail-cell">${detailHtml}</td>` +
+              `</tr>`
+            );
+          }
         }
 
-        if (useTier2 && endRow < rowCount) {
+        if (useTier2 && !isPaginated && endRow < rowCount) {
           parts.push(
             `<tr class="ville-table-spacer-bottom" aria-hidden="true" style="height:${
               (rowCount - endRow) * rowH
-            }px;"><td colspan="${Math.max(1, visibleCols.length)}" style="padding:0;border:0;"></td></tr>`
+            }px;"><td colspan="${totalColSpan}" style="padding:0;border:0;"></td></tr>`
           );
         }
       }
@@ -73976,13 +74689,31 @@ ville.Class.define("ville.ui.table.Table", {
         return;
       }
 
+      const expandBtn = target.closest("[data-expand-row]");
+      if (expandBtn) {
+        const expRow = Number(expandBtn.getAttribute("data-expand-row"));
+        this.toggleRowExpanded(expRow);
+        return;
+      }
+
+      const filterBtn = target.closest("[data-filter-col]");
+      if (filterBtn) {
+        const fCol = Number(filterBtn.getAttribute("data-filter-col"));
+        this._openColumnFilterPopover(fCol, /** @type {HTMLElement} */ (filterBtn));
+        return;
+      }
+
       const th = target.closest("th[data-col-index]");
       if (th) {
         const colIdx = Number(th.getAttribute("data-col-index"));
         if (model.isColumnSortable(colIdx)) {
-          const nextAsc =
-            model.getSortColumnIndex() === colIdx ? !model.isSortAscending() : true;
-          model.sortByColumn(colIdx, nextAsc);
+          if (this.getMultiSort() && typeof model.toggleSortColumn === "function") {
+            model.toggleSortColumn(colIdx, Boolean(nativeEvt && nativeEvt.shiftKey));
+          } else {
+            const nextAsc =
+              model.getSortColumnIndex() === colIdx ? !model.isSortAscending() : true;
+            model.sortByColumn(colIdx, nextAsc);
+          }
         }
         return;
       }
@@ -74018,12 +74749,12 @@ ville.Class.define("ville.ui.table.Table", {
           this.__selectedRowIndices.add(rowIdx);
         }
 
-        this._renderTableDom();
+        const selIndices = this.getSelectedRowIndices();
+        this.setSelectedRowIndices(selIndices);
         const rowData =
           typeof model.getRowDataAsMap === "function"
             ? model.getRowDataAsMap(rowIdx)
             : model.getRowData(rowIdx);
-        const selIndices = this.getSelectedRowIndices();
         this.fireDataEvent("rowSelect", {
           rowIndex: rowIdx,
           rowData,
@@ -74090,6 +74821,13 @@ ville.Class.define("ville.ui.table.Table", {
       const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
       const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
       if (!target || typeof target.closest !== "function") return;
+
+      const resizerHandle = target.closest("[data-resize-col]");
+      if (resizerHandle) {
+        const rCol = Number(resizerHandle.getAttribute("data-resize-col"));
+        this.autoFitColumn(rCol);
+        return;
+      }
 
       const td = /** @type {HTMLElement|null} */ (
         target.closest("td[data-row-index][data-col-index]")
@@ -74218,6 +74956,14 @@ ville.Class.define("ville.ui.table.Table", {
 
       const key = typeof e.getKey === "function" ? e.getKey() : nativeEvt.key;
 
+      if (key === "Escape" && this.__dragColState) {
+        if (this.__dragColState.originalOrder) {
+          this.setColumnOrder(this.__dragColState.originalOrder);
+        }
+        this.__dragColState = null;
+        return;
+      }
+
       const th = target.closest("th[data-col-index]");
       if (th && (key === "Enter" || key === " " || key === "Spacebar")) {
         if (typeof e.preventDefault === "function") e.preventDefault();
@@ -74286,6 +75032,14 @@ ville.Class.define("ville.ui.table.Table", {
       this.__colMenuPopoverEl.remove();
       this.__colMenuPopoverEl = null;
     }
+    if (this.__filterPopoverEl && this.__filterPopoverEl.isConnected) {
+      this.__filterPopoverEl.remove();
+      this.__filterPopoverEl = null;
+    }
+    this.__expandedRows = null;
+    this.__columnOrder = null;
+    this.__emptyWidget = null;
+    this.__dragColState = null;
     if (this.__vendorThemeListenerId) {
       ville.ui.theme.manager.Meta.getInstance().removeListenerById(
         this.__vendorThemeListenerId
@@ -76519,6 +77273,8 @@ ville.Class.define("ville.ui.tree.Tree", {
     this.__nodeByHash = new Map();
     this.__selectedNodes = [];
     this.__anchorNode = null;
+    this.__filterVisibleSet = null;
+    this.__dragSourceNode = null;
 
     const el = this.getContentElement();
     el.setAttributes({
@@ -76528,6 +77284,11 @@ ville.Class.define("ville.ui.tree.Tree", {
     });
     el.addListener("click", this._onTreeClick, this);
     el.addListener("keydown", this._onKeyDown, this);
+    el.addListener("dragstart", this._onDragStart, this);
+    el.addListener("dragover", this._onDragOver, this);
+    el.addListener("dragleave", this._onDragLeave, this);
+    el.addListener("drop", this._onDrop, this);
+    el.addListener("dragend", this._onDragEnd, this);
 
     if (rootOrItems instanceof ville.ui.tree.TreeFolder) {
       this.setRoot(rootOrItems);
@@ -76541,7 +77302,13 @@ ville.Class.define("ville.ui.tree.Tree", {
     changeSelection: "ville.event.type.Data",
 
     /** Fired when a node is clicked or toggled. Data: `{ node, value, open }` */
-    nodeClick: "ville.event.type.Data"
+    nodeClick: "ville.event.type.Data",
+
+    /** Fired after an async lazy branch finishes loading children (`v1.1` Sprint 5). Data: `{ node, children }` */
+    branchLoaded: "ville.event.type.Data",
+
+    /** Fired after a node is moved via drag-and-drop or `moveNode()` (`v1.1` Sprint 5). Data: `{ source, target, position }` */
+    nodeDrop: "ville.event.type.Data"
   },
 
   properties: {
@@ -76594,6 +77361,30 @@ ville.Class.define("ville.ui.tree.Tree", {
       nullable: true,
       init: null,
       apply: "_applyHighlightQuery"
+    },
+
+    /** Built-in tree filter substring (non-destructively shows matching nodes & ancestors — `v1.1` Sprint 5). */
+    filterText: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyFilterText",
+      event: "changeFilterText"
+    },
+
+    /** Optional async loader `async (folderNode) => Array<Object|TreeFolder|TreeFile>` for lazy branches. */
+    loadChildren: {
+      check: "Function",
+      nullable: true,
+      init: null
+    },
+
+    /** Enable native HTML5 drag-and-drop node reordering and reparenting (`v1.1` Sprint 5). */
+    draggableNodes: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTreeRender",
+      event: "changeDraggableNodes"
     }
   },
 
@@ -76628,47 +77419,192 @@ ville.Class.define("ville.ui.tree.Tree", {
      * @param {Array<Object>} items
      * @returns {this}
      */
+    _buildNodeFromSpec(raw) {
+      if (raw instanceof ville.ui.tree.TreeFolder) return raw;
+      const hasChildren = Array.isArray(raw.children) && raw.children.length > 0;
+      const isFolder =
+        raw.isFolder !== undefined ? Boolean(raw.isFolder) : hasChildren || Boolean(raw.lazy);
+      const node = isFolder
+        ? new ville.ui.tree.TreeFolder(
+            raw.label || raw.text || "",
+            raw.icon || "FOLDER",
+            raw.model !== undefined ? raw.model : raw.value
+          )
+        : new ville.ui.tree.TreeFile(
+            raw.label || raw.text || "",
+            raw.icon || "FILE",
+            raw.model !== undefined ? raw.model : raw.value
+          );
+      if (raw.value !== undefined && raw.value !== null) {
+        node.setValue(String(raw.value));
+      }
+      if (isFolder && raw.lazy) {
+        node.setLazy(true);
+      }
+      if (raw.open || raw.opened) {
+        node.setOpen(true);
+      }
+      if (hasChildren) {
+        for (const childRaw of raw.children) {
+          node.add(this._buildNodeFromSpec(childRaw));
+        }
+      }
+      return node;
+    },
+
     setItems(items) {
       const virtualRoot = new ville.ui.tree.TreeFolder("Root");
       virtualRoot.setOpen(true);
 
-      const buildNode = (raw) => {
-        const hasChildren = Array.isArray(raw.children) && raw.children.length > 0;
-        const isFolder = raw.isFolder !== undefined ? Boolean(raw.isFolder) : hasChildren;
-        const node = isFolder
-          ? new ville.ui.tree.TreeFolder(
-              raw.label || raw.text || "",
-              raw.icon || "FOLDER",
-              raw.model !== undefined ? raw.model : raw.value
-            )
-          : new ville.ui.tree.TreeFile(
-              raw.label || raw.text || "",
-              raw.icon || "FILE",
-              raw.model !== undefined ? raw.model : raw.value
-            );
-        if (raw.value !== undefined && raw.value !== null) {
-          node.setValue(String(raw.value));
-        }
-        if (raw.open || raw.opened) {
-          node.setOpen(true);
-        }
-        if (hasChildren) {
-          for (const childRaw of raw.children) {
-            node.add(buildNode(childRaw));
-          }
-        }
-        return node;
-      };
-
       if (Array.isArray(items)) {
         for (const item of items) {
-          virtualRoot.add(buildNode(item));
+          virtualRoot.add(this._buildNodeFromSpec(item));
         }
       }
 
       this.setHideRoot(true);
       this.setRoot(virtualRoot);
       return this;
+    },
+
+    /**
+     * Expands a folder node, awaiting `loadChildren(folder)` automatically if `folder.getLazy()`
+     * is `true` and the branch has not been loaded yet (`v1.1` Sprint 5).
+     *
+     * @param {ville.ui.tree.TreeFolder} folder
+     * @returns {Promise<Array<ville.ui.tree.TreeFolder|ville.ui.tree.TreeFile>>}
+     */
+    async expandNode(folder) {
+      if (!folder || !folder.isFolder()) return [];
+      folder.setOpen(true);
+      const loader = this.getLoadChildren();
+      if (folder.getLazy() && !folder.getLoaded() && !folder.getLoading() && typeof loader === "function") {
+        folder.setLoading(true);
+        this._renderTreeDom();
+        try {
+          const result = await loader(folder);
+          const built = [];
+          if (Array.isArray(result)) {
+            for (const spec of result) {
+              if (!spec) continue;
+              const childNode = this._buildNodeFromSpec(spec);
+              folder.add(childNode);
+              built.push(childNode);
+            }
+          }
+          folder.setLoaded(true);
+          folder.setLoading(false);
+          this._renderTreeDom();
+          this.fireDataEvent("branchLoaded", { node: folder, children: built });
+          return built;
+        } catch (err) {
+          folder.setLoading(false);
+          this._renderTreeDom();
+          throw err;
+        }
+      }
+      this._renderTreeDom();
+      return folder.getChildren();
+    },
+
+    /**
+     * Non-destructively filters tree nodes by substring or predicate `(node) => boolean`,
+     * keeping matching nodes and their ancestor branches visible (`v1.1` Sprint 5).
+     *
+     * @param {string|Function|null} queryOrPredicate
+     * @returns {Array<ville.ui.tree.TreeFolder|ville.ui.tree.TreeFile>} Matched nodes.
+     */
+    filterTreeData(queryOrPredicate) {
+      const root = this.getRoot();
+      if (!queryOrPredicate || (typeof queryOrPredicate === "string" && queryOrPredicate.trim() === "")) {
+        this.__filterVisibleSet = null;
+        if (this.getFilterText() !== null) {
+          this.setFilterText(null);
+        } else {
+          this._renderTreeDom();
+        }
+        return [];
+      }
+
+      const predicate =
+        typeof queryOrPredicate === "function"
+          ? queryOrPredicate
+          : (node) =>
+              String(node.getLabel() || "")
+                .toLowerCase()
+                .includes(String(queryOrPredicate).trim().toLowerCase());
+
+      const visibleSet = new Set();
+      const matched = [];
+      const inspect = (node) => {
+        if (!node) return false;
+        const selfMatch = !(node === root && this.getHideRoot()) && Boolean(predicate(node));
+        if (selfMatch) matched.push(node);
+        let childMatch = false;
+        for (const child of node.getChildren()) {
+          if (inspect(child)) childMatch = true;
+        }
+        if (selfMatch || childMatch) {
+          visibleSet.add(node);
+          return true;
+        }
+        return false;
+      };
+      inspect(root);
+      this.__filterVisibleSet = visibleSet;
+      if (typeof queryOrPredicate === "string" && this.getFilterText() !== queryOrPredicate) {
+        this.setFilterText(queryOrPredicate);
+      } else {
+        this._renderTreeDom();
+      }
+      return matched;
+    },
+
+    _applyFilterText(value) {
+      if (!value || !String(value).trim()) {
+        this.__filterVisibleSet = null;
+        this._renderTreeDom();
+        return;
+      }
+      this.filterTreeData(String(value));
+    },
+
+    /**
+     * Moves `sourceNode` relative to `targetNode` (`"before"`, `"inside"`, or `"after"`) with
+     * cycle protection, firing `nodeDrop` on success (`v1.1` Sprint 5).
+     *
+     * @param {ville.ui.tree.TreeFolder} sourceNode
+     * @param {ville.ui.tree.TreeFolder} targetNode
+     * @param {"before"|"inside"|"after"} [position="inside"]
+     * @returns {boolean} `true` if moved, `false` if rejected (same node or cyclic drop).
+     */
+    moveNode(sourceNode, targetNode, position = "inside") {
+      if (!sourceNode || !targetNode || sourceNode === targetNode) return false;
+      if (typeof targetNode.isDescendantOf === "function" && targetNode.isDescendantOf(sourceNode)) {
+        return false;
+      }
+
+      const oldParent = sourceNode.getParent();
+      if (!oldParent) return false;
+
+      if (position === "inside") {
+        if (!targetNode.isFolder()) return false;
+        oldParent.remove(sourceNode);
+        targetNode.add(sourceNode);
+        targetNode.setOpen(true);
+      } else {
+        const targetParent = targetNode.getParent();
+        if (!targetParent) return false;
+        oldParent.remove(sourceNode);
+        const siblings = targetParent.getChildren();
+        const targetIdx = siblings.indexOf(targetNode);
+        const insertIdx = position === "before" ? targetIdx : targetIdx + 1;
+        targetParent.insertAt(sourceNode, insertIdx);
+      }
+
+      this._renderTreeDom();
+      this.fireDataEvent("nodeDrop", { source: sourceNode, target: targetNode, position });
+      return true;
     },
 
     /**
@@ -76758,21 +77694,28 @@ ville.Class.define("ville.ui.tree.Tree", {
         ? "m_dc283425 mantine-Tree-label ville-tree-label"
         : "ville-tree-label";
 
+      const filterSet = this.__filterVisibleSet;
+      const draggable = Boolean(this.getDraggableNodes());
+
       const renderNodeHtml = (node, level) => {
+        if (filterSet && !filterSet.has(node)) return "";
         const hash = node.toHashCode();
         this.__nodeByHash.set(hash, node);
 
         const isFolder = node.isFolder();
-        const isOpen = isFolder && node.getOpen();
+        const isLazyUnloaded = isFolder && node.getLazy() && !node.getLoaded();
+        const isLoading = isFolder && node.getLoading();
+        const isOpen = isFolder && (Boolean(filterSet) || node.getOpen());
         const isSelected = this.__selectedNodes.includes(node);
         const children = node.getChildren();
+        const hasBranchToggle = isFolder && (children.length > 0 || isLazyUnloaded);
 
-        const chevronGlyphKey = isFolder
-          ? children.length > 0
-            ? isOpen
+        const chevronGlyphKey = hasBranchToggle
+          ? isLoading
+            ? "SPINNER"
+            : isOpen
               ? "CHEVRON_DOWN"
               : "CHEVRON_RIGHT"
-            : null
           : null;
         const chevronGlyph =
           chevronGlyphKey && ville.ui.icon.Default.GLYPHS
@@ -76783,7 +77726,7 @@ ville.Class.define("ville.ui.tree.Tree", {
               chevronGlyph.viewBox || "0 0 15 15"
             }" fill="${chevronGlyph.fill || "none"}" stroke="${
               chevronGlyph.stroke || "none"
-            }" aria-hidden="true">${chevronGlyph.markup || ""}</svg>`
+            }"${isLoading ? ' class="ville-tree-loading-spinner"' : ""} aria-hidden="true">${chevronGlyph.markup || ""}</svg>`
           : "";
 
         const iconGlyph = isFolder
@@ -76806,23 +77749,28 @@ ville.Class.define("ville.ui.tree.Tree", {
         const ariaExpanded = isFolder
           ? ` aria-expanded="${isOpen ? "true" : "false"}"`
           : "";
+        const ariaBusy = isLoading ? ' aria-busy="true"' : "";
+        const dragAttr = draggable ? ' draggable="true"' : "";
         const selAttr = isSelected ? ' data-selected="true"' : "";
 
         let subtreeHtml = "";
         if (isFolder && isOpen && children.length > 0) {
           const childParts = [];
           for (let i = 0; i < children.length; i++) {
-            childParts.push(renderNodeHtml(children[i], level + 1));
+            const part = renderNodeHtml(children[i], level + 1);
+            if (part) childParts.push(part);
           }
-          subtreeHtml = `<ul role="group" class="${subtreeCls}">${childParts.join(
-            ""
-          )}</ul>`;
+          if (childParts.length > 0) {
+            subtreeHtml = `<ul role="group" class="${subtreeCls}">${childParts.join(
+              ""
+            )}</ul>`;
+          }
         }
 
         return (
           `<li role="treeitem" class="${nodeCls}" data-node-hash="${hash}" data-level="${level}" aria-selected="${
             isSelected ? "true" : "false"
-          }"${ariaExpanded} style="--label-offset:calc(${level - 1} * 1.25rem);">` +
+          }"${ariaExpanded}${ariaBusy}${dragAttr} style="--label-offset:calc(${level - 1} * 1.25rem);">` +
             `<div class="${labelCls}"${selAttr}>` +
               `<span class="ville-tree-chevron" aria-hidden="true">${chevronHtml}</span>` +
               iconSvgHtml +
@@ -76889,8 +77837,18 @@ ville.Class.define("ville.ui.tree.Tree", {
       const mode = this.getSelectionMode();
       const isMulti = mode === "multi" || mode === "additive";
 
-      if (node.isFolder() && node.hasChildren() && !nativeEvt.shiftKey && !nativeEvt.ctrlKey && !nativeEvt.metaKey) {
-        node.setOpen(!node.getOpen());
+      if (
+        node.isFolder() &&
+        (node.hasChildren() || (node.getLazy() && !node.getLoaded())) &&
+        !nativeEvt.shiftKey &&
+        !nativeEvt.ctrlKey &&
+        !nativeEvt.metaKey
+      ) {
+        if (!node.getOpen()) {
+          this.expandNode(node);
+        } else {
+          node.setOpen(false);
+        }
       }
 
       if (isMulti && nativeEvt.shiftKey && this.__anchorNode) {
@@ -76943,7 +77901,7 @@ ville.Class.define("ville.ui.tree.Tree", {
       if (key === "ArrowRight" && node.isFolder()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
         if (!node.getOpen()) {
-          node.setOpen(true);
+          this.expandNode(node);
         } else if (node.hasChildren()) {
           const firstChild = node.getChildren()[0];
           this.__anchorNode = firstChild;
@@ -77001,6 +77959,66 @@ ville.Class.define("ville.ui.tree.Tree", {
           open: node.getOpen()
         });
       }
+    },
+
+    _onDragStart(e) {
+      if (!this.getDraggableNodes() || !this.getEnabled()) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const li = target && typeof target.closest === "function" ? target.closest("li[data-node-hash]") : null;
+      if (!li) return;
+      const hash = li.getAttribute("data-node-hash");
+      const node = this.__nodeByHash.get(hash);
+      if (!node) return;
+      this.__dragSourceNode = node;
+      if (nativeEvt && nativeEvt.dataTransfer) {
+        nativeEvt.dataTransfer.effectAllowed = "move";
+        try {
+          nativeEvt.dataTransfer.setData("text/plain", hash);
+        } catch (_) {}
+      }
+    },
+
+    _onDragOver(e) {
+      if (!this.getDraggableNodes() || !this.__dragSourceNode) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const labelEl = target && typeof target.closest === "function" ? target.closest(".ville-tree-label") : null;
+      if (!labelEl) return;
+      if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      const rect = labelEl.getBoundingClientRect();
+      const relY = (nativeEvt.clientY - rect.top) / Math.max(1, rect.height);
+      const pos = relY < 0.28 ? "before" : relY > 0.72 ? "after" : "inside";
+      labelEl.setAttribute("data-drop-position", pos);
+    },
+
+    _onDragLeave(e) {
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const labelEl = target && typeof target.closest === "function" ? target.closest(".ville-tree-label") : null;
+      if (labelEl) labelEl.removeAttribute("data-drop-position");
+    },
+
+    _onDrop(e) {
+      if (!this.getDraggableNodes() || !this.__dragSourceNode) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const labelEl = target && typeof target.closest === "function" ? target.closest(".ville-tree-label") : null;
+      const li = target && typeof target.closest === "function" ? target.closest("li[data-node-hash]") : null;
+      if (!li) return;
+      if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      const pos = (labelEl && labelEl.getAttribute("data-drop-position")) || "inside";
+      if (labelEl) labelEl.removeAttribute("data-drop-position");
+      const targetNode = this.__nodeByHash.get(li.getAttribute("data-node-hash"));
+      const src = this.__dragSourceNode;
+      this.__dragSourceNode = null;
+      if (src && targetNode) {
+        this.moveNode(src, targetNode, pos === "inside" && !targetNode.isFolder() ? "after" : pos);
+      }
+    },
+
+    _onDragEnd() {
+      this.__dragSourceNode = null;
     },
 
     // ------------------------------------------------------------------------
@@ -77091,6 +78109,8 @@ ville.Class.define("ville.ui.tree.Tree", {
     this.__nodeByHash = null;
     this.__selectedNodes = null;
     this.__anchorNode = null;
+    this.__filterVisibleSet = null;
+    this.__dragSourceNode = null;
   }
 });
 
@@ -77172,6 +78192,28 @@ ville.Class.define("ville.ui.tree.TreeFolder", {
       check: "String",
       nullable: true,
       init: null
+    },
+
+    /** Whether this folder defers loading its children asynchronously (`v1.1` Sprint 5). */
+    lazy: {
+      check: "Boolean",
+      init: false,
+      apply: "_notifyTree",
+      event: "changeLazy"
+    },
+
+    /** Whether async child loading is currently in progress (`aria-busy="true"`). */
+    loading: {
+      check: "Boolean",
+      init: false,
+      apply: "_notifyTree",
+      event: "changeLoading"
+    },
+
+    /** Whether lazy children have already been fetched once. */
+    loaded: {
+      check: "Boolean",
+      init: false
     }
   },
 
@@ -77206,6 +78248,44 @@ ville.Class.define("ville.ui.tree.TreeFolder", {
       }
       this._notifyTree();
       return this;
+    },
+
+    /**
+     * Inserts a child node at the specified zero-based `index` (`v1.1` Sprint 5 DnD).
+     *
+     * @param {ville.ui.tree.TreeFolder|ville.ui.tree.TreeFile} node
+     * @param {number} index
+     * @returns {this}
+     */
+    insertAt(node, index) {
+      if (!node) return this;
+      const existing = this.__children.indexOf(node);
+      if (existing !== -1) {
+        this.__children.splice(existing, 1);
+      }
+      const pos = Math.max(0, Math.min(this.__children.length, Math.floor(Number(index) || 0)));
+      node.__parentNode = this;
+      this.__children.splice(pos, 0, node);
+      if (existing === -1) {
+        node.addListener("changeNode", this._notifyTree, this);
+      }
+      this._notifyTree();
+      return this;
+    },
+
+    /**
+     * Returns `true` if `ancestor` appears anywhere in this node's parent chain.
+     *
+     * @param {ville.ui.tree.TreeFolder} ancestor
+     * @returns {boolean}
+     */
+    isDescendantOf(ancestor) {
+      let cur = this.__parentNode;
+      while (cur) {
+        if (cur === ancestor) return true;
+        cur = cur.getParent ? cur.getParent() : null;
+      }
+      return false;
     },
 
     /**

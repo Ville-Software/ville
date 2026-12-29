@@ -80,6 +80,28 @@ ville.Class.define("ville.ui.tree.TreeFolder", {
       check: "String",
       nullable: true,
       init: null
+    },
+
+    /** Whether this folder defers loading its children asynchronously (`v1.1` Sprint 5). */
+    lazy: {
+      check: "Boolean",
+      init: false,
+      apply: "_notifyTree",
+      event: "changeLazy"
+    },
+
+    /** Whether async child loading is currently in progress (`aria-busy="true"`). */
+    loading: {
+      check: "Boolean",
+      init: false,
+      apply: "_notifyTree",
+      event: "changeLoading"
+    },
+
+    /** Whether lazy children have already been fetched once. */
+    loaded: {
+      check: "Boolean",
+      init: false
     }
   },
 
@@ -114,6 +136,44 @@ ville.Class.define("ville.ui.tree.TreeFolder", {
       }
       this._notifyTree();
       return this;
+    },
+
+    /**
+     * Inserts a child node at the specified zero-based `index` (`v1.1` Sprint 5 DnD).
+     *
+     * @param {ville.ui.tree.TreeFolder|ville.ui.tree.TreeFile} node
+     * @param {number} index
+     * @returns {this}
+     */
+    insertAt(node, index) {
+      if (!node) return this;
+      const existing = this.__children.indexOf(node);
+      if (existing !== -1) {
+        this.__children.splice(existing, 1);
+      }
+      const pos = Math.max(0, Math.min(this.__children.length, Math.floor(Number(index) || 0)));
+      node.__parentNode = this;
+      this.__children.splice(pos, 0, node);
+      if (existing === -1) {
+        node.addListener("changeNode", this._notifyTree, this);
+      }
+      this._notifyTree();
+      return this;
+    },
+
+    /**
+     * Returns `true` if `ancestor` appears anywhere in this node's parent chain.
+     *
+     * @param {ville.ui.tree.TreeFolder} ancestor
+     * @returns {boolean}
+     */
+    isDescendantOf(ancestor) {
+      let cur = this.__parentNode;
+      while (cur) {
+        if (cur === ancestor) return true;
+        cur = cur.getParent ? cur.getParent() : null;
+      }
+      return false;
     },
 
     /**

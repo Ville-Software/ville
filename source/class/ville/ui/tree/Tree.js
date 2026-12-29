@@ -27,6 +27,8 @@ ville.Class.define("ville.ui.tree.Tree", {
     this.__nodeByHash = new Map();
     this.__selectedNodes = [];
     this.__anchorNode = null;
+    this.__filterVisibleSet = null;
+    this.__dragSourceNode = null;
 
     const el = this.getContentElement();
     el.setAttributes({
@@ -36,6 +38,11 @@ ville.Class.define("ville.ui.tree.Tree", {
     });
     el.addListener("click", this._onTreeClick, this);
     el.addListener("keydown", this._onKeyDown, this);
+    el.addListener("dragstart", this._onDragStart, this);
+    el.addListener("dragover", this._onDragOver, this);
+    el.addListener("dragleave", this._onDragLeave, this);
+    el.addListener("drop", this._onDrop, this);
+    el.addListener("dragend", this._onDragEnd, this);
 
     if (rootOrItems instanceof ville.ui.tree.TreeFolder) {
       this.setRoot(rootOrItems);
@@ -49,7 +56,13 @@ ville.Class.define("ville.ui.tree.Tree", {
     changeSelection: "ville.event.type.Data",
 
     /** Fired when a node is clicked or toggled. Data: `{ node, value, open }` */
-    nodeClick: "ville.event.type.Data"
+    nodeClick: "ville.event.type.Data",
+
+    /** Fired after an async lazy branch finishes loading children (`v1.1` Sprint 5). Data: `{ node, children }` */
+    branchLoaded: "ville.event.type.Data",
+
+    /** Fired after a node is moved via drag-and-drop or `moveNode()` (`v1.1` Sprint 5). Data: `{ source, target, position }` */
+    nodeDrop: "ville.event.type.Data"
   },
 
   properties: {
@@ -102,6 +115,30 @@ ville.Class.define("ville.ui.tree.Tree", {
       nullable: true,
       init: null,
       apply: "_applyHighlightQuery"
+    },
+
+    /** Built-in tree filter substring (non-destructively shows matching nodes & ancestors — `v1.1` Sprint 5). */
+    filterText: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyFilterText",
+      event: "changeFilterText"
+    },
+
+    /** Optional async loader `async (folderNode) => Array<Object|TreeFolder|TreeFile>` for lazy branches. */
+    loadChildren: {
+      check: "Function",
+      nullable: true,
+      init: null
+    },
+
+    /** Enable native HTML5 drag-and-drop node reordering and reparenting (`v1.1` Sprint 5). */
+    draggableNodes: {
+      check: "Boolean",
+      init: false,
+      apply: "_scheduleTreeRender",
+      event: "changeDraggableNodes"
     }
   },
 
@@ -136,47 +173,192 @@ ville.Class.define("ville.ui.tree.Tree", {
      * @param {Array<Object>} items
      * @returns {this}
      */
+    _buildNodeFromSpec(raw) {
+      if (raw instanceof ville.ui.tree.TreeFolder) return raw;
+      const hasChildren = Array.isArray(raw.children) && raw.children.length > 0;
+      const isFolder =
+        raw.isFolder !== undefined ? Boolean(raw.isFolder) : hasChildren || Boolean(raw.lazy);
+      const node = isFolder
+        ? new ville.ui.tree.TreeFolder(
+            raw.label || raw.text || "",
+            raw.icon || "FOLDER",
+            raw.model !== undefined ? raw.model : raw.value
+          )
+        : new ville.ui.tree.TreeFile(
+            raw.label || raw.text || "",
+            raw.icon || "FILE",
+            raw.model !== undefined ? raw.model : raw.value
+          );
+      if (raw.value !== undefined && raw.value !== null) {
+        node.setValue(String(raw.value));
+      }
+      if (isFolder && raw.lazy) {
+        node.setLazy(true);
+      }
+      if (raw.open || raw.opened) {
+        node.setOpen(true);
+      }
+      if (hasChildren) {
+        for (const childRaw of raw.children) {
+          node.add(this._buildNodeFromSpec(childRaw));
+        }
+      }
+      return node;
+    },
+
     setItems(items) {
       const virtualRoot = new ville.ui.tree.TreeFolder("Root");
       virtualRoot.setOpen(true);
 
-      const buildNode = (raw) => {
-        const hasChildren = Array.isArray(raw.children) && raw.children.length > 0;
-        const isFolder = raw.isFolder !== undefined ? Boolean(raw.isFolder) : hasChildren;
-        const node = isFolder
-          ? new ville.ui.tree.TreeFolder(
-              raw.label || raw.text || "",
-              raw.icon || "FOLDER",
-              raw.model !== undefined ? raw.model : raw.value
-            )
-          : new ville.ui.tree.TreeFile(
-              raw.label || raw.text || "",
-              raw.icon || "FILE",
-              raw.model !== undefined ? raw.model : raw.value
-            );
-        if (raw.value !== undefined && raw.value !== null) {
-          node.setValue(String(raw.value));
-        }
-        if (raw.open || raw.opened) {
-          node.setOpen(true);
-        }
-        if (hasChildren) {
-          for (const childRaw of raw.children) {
-            node.add(buildNode(childRaw));
-          }
-        }
-        return node;
-      };
-
       if (Array.isArray(items)) {
         for (const item of items) {
-          virtualRoot.add(buildNode(item));
+          virtualRoot.add(this._buildNodeFromSpec(item));
         }
       }
 
       this.setHideRoot(true);
       this.setRoot(virtualRoot);
       return this;
+    },
+
+    /**
+     * Expands a folder node, awaiting `loadChildren(folder)` automatically if `folder.getLazy()`
+     * is `true` and the branch has not been loaded yet (`v1.1` Sprint 5).
+     *
+     * @param {ville.ui.tree.TreeFolder} folder
+     * @returns {Promise<Array<ville.ui.tree.TreeFolder|ville.ui.tree.TreeFile>>}
+     */
+    async expandNode(folder) {
+      if (!folder || !folder.isFolder()) return [];
+      folder.setOpen(true);
+      const loader = this.getLoadChildren();
+      if (folder.getLazy() && !folder.getLoaded() && !folder.getLoading() && typeof loader === "function") {
+        folder.setLoading(true);
+        this._renderTreeDom();
+        try {
+          const result = await loader(folder);
+          const built = [];
+          if (Array.isArray(result)) {
+            for (const spec of result) {
+              if (!spec) continue;
+              const childNode = this._buildNodeFromSpec(spec);
+              folder.add(childNode);
+              built.push(childNode);
+            }
+          }
+          folder.setLoaded(true);
+          folder.setLoading(false);
+          this._renderTreeDom();
+          this.fireDataEvent("branchLoaded", { node: folder, children: built });
+          return built;
+        } catch (err) {
+          folder.setLoading(false);
+          this._renderTreeDom();
+          throw err;
+        }
+      }
+      this._renderTreeDom();
+      return folder.getChildren();
+    },
+
+    /**
+     * Non-destructively filters tree nodes by substring or predicate `(node) => boolean`,
+     * keeping matching nodes and their ancestor branches visible (`v1.1` Sprint 5).
+     *
+     * @param {string|Function|null} queryOrPredicate
+     * @returns {Array<ville.ui.tree.TreeFolder|ville.ui.tree.TreeFile>} Matched nodes.
+     */
+    filterTreeData(queryOrPredicate) {
+      const root = this.getRoot();
+      if (!queryOrPredicate || (typeof queryOrPredicate === "string" && queryOrPredicate.trim() === "")) {
+        this.__filterVisibleSet = null;
+        if (this.getFilterText() !== null) {
+          this.setFilterText(null);
+        } else {
+          this._renderTreeDom();
+        }
+        return [];
+      }
+
+      const predicate =
+        typeof queryOrPredicate === "function"
+          ? queryOrPredicate
+          : (node) =>
+              String(node.getLabel() || "")
+                .toLowerCase()
+                .includes(String(queryOrPredicate).trim().toLowerCase());
+
+      const visibleSet = new Set();
+      const matched = [];
+      const inspect = (node) => {
+        if (!node) return false;
+        const selfMatch = !(node === root && this.getHideRoot()) && Boolean(predicate(node));
+        if (selfMatch) matched.push(node);
+        let childMatch = false;
+        for (const child of node.getChildren()) {
+          if (inspect(child)) childMatch = true;
+        }
+        if (selfMatch || childMatch) {
+          visibleSet.add(node);
+          return true;
+        }
+        return false;
+      };
+      inspect(root);
+      this.__filterVisibleSet = visibleSet;
+      if (typeof queryOrPredicate === "string" && this.getFilterText() !== queryOrPredicate) {
+        this.setFilterText(queryOrPredicate);
+      } else {
+        this._renderTreeDom();
+      }
+      return matched;
+    },
+
+    _applyFilterText(value) {
+      if (!value || !String(value).trim()) {
+        this.__filterVisibleSet = null;
+        this._renderTreeDom();
+        return;
+      }
+      this.filterTreeData(String(value));
+    },
+
+    /**
+     * Moves `sourceNode` relative to `targetNode` (`"before"`, `"inside"`, or `"after"`) with
+     * cycle protection, firing `nodeDrop` on success (`v1.1` Sprint 5).
+     *
+     * @param {ville.ui.tree.TreeFolder} sourceNode
+     * @param {ville.ui.tree.TreeFolder} targetNode
+     * @param {"before"|"inside"|"after"} [position="inside"]
+     * @returns {boolean} `true` if moved, `false` if rejected (same node or cyclic drop).
+     */
+    moveNode(sourceNode, targetNode, position = "inside") {
+      if (!sourceNode || !targetNode || sourceNode === targetNode) return false;
+      if (typeof targetNode.isDescendantOf === "function" && targetNode.isDescendantOf(sourceNode)) {
+        return false;
+      }
+
+      const oldParent = sourceNode.getParent();
+      if (!oldParent) return false;
+
+      if (position === "inside") {
+        if (!targetNode.isFolder()) return false;
+        oldParent.remove(sourceNode);
+        targetNode.add(sourceNode);
+        targetNode.setOpen(true);
+      } else {
+        const targetParent = targetNode.getParent();
+        if (!targetParent) return false;
+        oldParent.remove(sourceNode);
+        const siblings = targetParent.getChildren();
+        const targetIdx = siblings.indexOf(targetNode);
+        const insertIdx = position === "before" ? targetIdx : targetIdx + 1;
+        targetParent.insertAt(sourceNode, insertIdx);
+      }
+
+      this._renderTreeDom();
+      this.fireDataEvent("nodeDrop", { source: sourceNode, target: targetNode, position });
+      return true;
     },
 
     /**
@@ -266,21 +448,28 @@ ville.Class.define("ville.ui.tree.Tree", {
         ? "m_dc283425 mantine-Tree-label ville-tree-label"
         : "ville-tree-label";
 
+      const filterSet = this.__filterVisibleSet;
+      const draggable = Boolean(this.getDraggableNodes());
+
       const renderNodeHtml = (node, level) => {
+        if (filterSet && !filterSet.has(node)) return "";
         const hash = node.toHashCode();
         this.__nodeByHash.set(hash, node);
 
         const isFolder = node.isFolder();
-        const isOpen = isFolder && node.getOpen();
+        const isLazyUnloaded = isFolder && node.getLazy() && !node.getLoaded();
+        const isLoading = isFolder && node.getLoading();
+        const isOpen = isFolder && (Boolean(filterSet) || node.getOpen());
         const isSelected = this.__selectedNodes.includes(node);
         const children = node.getChildren();
+        const hasBranchToggle = isFolder && (children.length > 0 || isLazyUnloaded);
 
-        const chevronGlyphKey = isFolder
-          ? children.length > 0
-            ? isOpen
+        const chevronGlyphKey = hasBranchToggle
+          ? isLoading
+            ? "SPINNER"
+            : isOpen
               ? "CHEVRON_DOWN"
               : "CHEVRON_RIGHT"
-            : null
           : null;
         const chevronGlyph =
           chevronGlyphKey && ville.ui.icon.Default.GLYPHS
@@ -291,7 +480,7 @@ ville.Class.define("ville.ui.tree.Tree", {
               chevronGlyph.viewBox || "0 0 15 15"
             }" fill="${chevronGlyph.fill || "none"}" stroke="${
               chevronGlyph.stroke || "none"
-            }" aria-hidden="true">${chevronGlyph.markup || ""}</svg>`
+            }"${isLoading ? ' class="ville-tree-loading-spinner"' : ""} aria-hidden="true">${chevronGlyph.markup || ""}</svg>`
           : "";
 
         const iconGlyph = isFolder
@@ -314,23 +503,28 @@ ville.Class.define("ville.ui.tree.Tree", {
         const ariaExpanded = isFolder
           ? ` aria-expanded="${isOpen ? "true" : "false"}"`
           : "";
+        const ariaBusy = isLoading ? ' aria-busy="true"' : "";
+        const dragAttr = draggable ? ' draggable="true"' : "";
         const selAttr = isSelected ? ' data-selected="true"' : "";
 
         let subtreeHtml = "";
         if (isFolder && isOpen && children.length > 0) {
           const childParts = [];
           for (let i = 0; i < children.length; i++) {
-            childParts.push(renderNodeHtml(children[i], level + 1));
+            const part = renderNodeHtml(children[i], level + 1);
+            if (part) childParts.push(part);
           }
-          subtreeHtml = `<ul role="group" class="${subtreeCls}">${childParts.join(
-            ""
-          )}</ul>`;
+          if (childParts.length > 0) {
+            subtreeHtml = `<ul role="group" class="${subtreeCls}">${childParts.join(
+              ""
+            )}</ul>`;
+          }
         }
 
         return (
           `<li role="treeitem" class="${nodeCls}" data-node-hash="${hash}" data-level="${level}" aria-selected="${
             isSelected ? "true" : "false"
-          }"${ariaExpanded} style="--label-offset:calc(${level - 1} * 1.25rem);">` +
+          }"${ariaExpanded}${ariaBusy}${dragAttr} style="--label-offset:calc(${level - 1} * 1.25rem);">` +
             `<div class="${labelCls}"${selAttr}>` +
               `<span class="ville-tree-chevron" aria-hidden="true">${chevronHtml}</span>` +
               iconSvgHtml +
@@ -397,8 +591,18 @@ ville.Class.define("ville.ui.tree.Tree", {
       const mode = this.getSelectionMode();
       const isMulti = mode === "multi" || mode === "additive";
 
-      if (node.isFolder() && node.hasChildren() && !nativeEvt.shiftKey && !nativeEvt.ctrlKey && !nativeEvt.metaKey) {
-        node.setOpen(!node.getOpen());
+      if (
+        node.isFolder() &&
+        (node.hasChildren() || (node.getLazy() && !node.getLoaded())) &&
+        !nativeEvt.shiftKey &&
+        !nativeEvt.ctrlKey &&
+        !nativeEvt.metaKey
+      ) {
+        if (!node.getOpen()) {
+          this.expandNode(node);
+        } else {
+          node.setOpen(false);
+        }
       }
 
       if (isMulti && nativeEvt.shiftKey && this.__anchorNode) {
@@ -451,7 +655,7 @@ ville.Class.define("ville.ui.tree.Tree", {
       if (key === "ArrowRight" && node.isFolder()) {
         if (typeof e.preventDefault === "function") e.preventDefault();
         if (!node.getOpen()) {
-          node.setOpen(true);
+          this.expandNode(node);
         } else if (node.hasChildren()) {
           const firstChild = node.getChildren()[0];
           this.__anchorNode = firstChild;
@@ -509,6 +713,66 @@ ville.Class.define("ville.ui.tree.Tree", {
           open: node.getOpen()
         });
       }
+    },
+
+    _onDragStart(e) {
+      if (!this.getDraggableNodes() || !this.getEnabled()) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const li = target && typeof target.closest === "function" ? target.closest("li[data-node-hash]") : null;
+      if (!li) return;
+      const hash = li.getAttribute("data-node-hash");
+      const node = this.__nodeByHash.get(hash);
+      if (!node) return;
+      this.__dragSourceNode = node;
+      if (nativeEvt && nativeEvt.dataTransfer) {
+        nativeEvt.dataTransfer.effectAllowed = "move";
+        try {
+          nativeEvt.dataTransfer.setData("text/plain", hash);
+        } catch (_) {}
+      }
+    },
+
+    _onDragOver(e) {
+      if (!this.getDraggableNodes() || !this.__dragSourceNode) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const labelEl = target && typeof target.closest === "function" ? target.closest(".ville-tree-label") : null;
+      if (!labelEl) return;
+      if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      const rect = labelEl.getBoundingClientRect();
+      const relY = (nativeEvt.clientY - rect.top) / Math.max(1, rect.height);
+      const pos = relY < 0.28 ? "before" : relY > 0.72 ? "after" : "inside";
+      labelEl.setAttribute("data-drop-position", pos);
+    },
+
+    _onDragLeave(e) {
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const labelEl = target && typeof target.closest === "function" ? target.closest(".ville-tree-label") : null;
+      if (labelEl) labelEl.removeAttribute("data-drop-position");
+    },
+
+    _onDrop(e) {
+      if (!this.getDraggableNodes() || !this.__dragSourceNode) return;
+      const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const target = /** @type {HTMLElement|null} */ (nativeEvt ? nativeEvt.target : null);
+      const labelEl = target && typeof target.closest === "function" ? target.closest(".ville-tree-label") : null;
+      const li = target && typeof target.closest === "function" ? target.closest("li[data-node-hash]") : null;
+      if (!li) return;
+      if (nativeEvt && typeof nativeEvt.preventDefault === "function") nativeEvt.preventDefault();
+      const pos = (labelEl && labelEl.getAttribute("data-drop-position")) || "inside";
+      if (labelEl) labelEl.removeAttribute("data-drop-position");
+      const targetNode = this.__nodeByHash.get(li.getAttribute("data-node-hash"));
+      const src = this.__dragSourceNode;
+      this.__dragSourceNode = null;
+      if (src && targetNode) {
+        this.moveNode(src, targetNode, pos === "inside" && !targetNode.isFolder() ? "after" : pos);
+      }
+    },
+
+    _onDragEnd() {
+      this.__dragSourceNode = null;
     },
 
     // ------------------------------------------------------------------------
@@ -599,5 +863,7 @@ ville.Class.define("ville.ui.tree.Tree", {
     this.__nodeByHash = null;
     this.__selectedNodes = null;
     this.__anchorNode = null;
+    this.__filterVisibleSet = null;
+    this.__dragSourceNode = null;
   }
 });

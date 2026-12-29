@@ -31,6 +31,8 @@ ville.Class.define("ville.ui.table.model.Simple", {
     this.__rawRowArr = [];
     this.__viewRowArr = [];
     this.__rememberMaps = false;
+    this.__sortDescriptors = [];
+    this.__columnFilters = {};
   },
 
   events: {
@@ -116,6 +118,12 @@ ville.Class.define("ville.ui.table.model.Simple", {
 
     /** @type {boolean} @private */
     __sortAscending: true,
+
+    /** @type {Array<{columnIndex:number, ascending:boolean}>} @private */
+    __sortDescriptors: null,
+
+    /** @type {Object<number, string|Function>} @private */
+    __columnFilters: null,
 
     /** @type {Function|null} @private */
     __filterPredicate: null,
@@ -214,6 +222,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       this.__rawRowArr = Array.isArray(rowArr) ? rowArr.slice() : [];
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -241,6 +250,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       this.__rawRowArr = list.map((map) => this._mapToRowArray(map));
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -345,6 +355,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       }
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -363,6 +374,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
       this.__rawRowArr = this.__rawRowArr.filter((r) => !removeSet.has(r));
       if (clearSorting) {
         this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
       }
       this._recomputeViewData();
     },
@@ -377,14 +389,111 @@ ville.Class.define("ville.ui.table.model.Simple", {
       if (!this.isColumnSortable(columnIndex)) return;
       this.__sortColumnIndex = columnIndex;
       this.__sortAscending = Boolean(ascending);
+      this.__sortDescriptors = [{ columnIndex, ascending: Boolean(ascending) }];
       this._recomputeViewData(true);
     },
 
-    clearSorting() {
-      if (this.__sortColumnIndex !== -1) {
+    /**
+     * Configures multi-column sorting descriptors in priority order (`v1.1` Sprint 5).
+     *
+     * @param {Array<{columnIndex:number, ascending?:boolean}>} descriptors
+     */
+    setSortDescriptors(descriptors) {
+      const clean = [];
+      if (Array.isArray(descriptors)) {
+        for (const d of descriptors) {
+          if (!d || typeof d.columnIndex !== "number") continue;
+          if (!this.isColumnSortable(d.columnIndex)) continue;
+          if (clean.some((x) => x.columnIndex === d.columnIndex)) continue;
+          clean.push({ columnIndex: d.columnIndex, ascending: d.ascending !== false });
+        }
+      }
+      this.__sortDescriptors = clean;
+      if (clean.length > 0) {
+        this.__sortColumnIndex = clean[0].columnIndex;
+        this.__sortAscending = clean[0].ascending;
+      } else {
         this.__sortColumnIndex = -1;
+        this.__sortAscending = true;
+      }
+      this._recomputeViewData(true);
+    },
+
+    /**
+     * Returns active sort descriptors (`[{ columnIndex, ascending }, ...]`).
+     *
+     * @returns {Array<{columnIndex:number, ascending:boolean}>}
+     */
+    getSortDescriptors() {
+      return this.__sortDescriptors ? this.__sortDescriptors.map((d) => ({ ...d })) : [];
+    },
+
+    /**
+     * Toggles sorting for `columnIndex`. When `multi` is `true` (e.g. Shift+click), cycles
+     * the column through ascending -> descending -> removed while preserving other sorted columns.
+     *
+     * @param {number} columnIndex
+     * @param {boolean} [multi=false]
+     */
+    toggleSortColumn(columnIndex, multi = false) {
+      if (!this.isColumnSortable(columnIndex)) return;
+      const current = this.getSortDescriptors();
+      const idx = current.findIndex((d) => d.columnIndex === columnIndex);
+      if (!multi) {
+        const nextAsc = idx === 0 && current.length === 1 ? !current[0].ascending : true;
+        this.sortByColumn(columnIndex, nextAsc);
+        return;
+      }
+      if (idx === -1) {
+        current.push({ columnIndex, ascending: true });
+      } else if (current[idx].ascending) {
+        current[idx].ascending = false;
+      } else {
+        current.splice(idx, 1);
+      }
+      this.setSortDescriptors(current);
+    },
+
+    clearSorting() {
+      if (this.__sortColumnIndex !== -1 || (this.__sortDescriptors && this.__sortDescriptors.length > 0)) {
+        this.__sortColumnIndex = -1;
+        this.__sortDescriptors = [];
         this._recomputeViewData(true);
       }
+    },
+
+    /**
+     * Sets or clears a per-column filter substring or predicate (`(value, rowMap) => boolean`).
+     *
+     * @param {number} columnIndex
+     * @param {string|Function|null} queryOrPredicate
+     */
+    setColumnFilter(columnIndex, queryOrPredicate) {
+      if (!this.__columnFilters) this.__columnFilters = {};
+      if (queryOrPredicate == null || (typeof queryOrPredicate === "string" && queryOrPredicate.trim() === "")) {
+        delete this.__columnFilters[columnIndex];
+      } else {
+        this.__columnFilters[columnIndex] = queryOrPredicate;
+      }
+      this._recomputeViewData();
+    },
+
+    /** @param {number} columnIndex */
+    getColumnFilter(columnIndex) {
+      return this.__columnFilters && columnIndex in this.__columnFilters
+        ? this.__columnFilters[columnIndex]
+        : null;
+    },
+
+    /** @returns {Object<number, string|Function>} */
+    getColumnFilters() {
+      return Object.assign({}, this.__columnFilters || {});
+    },
+
+    /** Clears all per-column filters. */
+    clearColumnFilters() {
+      this.__columnFilters = {};
+      this._recomputeViewData();
     },
 
     getSortColumnIndex() {
@@ -415,6 +524,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
      */
     resetFilter() {
       this.__filterPredicate = null;
+      this.__columnFilters = {};
       this.setSearchQuery(null);
       this._recomputeViewData();
     },
@@ -450,7 +560,9 @@ ville.Class.define("ville.ui.table.model.Simple", {
       const colIdx = this.__sortColumnIndex;
       const asc = this.__sortAscending;
 
-      if (this.getUseWorker() && !this.__filterPredicate && raw.length > 0) {
+      const hasColFilters = this.__columnFilters && Object.keys(this.__columnFilters).length > 0;
+      const isMultiSort = this.__sortDescriptors && this.__sortDescriptors.length > 1;
+      if (this.getUseWorker() && !this.__filterPredicate && !hasColFilters && !isMultiSort && raw.length > 0) {
         const worker = this.getWorkerClient();
         // Strip non-cloneable originalMap references if needed or pass pure arrays
         const pureRows = raw.map((r, i) => ({ __idx: i, cells: Array.from(r) }));
@@ -496,6 +608,28 @@ ville.Class.define("ville.ui.table.model.Simple", {
         );
       }
 
+      if (this.__columnFilters) {
+        const filterEntries = Object.entries(this.__columnFilters);
+        if (filterEntries.length > 0) {
+          filtered = filtered.filter((row) => {
+            for (let i = 0; i < filterEntries.length; i++) {
+              const cIdx = Number(filterEntries[i][0]);
+              const cond = filterEntries[i][1];
+              const cellVal = row[cIdx];
+              if (typeof cond === "function") {
+                if (!cond(cellVal, this._rowToMap(row))) return false;
+              } else {
+                const needle = String(cond).trim().toLowerCase();
+                if (needle && !String(cellVal ?? "").toLowerCase().includes(needle)) {
+                  return false;
+                }
+              }
+            }
+            return true;
+          });
+        }
+      }
+
       if (query) {
         const q = query.toLowerCase();
         filtered = filtered.filter((row) => {
@@ -508,20 +642,36 @@ ville.Class.define("ville.ui.table.model.Simple", {
         });
       }
 
-      if (colIdx >= 0 && colIdx < this.getColumnCount()) {
-        const dir = asc ? 1 : -1;
+      const descriptors =
+        this.__sortDescriptors && this.__sortDescriptors.length > 0
+          ? this.__sortDescriptors
+          : colIdx >= 0 && colIdx < this.getColumnCount()
+            ? [{ columnIndex: colIdx, ascending: asc }]
+            : [];
+
+      if (descriptors.length > 0) {
         const caseSensitive = this.getCaseSensitiveSorting();
         const collator = new Intl.Collator(undefined, {
           numeric: true,
           sensitivity: caseSensitive ? "variant" : "base"
         });
+        const maxCol = this.getColumnCount();
         filtered.sort((a, b) => {
-          const va = a[colIdx];
-          const vb = b[colIdx];
-          if (typeof va === "number" && typeof vb === "number") {
-            return (va - vb) * dir;
+          for (let i = 0; i < descriptors.length; i++) {
+            const desc = descriptors[i];
+            if (desc.columnIndex < 0 || desc.columnIndex >= maxCol) continue;
+            const dir = desc.ascending ? 1 : -1;
+            const va = a[desc.columnIndex];
+            const vb = b[desc.columnIndex];
+            let cmp;
+            if (typeof va === "number" && typeof vb === "number") {
+              cmp = va - vb;
+            } else {
+              cmp = collator.compare(String(va ?? ""), String(vb ?? ""));
+            }
+            if (cmp !== 0) return cmp * dir;
           }
-          return collator.compare(String(va ?? ""), String(vb ?? "")) * dir;
+          return 0;
         });
       }
 
@@ -564,5 +714,7 @@ ville.Class.define("ville.ui.table.model.Simple", {
     this.__rawRowArr = null;
     this.__viewRowArr = null;
     this.__filterPredicate = null;
+    this.__sortDescriptors = null;
+    this.__columnFilters = null;
   }
 });
