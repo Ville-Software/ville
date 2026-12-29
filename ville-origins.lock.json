@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 292,
+  "totalClasses": 297,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -2076,6 +2076,15 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.navigation.NavigationMenu": {
+      "canonical": "ville.ui.navigation.NavigationMenu",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.navigation.NavLink": {
       "canonical": "ville.ui.navigation.NavLink",
       "superclass": "ville.ui.core.AbstractButton",
@@ -2096,6 +2105,15 @@
     },
     "ks.ui.navigation.Stepper": {
       "canonical": "ville.ui.navigation.Stepper",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.overlay.ActionBar": {
+      "canonical": "ville.ui.overlay.ActionBar",
       "superclass": "ville.ui.core.Box",
       "mixins": [],
       "interfaces": [],
@@ -2141,6 +2159,24 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.overlay.FormWizard": {
+      "canonical": "ville.ui.overlay.FormWizard",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.overlay.HoverCard": {
+      "canonical": "ville.ui.overlay.HoverCard",
+      "superclass": "ville.ui.overlay.Popup",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.overlay.LightBox": {
       "canonical": "ville.ui.overlay.LightBox",
       "superclass": "ville.ui.overlay.Modal",
@@ -2175,6 +2211,15 @@
     "ks.ui.overlay.Overlay": {
       "canonical": "ville.ui.overlay.Overlay",
       "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.overlay.Popconfirm": {
+      "canonical": "ville.ui.overlay.Popconfirm",
+      "superclass": "ville.ui.overlay.Popup",
       "mixins": [],
       "interfaces": [],
       "status": "unmodified",

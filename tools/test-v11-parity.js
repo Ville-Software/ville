@@ -47,6 +47,11 @@ const {
   CheckedList,
   DateRangePicker,
   TreeSelect,
+  HoverCard,
+  Popconfirm,
+  ActionBar,
+  NavigationMenu,
+  FormWizard,
   Button,
   Box
 } = core;
@@ -83,7 +88,7 @@ async function run() {
   ok(comboHtml.includes('data-combo="true"'), "Kbd combo marks data-combo");
   ok(comboHtml.includes("<kbd class=\"ville-kbd-chip\">Ctrl</kbd>") && comboHtml.includes("ville-kbd-sep"), "Kbd combo nests semantic <kbd> chips");
   comboKbd.dispose();
-  console.log("✅ [1/23] ville.ui.typography.Kbd (single + combo + SSR) verified.");
+  console.log("✅ [1/28] ville.ui.typography.Kbd (single + combo + SSR) verified.");
 
   // ---------------------------------------------------------------------------
   // 2. CloseButton (`ville.ui.form.CloseButton`)
@@ -98,7 +103,7 @@ async function run() {
   ok(closeHtml.startsWith("<button ") && closeHtml.includes('aria-label="Dismiss dialog"'), "CloseButton semantic <button> + aria-label");
   ok(closeHtml.includes("ville-close-btn"), "CloseButton carries base class");
   closeBtn.dispose();
-  console.log("✅ [2/23] ville.ui.form.CloseButton (semantic <button>, aria-label, execute) verified.");
+  console.log("✅ [2/28] ville.ui.form.CloseButton (semantic <button>, aria-label, execute) verified.");
 
   // ---------------------------------------------------------------------------
   // 3. CopyButton (`ville.ui.form.CopyButton`)
@@ -144,7 +149,7 @@ async function run() {
     if (origNavDesc) Object.defineProperty(globalThis, "navigator", origNavDesc);
     else delete globalThis.navigator;
   }
-  console.log("✅ [3/23] ville.ui.form.CopyButton (Async Clipboard, copied state, timer reset, iconOnly) verified.");
+  console.log("✅ [3/28] ville.ui.form.CopyButton (Async Clipboard, copied state, timer reset, iconOnly) verified.");
 
   // ---------------------------------------------------------------------------
   // 4. Code (`ville.ui.typography.Code`)
@@ -167,7 +172,7 @@ async function run() {
   ok(blockHtml.startsWith("<figure ") && blockHtml.includes('data-language="js"'), "Block Code renders <figure>");
   ok(blockHtml.includes("main.js") && blockHtml.includes('tabindex="0"'), "Block Code renders filename & keyboard-focusable <pre tabindex=0>");
   blockCode.dispose();
-  console.log("✅ [4/23] ville.ui.typography.Code (inline <code>, block <figure>/<pre tabindex=0>, integrated CopyButton) verified.");
+  console.log("✅ [4/28] ville.ui.typography.Code (inline <code>, block <figure>/<pre tabindex=0>, integrated CopyButton) verified.");
 
   // ---------------------------------------------------------------------------
   // 5. AspectRatio (`ville.ui.layout.AspectRatio`)
@@ -182,7 +187,7 @@ async function run() {
   const defaultRatio = new AspectRatio();
   ok(/aspect-ratio:\s*16\s*\/\s*9/.test(renderToString(defaultRatio, { disposeAfterRender: false })), "AspectRatio default 16 / 9 applied");
   defaultRatio.dispose();
-  console.log("✅ [5/23] ville.ui.layout.AspectRatio (native CSS aspect-ratio, fit, radius) verified.");
+  console.log("✅ [5/28] ville.ui.layout.AspectRatio (native CSS aspect-ratio, fit, radius) verified.");
 
   // ---------------------------------------------------------------------------
   // 6. AvatarGroup (`ville.ui.basic.AvatarGroup`)
@@ -202,7 +207,7 @@ async function run() {
   group.add(new Avatar("Barbara Liskov"));
   eq(group.getOverflowCount(), 3, "AvatarGroup updates overflow after imperative add()");
   group.dispose();
-  console.log("✅ [6/23] ville.ui.basic.AvatarGroup (data-driven items, imperative add, max/+N overflow) verified.");
+  console.log("✅ [6/28] ville.ui.basic.AvatarGroup (data-driven items, imperative add, max/+N overflow) verified.");
 
   // ---------------------------------------------------------------------------
   // 7. DataList (`ville.ui.data.DataList`)
@@ -221,7 +226,7 @@ async function run() {
   ok(dlHtml.includes('data-columns="2"') && dlHtml.includes('data-striped="true"'), "DataList columns & striped attrs");
   dl.dispose();
   statusBadge.dispose();
-  console.log("✅ [7/23] ville.ui.data.DataList (semantic <dl>/<dt>/<dd>, nested Widget, copyable, grid columns) verified.");
+  console.log("✅ [7/28] ville.ui.data.DataList (semantic <dl>/<dt>/<dd>, nested Widget, copyable, grid columns) verified.");
 
   // ---------------------------------------------------------------------------
   // 8. Statistic (`ville.ui.data.Statistic`)
@@ -253,7 +258,7 @@ async function run() {
   const zeroStat = new Statistic("Open Errors", 0);
   eq(zeroStat.getFormattedValue(), "0", "Statistic formats zero value cleanly");
   zeroStat.dispose();
-  console.log("✅ [8/23] ville.ui.data.Statistic (Intl.NumberFormat, trend delta, countdown + finish) verified.");
+  console.log("✅ [8/28] ville.ui.data.Statistic (Intl.NumberFormat, trend delta, countdown + finish) verified.");
 
   // ---------------------------------------------------------------------------
   // 9. Timeline (`ville.ui.data.Timeline`)
@@ -272,7 +277,7 @@ async function run() {
   tl.addItem({ title: "Verified", status: "info" });
   eq(tl.getItems().length, 4, "Timeline.addItem appends entry");
   tl.dispose();
-  console.log("✅ [9/23] ville.ui.data.Timeline (semantic <ol>/<time>, active derivation, icon bullets) verified.");
+  console.log("✅ [9/28] ville.ui.data.Timeline (semantic <ol>/<time>, active derivation, icon bullets) verified.");
 
   // ---------------------------------------------------------------------------
   // 10. RingProgress (`ville.ui.indicator.RingProgress`)
@@ -296,7 +301,7 @@ async function run() {
   const multiHtml = renderToString(multiRing, { disposeAfterRender: false });
   ok((multiHtml.match(/ville-ring-progress-arc/g) || []).length === 2 && multiHtml.includes("75 / 100"), "RingProgress renders 2 SVG arcs + custom label");
   multiRing.dispose();
-  console.log("✅ [10/23] ville.ui.indicator.RingProgress (SVG arcs, multi-section, ARIA progressbar) verified.");
+  console.log("✅ [10/28] ville.ui.indicator.RingProgress (SVG arcs, multi-section, ARIA progressbar) verified.");
 
   // ---------------------------------------------------------------------------
   // 11. Result (`ville.ui.feedback.Result`)
@@ -314,7 +319,7 @@ async function run() {
   const res500Html = renderToString(res500, { disposeAfterRender: false });
   ok(res500Html.includes('role="alert"') && res500Html.includes("ville-result-code") && res500Html.includes(">500<"), "Result 500 uses role=alert and numeric emblem");
   res500.dispose();
-  console.log("✅ [11/23] ville.ui.feedback.Result (status/alert ARIA, HTTP emblems, CTA/extra slots) verified.");
+  console.log("✅ [11/28] ville.ui.feedback.Result (status/alert ARIA, HTTP emblems, CTA/extra slots) verified.");
 
   // ---------------------------------------------------------------------------
   // 12. MediaItem (`ville.ui.data.MediaItem`)
@@ -336,7 +341,7 @@ async function run() {
   media.dispose();
   mediaAvatar.dispose();
   mediaBadge.dispose();
-  console.log("✅ [12/23] ville.ui.data.MediaItem (leading/trailing slots, interactive keyboard semantics) verified.");
+  console.log("✅ [12/28] ville.ui.data.MediaItem (leading/trailing slots, interactive keyboard semantics) verified.");
 
   // ---------------------------------------------------------------------------
   // 13. Carousel (`ville.ui.container.Carousel`)
@@ -365,7 +370,7 @@ async function run() {
   ok(movedCarHtml.includes("Slide 3 of 3"), "Carousel announces settled slide in polite live region after interaction");
   ok(movedCarHtml.includes('aria-label="Start slide rotation"'), "Paused carousel updates play/pause label");
   carousel.dispose();
-  console.log("✅ [13/23] ville.ui.container.Carousel (CSS Scroll Snap, WCAG 2.2.2 play/pause, loop, live region) verified.");
+  console.log("✅ [13/28] ville.ui.container.Carousel (CSS Scroll Snap, WCAG 2.2.2 play/pause, loop, live region) verified.");
 
   // ---------------------------------------------------------------------------
   // 14. OverflowList (`ville.ui.layout.OverflowList`)
@@ -384,7 +389,7 @@ async function run() {
   ok(ovHtml.includes('popover="auto"') && ovHtml.includes('role="menu"') && ovHtml.includes(">+3<"), "OverflowList renders native popover menu + +3 trigger");
   ok(ovHtml.includes('role="menuitem"'), "OverflowList renders overflow items as menuitem buttons");
   overflow.dispose();
-  console.log("✅ [14/23] ville.ui.layout.OverflowList (priority+ width collapse, native popover menu) verified.");
+  console.log("✅ [14/28] ville.ui.layout.OverflowList (priority+ width collapse, native popover menu) verified.");
 
   // ---------------------------------------------------------------------------
   // 15. Rating (`ville.ui.form.Rating`)
@@ -396,7 +401,7 @@ async function run() {
   ok(ratingHtml.includes('role="radiogroup"') && ratingHtml.includes('aria-label="Product rating"'), "Rating renders radiogroup");
   ok(ratingHtml.includes('data-filled="half"') && (ratingHtml.match(/role="radio"/g) || []).length === 5, "Rating renders 5 radio stars with half-fill");
   rating.dispose();
-  console.log("✅ [15/23] ville.ui.form.Rating (radiogroup, fractions/half-star, clearable) verified.");
+  console.log("✅ [15/28] ville.ui.form.Rating (radiogroup, fractions/half-star, clearable) verified.");
 
   // ---------------------------------------------------------------------------
   // 16. TimeField (`ville.ui.form.TimeField`)
@@ -407,7 +412,7 @@ async function run() {
   const tfHtml = renderToString(tf, { disposeAfterRender: false });
   ok(tfHtml.includes('type="time"') && tfHtml.includes('min="08:00"') && tfHtml.includes('max="17:00"') && tfHtml.includes('step="1"'), "TimeField emits native <input type=time> with min/max/step");
   tf.dispose();
-  console.log("✅ [16/23] ville.ui.form.TimeField (native <input type=time>, min/max/step/showSeconds) verified.");
+  console.log("✅ [16/28] ville.ui.form.TimeField (native <input type=time>, min/max/step/showSeconds) verified.");
 
   // ---------------------------------------------------------------------------
   // 17. ToggleButtonGroup (`ville.ui.form.ToggleButtonGroup`)
@@ -423,7 +428,7 @@ async function run() {
   const tbgHtml = renderToString(tbg, { disposeAfterRender: false });
   ok(tbgHtml.includes('role="group"') && (tbgHtml.match(/aria-pressed="true"/g) || []).length === 2, "ToggleButtonGroup emits aria-pressed=true for active toggles");
   tbg.dispose();
-  console.log("✅ [17/23] ville.ui.form.ToggleButtonGroup (single/multi toggle, aria-pressed, keyboard arrows) verified.");
+  console.log("✅ [17/28] ville.ui.form.ToggleButtonGroup (single/multi toggle, aria-pressed, keyboard arrows) verified.");
 
   // ---------------------------------------------------------------------------
   // 18. TagsInput (`ville.ui.form.TagsInput`)
@@ -438,7 +443,7 @@ async function run() {
   const tagsHtml = renderToString(tags, { disposeAfterRender: false });
   ok(tagsHtml.includes("<datalist ") && tagsHtml.includes('value="svg"') && tagsHtml.includes("ville-tags-chip"), "TagsInput renders chips + native <datalist> suggestions");
   tags.dispose();
-  console.log("✅ [18/23] ville.ui.form.TagsInput (dedupe, maxTags, native <datalist>, IME-safe commit) verified.");
+  console.log("✅ [18/28] ville.ui.form.TagsInput (dedupe, maxTags, native <datalist>, IME-safe commit) verified.");
 
   // ---------------------------------------------------------------------------
   // 19. PasswordStrength (`ville.ui.form.PasswordStrength`)
@@ -457,7 +462,7 @@ async function run() {
   ok(strHtml.includes("<meter ") && strHtml.includes('value="4"') && strHtml.includes("Strong"), "PasswordStrength emits native <meter> + Strong status");
   strength.dispose();
   pwdField.dispose();
-  console.log("✅ [19/23] ville.ui.form.PasswordStrength (native <meter>, checklist, PasswordField binding) verified.");
+  console.log("✅ [19/28] ville.ui.form.PasswordStrength (native <meter>, checklist, PasswordField binding) verified.");
 
   // ---------------------------------------------------------------------------
   // 20. Editable (`ville.ui.form.Editable`)
@@ -479,7 +484,7 @@ async function run() {
   const editHtml = renderToString(editable, { disposeAfterRender: false });
   ok(editHtml.includes("ville-editable-preview") && editHtml.includes("Release v1.1"), "Editable renders preview button");
   editable.dispose();
-  console.log("✅ [20/23] ville.ui.form.Editable (view/edit toggle, IME-safe commit, cancel) verified.");
+  console.log("✅ [20/28] ville.ui.form.Editable (view/edit toggle, IME-safe commit, cancel) verified.");
 
   // ---------------------------------------------------------------------------
   // 21. CheckedList v1.1 Select-All / Indeterminate (`ville.ui.form.CheckedList`)
@@ -498,7 +503,7 @@ async function run() {
   const clHtml = renderToString(cl, { disposeAfterRender: false });
   ok(clHtml.includes('aria-label="Permissions"') && clHtml.includes('data-select-all-state="unchecked"'), "CheckedList emits legend aria-label & select-all state");
   cl.dispose();
-  console.log("✅ [21/23] ville.ui.form.CheckedList (tri-state selectAll, indeterminate, legend) verified.");
+  console.log("✅ [21/28] ville.ui.form.CheckedList (tri-state selectAll, indeterminate, legend) verified.");
 
   // ---------------------------------------------------------------------------
   // 22. DateRangePicker (`ville.ui.form.DateRangePicker`)
@@ -520,7 +525,7 @@ async function run() {
   ok(drpHtml.startsWith("<fieldset ") && drpHtml.includes("<legend ") && drpHtml.includes("Reporting period"), "DateRangePicker renders semantic <fieldset>/<legend>");
   ok((drpHtml.match(/type="date"/g) || []).length === 2 && drpHtml.includes("Last 7 days"), "DateRangePicker emits paired <input type=date> + presets");
   drp.dispose();
-  console.log("✅ [22/23] ville.ui.form.DateRangePicker (<fieldset>/<legend>, paired date inputs, presets) verified.");
+  console.log("✅ [22/28] ville.ui.form.DateRangePicker (<fieldset>/<legend>, paired date inputs, presets) verified.");
 
   // ---------------------------------------------------------------------------
   // 23. TreeSelect (`ville.ui.form.TreeSelect`)
@@ -546,10 +551,117 @@ async function run() {
   const filteredHtml = renderToString(ts, { disposeAfterRender: false });
   ok(filteredHtml.includes("Backend") && !filteredHtml.includes("Design"), "TreeSelect filterTree retains matching branches");
   ts.dispose();
-  console.log("✅ [23/23] ville.ui.form.TreeSelect (combobox, popover tree, showPath, search filter) verified.");
+  console.log("✅ [23/28] ville.ui.form.TreeSelect (combobox, popover tree, showPath, search filter) verified.");
+
+  // ---------------------------------------------------------------------------
+  // 24. HoverCard (`ville.ui.overlay.HoverCard`)
+  // ---------------------------------------------------------------------------
+  ok(typeof HoverCard === "function" && HoverCard === ville.ui.overlay.HoverCard, "HoverCard exported");
+  const anchorBtn = new Button("@ada");
+  const hoverCard = new HoverCard({ openDelay: 200, closeDelay: 120, content: "Principal Systems Architect" });
+  hoverCard.attachTo(anchorBtn);
+  const hcHtml = renderToString(hoverCard, { disposeAfterRender: false });
+  ok(hcHtml.includes("ville-hover-card") && hcHtml.includes('popover="auto"'), "HoverCard renders native popover");
+  ok(hcHtml.includes("Principal Systems Architect"), "HoverCard renders body content");
+  hoverCard.dispose();
+  anchorBtn.dispose();
+  console.log("✅ [24/28] ville.ui.overlay.HoverCard (native popover, hover/focus delays, WCAG 1.4.13) verified.");
+
+  // ---------------------------------------------------------------------------
+  // 25. Popconfirm (`ville.ui.overlay.Popconfirm`)
+  // ---------------------------------------------------------------------------
+  ok(typeof Popconfirm === "function" && Popconfirm === ville.ui.overlay.Popconfirm, "Popconfirm exported");
+  let popConfirmed = 0;
+  let popAsyncDone = false;
+  const pop = new Popconfirm("Delete record?", "This cannot be undone.", {
+    tone: "danger",
+    confirmLabel: "Delete",
+    onConfirm: async () => { popAsyncDone = true; }
+  });
+  pop.addListener("confirm", () => { popConfirmed++; });
+  const popHtml = renderToString(pop, { disposeAfterRender: false });
+  ok(popHtml.includes('role="alertdialog"') && popHtml.includes('data-tone="danger"'), "Popconfirm renders alertdialog + tone");
+  ok(popHtml.includes("Delete record?") && popHtml.includes(">Delete<"), "Popconfirm renders title & confirm CTA");
+  await pop.confirm();
+  eq(popAsyncDone, true, "Popconfirm awaits async onConfirm handler");
+  eq(popConfirmed, 1, "Popconfirm fires confirm event");
+  pop.dispose();
+  console.log("✅ [25/28] ville.ui.overlay.Popconfirm (alertdialog popover, async confirm, cancel) verified.");
+
+  // ---------------------------------------------------------------------------
+  // 26. ActionBar (`ville.ui.overlay.ActionBar`)
+  // ---------------------------------------------------------------------------
+  ok(typeof ActionBar === "function" && ActionBar === ville.ui.overlay.ActionBar, "ActionBar exported");
+  const actionBar = new ActionBar({ position: "bottom-center" });
+  actionBar.addAction(new Button("Archive"));
+  eq(actionBar.getOpen(), false, "ActionBar stays hidden when count=0");
+  actionBar.setCount(4);
+  eq(actionBar.getOpen(), true, "ActionBar opens automatically when count > 0");
+  const abHtml = renderToString(actionBar, { disposeAfterRender: false });
+  ok(abHtml.includes('role="region"') && abHtml.includes('data-open="true"') && abHtml.includes("4 selected"), "ActionBar emits open region & live count");
+  ok(abHtml.includes("Archive"), "ActionBar renders slotted batch action");
+  actionBar.dispose();
+  console.log("✅ [26/28] ville.ui.overlay.ActionBar (auto-open count, batch actions, selection binding) verified.");
+
+  // ---------------------------------------------------------------------------
+  // 27. NavigationMenu (`ville.ui.navigation.NavigationMenu`)
+  // ---------------------------------------------------------------------------
+  ok(typeof NavigationMenu === "function" && NavigationMenu === ville.ui.navigation.NavigationMenu, "NavigationMenu exported");
+  const navMenu = new NavigationMenu([
+    { label: "Home", href: "/", current: true },
+    {
+      label: "Docs",
+      columns: 2,
+      children: [
+        { label: "Start", description: "Quick setup guide", href: "/docs/start" },
+        { label: "Themes", description: "8 CSS-agnostic themes", href: "/docs/themes" }
+      ]
+    }
+  ]);
+  const navHtml = renderToString(navMenu, { disposeAfterRender: false });
+  ok(navHtml.startsWith("<nav ") && navHtml.includes('aria-current="page"'), "NavigationMenu renders <nav> landmark + aria-current=page");
+  ok(navHtml.includes('popover="auto"') && navHtml.includes('data-columns="2"') && navHtml.includes("Quick setup guide"), "NavigationMenu renders multi-column popover panel");
+  ok(!navHtml.includes('role="menubar"'), "NavigationMenu preserves native site-nav Tab semantics");
+  navMenu.setCurrentHref("/docs/themes");
+  const navUpdatedHtml = renderToString(navMenu, { disposeAfterRender: false });
+  ok(navUpdatedHtml.includes('href="/docs/themes" aria-current="page"'), "NavigationMenu.setCurrentHref moves aria-current=page");
+  navMenu.dispose();
+  console.log("✅ [27/28] ville.ui.navigation.NavigationMenu (<nav>, multi-column popover, aria-current=page) verified.");
+
+  // ---------------------------------------------------------------------------
+  // 28. FormWizard (`ville.ui.overlay.FormWizard`)
+  // ---------------------------------------------------------------------------
+  ok(typeof FormWizard === "function" && FormWizard === ville.ui.overlay.FormWizard, "FormWizard exported");
+  let allowStep1 = false;
+  let wizardCompleted = 0;
+  let wizardErrors = 0;
+  const wizard = new FormWizard([
+    { id: "account", label: "Account", content: "Account details", validate: () => allowStep1 ? true : "Email is required" },
+    { id: "confirm", label: "Confirm", content: "Review & submit" }
+  ], { showCancel: true });
+  wizard.addListener("validationError", () => { wizardErrors++; });
+  wizard.addListener("complete", () => { wizardCompleted++; });
+
+  const blocked = await wizard.next();
+  eq(blocked, false, "FormWizard blocks advancing when step validation fails");
+  eq(wizard.getActiveIndex(), 0, "FormWizard remains on step 0 when invalid");
+  eq(wizardErrors, 1, "FormWizard fires validationError event");
+
+  allowStep1 = true;
+  const advanced = await wizard.next();
+  eq(advanced, true, "FormWizard advances once validation passes");
+  eq(wizard.getActiveIndex(), 1, "FormWizard moves to step 1");
+  eq(wizard.isLastStep(), true, "FormWizard detects final step");
+
+  const wizHtml = renderToString(wizard, { disposeAfterRender: false });
+  ok(wizHtml.startsWith("<section ") && wizHtml.includes("ville-stepper") && wizHtml.includes(">Finish<"), "FormWizard renders Stepper + Finish CTA on final step");
+  await wizard.next();
+  eq(wizardCompleted, 1, "FormWizard fires complete on final step");
+  wizard.dispose();
+  console.log("✅ [28/28] ville.ui.overlay.FormWizard (Stepper + validation gate + hidden inactive panels + complete) verified.");
 
   console.log("======================================================================");
-  console.log(`🎉 ALL 23/23 v1.1 PARITY SUITES (SPRINTS 1–3) PASSED (${assertions} strict assertions)!`);
+  console.log(`🎉 ALL 28/28 v1.1 PARITY SUITES (SPRINTS 1–4) PASSED (${assertions} strict assertions)!`);
   console.log("======================================================================");
 }
 

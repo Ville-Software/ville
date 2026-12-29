@@ -4705,3 +4705,375 @@ code.ville-code {
   font-weight: 700;
   color: var(--villeui-color-filled, var(--primary, #25962b));
 }
+
+/* ============================================================================
+ * VILLE UI v1.1 SPRINT 4 — HOVERCARD, POPCONFIRM, ACTIONBAR,
+ *                          NAVIGATIONMENU, FORMWIZARD
+ * ============================================================================ */
+
+/* --- HoverCard (`ville.ui.overlay.HoverCard`) --- */
+.ville-hover-card {
+  inline-size: var(--ville-hover-card-width, 19rem);
+  max-inline-size: calc(100dvw - 2rem);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius, var(--radius-md, 0.55rem));
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.24)));
+  background: var(--surface, var(--card, #ffffff));
+  color: var(--foreground, inherit);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.ville-hover-card-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* --- Popconfirm (`ville.ui.overlay.Popconfirm`) --- */
+.ville-popconfirm {
+  inline-size: min(20rem, calc(100dvw - 2rem));
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius, var(--radius-md, 0.55rem));
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.26)));
+  background: var(--surface, var(--card, #ffffff));
+  color: var(--foreground, inherit);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.ville-popconfirm:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ville-popconfirm-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.ville-popconfirm-icon {
+  flex-shrink: 0;
+  margin-block-start: 0.1rem;
+  color: light-dark(#b45309, #fbbf24);
+}
+
+.ville-popconfirm[data-tone="danger"] .ville-popconfirm-icon { color: light-dark(#b91c1c, #f87171); }
+.ville-popconfirm[data-tone="primary"] .ville-popconfirm-icon { color: var(--villeui-color-filled, var(--primary, #25962b)); }
+
+.ville-popconfirm-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-inline-size: 0;
+}
+
+.ville-popconfirm-title {
+  font-weight: 650;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.ville-popconfirm-description {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.ville-popconfirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.ville-popconfirm-cancel,
+.ville-popconfirm-confirm {
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-sm, 0.35rem);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ville-popconfirm-cancel {
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  background: transparent;
+  color: inherit;
+}
+
+.ville-popconfirm-confirm {
+  border: 1px solid transparent;
+  background: var(--villeui-color-filled, var(--primary, #25962b));
+  color: #ffffff;
+}
+
+.ville-popconfirm[data-tone="danger"] .ville-popconfirm-confirm {
+  background: light-dark(#b91c1c, #dc2626);
+}
+
+.ville-popconfirm[data-tone="warning"] .ville-popconfirm-confirm {
+  background: light-dark(#b45309, #d97706);
+}
+
+/* --- ActionBar (`ville.ui.overlay.ActionBar`) --- */
+.ville-action-bar {
+  position: fixed;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.28)));
+  background: var(--surface, var(--card, #18181b));
+  color: var(--foreground, inherit);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  max-inline-size: calc(100dvw - 2rem);
+}
+
+.ville-action-bar[hidden] {
+  display: none;
+}
+
+.ville-action-bar[data-position="bottom-center"] {
+  inset-block-end: 1.25rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.ville-action-bar[data-position="bottom-start"] {
+  inset-block-end: 1.25rem;
+  inset-inline-start: 1.25rem;
+}
+
+.ville-action-bar[data-position="bottom-end"] {
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+}
+
+.ville-action-bar[data-position="top-center"] {
+  inset-block-start: 1.25rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.ville-action-bar-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding-inline-end: 0.65rem;
+  border-inline-end: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+  white-space: nowrap;
+}
+
+.ville-action-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.ville-action-bar-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.85rem;
+  min-block-size: 1.85rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ville-action-bar-clear:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* --- NavigationMenu (`ville.ui.navigation.NavigationMenu`) --- */
+.ville-nav-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ville-nav-menu[data-orientation="vertical"] .ville-nav-menu-list {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ville-nav-menu-item {
+  position: relative;
+}
+
+.ville-nav-menu-link,
+.ville-nav-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem;
+  border: 0;
+  border-radius: var(--radius-sm, 0.375rem);
+  background: transparent;
+  color: var(--foreground, inherit);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ville-nav-menu-link:hover,
+.ville-nav-menu-trigger:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* WCAG 1.4.1 non-color-only active page indicator (weight + underline) */
+.ville-nav-menu-link[aria-current="page"],
+.ville-nav-menu-sublink[aria-current="page"] {
+  font-weight: 700;
+  color: var(--villeui-color-filled, var(--primary, #1b7420));
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 2px;
+}
+
+.ville-nav-menu-link:focus-visible,
+.ville-nav-menu-trigger:focus-visible,
+.ville-nav-menu-sublink:focus-visible {
+  outline: 2px solid var(--focus, var(--villeui-color-filled, #25962b));
+  outline-offset: 2px;
+}
+
+.ville-nav-menu-panel {
+  margin: 0.4rem;
+  padding: 0.6rem;
+  min-inline-size: 14rem;
+  max-inline-size: calc(100dvw - 2rem);
+  border-radius: var(--radius, var(--radius-md, 0.55rem));
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.24)));
+  background: var(--surface, var(--card, #ffffff));
+  color: var(--foreground, inherit);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  overflow: visible;
+}
+
+/* Hover bridge preventing accidental pointerleave across trigger gap */
+.ville-nav-menu-panel::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 0.5rem;
+}
+
+.ville-nav-menu-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--ville-nav-cols, 1), minmax(12rem, 1fr));
+  gap: 0.25rem;
+}
+
+.ville-nav-menu-sublink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm, 0.35rem);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ville-nav-menu-sublink:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.ville-nav-menu-sublink-title {
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.ville-nav-menu-sublink-desc {
+  font-size: 0.77rem;
+  opacity: 0.72;
+  line-height: 1.4;
+}
+
+/* --- FormWizard (`ville.ui.overlay.FormWizard`) --- */
+.ville-form-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ville-form-wizard-error {
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm, 0.375rem);
+  border: 1px solid light-dark(rgba(185, 28, 28, 0.35), rgba(248, 113, 113, 0.4));
+  background: light-dark(rgba(185, 28, 28, 0.08), rgba(248, 113, 113, 0.14));
+  color: light-dark(#991b1b, #fca5a5);
+  font-size: 0.84rem;
+  font-weight: 550;
+}
+
+.ville-form-wizard-panel[hidden] {
+  display: none;
+}
+
+.ville-form-wizard-step-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ville-form-wizard-step-title:focus {
+  outline: none;
+}
+
+.ville-form-wizard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.2)));
+}
+
+.ville-form-wizard-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.ville-form-wizard-btn {
+  padding: 0.44rem 0.9rem;
+  border-radius: var(--radius-sm, 0.375rem);
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  background: var(--surface, var(--card, transparent));
+  color: inherit;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ville-form-wizard-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ville-form-wizard-next {
+  border-color: transparent;
+  background: var(--villeui-color-filled, var(--primary, #25962b));
+  color: #ffffff;
+}

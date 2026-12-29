@@ -1,4 +1,4 @@
-/* @villeui/core v1.0.2 — 283 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
+/* @villeui/core v1.0.2 — 288 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
 
 /* @villeui/core/kernel v1.0.2 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -61417,6 +61417,312 @@ ville.Class.define("ville.ui.navigation.Burger", {
 });
 
 
+/* === ville.ui.navigation.NavigationMenu === */
+/**
+ * Path B Semantic Multi-Level Site Navigation Menu (`ville.ui.navigation.NavigationMenu` — v1.1 Sprint 4, `WAP-01`).
+ *
+ * Follows Modern Web Guidance for accessible site navigation (`<nav>` landmark + `<ul>`/`<li>`
+ * list keeping all links in natural `Tab` order — no misapplied application `role="menubar"`):
+ *  - Direct links render `<a href="...">` with `aria-current="page"` for active routes
+ *  - Submenu entries render `<button type="button" popovertarget="..." aria-expanded="false" aria-controls="...">`
+ *    immediately followed by a native Top-Layer `<div popover="auto">` multi-column dropdown
+ *    panel with rich link titles, descriptions, optional icons, and hover-preview support.
+ *
+ * @example
+ * const nav = new ville.ui.navigation.NavigationMenu([
+ *   { label: "Home", href: "/", current: true },
+ *   { label: "Docs", columns: 2, children: [
+ *     { label: "Getting Started", description: "Install and build in 2 minutes", href: "/docs/start" },
+ *     { label: "Themes", description: "8 CSS-vendor-agnostic themes", href: "/docs/themes" }
+ *   ]}
+ * ]);
+ */
+ville.Class.define("ville.ui.navigation.NavigationMenu", {
+  extend: ville.ui.core.Widget,
+
+  statics: {
+    /** @type {number} @private */
+    __nextId: 1
+  },
+
+  /**
+   * @param {Array<{id?:string, label:string, href?:string, current?:boolean, icon?:string, columns?:number, children?:Array<Object>}>|null} [items=null]
+   * @param {Object|null} [options=null] Optional `{ accessibleLabel, orientation, hoverPreview }`.
+   */
+  construct(items = null, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__listEl = new ville.html.Element("ul", null, {
+      class: "ville-nav-menu-list"
+    });
+    this.getContentElement().add(this.__listEl);
+
+    this.initAccessibleLabel();
+    this.initOrientation();
+    this.initHoverPreview();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.accessibleLabel) this.setAccessibleLabel(String(opts.accessibleLabel));
+    if (opts.orientation) this.setOrientation(opts.orientation);
+    if (typeof opts.hoverPreview === "boolean") this.setHoverPreview(opts.hoverPreview);
+
+    if (Array.isArray(items)) {
+      this.setItems(items);
+    }
+  },
+
+  events: {
+    /** Fired when a navigation link is clicked. Data: `{ item, href, event }`. */
+    navigate: "ville.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "navigationmenu"
+    },
+
+    /** Top-level navigation links and dropdown panel descriptors. */
+    items: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_rebuildMenu",
+      event: "changeItems"
+    },
+
+    /** Accessible landmark name (`aria-label` on `<nav>`). */
+    accessibleLabel: {
+      check: "String",
+      init: "Primary navigation",
+      apply: "_applyAccessibleLabel"
+    },
+
+    /** Bar axis (`"horizontal"` or `"vertical"`). */
+    orientation: {
+      check: ["horizontal", "vertical"],
+      init: "horizontal",
+      apply: "_applyOrientation",
+      event: "changeOrientation"
+    },
+
+    /** Open dropdown panels on hover on pointer-hover devices (click always pins/toggles). */
+    hoverPreview: {
+      check: "Boolean",
+      init: true,
+      event: "changeHoverPreview"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element|null} @private */
+    __listEl: null,
+
+    /**
+     * Returns semantic `<nav class="ville-nav-menu">` (`T2`).
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("nav", null, {
+        class: "ville-nav-menu",
+        "aria-label": "Primary navigation"
+      });
+    },
+
+    /**
+     * Mark the link matching `href` as the current page (`aria-current="page"`).
+     *
+     * @param {string} href Target route href.
+     * @returns {this}
+     */
+    setCurrentHref(href) {
+      const items = this.getItems();
+      if (!Array.isArray(items)) return this;
+      const mark = (list) =>
+        list.map((it) => {
+          const next = Object.assign({}, it, { current: it.href === href });
+          if (Array.isArray(it.children)) {
+            next.children = mark(it.children);
+          }
+          return next;
+        });
+      this.setItems(mark(items));
+      return this;
+    },
+
+    _applyAccessibleLabel(value) {
+      this._setAttribute("aria-label", value || "Primary navigation");
+    },
+
+    _applyOrientation(value) {
+      this._setAttribute("data-orientation", value || "horizontal");
+    },
+
+    _rebuildMenu(items) {
+      if (!this.__listEl) return;
+      this.__listEl.removeAll();
+      if (!Array.isArray(items)) return;
+
+      for (const item of items) {
+        if (!item || typeof item !== "object") continue;
+
+        const hasChildren = Array.isArray(item.children) && item.children.length > 0;
+        const li = new ville.html.Element("li", null, {
+          class: hasChildren ? "ville-nav-menu-item ville-nav-menu-dropdown" : "ville-nav-menu-item"
+        });
+
+        if (!hasChildren) {
+          const aAttrs = {
+            class: "ville-nav-menu-link",
+            href: item.href || "#"
+          };
+          if (item.current) aAttrs["aria-current"] = "page";
+          const link = new ville.html.Element("a", null, aAttrs);
+          if (item.icon && ville.ui.icon && ville.ui.icon.Default) {
+            const ic = ville.ui.icon.Default.createElement(item.icon, { size: 15, useSprite: true });
+            if (ic) link.add(ic);
+          }
+          link.add(new ville.html.Text(String(item.label || "")));
+          link.addListener("click", (e) => {
+            this.fireDataEvent("navigate", { item, href: item.href || "#", event: e });
+          });
+          li.add(link);
+        } else {
+          const panelId = `ville-nav-panel-${ville.ui.navigation.NavigationMenu.__nextId++}`;
+          const trigger = new ville.html.Element("button", null, {
+            type: "button",
+            class: "ville-nav-menu-trigger",
+            popovertarget: panelId,
+            "aria-expanded": "false",
+            "aria-controls": panelId
+          });
+          trigger.add(new ville.html.Text(String(item.label || "")));
+          if (ville.ui.icon && ville.ui.icon.Default) {
+            const chev = ville.ui.icon.Default.createElement("CHEVRON_DOWN", { size: 13, useSprite: true });
+            if (chev) trigger.add(chev);
+          }
+
+          const cols = Math.max(1, Math.min(3, Number(item.columns) || 1));
+          const panel = new ville.html.Element("div", null, {
+            id: panelId,
+            class: "ville-nav-menu-panel",
+            popover: "auto",
+            "data-columns": String(cols)
+          });
+          panel.setStyle("--ville-nav-cols", String(cols));
+
+          const subList = new ville.html.Element("ul", null, {
+            class: "ville-nav-menu-sublist"
+          });
+
+          for (const child of item.children) {
+            if (!child || typeof child !== "object") continue;
+            const subLi = new ville.html.Element("li", null, {
+              class: "ville-nav-menu-subitem"
+            });
+            const subAttrs = {
+              class: "ville-nav-menu-sublink",
+              href: child.href || "#"
+            };
+            if (child.current) subAttrs["aria-current"] = "page";
+            const subLink = new ville.html.Element("a", null, subAttrs);
+
+            const titleSpan = new ville.html.Element("span", null, {
+              class: "ville-nav-menu-sublink-title"
+            });
+            titleSpan.add(new ville.html.Text(String(child.label || "")));
+            subLink.add(titleSpan);
+
+            if (child.description) {
+              const descSpan = new ville.html.Element("span", null, {
+                class: "ville-nav-menu-sublink-desc"
+              });
+              descSpan.add(new ville.html.Text(String(child.description)));
+              subLink.add(descSpan);
+            }
+
+            subLink.addListener("click", (e) => {
+              const pDom = panel.getDomElement();
+              if (pDom && typeof pDom.hidePopover === "function") {
+                try {
+                  pDom.hidePopover();
+                } catch (_) {}
+              }
+              this.fireDataEvent("navigate", { item: child, href: child.href || "#", event: e });
+            });
+            subLi.add(subLink);
+            subList.add(subLi);
+          }
+
+          panel.add(subList);
+
+          let hoverPreviewed = false;
+          panel.addListener("toggle", (e) => {
+            const nativeEv = typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+            const isOpen = Boolean(nativeEv && nativeEv.newState === "open");
+            trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            if (!isOpen) hoverPreviewed = false;
+          });
+
+          // Hover preview per Modern Web Guidance navbar specification
+          li.addListener("pointerenter", (e) => {
+            if (!this.getHoverPreview() || typeof window === "undefined") return;
+            const nativeEv = typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+            if (nativeEv && nativeEv.pointerType === "touch") return;
+            if (typeof window.matchMedia === "function" && !window.matchMedia("(hover: hover)").matches) return;
+            const pDom = panel.getDomElement();
+            const tDom = trigger.getDomElement();
+            if (pDom && typeof pDom.showPopover === "function" && !pDom.matches?.(":popover-open")) {
+              hoverPreviewed = true;
+              try {
+                pDom.showPopover(tDom ? { source: tDom } : undefined);
+              } catch (_) {
+                try {
+                  pDom.showPopover();
+                } catch (_) {}
+              }
+            }
+          });
+
+          li.addListener("pointerleave", () => {
+            if (!hoverPreviewed) return;
+            const pDom = panel.getDomElement();
+            if (pDom && typeof pDom.hidePopover === "function") {
+              try {
+                pDom.hidePopover();
+              } catch (_) {}
+            }
+            hoverPreviewed = false;
+          });
+
+          trigger.addListener("click", (e) => {
+            if (hoverPreviewed) {
+              // Pin open instead of immediately toggling closed
+              hoverPreviewed = false;
+              if (typeof e.preventDefault === "function") e.preventDefault();
+            }
+          });
+
+          li.add(trigger);
+          li.add(panel);
+        }
+
+        this.__listEl.add(li);
+      }
+
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__listEl = null;
+  }
+});
+
+
 /* === ville.ui.navigation.NavLink === */
 /**
  * Mode 3 Navigation Link (`ville.ui.navigation.NavLink` — `STRAT-WIDGET-03`).
@@ -62156,6 +62462,248 @@ ville.Class.define("ville.ui.navigation.Stepper", {
 
       ville.ui.core.Widget.scheduleFlush();
     }
+  }
+});
+
+
+/* === ville.ui.overlay.ActionBar === */
+/**
+ * Path B Contextual Batch Selection Action Bar (`ville.ui.overlay.ActionBar` — v1.1 Sprint 4, `WAP-01`).
+ *
+ * Floating contextual tray (`role="region"`) that smoothly appears when `count > 0`
+ * (or `open` is `true`) to surface bulk operations (`Export`, `Archive`, `Delete`) paired
+ * with `Table`, `Tree`, or `CheckedList` multi-selection, complete with a polite live count
+ * indicator and accessible clear-selection dismiss trigger.
+ *
+ * @example
+ * const bar = new ville.ui.overlay.ActionBar({ position: "bottom-center" });
+ * bar.addAction(new ville.ui.form.Button("Export CSV"));
+ * bar.addAction(new ville.ui.form.Button("Delete"));
+ * bar.addListener("clear", () => table.getSelectionModel().resetSelection());
+ * bar.setCount(4);
+ */
+ville.Class.define("ville.ui.overlay.ActionBar", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {Object|null} [options=null] Optional `{ count, open, labelTemplate, position, dismissible, accessibleLabel }`.
+   */
+  construct(options = null) {
+    // @ts-ignore
+    this.base(arguments, "div");
+    this.addClass("ville-action-bar");
+    this._setAttribute("role", "region");
+    this._setAttribute("aria-label", "Selection actions");
+
+    const rootEl = this.getContentElement();
+
+    const countEl = new ville.html.Element("span", null, {
+      class: "ville-action-bar-count",
+      role: "status",
+      "aria-live": "polite"
+    });
+    const countText = new ville.html.Text("0 selected");
+    countEl.add(countText);
+
+    const actionsBox = new ville.ui.core.Box("div");
+    actionsBox.addClass("ville-action-bar-actions");
+
+    const clearBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-action-bar-clear",
+      "aria-label": "Clear selection"
+    });
+    if (ville.ui.icon && ville.ui.icon.Default) {
+      clearBtn.add(
+        ville.ui.icon.Default.createElement("CLOSE", { size: 14, useSprite: true }) ||
+          new ville.html.Text("×")
+      );
+    } else {
+      clearBtn.add(new ville.html.Text("×"));
+    }
+    clearBtn.addListener("click", () => {
+      this.setCount(0);
+      this.setOpen(false);
+      this.fireEvent("clear");
+    });
+
+    rootEl.add(countEl);
+    this._add(actionsBox);
+    rootEl.add(clearBtn);
+
+    this.__countText = countText;
+    this.__actionsBox = actionsBox;
+    this.__clearBtn = clearBtn;
+
+    this.initLabelTemplate();
+    this.initPosition();
+    this.initDismissible();
+    this.initAccessibleLabel();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.labelTemplate != null) this.setLabelTemplate(String(opts.labelTemplate));
+    if (opts.position) this.setPosition(opts.position);
+    if (typeof opts.dismissible === "boolean") this.setDismissible(opts.dismissible);
+    if (opts.accessibleLabel) this.setAccessibleLabel(String(opts.accessibleLabel));
+    if (typeof opts.count === "number") this.setCount(opts.count);
+    if (typeof opts.open === "boolean") this.setOpen(opts.open);
+
+    this._syncVisibility();
+  },
+
+  events: {
+    /** Fired when the user activates the clear-selection dismiss button. */
+    clear: "ville.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "actionbar"
+    },
+
+    /** Active selected item count (automatically sets `open: true` when `> 0` and `false` when `0`). */
+    count: {
+      check: "Integer",
+      init: 0,
+      apply: "_applyCount",
+      event: "changeCount"
+    },
+
+    /** Explicit visibility state (`data-open="true|false"`). */
+    open: {
+      check: "Boolean",
+      init: false,
+      apply: "_syncVisibility",
+      event: "changeOpen"
+    },
+
+    /** Label template for the selection count (`"{count}"` is replaced by `count`). */
+    labelTemplate: {
+      check: "String",
+      init: "{count} selected",
+      apply: "_syncCountLabel"
+    },
+
+    /** Floating dock placement (`"bottom-center"`, `"bottom-start"`, `"bottom-end"`, `"top-center"`). */
+    position: {
+      check: ["bottom-center", "bottom-start", "bottom-end", "top-center"],
+      init: "bottom-center",
+      apply: "_applyPosition",
+      event: "changePosition"
+    },
+
+    /** Show the clear-selection close button. */
+    dismissible: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyDismissible"
+    },
+
+    /** Accessible landmark name (`aria-label`). */
+    accessibleLabel: {
+      check: "String",
+      init: "Selection actions",
+      apply: "_applyAccessibleLabel"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Text|null} @private */
+    __countText: null,
+    /** @type {ville.ui.core.Box|null} @private */
+    __actionsBox: null,
+    /** @type {ville.html.Element|null} @private */
+    __clearBtn: null,
+
+    /**
+     * Append a batch action button or control into the bar's action slot.
+     *
+     * @param {ville.ui.core.Widget} widget Action button/widget.
+     * @returns {this}
+     */
+    addAction(widget) {
+      if (this.__actionsBox && widget) {
+        this.__actionsBox.add(widget);
+      }
+      return this;
+    },
+
+    /**
+     * Convenience helper to bind `ActionBar` directly to any `Table` selection model or `CheckedList`.
+     *
+     * @param {ville.ui.core.Widget} source Widget exposing `getSelectionModel()` or `changeChecked`.
+     * @returns {this}
+     */
+    bindToSelection(source) {
+      if (!source) return this;
+      if (typeof source.getSelectionModel === "function") {
+        const sm = source.getSelectionModel();
+        if (sm && typeof sm.addListener === "function") {
+          const sync = () => {
+            const c = typeof sm.getSelectedCount === "function" ? sm.getSelectedCount() : 0;
+            this.setCount(c);
+          };
+          sm.addListener("changeSelection", sync);
+          this.addListener("clear", () => {
+            if (typeof sm.resetSelection === "function") sm.resetSelection();
+          });
+          sync();
+        }
+      } else if (typeof source.addListener === "function") {
+        const sync = () => {
+          const sel = typeof source.getSelection === "function" ? source.getSelection() : [];
+          this.setCount(Array.isArray(sel) ? sel.length : 0);
+        };
+        source.addListener("changeSelection", sync);
+        this.addListener("clear", () => {
+          if (typeof source.resetSelection === "function") source.resetSelection();
+        });
+        sync();
+      }
+      return this;
+    },
+
+    _applyCount(value) {
+      const n = Math.max(0, Math.floor(Number(value) || 0));
+      this._syncCountLabel();
+      this.setOpen(n > 0);
+    },
+
+    _syncCountLabel() {
+      if (!this.__countText) return;
+      const n = Math.max(0, Math.floor(Number(this.getCount()) || 0));
+      const tpl = this.getLabelTemplate() || "{count} selected";
+      this.__countText.setText(tpl.replace(/\{count\}/g, String(n)));
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyPosition(value) {
+      this._setAttribute("data-position", value || "bottom-center");
+    },
+
+    _applyDismissible(value) {
+      if (this.__clearBtn) {
+        this.__clearBtn.setStyle("display", value ? "inline-flex" : "none");
+      }
+    },
+
+    _applyAccessibleLabel(value) {
+      this._setAttribute("aria-label", value || "Selection actions");
+    },
+
+    _syncVisibility() {
+      const isOpen = Boolean(this.getOpen());
+      this._setAttribute("data-open", isOpen ? "true" : "false");
+      this._setAttribute("hidden", isOpen ? null : true);
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__countText = null;
+    this.__actionsBox = null;
+    this.__clearBtn = null;
   }
 });
 
@@ -63005,6 +63553,757 @@ ville.Class.define("ville.ui.overlay.FloatingIndicator", {
     }
 
   });
+
+
+/* === ville.ui.overlay.FormWizard === */
+/**
+ * Path B Multi-Step Form Wizard (`ville.ui.overlay.FormWizard` — v1.1 Sprint 4, `WAP-01`).
+ *
+ * Guided multi-step workflow recipe combining `ville.ui.navigation.Stepper`, per-step
+ * content/form panels, step-level validation gates (`step.validate` callback or `step.form.validate()`),
+ * and accessible focus & keyboard ergonomics per Modern Web Guidance:
+ *  - Inactive steps carry `hidden` so they stay out of the keyboard `Tab` order
+ *  - Active step heading (`tabindex="-1"`) receives programmatic focus on step transitions
+ *  - Preserves user data across Previous / Next navigation
+ *  - Works inline (`<section class="ville-form-wizard">`) or mounted inside a `Modal` (`openInModal()`).
+ *
+ * @example
+ * const wizard = new ville.ui.overlay.FormWizard([
+ *   { id: "account", label: "Account", content: accountForm, validate: () => accountForm.validate() },
+ *   { id: "plan", label: "Plan", content: planPanel },
+ *   { id: "confirm", label: "Confirm", content: summaryPanel }
+ * ]);
+ * wizard.addListener("complete", (e) => console.log("Submitted:", e.getData()));
+ */
+ville.Class.define("ville.ui.overlay.FormWizard", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {Array<{id?:string, label:string, description?:string, content?:ville.ui.core.Widget|ville.html.Element|string, form?:Object, validate?:Function}>} [steps=[]]
+   * @param {Object|null} [options=null] Optional `{ activeIndex, backLabel, nextLabel, finishLabel, cancelLabel, showCancel, linear }`.
+   */
+  construct(steps = [], options = null) {
+    // @ts-ignore
+    this.base(arguments, "section");
+    this.addClass("ville-form-wizard");
+
+    this.__stepDefs = [];
+    this.__stepPanels = [];
+    this.__stepHeadings = [];
+    this.__errorBanner = null;
+    this.__errorText = null;
+    this.__modalHost = null;
+
+    const rootEl = this.getContentElement();
+
+    const stepper = new ville.ui.navigation.Stepper([], 0);
+    stepper.addListener("stepClick", (e) => {
+      const data = e && typeof e.getData === "function" ? e.getData() : null;
+      if (!data) return;
+      if (!this.getLinear() || data.index <= this.getActiveIndex()) {
+        this.goTo(data.index);
+      }
+    });
+
+    const errorEl = new ville.html.Element("div", null, {
+      class: "ville-form-wizard-error",
+      role: "alert"
+    });
+    const errorText = new ville.html.Text("");
+    errorEl.add(errorText);
+    errorEl.setStyle("display", "none");
+
+    const panelsEl = new ville.html.Element("div", null, {
+      class: "ville-form-wizard-panels"
+    });
+
+    const footerEl = new ville.html.Element("div", null, {
+      class: "ville-form-wizard-footer"
+    });
+
+    const cancelBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-form-wizard-btn ville-form-wizard-cancel"
+    });
+    const cancelText = new ville.html.Text("Cancel");
+    cancelBtn.add(cancelText);
+    cancelBtn.setStyle("display", "none");
+    cancelBtn.addListener("click", () => {
+      this.fireEvent("cancel");
+      if (this.__modalHost) this.__modalHost.close();
+    });
+
+    const navBtns = new ville.html.Element("div", null, {
+      class: "ville-form-wizard-nav"
+    });
+
+    const backBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-form-wizard-btn ville-form-wizard-back",
+      enterkeyhint: "previous"
+    });
+    const backText = new ville.html.Text("Back");
+    backBtn.add(backText);
+    backBtn.addListener("click", () => {
+      this.prev();
+    });
+
+    const nextBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-form-wizard-btn ville-form-wizard-next",
+      enterkeyhint: "next"
+    });
+    const nextText = new ville.html.Text("Next");
+    nextBtn.add(nextText);
+    nextBtn.addListener("click", () => {
+      this.next();
+    });
+
+    navBtns.add(backBtn);
+    navBtns.add(nextBtn);
+    footerEl.add(cancelBtn);
+    footerEl.add(navBtns);
+
+    this._add(stepper);
+    rootEl.add(errorEl);
+    rootEl.add(panelsEl);
+    rootEl.add(footerEl);
+
+    this.__stepper = stepper;
+    this.__errorBanner = errorEl;
+    this.__errorText = errorText;
+    this.__panelsEl = panelsEl;
+    this.__cancelBtn = cancelBtn;
+    this.__cancelText = cancelText;
+    this.__backBtn = backBtn;
+    this.__backText = backText;
+    this.__nextBtn = nextBtn;
+    this.__nextText = nextText;
+
+    this.initBackLabel();
+    this.initNextLabel();
+    this.initFinishLabel();
+    this.initCancelLabel();
+    this.initShowCancel();
+    this.initLinear();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.backLabel != null) this.setBackLabel(String(opts.backLabel));
+    if (opts.nextLabel != null) this.setNextLabel(String(opts.nextLabel));
+    if (opts.finishLabel != null) this.setFinishLabel(String(opts.finishLabel));
+    if (opts.cancelLabel != null) this.setCancelLabel(String(opts.cancelLabel));
+    if (typeof opts.showCancel === "boolean") this.setShowCancel(opts.showCancel);
+    if (typeof opts.linear === "boolean") this.setLinear(opts.linear);
+
+    if (Array.isArray(steps) && steps.length > 0) {
+      this.setSteps(steps);
+    }
+    if (typeof opts.activeIndex === "number" && opts.activeIndex > 0) {
+      this.goTo(opts.activeIndex);
+    } else {
+      this._syncActiveView(false);
+    }
+  },
+
+  events: {
+    /** Fired when the active step index changes. Data: `{ index, step }`. */
+    stepChange: "ville.event.type.Data",
+
+    /** Fired when validation prevents advancing from the current step. Data: `{ index, step, message }`. */
+    validationError: "ville.event.type.Data",
+
+    /** Fired when the user finishes the final step after validation passes. Data: `{ steps, values }`. */
+    complete: "ville.event.type.Data",
+
+    /** Fired when the user activates the cancel button. */
+    cancel: "ville.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "formwizard"
+    },
+
+    /** Zero-based index of the active step. */
+    activeIndex: {
+      check: "Integer",
+      init: 0,
+      apply: "_onActiveIndexChanged",
+      event: "changeActiveIndex"
+    },
+
+    /** Require validating the current step before advancing forward. */
+    linear: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyLinear"
+    },
+
+    /** Back button text. */
+    backLabel: {
+      check: "String",
+      init: "Back",
+      apply: "_syncFooterButtons"
+    },
+
+    /** Next button text (non-final steps). */
+    nextLabel: {
+      check: "String",
+      init: "Next",
+      apply: "_syncFooterButtons"
+    },
+
+    /** Finish button text (final step). */
+    finishLabel: {
+      check: "String",
+      init: "Finish",
+      apply: "_syncFooterButtons"
+    },
+
+    /** Optional Cancel button text. */
+    cancelLabel: {
+      check: "String",
+      init: "Cancel",
+      apply: "_syncFooterButtons"
+    },
+
+    /** Show Cancel button in the wizard footer. */
+    showCancel: {
+      check: "Boolean",
+      init: false,
+      apply: "_syncFooterButtons"
+    }
+  },
+
+  members: {
+    /** @type {Array<Object>} @private */
+    __stepDefs: null,
+    /** @type {ville.html.Element[]} @private */
+    __stepPanels: null,
+    /** @type {ville.html.Element[]} @private */
+    __stepHeadings: null,
+    /** @type {ville.ui.navigation.Stepper|null} @private */
+    __stepper: null,
+    /** @type {ville.html.Element|null} @private */
+    __errorBanner: null,
+    /** @type {ville.html.Text|null} @private */
+    __errorText: null,
+    /** @type {ville.html.Element|null} @private */
+    __panelsEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __cancelBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __cancelText: null,
+    /** @type {ville.html.Element|null} @private */
+    __backBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __backText: null,
+    /** @type {ville.html.Element|null} @private */
+    __nextBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __nextText: null,
+    /** @type {ville.ui.overlay.Modal|null} @private */
+    __modalHost: null,
+
+    /**
+     * Configure all wizard step definitions and rebuild panels + stepper.
+     *
+     * @param {Array<Object>} steps
+     * @returns {this}
+     */
+    setSteps(steps) {
+      this.__stepDefs = Array.isArray(steps) ? steps.slice() : [];
+      this.__stepPanels = [];
+      this.__stepHeadings = [];
+
+      if (this.__stepper) {
+        this.__stepper.setSteps(
+          this.__stepDefs.map((s) => ({
+            label: s.label || "",
+            description: s.description
+          }))
+        );
+      }
+
+      if (this.__panelsEl) {
+        this.__panelsEl.removeAll();
+        for (let i = 0; i < this.__stepDefs.length; i++) {
+          const def = this.__stepDefs[i];
+          const panel = new ville.html.Element("div", null, {
+            class: "ville-form-wizard-panel",
+            "data-step-index": String(i),
+            hidden: true
+          });
+
+          const heading = new ville.html.Element("h4", null, {
+            class: "ville-form-wizard-step-title",
+            tabindex: "-1"
+          });
+          heading.add(new ville.html.Text(String(def.label || `Step ${i + 1}`)));
+          panel.add(heading);
+
+          if (def.content != null) {
+            const bodyWrap = new ville.html.Element("div", null, {
+              class: "ville-form-wizard-step-body"
+            });
+            if (typeof def.content.getContentElement === "function") {
+              bodyWrap.add(def.content.getContentElement());
+            } else if (def.content instanceof ville.html.Element) {
+              bodyWrap.add(def.content);
+            } else {
+              bodyWrap.add(new ville.html.Text(String(def.content)));
+            }
+            panel.add(bodyWrap);
+          }
+
+          this.__stepPanels.push(panel);
+          this.__stepHeadings.push(heading);
+          this.__panelsEl.add(panel);
+        }
+      }
+
+      this._syncActiveView(false);
+      return this;
+    },
+
+    /** @returns {number} Total number of configured steps. */
+    getStepCount() {
+      return this.__stepDefs ? this.__stepDefs.length : 0;
+    },
+
+    /** @returns {Object|null} Active step definition. */
+    getActiveStep() {
+      const idx = this.getActiveIndex();
+      return this.__stepDefs && this.__stepDefs[idx] ? this.__stepDefs[idx] : null;
+    },
+
+    /** @returns {boolean} `true` when on the last step. */
+    isLastStep() {
+      return this.getStepCount() > 0 && this.getActiveIndex() >= this.getStepCount() - 1;
+    },
+
+    /**
+     * Validate the currently active step via `step.validate()` or `step.form.validate()`.
+     *
+     * @returns {Promise<{ valid: boolean, message: string|null }>}
+     */
+    async validateCurrentStep() {
+      const step = this.getActiveStep();
+      if (!step) return { valid: true, message: null };
+
+      if (typeof step.validate === "function") {
+        const res = await step.validate(step);
+        if (res === false) {
+          return { valid: false, message: "Please complete the required fields in this step." };
+        }
+        if (typeof res === "string" && res.trim().length > 0) {
+          return { valid: false, message: res };
+        }
+        if (res && typeof res === "object" && res.valid === false) {
+          return { valid: false, message: res.message || "Validation failed." };
+        }
+      }
+
+      if (step.form && typeof step.form.validate === "function") {
+        const ok = await step.form.validate();
+        if (!ok) {
+          return { valid: false, message: "Please fix the highlighted form errors to continue." };
+        }
+      }
+
+      return { valid: true, message: null };
+    },
+
+    /**
+     * Validate the current step and advance to the next step (or complete on the last step).
+     *
+     * @returns {Promise<boolean>} `true` if advanced or completed, `false` if blocked by validation.
+     */
+    async next() {
+      const check = await this.validateCurrentStep();
+      if (!check.valid) {
+        this._setErrorMessage(check.message);
+        this.fireDataEvent("validationError", {
+          index: this.getActiveIndex(),
+          step: this.getActiveStep(),
+          message: check.message
+        });
+        return false;
+      }
+      this._setErrorMessage(null);
+
+      if (this.isLastStep()) {
+        return this.finish();
+      }
+      this.setActiveIndex(this.getActiveIndex() + 1);
+      return true;
+    },
+
+    /** Navigate to the previous step without clearing user input. */
+    prev() {
+      this._setErrorMessage(null);
+      if (this.getActiveIndex() > 0) {
+        this.setActiveIndex(this.getActiveIndex() - 1);
+      }
+      return this;
+    },
+
+    /** Jump directly to a specific 0-based step index. */
+    goTo(index) {
+      const count = this.getStepCount();
+      if (count === 0) return this;
+      const clamped = Math.max(0, Math.min(count - 1, Math.floor(Number(index) || 0)));
+      this._setErrorMessage(null);
+      this.setActiveIndex(clamped);
+      return this;
+    },
+
+    /** Complete the wizard, collecting `toJSON()` snapshots from any step forms. */
+    finish() {
+      const values = {};
+      for (let i = 0; i < this.__stepDefs.length; i++) {
+        const def = this.__stepDefs[i];
+        const key = def.id || `step_${i}`;
+        if (def.form && typeof def.form.toJSON === "function") {
+          values[key] = def.form.toJSON();
+        }
+      }
+      this.fireDataEvent("complete", { steps: this.__stepDefs.slice(), values });
+      if (this.__modalHost) this.__modalHost.close();
+      return true;
+    },
+
+    /** Reset wizard back to step 0 and clear error banner. */
+    reset() {
+      this._setErrorMessage(null);
+      this.setActiveIndex(0);
+      return this;
+    },
+
+    /**
+     * Convenience helper to host and open this wizard inside a `ville.ui.overlay.Modal`.
+     *
+     * @param {string} [caption="Wizard"]
+     * @returns {ville.ui.overlay.Modal}
+     */
+    openInModal(caption = "Wizard") {
+      if (!this.__modalHost) {
+        this.__modalHost = new ville.ui.overlay.Modal(caption);
+        this.__modalHost.add(this);
+      } else if (caption) {
+        this.__modalHost.setCaption(caption);
+      }
+      this.__modalHost.open();
+      return this.__modalHost;
+    },
+
+    _applyLinear(value) {
+      if (this.__stepper) {
+        this.__stepper.setClickable(!value);
+      }
+    },
+
+    _setErrorMessage(msg) {
+      if (!this.__errorBanner || !this.__errorText) return;
+      if (msg) {
+        this.__errorText.setText(String(msg));
+        this.__errorBanner.setStyle("display", "block");
+      } else {
+        this.__errorText.setText("");
+        this.__errorBanner.setStyle("display", "none");
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _onActiveIndexChanged() {
+      this._syncActiveView(true);
+      this.fireDataEvent("stepChange", {
+        index: this.getActiveIndex(),
+        step: this.getActiveStep()
+      });
+    },
+
+    _syncActiveView(moveFocus) {
+      const idx = this.getActiveIndex();
+      if (this.__stepper) {
+        this.__stepper.setActive(idx);
+      }
+      for (let i = 0; i < this.__stepPanels.length; i++) {
+        const isCurrent = i === idx;
+        this.__stepPanels[i].setAttribute("hidden", isCurrent ? null : true);
+      }
+      this._syncFooterButtons();
+
+      if (moveFocus && this.__stepHeadings && this.__stepHeadings[idx]) {
+        const headingDom = this.__stepHeadings[idx].getDomElement();
+        if (headingDom && typeof headingDom.focus === "function") {
+          headingDom.focus();
+        }
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _syncFooterButtons() {
+      const idx = this.getActiveIndex();
+      const last = this.isLastStep();
+      if (this.__backText) this.__backText.setText(this.getBackLabel() || "Back");
+      if (this.__nextText) {
+        this.__nextText.setText(last ? this.getFinishLabel() || "Finish" : this.getNextLabel() || "Next");
+      }
+      if (this.__nextBtn) {
+        this.__nextBtn.setAttribute("enterkeyhint", last ? "done" : "next");
+      }
+      if (this.__backBtn) {
+        this.__backBtn.setAttribute("disabled", idx <= 0 ? true : null);
+      }
+      if (this.__cancelText) this.__cancelText.setText(this.getCancelLabel() || "Cancel");
+      if (this.__cancelBtn) {
+        this.__cancelBtn.setStyle("display", this.getShowCancel() ? "inline-flex" : "none");
+      }
+    }
+  },
+
+  destruct() {
+    if (this.__modalHost && !this.__modalHost.isDisposed()) {
+      this.__modalHost.dispose();
+    }
+    this.__modalHost = null;
+    this.__stepDefs = null;
+    this.__stepPanels = null;
+    this.__stepHeadings = null;
+    this.__stepper = null;
+    this.__errorBanner = null;
+    this.__errorText = null;
+    this.__panelsEl = null;
+    this.__cancelBtn = null;
+    this.__cancelText = null;
+    this.__backBtn = null;
+    this.__backText = null;
+    this.__nextBtn = null;
+    this.__nextText = null;
+  }
+});
+
+
+/* === ville.ui.overlay.HoverCard === */
+/**
+ * Path B Rich Hover Preview Card (`ville.ui.overlay.HoverCard` — v1.1 Sprint 4, `WAP-01`).
+ *
+ * Extends `ville.ui.overlay.Popup` (`#top-layer` native Popover API + `MPlacement` anchor
+ * positioning with viewport fallback) to display rich interactive preview content on pointer
+ * hover or keyboard focus, satisfying WCAG 1.4.13 (Dismissible via Escape, Hoverable without
+ * collapsing while moving pointer into the card, Persistent until dismissed) and WCAG 3.2.1
+ * (never steals focus on hover/focus).
+ *
+ * @example
+ * const card = new ville.ui.overlay.HoverCard({ openDelay: 250, closeDelay: 150 });
+ * card.setContent(profileMediaItem);
+ * card.attachTo(authorLink);
+ */
+ville.Class.define("ville.ui.overlay.HoverCard", {
+  extend: ville.ui.overlay.Popup,
+
+  /**
+   * @param {Object|null} [options=null] Optional `{ openDelay, closeDelay, width, position, content }`.
+   */
+  construct(options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.addClass("ville-hover-card");
+    this.__openTimerId = null;
+    this.__closeTimerId = null;
+    this.__targetWidget = null;
+    this.__contentWidget = null;
+
+    const el = this.getContentElement();
+    // WCAG 1.4.13 Hoverable: entering the card cancels pending hide; leaving schedules hide
+    el.addListener("pointerenter", () => {
+      this._clearCloseTimer();
+    });
+    el.addListener("pointerleave", () => {
+      this._scheduleClose();
+    });
+    el.addListener("focusin", () => {
+      this._clearCloseTimer();
+    });
+    el.addListener("focusout", () => {
+      this._scheduleClose();
+    });
+
+    this.initOpenDelay();
+    this.initCloseDelay();
+    this.initCardWidth();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (typeof opts.openDelay === "number") this.setOpenDelay(opts.openDelay);
+    if (typeof opts.closeDelay === "number") this.setCloseDelay(opts.closeDelay);
+    if (opts.width != null) this.setCardWidth(String(opts.width));
+    if (opts.position) this.setPosition(opts.position);
+    if (opts.content != null) this.setContent(opts.content);
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "hovercard"
+    },
+
+    position: {
+      refine: true,
+      init: "bottom-start"
+    },
+
+    /** Milliseconds to wait before opening on pointerenter/focusin. */
+    openDelay: {
+      check: "Integer",
+      init: 250,
+      event: "changeOpenDelay"
+    },
+
+    /** Milliseconds to wait before closing on pointerleave/focusout (allows pointer transit into card). */
+    closeDelay: {
+      check: "Integer",
+      init: 150,
+      event: "changeCloseDelay"
+    },
+
+    /** Preferred CSS width for the hover card surface. */
+    cardWidth: {
+      check: "String",
+      init: "19rem",
+      apply: "_applyCardWidth"
+    }
+  },
+
+  members: {
+    /** @type {ReturnType<typeof setTimeout>|null} @private */
+    __openTimerId: null,
+    /** @type {ReturnType<typeof setTimeout>|null} @private */
+    __closeTimerId: null,
+    /** @type {ville.ui.core.Widget|null} @private */
+    __targetWidget: null,
+    /** @type {ville.ui.core.Widget|string|null} @private */
+    __contentWidget: null,
+
+    /**
+     * Bind hover and keyboard focus triggers on `targetWidget` to open and anchor this card.
+     *
+     * @param {ville.ui.core.Widget} targetWidget Trigger widget.
+     * @returns {this}
+     */
+    attachTo(targetWidget) {
+      if (!targetWidget || typeof targetWidget.getContentElement !== "function") return this;
+      this.__targetWidget = targetWidget;
+      const el = targetWidget.getContentElement();
+
+      el.addListener("pointerenter", () => this._scheduleOpen(targetWidget));
+      el.addListener("focusin", () => this._scheduleOpen(targetWidget));
+      el.addListener("pointerleave", () => this._scheduleClose());
+      el.addListener("focusout", () => this._scheduleClose());
+      return this;
+    },
+
+    /**
+     * Alias for `attachTo(targetWidget)` matching `ToolTip#bindToWidget`.
+     *
+     * @param {ville.ui.core.Widget} targetWidget
+     * @returns {this}
+     */
+    bindToWidget(targetWidget) {
+      return this.attachTo(targetWidget);
+    },
+
+    /**
+     * Set the card body to a Ville UI `Widget`, `ville.html.Element`, or plain string.
+     *
+     * @param {ville.ui.core.Widget|ville.html.Element|string|null} content
+     * @returns {this}
+     */
+    setContent(content) {
+      this.__contentWidget = content || null;
+      const rootEl = this.getContentElement();
+      rootEl.removeAll();
+      if (!content) return this;
+      if (typeof content.getContentElement === "function") {
+        rootEl.add(content.getContentElement());
+      } else if (content instanceof ville.html.Element) {
+        rootEl.add(content);
+      } else {
+        const p = new ville.html.Element("p", null, { class: "ville-hover-card-text" });
+        p.add(new ville.html.Text(String(content)));
+        rootEl.add(p);
+      }
+      ville.ui.core.Widget.scheduleFlush();
+      return this;
+    },
+
+    /** @returns {ville.ui.core.Widget|string|null} */
+    getContent() {
+      return this.__contentWidget;
+    },
+
+    _applyCardWidth(value) {
+      this.getContentElement().setStyle("--ville-hover-card-width", value || "19rem");
+    },
+
+    _scheduleOpen(targetWidget) {
+      this._clearTimers();
+      if (targetWidget && typeof this.placeToWidget === "function") {
+        this.placeToWidget(targetWidget);
+      }
+      const delay = this.getOpenDelay();
+      if (delay <= 0) {
+        this.open();
+      } else {
+        this.__openTimerId = setTimeout(() => {
+          this.__openTimerId = null;
+          if (!this.isDisposed()) this.open();
+        }, delay);
+      }
+    },
+
+    _scheduleClose() {
+      this._clearOpenTimer();
+      this._clearCloseTimer();
+      const delay = this.getCloseDelay();
+      if (delay <= 0) {
+        this.close();
+      } else {
+        this.__closeTimerId = setTimeout(() => {
+          this.__closeTimerId = null;
+          if (!this.isDisposed()) this.close();
+        }, delay);
+      }
+    },
+
+    _clearOpenTimer() {
+      if (this.__openTimerId !== null) {
+        clearTimeout(this.__openTimerId);
+        this.__openTimerId = null;
+      }
+    },
+
+    _clearCloseTimer() {
+      if (this.__closeTimerId !== null) {
+        clearTimeout(this.__closeTimerId);
+        this.__closeTimerId = null;
+      }
+    },
+
+    _clearTimers() {
+      this._clearOpenTimer();
+      this._clearCloseTimer();
+    }
+  },
+
+  destruct() {
+    this._clearTimers();
+    this.__targetWidget = null;
+    this.__contentWidget = null;
+  }
+});
 
 
 /* === ville.ui.overlay.LightBox === */
@@ -64442,6 +65741,359 @@ ville.Class.define("ville.ui.overlay.Overlay", {
     }
 
   });
+
+
+/* === ville.ui.overlay.Popconfirm === */
+/**
+ * Path B Anchored Inline Confirmation Popover (`ville.ui.overlay.Popconfirm` — v1.1 Sprint 4, `WAP-01`).
+ *
+ * Lightweight inline confirmation popover extending `ville.ui.overlay.Popup` (`popover="auto"`,
+ * `MPlacement`) with `role="alertdialog"`, semantic icon, title, optional description, and
+ * explicit Cancel / Confirm `<button type="button">` controls (including async `onConfirm`
+ * support). Ideal for quick destructive confirmations without a full-screen modal dialog.
+ *
+ * @example
+ * const pop = new ville.ui.overlay.Popconfirm("Delete this record?", "This cannot be undone.", {
+ *   confirmLabel: "Delete",
+ *   tone: "danger"
+ * });
+ * pop.attachTo(deleteBtn);
+ * pop.addListener("confirm", () => deleteRecord());
+ */
+ville.Class.define("ville.ui.overlay.Popconfirm", {
+  extend: ville.ui.overlay.Popup,
+
+  statics: {
+    /** @type {number} @private */
+    __nextId: 1
+  },
+
+  /**
+   * @param {string} [title="Are you sure?"] Confirmation prompt title.
+   * @param {string|null} [description=null] Optional supporting explanation.
+   * @param {Object|null} [options=null] Optional `{ confirmLabel, cancelLabel, tone, icon, position, onConfirm }`.
+   */
+  construct(title = "Are you sure?", description = null, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    const uid = ville.ui.overlay.Popconfirm.__nextId++;
+    this.__titleId = `ville-popconfirm-title-${uid}`;
+    this.__descId = `ville-popconfirm-desc-${uid}`;
+    this.__onConfirm = null;
+
+    const rootEl = this.getContentElement();
+    rootEl.addClass("ville-popconfirm");
+    rootEl.setAttributes({
+      role: "alertdialog",
+      "aria-labelledby": this.__titleId
+    });
+
+    const bodyRow = new ville.html.Element("div", null, {
+      class: "ville-popconfirm-body"
+    });
+
+    const iconEl = new ville.html.Element("span", null, {
+      class: "ville-popconfirm-icon",
+      "aria-hidden": "true"
+    });
+
+    const textCol = new ville.html.Element("div", null, {
+      class: "ville-popconfirm-text"
+    });
+
+    const titleEl = new ville.html.Element("div", null, {
+      id: this.__titleId,
+      class: "ville-popconfirm-title"
+    });
+    const titleText = new ville.html.Text("");
+    titleEl.add(titleText);
+
+    const descEl = new ville.html.Element("p", null, {
+      id: this.__descId,
+      class: "ville-popconfirm-description"
+    });
+    const descText = new ville.html.Text("");
+    descEl.add(descText);
+    descEl.setStyle("display", "none");
+
+    textCol.add(titleEl);
+    textCol.add(descEl);
+    bodyRow.add(iconEl);
+    bodyRow.add(textCol);
+
+    const footerEl = new ville.html.Element("div", null, {
+      class: "ville-popconfirm-actions"
+    });
+
+    const cancelBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-popconfirm-cancel"
+    });
+    const cancelText = new ville.html.Text("Cancel");
+    cancelBtn.add(cancelText);
+    cancelBtn.addListener("click", () => {
+      this.cancel();
+    });
+
+    const confirmBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-popconfirm-confirm"
+    });
+    const confirmText = new ville.html.Text("Confirm");
+    confirmBtn.add(confirmText);
+    confirmBtn.addListener("click", () => {
+      this.confirm();
+    });
+
+    footerEl.add(cancelBtn);
+    footerEl.add(confirmBtn);
+
+    rootEl.add(bodyRow);
+    rootEl.add(footerEl);
+
+    this.__iconEl = iconEl;
+    this.__titleText = titleText;
+    this.__descEl = descEl;
+    this.__descText = descText;
+    this.__cancelBtn = cancelBtn;
+    this.__cancelText = cancelText;
+    this.__confirmBtn = confirmBtn;
+    this.__confirmText = confirmText;
+
+    this.initTone();
+    this.initConfirmLabel();
+    this.initCancelLabel();
+    this.initIcon();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.tone) this.setTone(opts.tone);
+    if (opts.confirmLabel != null) this.setConfirmLabel(String(opts.confirmLabel));
+    if (opts.cancelLabel != null) this.setCancelLabel(String(opts.cancelLabel));
+    if (opts.icon != null) this.setIcon(String(opts.icon));
+    if (opts.position) this.setPosition(opts.position);
+    if (typeof opts.onConfirm === "function") this.__onConfirm = opts.onConfirm;
+
+    if (title != null) this.setTitle(String(title));
+    if (description != null) this.setDescription(String(description));
+    this._syncIcon();
+  },
+
+  events: {
+    /** Fired when the user confirms the action. */
+    confirm: "ville.event.type.Event",
+
+    /** Fired when the user cancels the prompt. */
+    cancel: "ville.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "popconfirm"
+    },
+
+    position: {
+      refine: true,
+      init: "top-center"
+    },
+
+    /** Primary confirmation prompt heading. */
+    title: {
+      check: "String",
+      init: "Are you sure?",
+      apply: "_applyTitle",
+      event: "changeTitle"
+    },
+
+    /** Optional supporting detail text. */
+    description: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyDescription",
+      event: "changeDescription"
+    },
+
+    /** Semantic confirm accent (`"warning"`, `"danger"`, `"primary"`). */
+    tone: {
+      check: ["warning", "danger", "primary"],
+      init: "warning",
+      apply: "_applyTone",
+      event: "changeTone"
+    },
+
+    /** Confirm button label. */
+    confirmLabel: {
+      check: "String",
+      init: "Confirm",
+      apply: "_applyConfirmLabel"
+    },
+
+    /** Cancel button label. */
+    cancelLabel: {
+      check: "String",
+      init: "Cancel",
+      apply: "_applyCancelLabel"
+    },
+
+    /** Icon glyph key (`ville.ui.icon.Default`). */
+    icon: {
+      check: "String",
+      nullable: true,
+      init: "ALERT_TRIANGLE",
+      apply: "_syncIcon"
+    },
+
+    /** Busy/loading state while an async `onConfirm` promise resolves. */
+    loading: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyLoading",
+      event: "changeLoading"
+    }
+  },
+
+  members: {
+    /** @type {string} @private */
+    __titleId: "",
+    /** @type {string} @private */
+    __descId: "",
+    /** @type {Function|null} @private */
+    __onConfirm: null,
+    /** @type {ville.html.Element|null} @private */
+    __iconEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __titleText: null,
+    /** @type {ville.html.Element|null} @private */
+    __descEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __descText: null,
+    /** @type {ville.html.Element|null} @private */
+    __cancelBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __cancelText: null,
+    /** @type {ville.html.Element|null} @private */
+    __confirmBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __confirmText: null,
+
+    /**
+     * Attach a trigger button/widget so clicking it anchors and opens this Popconfirm.
+     *
+     * @param {ville.ui.core.Widget} triggerWidget
+     * @returns {this}
+     */
+    attachTo(triggerWidget) {
+      if (!triggerWidget || typeof triggerWidget.getContentElement !== "function") return this;
+      const openAnchored = () => {
+        if (typeof this.placeToWidget === "function") {
+          this.placeToWidget(triggerWidget);
+        }
+        this.open();
+      };
+      if (typeof triggerWidget.addListener === "function") {
+        // Prefer `execute` for Buttons; fall back to DOM click for plain elements
+        try {
+          triggerWidget.addListener("execute", openAnchored);
+        } catch (_) {
+          triggerWidget.getContentElement().addListener("click", openAnchored);
+        }
+      }
+      return this;
+    },
+
+    /**
+     * Confirm the prompt (awaits optional async `onConfirm` handler, fires `confirm`, and closes).
+     *
+     * @returns {Promise<void>}
+     */
+    async confirm() {
+      if (this.getLoading()) return;
+      if (typeof this.__onConfirm === "function") {
+        this.setLoading(true);
+        try {
+          await this.__onConfirm();
+        } finally {
+          if (!this.isDisposed()) {
+            this.setLoading(false);
+          }
+        }
+      }
+      if (!this.isDisposed()) {
+        this.fireEvent("confirm");
+        this.close();
+      }
+    },
+
+    /** Cancel the prompt, fire `cancel`, and close. */
+    cancel() {
+      this.fireEvent("cancel");
+      this.close();
+    },
+
+    _applyTitle(value) {
+      if (this.__titleText) {
+        this.__titleText.setText(value != null ? String(value) : "");
+        ville.ui.core.Widget.scheduleFlush();
+      }
+    },
+
+    _applyDescription(value) {
+      if (!this.__descEl || !this.__descText) return;
+      const has = value != null && String(value).length > 0;
+      this.__descText.setText(has ? String(value) : "");
+      this.__descEl.setStyle("display", has ? "block" : "none");
+      this._setAttribute("aria-describedby", has ? this.__descId : null);
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyTone(value) {
+      this._setAttribute("data-tone", value || "warning");
+    },
+
+    _applyConfirmLabel(value) {
+      if (this.__confirmText) this.__confirmText.setText(value || "Confirm");
+    },
+
+    _applyCancelLabel(value) {
+      if (this.__cancelText) this.__cancelText.setText(value || "Cancel");
+    },
+
+    _applyLoading(isLoading) {
+      this._setAttribute("aria-busy", isLoading ? "true" : null);
+      if (this.__confirmBtn) this.__confirmBtn.setAttribute("disabled", isLoading ? true : null);
+      if (this.__cancelBtn) this.__cancelBtn.setAttribute("disabled", isLoading ? true : null);
+    },
+
+    _syncIcon() {
+      if (!this.__iconEl) return;
+      this.__iconEl.removeAll();
+      const key = this.getIcon();
+      if (key && ville.ui.icon && ville.ui.icon.Default) {
+        const iconNode = ville.ui.icon.Default.createElement(key, { size: 18, useSprite: true });
+        if (iconNode) {
+          this.__iconEl.add(iconNode);
+          this.__iconEl.setStyle("display", "inline-flex");
+          return;
+        }
+      }
+      this.__iconEl.setStyle("display", "none");
+    }
+  },
+
+  destruct() {
+    this.__onConfirm = null;
+    this.__iconEl = null;
+    this.__titleText = null;
+    this.__descEl = null;
+    this.__descText = null;
+    this.__cancelBtn = null;
+    this.__cancelText = null;
+    this.__confirmBtn = null;
+    this.__confirmText = null;
+  }
+});
 
 
 /* === ville.ui.overlay.Sheet === */
@@ -76891,6 +78543,8 @@ const Burger = globalThis.ville?.ui?.navigation?.Burger;
 
 const NavLink = globalThis.ville?.ui?.navigation?.NavLink;
 
+const NavigationMenu = globalThis.ville?.ui?.navigation?.NavigationMenu;
+
 const Pagination = globalThis.ville?.ui?.navigation?.Pagination;
 
 const Stepper = globalThis.ville?.ui?.navigation?.Stepper;
@@ -76922,6 +78576,14 @@ const Drawer = globalThis.ville?.ui?.overlay?.Drawer;
 const Sheet = globalThis.ville?.ui?.overlay?.Sheet;
 
 const Popup = globalThis.ville?.ui?.overlay?.Popup;
+
+const HoverCard = globalThis.ville?.ui?.overlay?.HoverCard;
+
+const Popconfirm = globalThis.ville?.ui?.overlay?.Popconfirm;
+
+const ActionBar = globalThis.ville?.ui?.overlay?.ActionBar;
+
+const FormWizard = globalThis.ville?.ui?.overlay?.FormWizard;
 
 const ToolTip = globalThis.ville?.ui?.overlay?.ToolTip;
 
@@ -76965,5 +78627,5 @@ const BasicColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Basic;
 
 const ResizeColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Resize;
 
-export { __ville as ville, __qx as qx, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, AspectRatio, OverflowList, Label, Image, Icon, Avatar, AvatarGroup, Card, Carousel, Alert, EmptyState, Result, InlineRoot, Title, Text, Typography, Kbd, Code, DataList, Statistic, Timeline, MediaItem, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButtonGroup, CloseButton, CopyButton, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PasswordStrength, PinInput, Rating, Editable, TagsInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateRangePicker, TimeField, TreeSelect, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Spotlight, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, RingProgress, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
+export { __ville as ville, __qx as qx, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, AspectRatio, OverflowList, Label, Image, Icon, Avatar, AvatarGroup, Card, Carousel, Alert, EmptyState, Result, InlineRoot, Title, Text, Typography, Kbd, Code, DataList, Statistic, Timeline, MediaItem, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButtonGroup, CloseButton, CopyButton, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PasswordStrength, PinInput, Rating, Editable, TagsInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateRangePicker, TimeField, TreeSelect, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, NavigationMenu, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Spotlight, Window, Drawer, Sheet, Popup, HoverCard, Popconfirm, ActionBar, FormWizard, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, RingProgress, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
 export default __ville;
