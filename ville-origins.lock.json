@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 284,
+  "totalClasses": 292,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -1093,6 +1093,35 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.form.DateRangePicker": {
+      "canonical": "ville.ui.form.DateRangePicker",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [
+        "ville.ui.form.MForm"
+      ],
+      "interfaces": [
+        "ville.ui.form.IField",
+        "ville.ui.form.IForm"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.Editable": {
+      "canonical": "ville.ui.form.Editable",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [
+        "ville.ui.form.MForm"
+      ],
+      "interfaces": [
+        "ville.ui.form.IField",
+        "ville.ui.form.IStringForm",
+        "ville.ui.form.IForm"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.form.FieldError": {
       "canonical": "ville.ui.form.FieldError",
       "superclass": "ville.ui.core.Box",
@@ -1411,6 +1440,15 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.form.PasswordStrength": {
+      "canonical": "ville.ui.form.PasswordStrength",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.form.PinInput": {
       "canonical": "ville.ui.form.PinInput",
       "superclass": "ville.ui.core.Box",
@@ -1454,6 +1492,20 @@
       "mixins": [],
       "interfaces": [
         "ville.ui.core.ISingleSelection"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.Rating": {
+      "canonical": "ville.ui.form.Rating",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [
+        "ville.ui.form.MForm"
+      ],
+      "interfaces": [
+        "ville.ui.form.IField",
+        "ville.ui.form.IForm"
       ],
       "status": "unmodified",
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
@@ -1598,6 +1650,20 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.form.TagsInput": {
+      "canonical": "ville.ui.form.TagsInput",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [
+        "ville.ui.form.MForm"
+      ],
+      "interfaces": [
+        "ville.ui.form.IField",
+        "ville.ui.form.IForm"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.form.TextArea": {
       "canonical": "ville.ui.form.TextArea",
       "superclass": "ville.ui.form.core.Input",
@@ -1609,6 +1675,17 @@
     },
     "ks.ui.form.TextField": {
       "canonical": "ville.ui.form.TextField",
+      "superclass": "ville.ui.form.core.Input",
+      "mixins": [],
+      "interfaces": [
+        "ville.ui.form.IStringForm"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.TimeField": {
+      "canonical": "ville.ui.form.TimeField",
       "superclass": "ville.ui.form.core.Input",
       "mixins": [],
       "interfaces": [
@@ -1634,6 +1711,34 @@
       "interfaces": [
         "ville.ui.form.IBooleanForm",
         "ville.ui.form.IField"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.ToggleButtonGroup": {
+      "canonical": "ville.ui.form.ToggleButtonGroup",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [
+        "ville.ui.form.MForm"
+      ],
+      "interfaces": [
+        "ville.ui.form.IField",
+        "ville.ui.form.IForm"
+      ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.TreeSelect": {
+      "canonical": "ville.ui.form.TreeSelect",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [
+        "ville.ui.form.MForm"
+      ],
+      "interfaces": [
+        "ville.ui.form.IField",
+        "ville.ui.form.IForm"
       ],
       "status": "unmodified",
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",

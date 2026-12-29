@@ -53,6 +53,33 @@ ville.Class.define("ville.ui.form.CheckedList", {
     changeChecked: "ville.event.type.Data"
   },
 
+  properties: {
+    /** Display a tri-state "Select all" parent checkbox header with `indeterminate` / `aria-checked="mixed"` support. */
+    showSelectAll: {
+      check: "Boolean",
+      init: false,
+      apply: "_syncSelectAllMeta",
+      event: "changeShowSelectAll"
+    },
+
+    /** Label displayed on the tri-state select-all header toggle. */
+    selectAllLabel: {
+      check: "String",
+      init: "Select all",
+      apply: "_syncSelectAllMeta",
+      event: "changeSelectAllLabel"
+    },
+
+    /** Accessible group heading / `aria-label` describing the checklist choices. */
+    legend: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyLegend",
+      event: "changeLegend"
+    }
+  },
+
   members: {
     /** @type {ville.ui.form.ListItem[]} @protected */
     _checkedItems: null,
@@ -111,6 +138,48 @@ ville.Class.define("ville.ui.form.CheckedList", {
             box.appendChild(svg);
           }
         }
+      }
+
+      // Render optional tri-state Select All parent header row (`aria-checked="true|mixed|false"`)
+      const existingHeader = domEl.querySelector(".ville-checkedlist-selectall");
+      if (this.getShowSelectAll()) {
+        const state = this.getSelectAllState();
+        const ariaVal = state === "checked" ? "true" : state === "indeterminate" ? "mixed" : "false";
+        let hdr = /** @type {HTMLButtonElement|null} */ (existingHeader);
+        if (!hdr) {
+          hdr = document.createElement("button");
+          hdr.type = "button";
+          hdr.className = "ville-checkedlist-selectall";
+          hdr.setAttribute("role", "checkbox");
+          hdr.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (this.getEnabled()) this.toggleSelectAll();
+          });
+          domEl.insertBefore(hdr, domEl.firstChild);
+        }
+        hdr.setAttribute("aria-checked", ariaVal);
+        hdr.setAttribute("data-state", state);
+        hdr.replaceChildren();
+
+        const hdrBox = document.createElement("span");
+        hdrBox.className = "ville-checkedlist-box";
+        hdrBox.setAttribute("data-checked", state === "unchecked" ? "false" : "true");
+        hdrBox.setAttribute("data-indeterminate", state === "indeterminate" ? "true" : "false");
+        hdrBox.setAttribute("aria-hidden", "true");
+        if (state !== "unchecked") {
+          const glyph = state === "indeterminate" ? "INDETERMINATE" : "CHECK";
+          const svg = ville.ui.icon.Default.createDomElement(glyph, {
+            size: 12,
+            useSprite: true
+          });
+          if (svg) hdrBox.appendChild(svg);
+        }
+        const hdrLbl = document.createElement("span");
+        hdrLbl.textContent = this.getSelectAllLabel() || "Select all";
+        hdr.appendChild(hdrBox);
+        hdr.appendChild(hdrLbl);
+      } else if (existingHeader) {
+        existingHeader.remove();
       }
     },
 
@@ -243,6 +312,7 @@ ville.Class.define("ville.ui.form.CheckedList", {
         }
       }
 
+      this._syncSelectAllMeta();
       this._scheduleDataViewRender();
       this.fireDataEvent("changeSelection", resolved.slice(), old);
       this.fireDataEvent("changeChecked", resolved.slice(), old);
@@ -284,6 +354,55 @@ ville.Class.define("ville.ui.form.CheckedList", {
     selectAll() {
       const enabledItems = this.getSelectables(false);
       this.setSelection(enabledItems);
+    },
+
+    /**
+     * Computes tri-state parent selection status (`"checked"`, `"indeterminate"`, or `"unchecked"`).
+     *
+     * @returns {"checked"|"indeterminate"|"unchecked"}
+     */
+    getSelectAllState() {
+      const selectables = this.getSelectables(false);
+      if (selectables.length === 0) return "unchecked";
+      let checkedCount = 0;
+      for (const item of selectables) {
+        if (this.isSelected(item)) checkedCount++;
+      }
+      if (checkedCount === 0) return "unchecked";
+      if (checkedCount >= selectables.length) return "checked";
+      return "indeterminate";
+    },
+
+    /**
+     * Returns `true` when some — but not all — enabled items are checked.
+     *
+     * @returns {boolean}
+     */
+    isIndeterminate() {
+      return this.getSelectAllState() === "indeterminate";
+    },
+
+    /**
+     * Toggles between checking all enabled items and clearing all checked items.
+     */
+    toggleSelectAll() {
+      if (this.getSelectAllState() === "checked") {
+        this.resetSelection();
+      } else {
+        this.selectAll();
+      }
+    },
+
+    _applyLegend(value) {
+      this._setAttribute("aria-label", value || null);
+      this._setAttribute("data-legend", value || null);
+    },
+
+    _syncSelectAllMeta() {
+      const state = this.getSelectAllState();
+      this._setAttribute("data-select-all-state", state);
+      this._setAttribute("data-show-select-all", this.getShowSelectAll() ? "true" : null);
+      this._scheduleDataViewRender();
     },
 
     /**

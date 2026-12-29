@@ -1,4 +1,4 @@
-/* @villeui/core v1.0.2 — 275 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
+/* @villeui/core v1.0.2 — 283 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
 
 /* @villeui/core/kernel v1.0.2 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -41544,6 +41544,33 @@ ville.Class.define("ville.ui.form.CheckedList", {
     changeChecked: "ville.event.type.Data"
   },
 
+  properties: {
+    /** Display a tri-state "Select all" parent checkbox header with `indeterminate` / `aria-checked="mixed"` support. */
+    showSelectAll: {
+      check: "Boolean",
+      init: false,
+      apply: "_syncSelectAllMeta",
+      event: "changeShowSelectAll"
+    },
+
+    /** Label displayed on the tri-state select-all header toggle. */
+    selectAllLabel: {
+      check: "String",
+      init: "Select all",
+      apply: "_syncSelectAllMeta",
+      event: "changeSelectAllLabel"
+    },
+
+    /** Accessible group heading / `aria-label` describing the checklist choices. */
+    legend: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyLegend",
+      event: "changeLegend"
+    }
+  },
+
   members: {
     /** @type {ville.ui.form.ListItem[]} @protected */
     _checkedItems: null,
@@ -41602,6 +41629,48 @@ ville.Class.define("ville.ui.form.CheckedList", {
             box.appendChild(svg);
           }
         }
+      }
+
+      // Render optional tri-state Select All parent header row (`aria-checked="true|mixed|false"`)
+      const existingHeader = domEl.querySelector(".ville-checkedlist-selectall");
+      if (this.getShowSelectAll()) {
+        const state = this.getSelectAllState();
+        const ariaVal = state === "checked" ? "true" : state === "indeterminate" ? "mixed" : "false";
+        let hdr = /** @type {HTMLButtonElement|null} */ (existingHeader);
+        if (!hdr) {
+          hdr = document.createElement("button");
+          hdr.type = "button";
+          hdr.className = "ville-checkedlist-selectall";
+          hdr.setAttribute("role", "checkbox");
+          hdr.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (this.getEnabled()) this.toggleSelectAll();
+          });
+          domEl.insertBefore(hdr, domEl.firstChild);
+        }
+        hdr.setAttribute("aria-checked", ariaVal);
+        hdr.setAttribute("data-state", state);
+        hdr.replaceChildren();
+
+        const hdrBox = document.createElement("span");
+        hdrBox.className = "ville-checkedlist-box";
+        hdrBox.setAttribute("data-checked", state === "unchecked" ? "false" : "true");
+        hdrBox.setAttribute("data-indeterminate", state === "indeterminate" ? "true" : "false");
+        hdrBox.setAttribute("aria-hidden", "true");
+        if (state !== "unchecked") {
+          const glyph = state === "indeterminate" ? "INDETERMINATE" : "CHECK";
+          const svg = ville.ui.icon.Default.createDomElement(glyph, {
+            size: 12,
+            useSprite: true
+          });
+          if (svg) hdrBox.appendChild(svg);
+        }
+        const hdrLbl = document.createElement("span");
+        hdrLbl.textContent = this.getSelectAllLabel() || "Select all";
+        hdr.appendChild(hdrBox);
+        hdr.appendChild(hdrLbl);
+      } else if (existingHeader) {
+        existingHeader.remove();
       }
     },
 
@@ -41734,6 +41803,7 @@ ville.Class.define("ville.ui.form.CheckedList", {
         }
       }
 
+      this._syncSelectAllMeta();
       this._scheduleDataViewRender();
       this.fireDataEvent("changeSelection", resolved.slice(), old);
       this.fireDataEvent("changeChecked", resolved.slice(), old);
@@ -41775,6 +41845,55 @@ ville.Class.define("ville.ui.form.CheckedList", {
     selectAll() {
       const enabledItems = this.getSelectables(false);
       this.setSelection(enabledItems);
+    },
+
+    /**
+     * Computes tri-state parent selection status (`"checked"`, `"indeterminate"`, or `"unchecked"`).
+     *
+     * @returns {"checked"|"indeterminate"|"unchecked"}
+     */
+    getSelectAllState() {
+      const selectables = this.getSelectables(false);
+      if (selectables.length === 0) return "unchecked";
+      let checkedCount = 0;
+      for (const item of selectables) {
+        if (this.isSelected(item)) checkedCount++;
+      }
+      if (checkedCount === 0) return "unchecked";
+      if (checkedCount >= selectables.length) return "checked";
+      return "indeterminate";
+    },
+
+    /**
+     * Returns `true` when some — but not all — enabled items are checked.
+     *
+     * @returns {boolean}
+     */
+    isIndeterminate() {
+      return this.getSelectAllState() === "indeterminate";
+    },
+
+    /**
+     * Toggles between checking all enabled items and clearing all checked items.
+     */
+    toggleSelectAll() {
+      if (this.getSelectAllState() === "checked") {
+        this.resetSelection();
+      } else {
+        this.selectAll();
+      }
+    },
+
+    _applyLegend(value) {
+      this._setAttribute("aria-label", value || null);
+      this._setAttribute("data-legend", value || null);
+    },
+
+    _syncSelectAllMeta() {
+      const state = this.getSelectAllState();
+      this._setAttribute("data-select-all-state", state);
+      this._setAttribute("data-show-select-all", this.getShowSelectAll() ? "true" : null);
+      this._scheduleDataViewRender();
     },
 
     /**
@@ -44857,6 +44976,888 @@ ville.Class.define("ville.ui.form.DateField", {
         popup.setOpened(value);
       }
     }
+  }
+});
+
+
+/* === ville.ui.form.DateRangePicker === */
+/**
+ * Path B Semantic Date Range Picker (`ville.ui.form.DateRangePicker` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Groups paired browser-native `<input type="date">` controls inside a semantic HTML5
+ * `<fieldset>` + `<legend>` (`T1`/`T2`) with explicit `<label for>` bindings, automatic
+ * cross-min/max clamping (`start <= end`), clear action, and optional quick-range presets
+ * (e.g., `"Last 7 days"`, `"Last 30 days"`, `"This month"`).
+ *
+ * @example
+ * const range = new ville.ui.form.DateRangePicker({
+ *   legend: "Reporting period",
+ *   startDate: "2026-12-01",
+ *   endDate: "2026-12-31",
+ *   presets: ville.ui.form.DateRangePicker.defaultPresets()
+ * });
+ */
+ville.Class.define("ville.ui.form.DateRangePicker", {
+  extend: ville.ui.core.Widget,
+  include: [ville.ui.form.MForm],
+  implement: [ville.ui.form.IField, ville.ui.form.IForm],
+
+  statics: {
+    /** @type {number} @private */
+    __nextId: 1,
+
+    /**
+     * Format a `Date` as local `"YYYY-MM-DD"`.
+     *
+     * @param {Date} date
+     * @returns {string}
+     */
+    formatIsoDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    },
+
+    /**
+     * Returns standard quick-select presets relative to `refDate` (defaults to today).
+     *
+     * @param {Date} [refDate]
+     * @returns {Array<{label:string, start:string, end:string}>}
+     */
+    defaultPresets(refDate = new Date()) {
+      const end = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+      const subDays = (n) => new Date(end.getFullYear(), end.getMonth(), end.getDate() - n);
+      const monthStart = new Date(end.getFullYear(), end.getMonth(), 1);
+      const fmt = ville.ui.form.DateRangePicker.formatIsoDate;
+      return [
+        { label: "Last 7 days", start: fmt(subDays(6)), end: fmt(end) },
+        { label: "Last 30 days", start: fmt(subDays(29)), end: fmt(end) },
+        { label: "This month", start: fmt(monthStart), end: fmt(end) }
+      ];
+    }
+  },
+
+  /**
+   * @param {Object|null} [options=null] Optional `{ startDate, endDate, minDate, maxDate, legend, startLabel, endLabel, presets, clearable, name }`.
+   */
+  construct(options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    const uid = ville.ui.form.DateRangePicker.__nextId++;
+    this.__startId = `ville-daterange-start-${uid}`;
+    this.__endId = `ville-daterange-end-${uid}`;
+    this.__syncing = false;
+
+    const rootEl = this.getContentElement();
+
+    const legendEl = new ville.html.Element("legend", null, {
+      class: "ville-date-range-legend"
+    });
+    const legendText = new ville.html.Text("Date range");
+    legendEl.add(legendText);
+
+    const fieldsRow = new ville.html.Element("div", null, {
+      class: "ville-date-range-fields"
+    });
+
+    // Start field
+    const startGroup = new ville.html.Element("div", null, {
+      class: "ville-date-range-field"
+    });
+    const startLabelEl = new ville.html.Element("label", null, {
+      class: "ville-date-range-label",
+      for: this.__startId
+    });
+    const startLabelText = new ville.html.Text("Start date");
+    startLabelEl.add(startLabelText);
+
+    const startInput = new ville.html.Input("date");
+    startInput.setAttribute("id", this.__startId);
+    startInput.addClass("ville-date-range-input");
+    startInput.addListener("change", () => {
+      const dom = startInput.getDomElement();
+      const next = dom && "value" in dom ? String(dom.value || "") : String(startInput.getValue() || "");
+      this.setStartDate(next || null);
+    });
+    startGroup.add(startLabelEl);
+    startGroup.add(startInput);
+
+    const sepEl = new ville.html.Element("span", null, {
+      class: "ville-date-range-sep",
+      "aria-hidden": "true"
+    });
+    sepEl.add(new ville.html.Text("–"));
+
+    // End field
+    const endGroup = new ville.html.Element("div", null, {
+      class: "ville-date-range-field"
+    });
+    const endLabelEl = new ville.html.Element("label", null, {
+      class: "ville-date-range-label",
+      for: this.__endId
+    });
+    const endLabelText = new ville.html.Text("End date");
+    endLabelEl.add(endLabelText);
+
+    const endInput = new ville.html.Input("date");
+    endInput.setAttribute("id", this.__endId);
+    endInput.addClass("ville-date-range-input");
+    endInput.addListener("change", () => {
+      const dom = endInput.getDomElement();
+      const next = dom && "value" in dom ? String(dom.value || "") : String(endInput.getValue() || "");
+      this.setEndDate(next || null);
+    });
+    endGroup.add(endLabelEl);
+    endGroup.add(endInput);
+
+    // Clear button
+    const clearBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-date-range-clear",
+      "aria-label": "Clear date range"
+    });
+    if (ville.ui.icon && ville.ui.icon.Default) {
+      clearBtn.add(
+        ville.ui.icon.Default.createElement("CLOSE", { size: 13, useSprite: true }) ||
+          new ville.html.Text("×")
+      );
+    } else {
+      clearBtn.add(new ville.html.Text("×"));
+    }
+    clearBtn.setStyle("display", "none");
+    clearBtn.addListener("click", () => {
+      this.clear();
+    });
+
+    fieldsRow.add(startGroup);
+    fieldsRow.add(sepEl);
+    fieldsRow.add(endGroup);
+    fieldsRow.add(clearBtn);
+
+    const presetsEl = new ville.html.Element("div", null, {
+      class: "ville-date-range-presets"
+    });
+    presetsEl.setStyle("display", "none");
+
+    rootEl.add(legendEl);
+    rootEl.add(fieldsRow);
+    rootEl.add(presetsEl);
+
+    this.__legendText = legendText;
+    this.__startLabelText = startLabelText;
+    this.__endLabelText = endLabelText;
+    this.__startInput = startInput;
+    this.__endInput = endInput;
+    this.__clearBtn = clearBtn;
+    this.__presetsEl = presetsEl;
+
+    this.initLegend();
+    this.initStartLabel();
+    this.initEndLabel();
+    this.initClearable();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.legend != null) this.setLegend(String(opts.legend));
+    if (opts.startLabel != null) this.setStartLabel(String(opts.startLabel));
+    if (opts.endLabel != null) this.setEndLabel(String(opts.endLabel));
+    if (opts.minDate) this.setMinDate(String(opts.minDate));
+    if (opts.maxDate) this.setMaxDate(String(opts.maxDate));
+    if (typeof opts.clearable === "boolean") this.setClearable(opts.clearable);
+    if (opts.name) this.setName(String(opts.name));
+    if (Array.isArray(opts.presets)) this.setPresets(opts.presets);
+    if (opts.startDate || opts.endDate) {
+      this.setRange(opts.startDate || null, opts.endDate || null);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "daterangepicker"
+    },
+
+    /** ISO `"YYYY-MM-DD"` start date. */
+    startDate: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncRangeFromBounds",
+      event: "changeStartDate"
+    },
+
+    /** ISO `"YYYY-MM-DD"` end date. */
+    endDate: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncRangeFromBounds",
+      event: "changeEndDate"
+    },
+
+    /** Composite `{ start, end }` value for `Form` / `IForm` binding. */
+    value: {
+      nullable: true,
+      init: null,
+      apply: "_applyValue",
+      event: "changeValue"
+    },
+
+    /** Global minimum selectable ISO date. */
+    minDate: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncConstraints"
+    },
+
+    /** Global maximum selectable ISO date. */
+    maxDate: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncConstraints"
+    },
+
+    /** Semantic `<legend>` text for the date-range `<fieldset>`. */
+    legend: {
+      check: "String",
+      init: "Date range",
+      apply: "_applyLegend"
+    },
+
+    /** Accessible `<label>` for the start date input. */
+    startLabel: {
+      check: "String",
+      init: "Start date",
+      apply: "_applyStartLabel"
+    },
+
+    /** Accessible `<label>` for the end date input. */
+    endLabel: {
+      check: "String",
+      init: "End date",
+      apply: "_applyEndLabel"
+    },
+
+    /** Optional array of quick-range presets (`[{ label, start, end }]`). */
+    presets: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_renderPresets",
+      event: "changePresets"
+    },
+
+    /** Show clear button when a start or end date is set. */
+    clearable: {
+      check: "Boolean",
+      init: true,
+      apply: "_syncClearButton"
+    },
+
+    /** Base `name` attribute (`${name}_start`, `${name}_end`). */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName"
+    }
+  },
+
+  members: {
+    /** @type {string} @private */
+    __startId: "",
+    /** @type {string} @private */
+    __endId: "",
+    /** @type {boolean} @private */
+    __syncing: false,
+    /** @type {ville.html.Text|null} @private */
+    __legendText: null,
+    /** @type {ville.html.Text|null} @private */
+    __startLabelText: null,
+    /** @type {ville.html.Text|null} @private */
+    __endLabelText: null,
+    /** @type {ville.html.Input|null} @private */
+    __startInput: null,
+    /** @type {ville.html.Input|null} @private */
+    __endInput: null,
+    /** @type {ville.html.Element|null} @private */
+    __clearBtn: null,
+    /** @type {ville.html.Element|null} @private */
+    __presetsEl: null,
+
+    /**
+     * Returns semantic `<fieldset class="ville-date-range">` (`T2`).
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("fieldset", null, {
+        class: "ville-date-range"
+      });
+    },
+
+    /**
+     * Set both `start` and `end` atomically (auto-swaps if `start > end`).
+     *
+     * @param {string|null} start
+     * @param {string|null} end
+     * @returns {this}
+     */
+    setRange(start, end) {
+      let s = start ? String(start).trim() : null;
+      let e = end ? String(end).trim() : null;
+      if (s && e && s > e) {
+        const tmp = s;
+        s = e;
+        e = tmp;
+      }
+      this.__syncing = true;
+      try {
+        this.setStartDate(s);
+        this.setEndDate(e);
+      } finally {
+        this.__syncing = false;
+      }
+      this._syncRangeFromBounds();
+      return this;
+    },
+
+    /** @returns {{ start: string|null, end: string|null }} */
+    getRange() {
+      return {
+        start: this.getStartDate() || null,
+        end: this.getEndDate() || null
+      };
+    },
+
+    /** Apply a `{ label, start, end }` preset descriptor. */
+    applyPreset(preset) {
+      if (!preset || typeof preset !== "object") return this;
+      return this.setRange(preset.start || null, preset.end || null);
+    },
+
+    /** Clear both start and end dates. */
+    clear() {
+      return this.setRange(null, null);
+    },
+
+    /** @returns {boolean} `true` if empty or `start <= end` within `[minDate, maxDate]`. */
+    isValidRange() {
+      const { start, end } = this.getRange();
+      if (start && end && start > end) return false;
+      const min = this.getMinDate();
+      const max = this.getMaxDate();
+      if (min && ((start && start < min) || (end && end < min))) return false;
+      if (max && ((start && start > max) || (end && end > max))) return false;
+      return true;
+    },
+
+    _applyLegend(value) {
+      if (this.__legendText) this.__legendText.setText(value || "Date range");
+    },
+
+    _applyStartLabel(value) {
+      if (this.__startLabelText) this.__startLabelText.setText(value || "Start date");
+    },
+
+    _applyEndLabel(value) {
+      if (this.__endLabelText) this.__endLabelText.setText(value || "End date");
+    },
+
+    _applyName(value) {
+      if (this.__startInput) this.__startInput.setAttribute("name", value ? `${value}_start` : null);
+      if (this.__endInput) this.__endInput.setAttribute("name", value ? `${value}_end` : null);
+    },
+
+    _applyValue(val) {
+      if (this.__syncing) return;
+      if (val && typeof val === "object") {
+        this.setRange(val.start || null, val.end || null);
+      } else {
+        this.clear();
+      }
+    },
+
+    _syncRangeFromBounds() {
+      if (this.__syncing) return;
+      const start = this.getStartDate() || null;
+      const end = this.getEndDate() || null;
+
+      if (this.__startInput) {
+        this.__startInput.setValue(start || "");
+        const dom = this.__startInput.getDomElement();
+        if (dom && "value" in dom) dom.value = start || "";
+      }
+      if (this.__endInput) {
+        this.__endInput.setValue(end || "");
+        const dom = this.__endInput.getDomElement();
+        if (dom && "value" in dom) dom.value = end || "";
+      }
+
+      this._syncConstraints();
+      this._syncClearButton();
+
+      this.__syncing = true;
+      try {
+        this.setValue(start || end ? { start, end } : null);
+      } finally {
+        this.__syncing = false;
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _syncConstraints() {
+      const min = this.getMinDate() || null;
+      const max = this.getMaxDate() || null;
+      const start = this.getStartDate() || null;
+      const end = this.getEndDate() || null;
+
+      if (this.__startInput) {
+        this.__startInput.setAttribute("min", min);
+        this.__startInput.setAttribute("max", end && (!max || end < max) ? end : max);
+      }
+      if (this.__endInput) {
+        this.__endInput.setAttribute("min", start && (!min || start > min) ? start : min);
+        this.__endInput.setAttribute("max", max);
+      }
+    },
+
+    _syncClearButton() {
+      if (!this.__clearBtn) return;
+      const show = this.getClearable() && Boolean(this.getStartDate() || this.getEndDate());
+      this.__clearBtn.setStyle("display", show ? "inline-flex" : "none");
+    },
+
+    _renderPresets(presets) {
+      if (!this.__presetsEl) return;
+      this.__presetsEl.removeAll();
+      if (!Array.isArray(presets) || presets.length === 0) {
+        this.__presetsEl.setStyle("display", "none");
+        return;
+      }
+      for (const preset of presets) {
+        if (!preset || typeof preset !== "object") continue;
+        const btn = new ville.html.Element("button", null, {
+          type: "button",
+          class: "ville-date-range-preset"
+        });
+        btn.add(new ville.html.Text(String(preset.label || "")));
+        btn.addListener("click", () => {
+          this.applyPreset(preset);
+        });
+        this.__presetsEl.add(btn);
+      }
+      this.__presetsEl.setStyle("display", "flex");
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__legendText = null;
+    this.__startLabelText = null;
+    this.__endLabelText = null;
+    this.__startInput = null;
+    this.__endInput = null;
+    this.__clearBtn = null;
+    this.__presetsEl = null;
+  }
+});
+
+
+/* === ville.ui.form.Editable === */
+/**
+ * Path B Inline Click-to-Edit Widget (`ville.ui.form.Editable` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Displays text cleanly in view mode and switches to an inline `<input type="text">` (or
+ * `<textarea>` when `multiline: true`) on activation. Implements IME-safe `Enter`-to-commit
+ * (`isComposing || keyCode === 229`), `Escape`-to-cancel, optional explicit Save/Cancel
+ * action buttons, and `Form`/`IForm` integration.
+ *
+ * @example
+ * const title = new ville.ui.form.Editable("Release v1.1", { placeholder: "Untitled" });
+ * title.addListener("submit", (e) => console.log("Saved:", e.getData()));
+ */
+ville.Class.define("ville.ui.form.Editable", {
+  extend: ville.ui.core.Widget,
+  include: [ville.ui.form.MForm],
+  implement: [ville.ui.form.IField, ville.ui.form.IStringForm, ville.ui.form.IForm],
+
+  /**
+   * @param {string} [value=""] Initial committed text value.
+   * @param {Object|null} [options=null] Optional `{ placeholder, multiline, showControls, submitOnBlur, readOnly, accessibleLabel }`.
+   */
+  construct(value = "", options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__draft = value != null ? String(value) : "";
+
+    const opts = options && typeof options === "object" ? options : {};
+    this.__isMultiline = Boolean(opts.multiline);
+
+    const rootEl = this.getContentElement();
+
+    // View mode preview button
+    const previewBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-editable-preview"
+    });
+    const previewText = new ville.html.Text("");
+    const previewSpan = new ville.html.Element("span", null, {
+      class: "ville-editable-text"
+    });
+    previewSpan.add(previewText);
+    previewBtn.add(previewSpan);
+
+    const editCue = new ville.html.Element("span", null, {
+      class: "ville-editable-cue",
+      "aria-hidden": "true"
+    });
+    if (ville.ui.icon && ville.ui.icon.Default) {
+      const pencil = ville.ui.icon.Default.createElement("EDIT", { size: 13, useSprite: true });
+      if (pencil) editCue.add(pencil);
+    }
+    previewBtn.add(editCue);
+    previewBtn.addListener("click", () => {
+      this.startEdit();
+    });
+
+    // Edit mode container
+    const editorWrap = new ville.html.Element("div", null, {
+      class: "ville-editable-editor"
+    });
+    editorWrap.setStyle("display", "none");
+
+    const inputEl = new ville.html.Input(this.__isMultiline ? "textarea" : "text");
+    inputEl.addClass("ville-editable-input");
+    inputEl.setAttribute("enterkeyhint", "done");
+    inputEl.addListener("input", () => {
+      const dom = inputEl.getDomElement();
+      if (dom && "value" in dom) {
+        this.__draft = String(dom.value);
+      }
+    });
+    inputEl.addListener("keydown", this._onEditorKeyDown, this);
+    inputEl.addListener("blur", () => {
+      if (this.getEditing() && this.getSubmitOnBlur() && !this.getShowControls()) {
+        this.commit();
+      }
+    });
+
+    const controlsEl = new ville.html.Element("div", null, {
+      class: "ville-editable-controls"
+    });
+
+    const confirmBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-editable-confirm",
+      "aria-label": "Save"
+    });
+    if (ville.ui.icon && ville.ui.icon.Default) {
+      confirmBtn.add(
+        ville.ui.icon.Default.createElement("CHECK", { size: 13, useSprite: true }) ||
+          new ville.html.Text("✓")
+      );
+    } else {
+      confirmBtn.add(new ville.html.Text("✓"));
+    }
+    confirmBtn.addListener("click", () => {
+      this.commit();
+    });
+
+    const cancelBtn = new ville.html.Element("button", null, {
+      type: "button",
+      class: "ville-editable-cancel",
+      "aria-label": "Cancel"
+    });
+    if (ville.ui.icon && ville.ui.icon.Default) {
+      cancelBtn.add(
+        ville.ui.icon.Default.createElement("CLOSE", { size: 13, useSprite: true }) ||
+          new ville.html.Text("×")
+      );
+    } else {
+      cancelBtn.add(new ville.html.Text("×"));
+    }
+    cancelBtn.addListener("click", () => {
+      this.cancel();
+    });
+
+    controlsEl.add(confirmBtn);
+    controlsEl.add(cancelBtn);
+    editorWrap.add(inputEl);
+    editorWrap.add(controlsEl);
+
+    rootEl.add(previewBtn);
+    rootEl.add(editorWrap);
+
+    this.__previewBtn = previewBtn;
+    this.__previewText = previewText;
+    this.__editorWrap = editorWrap;
+    this.__inputEl = inputEl;
+    this.__controlsEl = controlsEl;
+
+    this.initPlaceholder();
+    this.initShowControls();
+    this.initSubmitOnBlur();
+    this.initReadOnly();
+
+    if (opts.placeholder != null) this.setPlaceholder(String(opts.placeholder));
+    if (typeof opts.showControls === "boolean") this.setShowControls(opts.showControls);
+    if (typeof opts.submitOnBlur === "boolean") this.setSubmitOnBlur(opts.submitOnBlur);
+    if (typeof opts.readOnly === "boolean") this.setReadOnly(opts.readOnly);
+    if (opts.accessibleLabel) {
+      this.__inputEl.setAttribute("aria-label", String(opts.accessibleLabel));
+    }
+
+    if (value != null && value !== "") {
+      this.setValue(String(value));
+    }
+    this._syncDisplay();
+  },
+
+  events: {
+    /** Fired when the user commits an edited value. Data: committed string. */
+    submit: "ville.event.type.Data",
+
+    /** Fired when the user cancels editing and reverts to the prior value. */
+    cancel: "ville.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "editable"
+    },
+
+    /** Committed text value. */
+    value: {
+      check: "String",
+      nullable: true,
+      init: "",
+      apply: "_applyValue",
+      event: "changeValue"
+    },
+
+    /** Placeholder displayed when `value` is empty. */
+    placeholder: {
+      check: "String",
+      nullable: true,
+      init: "Click to edit...",
+      apply: "_syncDisplay"
+    },
+
+    /** Whether the inline editor is currently active. */
+    editing: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyEditing",
+      event: "changeEditing"
+    },
+
+    /** Render explicit Save / Cancel action buttons next to the input. */
+    showControls: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyShowControls",
+      event: "changeShowControls"
+    },
+
+    /** Automatically commit when focus leaves the editor (when `showControls` is `false`). */
+    submitOnBlur: {
+      check: "Boolean",
+      init: true,
+      event: "changeSubmitOnBlur"
+    },
+
+    /** Prevent entering edit mode. */
+    readOnly: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyReadOnly",
+      event: "changeReadOnly"
+    },
+
+    /** Optional form field `name`. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName"
+    }
+  },
+
+  members: {
+    /** @type {boolean} @private */
+    __isMultiline: false,
+    /** @type {string} @private */
+    __draft: "",
+    /** @type {ville.html.Element|null} @private */
+    __previewBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __previewText: null,
+    /** @type {ville.html.Element|null} @private */
+    __editorWrap: null,
+    /** @type {ville.html.Input|null} @private */
+    __inputEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __controlsEl: null,
+
+    /**
+     * Returns `<div class="ville-editable">`.
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("div", null, {
+        class: "ville-editable"
+      });
+    },
+
+    /** Enter edit mode if enabled and not `readOnly`. */
+    startEdit() {
+      if (this.getReadOnly() || !this.isEnabled()) return this;
+      this.__draft = String(this.getValue() || "");
+      this._syncInputDraft();
+      this.setEditing(true);
+      return this;
+    },
+
+    /**
+     * Commit the current draft (or an explicit `nextValue`), exit edit mode, and fire `submit`.
+     *
+     * @param {string} [nextValue]
+     * @returns {string}
+     */
+    commit(nextValue) {
+      let finalVal = nextValue !== undefined ? String(nextValue) : this.__draft;
+      if (nextValue === undefined && this.__inputEl) {
+        const dom = this.__inputEl.getDomElement();
+        if (dom && "value" in dom) {
+          finalVal = String(dom.value);
+        }
+      }
+      this.__draft = finalVal;
+      this.setValue(finalVal);
+      this.setEditing(false);
+      this.fireDataEvent("submit", finalVal);
+      return finalVal;
+    },
+
+    /** Discard draft changes, exit edit mode, and fire `cancel`. */
+    cancel() {
+      this.__draft = String(this.getValue() || "");
+      this._syncInputDraft();
+      this.setEditing(false);
+      this.fireEvent("cancel");
+      return this;
+    },
+
+    /** @returns {string} Current uncommitted draft text. */
+    getDraft() {
+      return this.__draft;
+    },
+
+    _onEditorKeyDown(e) {
+      const nativeEv = typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const key = typeof e.getKey === "function" ? e.getKey() : e.key;
+      const shift = Boolean(nativeEv && nativeEv.shiftKey);
+
+      if (key === "Escape") {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        this.cancel();
+        return;
+      }
+
+      if (key === "Enter" && (!this.__isMultiline || !shift)) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        // IME-safe Enter handling (Modern Web Guidance)
+        if (nativeEv && (nativeEv.isComposing || nativeEv.keyCode === 229)) return;
+        this.commit();
+      }
+    },
+
+    _applyValue(value) {
+      this.__draft = value == null ? "" : String(value);
+      this._syncInputDraft();
+      this._syncDisplay();
+    },
+
+    _applyEditing(isEditing) {
+      this._setAttribute("data-editing", isEditing ? "true" : null);
+      if (this.__previewBtn) {
+        this.__previewBtn.setStyle("display", isEditing ? "none" : "");
+      }
+      if (this.__editorWrap) {
+        this.__editorWrap.setStyle("display", isEditing ? "flex" : "none");
+      }
+      if (isEditing && this.__inputEl) {
+        this._syncInputDraft();
+        const dom = this.__inputEl.getDomElement();
+        if (dom && typeof dom.focus === "function") {
+          dom.focus();
+          if (typeof dom.select === "function") dom.select();
+        }
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _applyShowControls(value) {
+      if (this.__controlsEl) {
+        this.__controlsEl.setStyle("display", value ? "inline-flex" : "none");
+      }
+    },
+
+    _applyReadOnly(value) {
+      this._setAttribute("data-readonly", value ? "true" : null);
+      if (this.__previewBtn) {
+        this.__previewBtn.setAttribute("disabled", value ? true : null);
+      }
+      if (value && this.getEditing()) {
+        this.cancel();
+      }
+    },
+
+    _applyName(value) {
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("name", value || null);
+      }
+    },
+
+    _syncInputDraft() {
+      if (!this.__inputEl) return;
+      this.__inputEl.setValue(this.__draft);
+      const dom = this.__inputEl.getDomElement();
+      if (dom && "value" in dom) dom.value = this.__draft;
+    },
+
+    _syncDisplay() {
+      const val = String(this.getValue() || "");
+      const placeholder = String(this.getPlaceholder() || "");
+      const isEmpty = val.length === 0;
+      if (this.__previewText) {
+        this.__previewText.setText(isEmpty ? placeholder : val);
+      }
+      if (this.__previewBtn) {
+        this.__previewBtn.setAttribute("data-empty", isEmpty ? "true" : null);
+      }
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("placeholder", placeholder || null);
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__previewBtn = null;
+    this.__previewText = null;
+    this.__editorWrap = null;
+    this.__inputEl = null;
+    this.__controlsEl = null;
   }
 });
 
@@ -48243,6 +49244,314 @@ ville.Class.define("ville.ui.form.PasswordField", {
 });
 
 
+/* === ville.ui.form.PasswordStrength === */
+/**
+ * Path B Browser-Native Password Strength Meter & Checklist (`ville.ui.form.PasswordStrength` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Uses a native HTML5 `<meter min="0" max="4" low="2" high="3" optimum="4">` paired with
+ * an accessible requirements checklist (icon + text — never color alone) and optional
+ * one-line binding to any `PasswordField` / `TextField` via `bindToField(field)`.
+ *
+ * @example
+ * const pwd = new ville.ui.form.PasswordField();
+ * const strength = new ville.ui.form.PasswordStrength();
+ * strength.bindToField(pwd);
+ */
+ville.Class.define("ville.ui.form.PasswordStrength", {
+  extend: ville.ui.core.Widget,
+
+  statics: {
+    STRENGTH_LABELS: ["Empty", "Weak", "Fair", "Good", "Strong"],
+
+    /**
+     * Build the default 4-rule password checklist for a given `minLength`.
+     *
+     * @param {number} [minLength=8]
+     * @returns {Array<{id:string, label:string, test:(v:string)=>boolean}>}
+     */
+    defaultRules(minLength = 8) {
+      const len = Math.max(4, Number(minLength) || 8);
+      return [
+        { id: "length", label: `At least ${len} characters`, test: (v) => v.length >= len },
+        { id: "case", label: "Upper and lowercase letters", test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v) },
+        { id: "number", label: "At least one number", test: (v) => /\d/.test(v) },
+        { id: "symbol", label: "At least one symbol", test: (v) => /[^A-Za-z0-9]/.test(v) }
+      ];
+    }
+  },
+
+  /**
+   * @param {string} [value=""] Optional initial password string to evaluate.
+   * @param {Object|null} [options=null] Optional `{ minLength, showChecklist, rules }`.
+   */
+  construct(value = "", options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__boundField = null;
+    this.__boundListenerId = null;
+
+    const rootEl = this.getContentElement();
+
+    const headerEl = new ville.html.Element("div", null, {
+      class: "ville-password-strength-header"
+    });
+    const titleEl = new ville.html.Element("span", null, {
+      class: "ville-password-strength-title"
+    });
+    titleEl.add(new ville.html.Text("Password strength"));
+
+    const levelEl = new ville.html.Element("span", null, {
+      class: "ville-password-strength-level",
+      role: "status",
+      "aria-live": "polite"
+    });
+    const levelText = new ville.html.Text("Empty");
+    levelEl.add(levelText);
+
+    headerEl.add(titleEl);
+    headerEl.add(levelEl);
+
+    const meterEl = new ville.html.Element("meter", null, {
+      class: "ville-password-strength-meter",
+      min: "0",
+      max: "4",
+      low: "2",
+      high: "3",
+      optimum: "4",
+      value: "0",
+      "aria-label": "Password strength"
+    });
+
+    const listEl = new ville.html.Element("ul", null, {
+      class: "ville-password-strength-rules"
+    });
+
+    rootEl.add(headerEl);
+    rootEl.add(meterEl);
+    rootEl.add(listEl);
+
+    this.__levelText = levelText;
+    this.__meterEl = meterEl;
+    this.__listEl = listEl;
+
+    this.initMinLength();
+    this.initShowChecklist();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (typeof opts.minLength === "number") this.setMinLength(opts.minLength);
+    if (typeof opts.showChecklist === "boolean") this.setShowChecklist(opts.showChecklist);
+    if (Array.isArray(opts.rules)) this.setRules(opts.rules);
+    if (value != null && value !== "") this.setValue(String(value));
+
+    this._evaluate();
+  },
+
+  events: {
+    /** Fired when computed strength score (`0`–`4`) changes. Data: `{ score, label, passed, total }`. */
+    changeScore: "ville.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "passwordstrength"
+    },
+
+    /** Password string currently being evaluated. */
+    value: {
+      check: "String",
+      nullable: true,
+      init: "",
+      apply: "_evaluate",
+      event: "changeValue"
+    },
+
+    /** Minimum character length used by default rules. */
+    minLength: {
+      check: "Integer",
+      init: 8,
+      apply: "_evaluate",
+      event: "changeMinLength"
+    },
+
+    /** Display the accessible requirements checklist beneath the `<meter>`. */
+    showChecklist: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyShowChecklist",
+      event: "changeShowChecklist"
+    },
+
+    /** Optional custom rule descriptors (`[{ id, label, test: (v) => boolean }]`). */
+    rules: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_evaluate",
+      event: "changeRules"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Text|null} @private */
+    __levelText: null,
+    /** @type {ville.html.Element|null} @private */
+    __meterEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __listEl: null,
+    /** @type {number} @private */
+    __lastScore: -1,
+    /** @type {ville.ui.core.Widget|null} @private */
+    __boundField: null,
+    /** @type {*} @private */
+    __boundListenerId: null,
+
+    /**
+     * Returns `<div class="ville-password-strength">`.
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("div", null, {
+        class: "ville-password-strength"
+      });
+    },
+
+    /**
+     * Returns the active list of rules and whether each currently passes.
+     *
+     * @returns {Array<{id:string, label:string, passed:boolean}>}
+     */
+    getRuleResults() {
+      const val = String(this.getValue() || "");
+      const activeRules = Array.isArray(this.getRules()) && this.getRules().length > 0
+        ? this.getRules()
+        : ville.ui.form.PasswordStrength.defaultRules(this.getMinLength());
+      return activeRules.map((rule) => ({
+        id: rule.id || rule.label,
+        label: String(rule.label || ""),
+        passed: Boolean(val.length > 0 && typeof rule.test === "function" && rule.test(val))
+      }));
+    },
+
+    /**
+     * Returns the normalized strength score (`0` = empty, `1` = weak, `2` = fair, `3` = good, `4` = strong).
+     *
+     * @returns {number}
+     */
+    getScore() {
+      const val = String(this.getValue() || "");
+      if (!val) return 0;
+      const results = this.getRuleResults();
+      if (results.length === 0) return 0;
+      const passed = results.filter((r) => r.passed).length;
+      if (passed === 0) return 1;
+      return Math.max(1, Math.min(4, Math.round((passed / results.length) * 4)));
+    },
+
+    /** @returns {string} Human-readable strength tier label. */
+    getStrengthLabel() {
+      return ville.ui.form.PasswordStrength.STRENGTH_LABELS[this.getScore()] || "Empty";
+    },
+
+    /** @returns {boolean} `true` if all rules currently pass. */
+    isStrong() {
+      const res = this.getRuleResults();
+      return res.length > 0 && res.every((r) => r.passed);
+    },
+
+    /**
+     * Two-way link this meter to any `PasswordField` / `TextField` widget.
+     *
+     * @param {ville.ui.core.Widget} field Form field firing `changeValue`.
+     * @returns {this}
+     */
+    bindToField(field) {
+      this._unbindField();
+      if (!field || typeof field.addListener !== "function") return this;
+      this.__boundField = field;
+      this.__boundListenerId = field.addListener("changeValue", (e) => {
+        const nextVal = e && typeof e.getData === "function" ? e.getData() : "";
+        this.setValue(nextVal == null ? "" : String(nextVal));
+      });
+      if (typeof field.getValue === "function") {
+        const cur = field.getValue();
+        this.setValue(cur == null ? "" : String(cur));
+      }
+      return this;
+    },
+
+    _unbindField() {
+      if (this.__boundField && this.__boundListenerId != null) {
+        if (!this.__boundField.isDisposed?.() && typeof this.__boundField.removeListenerById === "function") {
+          this.__boundField.removeListenerById(this.__boundListenerId);
+        }
+      }
+      this.__boundField = null;
+      this.__boundListenerId = null;
+    },
+
+    _applyShowChecklist(value) {
+      if (this.__listEl) {
+        this.__listEl.setStyle("display", value ? "" : "none");
+      }
+    },
+
+    _evaluate() {
+      const results = this.getRuleResults();
+      const score = this.getScore();
+      const label = ville.ui.form.PasswordStrength.STRENGTH_LABELS[score] || "Empty";
+
+      this._setAttribute("data-score", String(score));
+      if (this.__meterEl) {
+        this.__meterEl.setAttribute("value", String(score));
+      }
+      if (this.__levelText) {
+        this.__levelText.setText(label);
+      }
+
+      if (this.__listEl) {
+        this.__listEl.removeAll();
+        for (const r of results) {
+          const li = new ville.html.Element("li", null, {
+            class: "ville-password-strength-rule",
+            "data-passed": r.passed ? "true" : "false"
+          });
+          const mark = new ville.html.Element("span", null, {
+            class: "ville-password-strength-mark",
+            "aria-hidden": "true"
+          });
+          mark.add(new ville.html.Text(r.passed ? "✓" : "○"));
+          li.add(mark);
+          li.add(new ville.html.Text(r.label));
+          this.__listEl.add(li);
+        }
+      }
+
+      if (score !== this.__lastScore) {
+        this.__lastScore = score;
+        this.fireDataEvent("changeScore", {
+          score,
+          label,
+          passed: results.filter((r) => r.passed).length,
+          total: results.length
+        });
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this._unbindField();
+    this.__levelText = null;
+    this.__meterEl = null;
+    this.__listEl = null;
+  }
+});
+
+
 /* === ville.ui.form.PinInput === */
 /**
  * Segmented OTP / TOTP PIN Input Widget (`ville.ui.form.PinInput`).
@@ -49171,6 +50480,272 @@ ville.Class.define("ville.ui.form.RadioGroup", {
   destruct() {
     this.__items = null;
     this.__selected = null;
+  }
+});
+
+
+/* === ville.ui.form.Rating === */
+/**
+ * Path B Semantic Star / Icon Rating Control (`ville.ui.form.Rating` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Accessible `role="radiogroup"` rating input supporting whole or fractional (`fractions: 2`
+ * for half-stars) values, keyboard arrow navigation (`ArrowRight`/`ArrowLeft`/`Home`/`End`),
+ * `clearable` reset-on-reclick, `readOnly` display mode, and `Form`/`IForm` integration.
+ *
+ * @example
+ * const rating = new ville.ui.form.Rating(4, 5);
+ * rating.addListener("changeValue", (e) => console.log("Stars:", e.getData()));
+ */
+ville.Class.define("ville.ui.form.Rating", {
+  extend: ville.ui.core.Widget,
+  include: [ville.ui.form.MForm],
+  implement: [ville.ui.form.IField, ville.ui.form.IForm],
+
+  /**
+   * @param {number} [value=0] Initial rating value (`0`..`count`).
+   * @param {number} [count=5] Total number of rating symbols.
+   * @param {Object|null} [options=null] Optional `{ fractions, clearable, readOnly, size, accessibleLabel }`.
+   */
+  construct(value = 0, count = 5, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__buttons = [];
+
+    this.initCount();
+    this.initFractions();
+    this.initClearable();
+    this.initReadOnly();
+    this.initSize();
+    this.initAccessibleLabel();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (typeof count === "number" && count > 0) this.setCount(count);
+    if (typeof opts.fractions === "number") this.setFractions(opts.fractions);
+    if (typeof opts.clearable === "boolean") this.setClearable(opts.clearable);
+    if (typeof opts.readOnly === "boolean") this.setReadOnly(opts.readOnly);
+    if (opts.size) this.setSize(opts.size);
+    if (opts.accessibleLabel) this.setAccessibleLabel(String(opts.accessibleLabel));
+
+    if (typeof value === "number") {
+      this.setValue(value);
+    }
+
+    this._rebuildStars();
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "rating"
+    },
+
+    /** Current rating value (`0`..`count`, snapped to `1 / fractions`). */
+    value: {
+      check: "Number",
+      init: 0,
+      transform: "_transformValue",
+      apply: "_syncStars",
+      event: "changeValue"
+    },
+
+    /** Total number of rating symbols (default `5`). */
+    count: {
+      check: "Integer",
+      init: 5,
+      apply: "_rebuildStars",
+      event: "changeCount"
+    },
+
+    /** Sub-divisions per symbol (`1` = whole stars, `2` = half stars). */
+    fractions: {
+      check: "Integer",
+      init: 1,
+      apply: "_syncStars",
+      event: "changeFractions"
+    },
+
+    /** Clicking the active rating resets `value` to `0`. */
+    clearable: {
+      check: "Boolean",
+      init: true,
+      event: "changeClearable"
+    },
+
+    /** Display-only mode (disables pointer/keyboard mutation). */
+    readOnly: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyReadOnly",
+      event: "changeReadOnly"
+    },
+
+    /** Symbol size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Optional form field `name`. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null
+    },
+
+    /** Accessible name for `role="radiogroup"`. */
+    accessibleLabel: {
+      check: "String",
+      init: "Rating",
+      apply: "_applyAccessibleLabel",
+      event: "changeAccessibleLabel"
+    }
+  },
+
+  members: {
+    /** @type {ville.html.Element[]} @private */
+    __buttons: null,
+
+    /**
+     * Returns `<div class="ville-rating" role="radiogroup">`.
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("div", null, {
+        class: "ville-rating",
+        role: "radiogroup",
+        "aria-label": "Rating"
+      });
+    },
+
+    _transformValue(val) {
+      const max = Math.max(1, Number(this.getCount()) || 5);
+      const frac = Math.max(1, Number(this.getFractions()) || 1);
+      const num = Number(val);
+      if (!Number.isFinite(num) || num <= 0) return 0;
+      const clamped = Math.min(max, num);
+      return Math.round(clamped * frac) / frac;
+    },
+
+    _applyReadOnly(value) {
+      this._setAttribute("data-readonly", value ? "true" : null);
+      this._setAttribute("aria-readonly", value ? "true" : null);
+      this._syncStars();
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyAccessibleLabel(value) {
+      this._setAttribute("aria-label", value || "Rating");
+    },
+
+    /** @protected */
+    _rebuildStars() {
+      const rootEl = this.getContentElement();
+      rootEl.removeAll();
+      this.__buttons = [];
+
+      const count = Math.max(1, Number(this.getCount()) || 5);
+      for (let i = 1; i <= count; i++) {
+        const starIndex = i;
+        const btn = new ville.html.Element("button", null, {
+          type: "button",
+          role: "radio",
+          class: "ville-rating-item",
+          "aria-label": `${starIndex} of ${count} stars`,
+          "aria-checked": "false",
+          "data-star": String(starIndex),
+          "data-filled": "empty"
+        });
+
+        btn.addListener("click", () => {
+          if (this.getReadOnly() || !this.isEnabled()) return;
+          const current = this.getValue();
+          if (this.getClearable() && current === starIndex) {
+            this.setValue(0);
+          } else {
+            this.setValue(starIndex);
+          }
+        });
+
+        btn.addListener("keydown", (e) => {
+          if (this.getReadOnly() || !this.isEnabled()) return;
+          const key = typeof e.getKey === "function" ? e.getKey() : e.key;
+          const step = 1 / Math.max(1, Number(this.getFractions()) || 1);
+          const max = Math.max(1, Number(this.getCount()) || 5);
+          if (key === "ArrowRight" || key === "ArrowUp") {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            this.setValue(Math.min(max, this.getValue() + step));
+          } else if (key === "ArrowLeft" || key === "ArrowDown") {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            this.setValue(Math.max(0, this.getValue() - step));
+          } else if (key === "Home") {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            this.setValue(this.getClearable() ? 0 : step);
+          } else if (key === "End") {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            this.setValue(max);
+          }
+        });
+
+        this.__buttons.push(btn);
+        rootEl.add(btn);
+      }
+
+      this._syncStars();
+    },
+
+    /** @protected */
+    _syncStars() {
+      if (!this.__buttons || this.__buttons.length === 0) return;
+      const val = Number(this.getValue()) || 0;
+      const ro = this.getReadOnly();
+      const disabled = !this.isEnabled();
+
+      for (let i = 0; i < this.__buttons.length; i++) {
+        const idx = i + 1;
+        const btn = this.__buttons[i];
+        const fillState = val >= idx ? "full" : val >= idx - 0.5 ? "half" : "empty";
+        const isChecked = val > 0 && Math.ceil(val) === idx;
+
+        btn.setAttribute("data-filled", fillState);
+        btn.setAttribute("aria-checked", isChecked ? "true" : "false");
+        btn.setAttribute("disabled", ro || disabled ? true : null);
+        btn.setAttribute(
+          "tabindex",
+          ro || disabled ? "-1" : isChecked || (val === 0 && idx === 1) ? "0" : "-1"
+        );
+
+        btn.removeAll();
+        const glyphKey = fillState === "empty" ? "STAR" : "STAR_FILLED";
+        if (ville.ui.icon && ville.ui.icon.Default) {
+          const iconEl = ville.ui.icon.Default.createElement(glyphKey, {
+            size: 18,
+            useSprite: true
+          });
+          if (iconEl) {
+            btn.add(iconEl);
+          } else {
+            btn.add(new ville.html.Text(fillState === "empty" ? "☆" : "★"));
+          }
+        } else {
+          btn.add(new ville.html.Text(fillState === "empty" ? "☆" : "★"));
+        }
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__buttons = null;
   }
 });
 
@@ -51568,6 +53143,423 @@ ville.Class.define("ville.ui.form.Tag", {
 });
 
 
+/* === ville.ui.form.TagsInput === */
+/**
+ * Path B Multi-Token Tags Input (`ville.ui.form.TagsInput` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Interactive token/chip input combining removable tag pills with an inline `<input type="text">`
+ * and optional native `<datalist>` suggestions (`T1`). Honors IME-safe `Enter` handling
+ * (`isComposing || keyCode === 229`), configurable `splitChars` (e.g. `","`), `Backspace`
+ * removal when empty, `maxTags`, and `allowDuplicates`.
+ *
+ * @example
+ * const tags = new ville.ui.form.TagsInput(["javascript", "css"], {
+ *   suggestions: ["html", "svg", "aria", "wasm"],
+ *   maxTags: 8
+ * });
+ */
+ville.Class.define("ville.ui.form.TagsInput", {
+  extend: ville.ui.core.Widget,
+  include: [ville.ui.form.MForm],
+  implement: [ville.ui.form.IField, ville.ui.form.IForm],
+
+  statics: {
+    /** @type {number} @private */
+    __nextId: 1
+  },
+
+  /**
+   * @param {string[]|null} [value=null] Initial array of tag strings.
+   * @param {Object|null} [options=null] Optional `{ placeholder, maxTags, allowDuplicates, splitChars, suggestions, readOnly, size, name }`.
+   */
+  construct(value = null, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__datalistId = `ville-tags-list-${ville.ui.form.TagsInput.__nextId++}`;
+
+    const rootEl = this.getContentElement();
+
+    const chipsEl = new ville.html.Element("div", null, {
+      class: "ville-tags-chips"
+    });
+
+    const inputEl = new ville.html.Input("text");
+    inputEl.addClass("ville-tags-field");
+    inputEl.setAttribute("placeholder", "Add tag...");
+    inputEl.setAttribute("autocomplete", "off");
+    inputEl.setAttribute("enterkeyhint", "done");
+
+    const datalistEl = new ville.html.Element("datalist", null, {
+      id: this.__datalistId
+    });
+
+    inputEl.addListener("keydown", this._onInputKeyDown, this);
+    inputEl.addListener("blur", () => {
+      const pending = String(this._getInputText() || "").trim();
+      if (pending) {
+        this._commitDraftText(pending);
+      }
+    });
+
+    rootEl.add(chipsEl);
+    rootEl.add(inputEl);
+    rootEl.add(datalistEl);
+
+    this.__chipsEl = chipsEl;
+    this.__inputEl = inputEl;
+    this.__datalistEl = datalistEl;
+
+    this.initPlaceholder();
+    this.initAllowDuplicates();
+    this.initSplitChars();
+    this.initReadOnly();
+    this.initSize();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.placeholder != null) this.setPlaceholder(String(opts.placeholder));
+    if (typeof opts.maxTags === "number") this.setMaxTags(opts.maxTags);
+    if (typeof opts.allowDuplicates === "boolean") this.setAllowDuplicates(opts.allowDuplicates);
+    if (Array.isArray(opts.splitChars)) this.setSplitChars(opts.splitChars);
+    if (Array.isArray(opts.suggestions)) this.setSuggestions(opts.suggestions);
+    if (typeof opts.readOnly === "boolean") this.setReadOnly(opts.readOnly);
+    if (opts.size) this.setSize(opts.size);
+    if (opts.name) this.setName(String(opts.name));
+
+    if (Array.isArray(value)) {
+      this.setValue(value);
+    } else {
+      this._renderChips();
+    }
+  },
+
+  events: {
+    /** Fired when a new tag is added. Data: added tag string. */
+    tagAdd: "ville.event.type.Data",
+
+    /** Fired when an existing tag is removed. Data: removed tag string. */
+    tagRemove: "ville.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "tagsinput"
+    },
+
+    /** Array of active tag strings. */
+    value: {
+      check: "Array",
+      init: [],
+      transform: "_transformTags",
+      apply: "_renderChips",
+      event: "changeValue"
+    },
+
+    /** Input placeholder text shown when empty or accepting additional tags. */
+    placeholder: {
+      check: "String",
+      nullable: true,
+      init: "Add tag...",
+      apply: "_applyPlaceholder"
+    },
+
+    /** Optional maximum tag count (`null` = unlimited). */
+    maxTags: {
+      check: "Integer",
+      nullable: true,
+      init: null,
+      apply: "_renderChips",
+      event: "changeMaxTags"
+    },
+
+    /** Whether duplicate tag strings are permitted. */
+    allowDuplicates: {
+      check: "Boolean",
+      init: false,
+      event: "changeAllowDuplicates"
+    },
+
+    /** Characters that split pasted/typed drafts into multiple tags (default `[","]`). */
+    splitChars: {
+      check: "Array",
+      init: [","],
+      event: "changeSplitChars"
+    },
+
+    /** Optional autocomplete suggestion strings rendered into a native `<datalist>`. */
+    suggestions: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_applySuggestions",
+      event: "changeSuggestions"
+    },
+
+    /** Prevents adding or removing tags. */
+    readOnly: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyReadOnly",
+      event: "changeReadOnly"
+    },
+
+    /** Size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "sm",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Optional form field `name`. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyName"
+    }
+  },
+
+  members: {
+    /** @type {string} @private */
+    __datalistId: "",
+    /** @type {ville.html.Element|null} @private */
+    __chipsEl: null,
+    /** @type {ville.html.Input|null} @private */
+    __inputEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __datalistEl: null,
+
+    /**
+     * Returns `<div class="ville-tags-input">`.
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("div", null, {
+        class: "ville-tags-input"
+      });
+    },
+
+    /**
+     * Returns a shallow copy of the current tag array.
+     *
+     * @returns {string[]}
+     */
+    getTags() {
+      const val = this.getValue();
+      return Array.isArray(val) ? val.slice() : [];
+    },
+
+    /**
+     * Add one tag string (respecting `allowDuplicates` and `maxTags`).
+     *
+     * @param {string} rawTag
+     * @returns {boolean} `true` if added.
+     */
+    addTag(rawTag) {
+      if (this.getReadOnly()) return false;
+      const tag = String(rawTag == null ? "" : rawTag).trim();
+      if (!tag) return false;
+
+      const current = this.getTags();
+      const max = this.getMaxTags();
+      if (typeof max === "number" && max >= 0 && current.length >= max) return false;
+      if (!this.getAllowDuplicates() && current.includes(tag)) return false;
+
+      const next = current.concat([tag]);
+      this.setValue(next);
+      this.fireDataEvent("tagAdd", tag);
+      return true;
+    },
+
+    /**
+     * Remove a tag by exact string value or zero-based index.
+     *
+     * @param {string|number} tagOrIndex
+     * @returns {boolean} `true` if removed.
+     */
+    removeTag(tagOrIndex) {
+      if (this.getReadOnly()) return false;
+      const current = this.getTags();
+      const idx = typeof tagOrIndex === "number" ? tagOrIndex : current.indexOf(String(tagOrIndex));
+      if (idx < 0 || idx >= current.length) return false;
+
+      const removed = current[idx];
+      current.splice(idx, 1);
+      this.setValue(current);
+      this.fireDataEvent("tagRemove", removed);
+      return true;
+    },
+
+    /** Remove all tags. */
+    clearTags() {
+      if (this.getReadOnly()) return;
+      this.setValue([]);
+    },
+
+    _transformTags(raw) {
+      if (!Array.isArray(raw)) return [];
+      const allowDup = this.getAllowDuplicates();
+      const max = this.getMaxTags();
+      const out = [];
+      for (const item of raw) {
+        const s = String(item == null ? "" : item).trim();
+        if (!s) continue;
+        if (!allowDup && out.includes(s)) continue;
+        out.push(s);
+        if (typeof max === "number" && max >= 0 && out.length >= max) break;
+      }
+      return out;
+    },
+
+    _getInputText() {
+      if (!this.__inputEl) return "";
+      const dom = this.__inputEl.getDomElement();
+      if (dom && "value" in dom) return String(dom.value || "");
+      return String(this.__inputEl.getValue() || "");
+    },
+
+    _clearInputText() {
+      if (!this.__inputEl) return;
+      this.__inputEl.setValue("");
+      const dom = this.__inputEl.getDomElement();
+      if (dom && "value" in dom) dom.value = "";
+    },
+
+    _commitDraftText(rawText) {
+      const splitChars = Array.isArray(this.getSplitChars()) ? this.getSplitChars() : [","];
+      const parts = splitChars.length > 0
+        ? String(rawText).split(new RegExp(`[${splitChars.map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("")}]`))
+        : [String(rawText)];
+      for (const p of parts) {
+        this.addTag(p);
+      }
+      this._clearInputText();
+    },
+
+    _onInputKeyDown(e) {
+      if (this.getReadOnly() || !this.isEnabled()) return;
+      const nativeEv = typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const key = typeof e.getKey === "function" ? e.getKey() : e.key;
+      const splitChars = Array.isArray(this.getSplitChars()) ? this.getSplitChars() : [","];
+
+      if (key === "Enter" || splitChars.includes(key)) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        // IME-safe enter handling (Modern Web Guidance)
+        if (nativeEv && (nativeEv.isComposing || nativeEv.keyCode === 229)) return;
+        const text = this._getInputText().trim();
+        if (text) this._commitDraftText(text);
+        return;
+      }
+
+      if (key === "Backspace" && !this._getInputText()) {
+        const tags = this.getTags();
+        if (tags.length > 0) {
+          this.removeTag(tags.length - 1);
+        }
+      }
+    },
+
+    _applyPlaceholder(value) {
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("placeholder", value || null);
+      }
+    },
+
+    _applySuggestions(list) {
+      if (!this.__datalistEl || !this.__inputEl) return;
+      this.__datalistEl.removeAll();
+      if (Array.isArray(list) && list.length > 0) {
+        for (const item of list) {
+          const opt = new ville.html.Element("option", null, {
+            value: String(item)
+          });
+          this.__datalistEl.add(opt);
+        }
+        this.__inputEl.setAttribute("list", this.__datalistId);
+      } else {
+        this.__inputEl.setAttribute("list", null);
+      }
+    },
+
+    _applyReadOnly(value) {
+      this._setAttribute("data-readonly", value ? "true" : null);
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("readonly", value ? true : null);
+      }
+      this._renderChips();
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "sm");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyName(value) {
+      if (this.__inputEl) {
+        this.__inputEl.setAttribute("name", value || null);
+      }
+    },
+
+    _renderChips() {
+      if (!this.__chipsEl) return;
+      this.__chipsEl.removeAll();
+
+      const tags = this.getTags();
+      const ro = this.getReadOnly();
+      for (let i = 0; i < tags.length; i++) {
+        const tagText = tags[i];
+        const chip = new ville.html.Element("span", null, {
+          class: "ville-tags-chip"
+        });
+        chip.add(new ville.html.Text(tagText));
+
+        if (!ro) {
+          const rmBtn = new ville.html.Element("button", null, {
+            type: "button",
+            class: "ville-tags-chip-remove",
+            "aria-label": `Remove ${tagText}`
+          });
+          if (ville.ui.icon && ville.ui.icon.Default) {
+            const xIcon = ville.ui.icon.Default.createElement("CLOSE", {
+              size: 11,
+              useSprite: true
+            });
+            rmBtn.add(xIcon || new ville.html.Text("×"));
+          } else {
+            rmBtn.add(new ville.html.Text("×"));
+          }
+          const idx = i;
+          rmBtn.addListener("click", () => {
+            this.removeTag(idx);
+          });
+          chip.add(rmBtn);
+        }
+
+        this.__chipsEl.add(chip);
+      }
+
+      const max = this.getMaxTags();
+      const atMax = typeof max === "number" && max >= 0 && tags.length >= max;
+      if (this.__inputEl) {
+        this.__inputEl.setStyle("display", ro || atMax ? "none" : "");
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__chipsEl = null;
+    this.__inputEl = null;
+    this.__datalistEl = null;
+  }
+});
+
+
 /* === ville.ui.form.TextArea === */
 /**
  * Path B Semantic `<textarea>` Widget (`STRAT-FORM-01` & `STRAT-WIDGET-03`).
@@ -51693,6 +53685,108 @@ ville.Class.define("ville.ui.form.TextField", {
     appearance: {
       refine: true,
       init: "textfield"
+    }
+  }
+});
+
+
+/* === ville.ui.form.TimeField === */
+/**
+ * Path B Browser-Native Time Input Widget (`ville.ui.form.TimeField` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Wraps a single semantic HTML5 `<input type="time">` element via `ville.ui.form.core.Input`
+ * (`T1`/`T2`), supporting native 12h/24h locale formatting, `min`/`max` time bounds,
+ * `step` granularity, `showSeconds` (`step="1"`), Constraint Validation, and `Form` binding.
+ *
+ * @example
+ * const start = new ville.ui.form.TimeField("09:00");
+ * start.setMin("08:00");
+ * start.setMax("18:00");
+ */
+ville.Class.define("ville.ui.form.TimeField", {
+  extend: ville.ui.form.core.Input,
+  implement: [ville.ui.form.IStringForm],
+
+  /**
+   * @param {string|null} [value=""] Initial 24-hour ISO time string (`"HH:MM"` or `"HH:MM:SS"`).
+   * @param {Object|null} [options=null] Optional `{ min, max, step, showSeconds }`.
+   */
+  construct(value = "", options = null) {
+    // @ts-ignore
+    this.base(arguments, "time", value, null);
+    this.addClass("ville-timefield");
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.min != null) this.setMin(String(opts.min));
+    if (opts.max != null) this.setMax(String(opts.max));
+    if (typeof opts.showSeconds === "boolean") this.setShowSeconds(opts.showSeconds);
+    if (typeof opts.step === "number") this.setStep(opts.step);
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "timefield"
+    },
+
+    /** Minimum allowed time (`"HH:MM"` or `"HH:MM:SS"`). */
+    min: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMin",
+      event: "changeMin"
+    },
+
+    /** Maximum allowed time (`"HH:MM"` or `"HH:MM:SS"`). */
+    max: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMax",
+      event: "changeMax"
+    },
+
+    /** Step granularity in seconds (e.g., `60` for minutes, `1` for seconds, `900` for 15-min intervals). */
+    step: {
+      check: "Number",
+      nullable: true,
+      init: null,
+      apply: "_applyStep",
+      event: "changeStep"
+    },
+
+    /** Convenience flag enabling seconds entry (`step="1"` unless explicit `step` is set). */
+    showSeconds: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyShowSeconds",
+      event: "changeShowSeconds"
+    }
+  },
+
+  members: {
+    _applyMin(value) {
+      this._setAttribute("min", value || null);
+    },
+
+    _applyMax(value) {
+      this._setAttribute("max", value || null);
+    },
+
+    _applyStep(value) {
+      if (value != null && Number.isFinite(value) && value > 0) {
+        this._setAttribute("step", String(value));
+      } else if (this.getShowSeconds()) {
+        this._setAttribute("step", "1");
+      } else {
+        this._setAttribute("step", null);
+      }
+    },
+
+    _applyShowSeconds(value) {
+      if (this.getStep() != null) return;
+      this._setAttribute("step", value ? "1" : null);
     }
   }
 });
@@ -51897,6 +53991,817 @@ ville.Class.define("ville.ui.form.ToggleActionIcon", {
         this.setIcon(nextIcon);
       }
     }
+  }
+});
+
+
+/* === ville.ui.form.ToggleButtonGroup === */
+/**
+ * Path B Exclusive or Multi-Select Toggle Button Group (`ville.ui.form.ToggleButtonGroup` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Joined toolbar/button group of native `<button type="button">` toggles supporting both
+ * single-select (`multiple: false`, optional `allowDeselect`) and multi-select (`multiple: true`,
+ * e.g., Bold / Italic / Underline text formatting), horizontal or vertical orientation,
+ * keyboard arrow navigation, and `Form`/`IForm` integration.
+ *
+ * @example
+ * const fmt = new ville.ui.form.ToggleButtonGroup([
+ *   { value: "bold", label: "B" },
+ *   { value: "italic", label: "I" },
+ *   { value: "underline", label: "U" }
+ * ], { multiple: true, value: ["bold"] });
+ */
+ville.Class.define("ville.ui.form.ToggleButtonGroup", {
+  extend: ville.ui.core.Widget,
+  include: [ville.ui.form.MForm],
+  implement: [ville.ui.form.IField, ville.ui.form.IForm],
+
+  /**
+   * @param {Array<{value:string, label:string, icon?:string, disabled?:boolean}>|null} [items=null]
+   * @param {Object|null} [options=null] Optional `{ value, multiple, allowDeselect, orientation, size, variant, accessibleLabel }`.
+   */
+  construct(items = null, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__buttons = [];
+
+    this.initMultiple();
+    this.initAllowDeselect();
+    this.initOrientation();
+    this.initSize();
+    this.initVariant();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (typeof opts.multiple === "boolean") this.setMultiple(opts.multiple);
+    if (typeof opts.allowDeselect === "boolean") this.setAllowDeselect(opts.allowDeselect);
+    if (opts.orientation) this.setOrientation(opts.orientation);
+    if (opts.size) this.setSize(opts.size);
+    if (opts.variant) this.setVariant(opts.variant);
+    if (opts.accessibleLabel) this.setAccessibleLabel(String(opts.accessibleLabel));
+    if (opts.value !== undefined) this.setValue(opts.value);
+
+    if (Array.isArray(items)) {
+      this.setItems(items);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "togglebuttongroup"
+    },
+
+    /** Array of `{ value, label, icon?, disabled? }` toggle item descriptors. */
+    items: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_rebuildButtons",
+      event: "changeItems"
+    },
+
+    /** Active selection: `string | null` when `multiple` is `false`, or `string[]` when `multiple` is `true`. */
+    value: {
+      nullable: true,
+      init: null,
+      apply: "_syncButtonStates",
+      event: "changeValue"
+    },
+
+    /** Allow multiple buttons to remain pressed simultaneously (`value` becomes `string[]`). */
+    multiple: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyMultiple",
+      event: "changeMultiple"
+    },
+
+    /** In single-select mode, allow clicking the active button to deselect to `null`. */
+    allowDeselect: {
+      check: "Boolean",
+      init: true,
+      event: "changeAllowDeselect"
+    },
+
+    /** Layout axis (`"horizontal"` or `"vertical"`). */
+    orientation: {
+      check: ["horizontal", "vertical"],
+      init: "horizontal",
+      themeable: true,
+      apply: "_applyOrientation",
+      event: "changeOrientation"
+    },
+
+    /** Size scale (`"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "sm",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Visual variant (`"default"`, `"outline"`, `"filled"`). */
+    variant: {
+      check: ["default", "outline", "filled"],
+      init: "default",
+      themeable: true,
+      apply: "_applyVariant",
+      event: "changeVariant"
+    },
+
+    /** Optional form field `name`. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null
+    },
+
+    /** Accessible label (`aria-label`). */
+    accessibleLabel: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyAccessibleLabel"
+    }
+  },
+
+  members: {
+    /** @type {Array<{item:Object, el:ville.html.Element}>} @private */
+    __buttons: null,
+
+    /**
+     * Returns `<div class="ville-toggle-group" role="group">`.
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("div", null, {
+        class: "ville-toggle-group",
+        role: "group"
+      });
+    },
+
+    /**
+     * Returns `true` if `val` is currently pressed/selected.
+     *
+     * @param {string} val
+     * @returns {boolean}
+     */
+    isValueSelected(val) {
+      const current = this.getValue();
+      if (this.getMultiple()) {
+        return Array.isArray(current) && current.includes(val);
+      }
+      return current === val;
+    },
+
+    /**
+     * Programmatically toggle a given option `val`.
+     *
+     * @param {string} val
+     */
+    toggleValue(val) {
+      if (this.getMultiple()) {
+        const current = Array.isArray(this.getValue()) ? this.getValue().slice() : [];
+        const idx = current.indexOf(val);
+        if (idx !== -1) {
+          current.splice(idx, 1);
+        } else {
+          current.push(val);
+        }
+        this.setValue(current);
+      } else {
+        const current = this.getValue();
+        if (current === val) {
+          if (this.getAllowDeselect()) {
+            this.setValue(null);
+          }
+        } else {
+          this.setValue(val);
+        }
+      }
+    },
+
+    _applyMultiple(value) {
+      this._setAttribute("data-multiple", value ? "true" : "false");
+      if (value && !Array.isArray(this.getValue())) {
+        const cur = this.getValue();
+        this.setValue(cur != null ? [cur] : []);
+      }
+      this._syncButtonStates();
+    },
+
+    _applyOrientation(value) {
+      this._setAttribute("data-orientation", value || "horizontal");
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "sm");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyVariant(value, old) {
+      this._setAttribute("data-variant", value || "default");
+      this._syncModifierState("variant", value, old);
+    },
+
+    _applyAccessibleLabel(value) {
+      this._setAttribute("aria-label", value || null);
+    },
+
+    _rebuildButtons(items) {
+      const rootEl = this.getContentElement();
+      rootEl.removeAll();
+      this.__buttons = [];
+
+      if (!Array.isArray(items)) return;
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (!item || typeof item !== "object") continue;
+
+        const btnAttrs = {
+          type: "button",
+          class: "ville-toggle-group-item",
+          "aria-pressed": "false",
+          "data-value": String(item.value)
+        };
+        if (item.disabled) btnAttrs.disabled = true;
+
+        const btn = new ville.html.Element("button", null, btnAttrs);
+        if (item.icon && ville.ui.icon && ville.ui.icon.Default) {
+          const iconEl = ville.ui.icon.Default.createElement(item.icon, {
+            size: 14,
+            useSprite: true
+          });
+          if (iconEl) btn.add(iconEl);
+        }
+        if (item.label != null && item.label !== "") {
+          btn.add(new ville.html.Text(String(item.label)));
+        }
+
+        const itemIdx = i;
+        btn.addListener("click", () => {
+          if (!item.disabled && this.isEnabled()) {
+            this.toggleValue(item.value);
+          }
+        });
+
+        btn.addListener("keydown", (e) => {
+          const key = typeof e.getKey === "function" ? e.getKey() : e.key;
+          const horiz = this.getOrientation() !== "vertical";
+          const nextKey = horiz ? "ArrowRight" : "ArrowDown";
+          const prevKey = horiz ? "ArrowLeft" : "ArrowUp";
+          if (key === nextKey || key === prevKey) {
+            if (typeof e.preventDefault === "function") e.preventDefault();
+            const dir = key === nextKey ? 1 : -1;
+            const total = this.__buttons.length;
+            for (let step = 1; step <= total; step++) {
+              const cand = this.__buttons[(itemIdx + dir * step + total) % total];
+              if (cand && !cand.item.disabled) {
+                const dom = cand.el.getDomElement();
+                if (dom && typeof dom.focus === "function") dom.focus();
+                break;
+              }
+            }
+          }
+        });
+
+        this.__buttons.push({ item, el: btn });
+        rootEl.add(btn);
+      }
+
+      this._syncButtonStates();
+    },
+
+    _syncButtonStates() {
+      if (!this.__buttons) return;
+      for (const entry of this.__buttons) {
+        const pressed = this.isValueSelected(entry.item.value);
+        entry.el.setAttribute("aria-pressed", pressed ? "true" : "false");
+        entry.el.setAttribute("data-pressed", pressed ? "true" : null);
+      }
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__buttons = null;
+  }
+});
+
+
+/* === ville.ui.form.TreeSelect === */
+/**
+ * Path B Hierarchical Dropdown Tree Selector (`ville.ui.form.TreeSelect` — v1.1 Sprint 3, `WAP-01`).
+ *
+ * Pairs a combobox trigger (`role="combobox"`, `aria-haspopup="tree"`) with a Top-Layer
+ * native Popover (`popover="auto"`) hosting an optional search filter and an accessible
+ * `<ul role="tree">` with expandable branches, single or `multiple` selection, optional
+ * full-path display (`"Engineering / Frontend"`), and `Form`/`IForm` integration.
+ *
+ * @example
+ * const dept = new ville.ui.form.TreeSelect([
+ *   { value: "eng", label: "Engineering", children: [
+ *     { value: "fe", label: "Frontend" },
+ *     { value: "be", label: "Backend" }
+ *   ]}
+ * ], { showPath: true, searchable: true });
+ */
+ville.Class.define("ville.ui.form.TreeSelect", {
+  extend: ville.ui.core.Widget,
+  include: [ville.ui.form.MForm],
+  implement: [ville.ui.form.IField, ville.ui.form.IForm],
+
+  statics: {
+    /** @type {number} @private */
+    __nextId: 1
+  },
+
+  /**
+   * @param {Array<{value:string, label:string, children?:Array<Object>, disabled?:boolean}>|null} [data=null]
+   * @param {Object|null} [options=null] Optional `{ value, multiple, searchable, placeholder, showPath, clearable, expandedValues }`.
+   */
+  construct(data = null, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__popId = `ville-treeselect-pop-${ville.ui.form.TreeSelect.__nextId++}`;
+    this.__filterQuery = "";
+    this.__expandedSet = new Set();
+
+    const rootEl = this.getContentElement();
+
+    const triggerBtn = new ville.html.Element("button", null, {
+      type: "button",
+      role: "combobox",
+      class: "ville-treeselect-trigger",
+      popovertarget: this.__popId,
+      "aria-haspopup": "tree",
+      "aria-expanded": "false",
+      "aria-controls": this.__popId
+    });
+    const triggerTextWrap = new ville.html.Element("span", null, {
+      class: "ville-treeselect-value"
+    });
+    const triggerText = new ville.html.Text("Select...");
+    triggerTextWrap.add(triggerText);
+
+    const chevronWrap = new ville.html.Element("span", null, {
+      class: "ville-treeselect-chevron",
+      "aria-hidden": "true"
+    });
+    if (ville.ui.icon && ville.ui.icon.Default) {
+      chevronWrap.add(
+        ville.ui.icon.Default.createElement("CHEVRON_DOWN", { size: 14, useSprite: true }) ||
+          new ville.html.Text("▾")
+      );
+    } else {
+      chevronWrap.add(new ville.html.Text("▾"));
+    }
+
+    triggerBtn.add(triggerTextWrap);
+    triggerBtn.add(chevronWrap);
+
+    const popEl = new ville.html.Element("div", null, {
+      id: this.__popId,
+      class: "ville-treeselect-popover",
+      popover: "auto"
+    });
+    popEl.addListener("toggle", (e) => {
+      const nativeEv = typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+      const open = Boolean(nativeEv && nativeEv.newState === "open");
+      triggerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    const searchWrap = new ville.html.Element("div", null, {
+      class: "ville-treeselect-search"
+    });
+    const searchInput = new ville.html.Input("search");
+    searchInput.addClass("ville-treeselect-search-input");
+    searchInput.setAttribute("placeholder", "Filter nodes...");
+    searchInput.setAttribute("aria-label", "Filter tree options");
+    searchInput.addListener("input", () => {
+      const dom = searchInput.getDomElement();
+      const q = dom && "value" in dom ? String(dom.value || "") : String(searchInput.getValue() || "");
+      this.filterTree(q);
+    });
+    searchWrap.add(searchInput);
+
+    const treeEl = new ville.html.Element("ul", null, {
+      class: "ville-treeselect-tree",
+      role: "tree"
+    });
+
+    popEl.add(searchWrap);
+    popEl.add(treeEl);
+
+    rootEl.add(triggerBtn);
+    rootEl.add(popEl);
+
+    this.__triggerBtn = triggerBtn;
+    this.__triggerText = triggerText;
+    this.__popEl = popEl;
+    this.__searchWrap = searchWrap;
+    this.__searchInput = searchInput;
+    this.__treeEl = treeEl;
+
+    this.initMultiple();
+    this.initSearchable();
+    this.initPlaceholder();
+    this.initShowPath();
+    this.initClearable();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (typeof opts.multiple === "boolean") this.setMultiple(opts.multiple);
+    if (typeof opts.searchable === "boolean") this.setSearchable(opts.searchable);
+    if (opts.placeholder != null) this.setPlaceholder(String(opts.placeholder));
+    if (typeof opts.showPath === "boolean") this.setShowPath(opts.showPath);
+    if (typeof opts.clearable === "boolean") this.setClearable(opts.clearable);
+    if (Array.isArray(opts.expandedValues)) {
+      for (const v of opts.expandedValues) this.__expandedSet.add(String(v));
+    }
+    if (opts.value !== undefined) this.setValue(opts.value);
+
+    if (Array.isArray(data)) {
+      this.setData(data);
+    } else {
+      this._syncTriggerText();
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "treeselect"
+    },
+
+    /** Hierarchical tree nodes (`[{ value, label, children?, disabled? }]`). */
+    data: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_rebuildTree",
+      event: "changeData"
+    },
+
+    /** Selected node value (`string | null` in single mode, `string[]` in `multiple: true` mode). */
+    value: {
+      nullable: true,
+      init: null,
+      apply: "_onValueChanged",
+      event: "changeValue"
+    },
+
+    /** Allow selecting multiple tree nodes (`aria-multiselectable="true"`). */
+    multiple: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyMultiple",
+      event: "changeMultiple"
+    },
+
+    /** Show built-in search filter inside the tree popover. */
+    searchable: {
+      check: "Boolean",
+      init: true,
+      apply: "_applySearchable",
+      event: "changeSearchable"
+    },
+
+    /** Placeholder displayed in trigger when nothing is selected. */
+    placeholder: {
+      check: "String",
+      init: "Select...",
+      apply: "_syncTriggerText"
+    },
+
+    /** Display full ancestor breadcrumb path (e.g. `"Engineering / Frontend"`) in trigger. */
+    showPath: {
+      check: "Boolean",
+      init: false,
+      apply: "_syncTriggerText",
+      event: "changeShowPath"
+    },
+
+    /** Allow clearing selection via `clear()`. */
+    clearable: {
+      check: "Boolean",
+      init: true
+    },
+
+    /** Optional form field `name`. */
+    name: {
+      check: "String",
+      nullable: true,
+      init: null
+    }
+  },
+
+  members: {
+    /** @type {string} @private */
+    __popId: "",
+    /** @type {string} @private */
+    __filterQuery: "",
+    /** @type {Set<string>} @private */
+    __expandedSet: null,
+    /** @type {ville.html.Element|null} @private */
+    __triggerBtn: null,
+    /** @type {ville.html.Text|null} @private */
+    __triggerText: null,
+    /** @type {ville.html.Element|null} @private */
+    __popEl: null,
+    /** @type {ville.html.Element|null} @private */
+    __searchWrap: null,
+    /** @type {ville.html.Input|null} @private */
+    __searchInput: null,
+    /** @type {ville.html.Element|null} @private */
+    __treeEl: null,
+
+    /**
+     * Returns `<div class="ville-treeselect">`.
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("div", null, {
+        class: "ville-treeselect"
+      });
+    },
+
+    /** Toggle expand/collapse state for a branch node by `value`. */
+    toggleExpand(val) {
+      const key = String(val);
+      if (this.__expandedSet.has(key)) this.__expandedSet.delete(key);
+      else this.__expandedSet.add(key);
+      this._rebuildTree();
+      return this;
+    },
+
+    /** Expand every branch node in the tree. */
+    expandAll() {
+      const walk = (nodes) => {
+        if (!Array.isArray(nodes)) return;
+        for (const n of nodes) {
+          if (n && Array.isArray(n.children) && n.children.length > 0) {
+            this.__expandedSet.add(String(n.value));
+            walk(n.children);
+          }
+        }
+      };
+      walk(this.getData());
+      this._rebuildTree();
+      return this;
+    },
+
+    /** Collapse all branch nodes. */
+    collapseAll() {
+      this.__expandedSet.clear();
+      this._rebuildTree();
+      return this;
+    },
+
+    /** Filter visible tree branches by substring query (retaining matching ancestor paths). */
+    filterTree(query) {
+      this.__filterQuery = String(query == null ? "" : query).trim().toLowerCase();
+      this._rebuildTree();
+      return this;
+    },
+
+    /** Select or toggle a node by its `value`. */
+    selectValue(val) {
+      if (this.getMultiple()) {
+        const cur = Array.isArray(this.getValue()) ? this.getValue().slice() : [];
+        const idx = cur.indexOf(val);
+        if (idx !== -1) cur.splice(idx, 1);
+        else cur.push(val);
+        this.setValue(cur);
+      } else {
+        this.setValue(val);
+        const popDom = this.__popEl ? this.__popEl.getDomElement() : null;
+        if (popDom && typeof popDom.hidePopover === "function") {
+          try {
+            popDom.hidePopover();
+          } catch (_) {}
+        }
+      }
+      return this;
+    },
+
+    /** Clear selection. */
+    clear() {
+      this.setValue(this.getMultiple() ? [] : null);
+      return this;
+    },
+
+    /**
+     * Returns matched `{ node, path }` objects for all selected values.
+     *
+     * @returns {Array<{node:Object, path:string[]}>}
+     */
+    getSelectedNodes() {
+      const rawVal = this.getValue();
+      const targetSet = new Set(
+        this.getMultiple()
+          ? Array.isArray(rawVal) ? rawVal.map(String) : []
+          : rawVal != null ? [String(rawVal)] : []
+      );
+      if (targetSet.size === 0) return [];
+      const found = [];
+      const walk = (nodes, ancestors) => {
+        if (!Array.isArray(nodes)) return;
+        for (const n of nodes) {
+          if (!n) continue;
+          const nextPath = ancestors.concat([String(n.label != null ? n.label : n.value)]);
+          if (targetSet.has(String(n.value))) {
+            found.push({ node: n, path: nextPath });
+          }
+          if (Array.isArray(n.children)) {
+            walk(n.children, nextPath);
+          }
+        }
+      };
+      walk(this.getData(), []);
+      return found;
+    },
+
+    /** @returns {string} Display label shown in the trigger button. */
+    getDisplayText() {
+      const selected = this.getSelectedNodes();
+      if (selected.length === 0) return this.getPlaceholder() || "Select...";
+      const usePath = this.getShowPath();
+      const labels = selected.map((s) => (usePath ? s.path.join(" / ") : String(s.node.label || s.node.value)));
+      return labels.join(", ");
+    },
+
+    _isSelected(val) {
+      const cur = this.getValue();
+      if (this.getMultiple()) {
+        return Array.isArray(cur) && cur.map(String).includes(String(val));
+      }
+      return cur != null && String(cur) === String(val);
+    },
+
+    _applyMultiple(value) {
+      if (this.__treeEl) {
+        this.__treeEl.setAttribute("aria-multiselectable", value ? "true" : null);
+      }
+      this._rebuildTree();
+    },
+
+    _applySearchable(value) {
+      if (this.__searchWrap) {
+        this.__searchWrap.setStyle("display", value ? "" : "none");
+      }
+    },
+
+    _onValueChanged() {
+      this._syncTriggerText();
+      this._rebuildTree();
+    },
+
+    _syncTriggerText() {
+      if (!this.__triggerText || !this.__triggerBtn) return;
+      const selected = this.getSelectedNodes();
+      const text = this.getDisplayText();
+      this.__triggerText.setText(text);
+      this.__triggerBtn.setAttribute("data-empty", selected.length === 0 ? "true" : null);
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _filterNodes(nodes, query) {
+      if (!Array.isArray(nodes)) return [];
+      if (!query) return nodes;
+      const out = [];
+      for (const n of nodes) {
+        if (!n) continue;
+        const label = String(n.label != null ? n.label : n.value).toLowerCase();
+        const filteredChildren = this._filterNodes(n.children || [], query);
+        if (label.includes(query) || filteredChildren.length > 0) {
+          out.push(
+            filteredChildren.length > 0
+              ? Object.assign({}, n, { children: filteredChildren })
+              : n
+          );
+        }
+      }
+      return out;
+    },
+
+    _rebuildTree() {
+      if (!this.__treeEl) return;
+      this.__treeEl.removeAll();
+
+      const data = this._filterNodes(this.getData() || [], this.__filterQuery);
+      const buildBranch = (nodes, containerEl, depth) => {
+        for (const node of nodes) {
+          if (!node) continue;
+          const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+          const isExpanded =
+            hasChildren && (Boolean(this.__filterQuery) || this.__expandedSet.has(String(node.value)));
+          const isSelected = this._isSelected(node.value);
+
+          const liAttrs = {
+            class: "ville-treeselect-node",
+            role: "treeitem",
+            "aria-selected": isSelected ? "true" : "false",
+            "data-depth": String(depth)
+          };
+          if (hasChildren) {
+            liAttrs["aria-expanded"] = isExpanded ? "true" : "false";
+          }
+          const li = new ville.html.Element("li", null, liAttrs);
+
+          const rowEl = new ville.html.Element("div", null, {
+            class: "ville-treeselect-row",
+            "data-selected": isSelected ? "true" : null
+          });
+          rowEl.setStyle("--ville-tree-depth", String(depth));
+
+          if (hasChildren) {
+            const toggleBtn = new ville.html.Element("button", null, {
+              type: "button",
+              class: "ville-treeselect-toggle",
+              "aria-label": `${isExpanded ? "Collapse" : "Expand"} ${node.label || node.value}`
+            });
+            if (ville.ui.icon && ville.ui.icon.Default) {
+              toggleBtn.add(
+                ville.ui.icon.Default.createElement(
+                  isExpanded ? "CHEVRON_DOWN" : "CHEVRON_RIGHT",
+                  { size: 12, useSprite: true }
+                ) || new ville.html.Text(isExpanded ? "▾" : "▸")
+              );
+            } else {
+              toggleBtn.add(new ville.html.Text(isExpanded ? "▾" : "▸"));
+            }
+            toggleBtn.addListener("click", (e) => {
+              if (typeof e.stopPropagation === "function") e.stopPropagation();
+              this.toggleExpand(node.value);
+            });
+            rowEl.add(toggleBtn);
+          } else {
+            const spacer = new ville.html.Element("span", null, {
+              class: "ville-treeselect-leaf-spacer",
+              "aria-hidden": "true"
+            });
+            rowEl.add(spacer);
+          }
+
+          const optBtnAttrs = {
+            type: "button",
+            class: "ville-treeselect-option"
+          };
+          if (node.disabled) optBtnAttrs.disabled = true;
+
+          const optBtn = new ville.html.Element("button", null, optBtnAttrs);
+          optBtn.add(new ville.html.Text(String(node.label != null ? node.label : node.value)));
+          if (isSelected) {
+            const checkMark = new ville.html.Element("span", null, {
+              class: "ville-treeselect-check",
+              "aria-hidden": "true"
+            });
+            checkMark.add(new ville.html.Text("✓"));
+            optBtn.add(checkMark);
+          }
+          optBtn.addListener("click", () => {
+            if (!node.disabled && this.isEnabled()) {
+              this.selectValue(node.value);
+            }
+          });
+          rowEl.add(optBtn);
+          li.add(rowEl);
+
+          if (hasChildren && isExpanded) {
+            const subUl = new ville.html.Element("ul", null, {
+              class: "ville-treeselect-group",
+              role: "group"
+            });
+            buildBranch(node.children, subUl, depth + 1);
+            li.add(subUl);
+          }
+
+          containerEl.add(li);
+        }
+      };
+
+      buildBranch(data, this.__treeEl, 0);
+      this._syncTriggerText();
+      ville.ui.core.Widget.scheduleFlush();
+    }
+  },
+
+  destruct() {
+    this.__expandedSet = null;
+    this.__triggerBtn = null;
+    this.__triggerText = null;
+    this.__popEl = null;
+    this.__searchWrap = null;
+    this.__searchInput = null;
+    this.__treeEl = null;
   }
 });
 
@@ -53053,6 +55958,42 @@ ville.Class.define("ville.ui.icon.Default", {
         stroke: "none",
         markup:
           '<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>'
+      },
+
+      STAR: {
+        id: "ville-icon-star",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        markup:
+          '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
+      },
+
+      STAR_FILLED: {
+        id: "ville-icon-star-filled",
+        viewBox: "0 0 24 24",
+        fill: "currentColor",
+        stroke: "currentColor",
+        strokeWidth: "1.5",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        markup:
+          '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
+      },
+
+      EDIT: {
+        id: "ville-icon-edit",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        markup:
+          '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
       }
     },
 
@@ -73864,6 +76805,8 @@ const Button = globalThis.ville?.ui?.form?.Button;
 
 const ButtonGroup = globalThis.ville?.ui?.form?.ButtonGroup;
 
+const ToggleButtonGroup = globalThis.ville?.ui?.form?.ToggleButtonGroup;
+
 const CloseButton = globalThis.ville?.ui?.form?.CloseButton;
 
 const CopyButton = globalThis.ville?.ui?.form?.CopyButton;
@@ -73888,7 +76831,15 @@ const SegmentedControl = globalThis.ville?.ui?.form?.SegmentedControl;
 
 const PasswordField = globalThis.ville?.ui?.form?.PasswordField;
 
+const PasswordStrength = globalThis.ville?.ui?.form?.PasswordStrength;
+
 const PinInput = globalThis.ville?.ui?.form?.PinInput;
+
+const Rating = globalThis.ville?.ui?.form?.Rating;
+
+const Editable = globalThis.ville?.ui?.form?.Editable;
+
+const TagsInput = globalThis.ville?.ui?.form?.TagsInput;
 
 const TextArea = globalThis.ville?.ui?.form?.TextArea;
 
@@ -73917,6 +76868,12 @@ const CheckedList = globalThis.ville?.ui?.form?.CheckedList;
 const ComboBox = globalThis.ville?.ui?.form?.ComboBox;
 
 const DateField = globalThis.ville?.ui?.form?.DateField;
+
+const DateRangePicker = globalThis.ville?.ui?.form?.DateRangePicker;
+
+const TimeField = globalThis.ville?.ui?.form?.TimeField;
+
+const TreeSelect = globalThis.ville?.ui?.form?.TreeSelect;
 
 const DateChooser = globalThis.ville?.ui?.control?.DateChooser;
 
@@ -74008,5 +76965,5 @@ const BasicColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Basic;
 
 const ResizeColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Resize;
 
-export { __ville as ville, __qx as qx, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, AspectRatio, OverflowList, Label, Image, Icon, Avatar, AvatarGroup, Card, Carousel, Alert, EmptyState, Result, InlineRoot, Title, Text, Typography, Kbd, Code, DataList, Statistic, Timeline, MediaItem, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, CloseButton, CopyButton, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Spotlight, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, RingProgress, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
+export { __ville as ville, __qx as qx, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, AspectRatio, OverflowList, Label, Image, Icon, Avatar, AvatarGroup, Card, Carousel, Alert, EmptyState, Result, InlineRoot, Title, Text, Typography, Kbd, Code, DataList, Statistic, Timeline, MediaItem, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButtonGroup, CloseButton, CopyButton, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PasswordStrength, PinInput, Rating, Editable, TagsInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateRangePicker, TimeField, TreeSelect, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Spotlight, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, RingProgress, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
 export default __ville;

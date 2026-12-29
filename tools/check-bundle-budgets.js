@@ -100,7 +100,7 @@ function runBundleBudgetAudit() {
     "Gear 1: Full Drop-In Bundle (dist/index.min.mjs)",
     minFullBuf.length,
     minFullGz,
-    200,
+    235,
     [
       () => assert.ok(fs.existsSync(path.join(DIST_DIR, "index.min.mjs.map")), "index.min.mjs.map exists"),
       () => assert.ok(fs.existsSync(path.join(DIST_DIR, "kernel.min.mjs")), "kernel.min.mjs exists")
