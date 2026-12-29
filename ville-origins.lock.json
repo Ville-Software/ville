@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 270,
+  "totalClasses": 278,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -475,6 +475,15 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.basic.AvatarGroup": {
+      "canonical": "ville.ui.basic.AvatarGroup",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.basic.Element": {
       "canonical": "ville.ui.basic.Element",
       "superclass": "ville.ui.core.Widget",
@@ -857,6 +866,24 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.data.DataList": {
+      "canonical": "ville.ui.data.DataList",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.data.Statistic": {
+      "canonical": "ville.ui.data.Statistic",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.disclosure.Accordion": {
       "canonical": "ville.ui.disclosure.Accordion",
       "superclass": "ville.ui.core.Box",
@@ -967,6 +994,15 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.form.CloseButton": {
+      "canonical": "ville.ui.form.CloseButton",
+      "superclass": "ville.ui.form.ActionIcon",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.form.ComboBox": {
       "canonical": "ville.ui.form.ComboBox",
       "superclass": "ville.ui.core.Widget",
@@ -979,6 +1015,15 @@
         "ville.ui.form.IStringForm",
         "ville.ui.form.IForm"
       ],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.form.CopyButton": {
+      "canonical": "ville.ui.form.CopyButton",
+      "superclass": "ville.ui.form.Button",
+      "mixins": [],
+      "interfaces": [],
       "status": "unmodified",
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
@@ -1632,6 +1677,15 @@
     },
     "ks.ui.layout.AppShell": {
       "canonical": "ville.ui.layout.AppShell",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/properties.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.layout.AspectRatio": {
+      "canonical": "ville.ui.layout.AspectRatio",
       "superclass": "ville.ui.core.Box",
       "mixins": [],
       "interfaces": [],
@@ -2610,6 +2664,24 @@
       "mixins": [
         "ville.ui.form.MModelProperty"
       ],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.typography.Code": {
+      "canonical": "ville.ui.typography.Code",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.typography.Kbd": {
+      "canonical": "ville.ui.typography.Kbd",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
       "interfaces": [],
       "status": "unmodified",
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",

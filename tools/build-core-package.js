@@ -88,12 +88,14 @@ const NAMED_EXPORT_MAP = {
   Dock: "ville.ui.layout.Dock",
   Flow: "ville.ui.layout.Flow",
   Grow: "ville.ui.layout.Grow",
+  AspectRatio: "ville.ui.layout.AspectRatio",
 
-  // Typography, Basic, Container & Feedback
+  // Typography, Basic, Container, Data Display & Feedback
   Label: "ville.ui.basic.Label",
   Image: "ville.ui.basic.Image",
   Icon: "ville.ui.basic.Icon",
   Avatar: "ville.ui.basic.Avatar",
+  AvatarGroup: "ville.ui.basic.AvatarGroup",
   Card: "ville.ui.container.Card",
   Alert: "ville.ui.feedback.Alert",
   EmptyState: "ville.ui.feedback.EmptyState",
@@ -101,6 +103,10 @@ const NAMED_EXPORT_MAP = {
   Title: "ville.ui.typography.Title",
   Text: "ville.ui.typography.Text",
   Typography: "ville.ui.typography.Typography",
+  Kbd: "ville.ui.typography.Kbd",
+  Code: "ville.ui.typography.Code",
+  DataList: "ville.ui.data.DataList",
+  Statistic: "ville.ui.data.Statistic",
 
   // Forms, Buttons & Controls
   Form: "ville.ui.form.Form",
@@ -111,6 +117,8 @@ const NAMED_EXPORT_MAP = {
   FieldError: "ville.ui.form.FieldError",
   Button: "ville.ui.form.Button",
   ButtonGroup: "ville.ui.form.ButtonGroup",
+  CloseButton: "ville.ui.form.CloseButton",
+  CopyButton: "ville.ui.form.CopyButton",
   ToggleButton: "ville.ui.form.ToggleButton",
   ActionIcon: "ville.ui.form.ActionIcon",
   ToggleActionIcon: "ville.ui.form.ToggleActionIcon",

@@ -86,6 +86,7 @@
     "tools/test-ssg-pwa.js",
     "tools/test-backend-shapes.js",
     "tools/test-mcp.js",
+    "tools/test-v11-parity.js",
     "ville-origins.lock.json",
     "AGENTS.md",
     "BRAND_GUIDE.md",
@@ -173,8 +174,9 @@
   "scripts": {
     "build:core": "node tools/build-core-package.js",
     "build:ssg": "node tools/build-ssg-site.js",
-    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/test-ssg-pwa.js && node tools/test-backend-shapes.js && node tools/test-mcp.js && node tools/check-bundle-budgets.js && node tools/check-baseline.js",
-    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/test-ssg-pwa.js && node tools/test-backend-shapes.js && node tools/test-mcp.js && node tools/check-bundle-budgets.js && node tools/check-baseline.js",
+    "build:v1": "node tools/build-core-package.js && node tools/build-ssg-site.js && node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/test-ssg-pwa.js && node tools/test-backend-shapes.js && node tools/test-mcp.js && node tools/test-v11-parity.js && node tools/check-bundle-budgets.js && node tools/check-baseline.js",
+    "test:v1": "node tools/test-v1-first-iteration.js && node tools/test-kernel-contracts.js && node tools/test-ssg-pwa.js && node tools/test-backend-shapes.js && node tools/test-mcp.js && node tools/test-v11-parity.js && node tools/check-bundle-budgets.js && node tools/check-baseline.js",
+    "test:v11": "node tools/test-v11-parity.js",
     "test:kernel": "node tools/test-kernel-contracts.js",
     "test:ssg-pwa": "node tools/test-ssg-pwa.js",
     "test:backend": "node tools/test-backend-shapes.js",
@@ -187,7 +189,7 @@
     "icons:gen": "node tools/ville-icons.js",
     "migrate:analyze": "node tools/ville-migrate.js --analyze",
     "own": "node tools/ville-own.js",
-    "prepublishOnly": "npm run build:core && npm run audit:risk && npm run audit:baseline && npm run audit:budgets && npm run test:kernel && npm run test:ssg-pwa && npm run test:backend && npm run test:mcp"
+    "prepublishOnly": "npm run build:core && npm run audit:risk && npm run audit:baseline && npm run audit:budgets && npm run test:kernel && npm run test:ssg-pwa && npm run test:backend && npm run test:mcp && npm run test:v11"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

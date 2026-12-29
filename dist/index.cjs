@@ -1,4 +1,4 @@
-/* @villeui/core v1.0.2 — 261 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
+/* @villeui/core v1.0.2 — 269 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
 
 /* @villeui/core/kernel v1.0.2 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
@@ -32781,6 +32781,246 @@ ville.Class.define("ville.ui.basic.Avatar", {
 });
 
 
+/* === ville.ui.basic.AvatarGroup === */
+/**
+ * Path B Stacked Avatar Group (`ville.ui.basic.AvatarGroup` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Overlapping horizontal avatar stack (`<div role="group" class="ville-avatar-group">`)
+ * using RTL-safe CSS logical overlap (`margin-inline-start`), automatic `max` capping, and
+ * an accessible `+N` overflow badge.
+ *
+ * Supports both data-driven `items` (`[{ name, src, status }]`) and imperative child
+ * `ville.ui.basic.Avatar` widgets via `.add(...)`.
+ *
+ * @example
+ * const team = new ville.ui.basic.AvatarGroup([
+ *   { name: "Ada Lovelace" },
+ *   { name: "Grace Hopper" },
+ *   { name: "Alan Turing" },
+ *   { name: "Margaret Hamilton" }
+ * ], 3);
+ */
+ville.Class.define("ville.ui.basic.AvatarGroup", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {Array<Object>|null} [items=null] Optional initial avatar descriptor items (`{ name, src, status, radius }`).
+   * @param {number|null} [max=null] Maximum visible avatars before displaying a `+N` overflow pill.
+   * @param {"xs"|"sm"|"md"|"lg"|"xl"} [size="md"] Shared avatar size scale.
+   */
+  construct(items = null, max = null, size = "md") {
+    // @ts-ignore
+    this.base(arguments, "div");
+    this.addClass("ville-avatar-group");
+    this._setAttribute("role", "group");
+
+    this.__ownedAvatars = [];
+    this.__overflowEl = new ville.html.Element("span", null, {
+      class: "ville-avatar ville-avatar-overflow",
+      "data-overflow": "true"
+    });
+    this.__overflowText = new ville.html.Text("");
+    this.__overflowEl.add(this.__overflowText);
+    this.__overflowEl.setStyle("display", "none");
+    this.getContentElement().add(this.__overflowEl);
+
+    this.initSpacing();
+    this.initSize();
+    if (size) {
+      this.setSize(size);
+    }
+    if (typeof max === "number") {
+      this.setMax(max);
+    }
+    if (Array.isArray(items)) {
+      this.setItems(items);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "avatargroup"
+    },
+
+    /** Maximum visible avatars before summarizing the remainder in a `+N` chip (`null` = show all). */
+    max: {
+      check: "Integer",
+      nullable: true,
+      init: null,
+      apply: "_syncGroupLayout",
+      event: "changeMax"
+    },
+
+    /** Overlap tightness (`"xs"`, `"sm"`, `"md"`). */
+    spacing: {
+      check: ["xs", "sm", "md"],
+      init: "sm",
+      apply: "_applySpacing",
+      event: "changeSpacing"
+    },
+
+    /** Shared size scale applied to child avatars and the `+N` overflow pill. */
+    size: {
+      check: ["xs", "sm", "md", "lg", "xl"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Optional data-driven array of `{ name, src, status, radius }` descriptors. */
+    items: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_applyItems",
+      event: "changeItems"
+    }
+  },
+
+  members: {
+    /** @type {ville.ui.basic.Avatar[]} @private */
+    __ownedAvatars: null,
+    /** @type {ville.html.Element|null} @private */
+    __overflowEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __overflowText: null,
+
+    /**
+     * Add one or more `Avatar` widgets imperatively and re-evaluate `max` overflow.
+     *
+     * @param {...ville.ui.core.Widget} children
+     * @override
+     */
+    add(...children) {
+      // @ts-ignore
+      const res = this.base(arguments, ...children);
+      this._syncGroupLayout();
+      return res;
+    },
+
+    /**
+     * Remove a child widget and re-evaluate `max` overflow.
+     *
+     * @param {ville.ui.core.Widget} child
+     * @override
+     */
+    remove(child) {
+      // @ts-ignore
+      const res = this.base(arguments, child);
+      this._syncGroupLayout();
+      return res;
+    },
+
+    /**
+     * Returns the current count of hidden overflow avatars (`0` if all fit).
+     *
+     * @returns {number}
+     */
+    getOverflowCount() {
+      const avatars = this.getChildren();
+      const max = this.getMax();
+      if (max == null || max < 0 || avatars.length <= max) return 0;
+      return avatars.length - max;
+    },
+
+    _applySpacing(value) {
+      this._setAttribute("data-spacing", value || "sm");
+    },
+
+    _applySize(value) {
+      const sz = value || "md";
+      this._setAttribute("data-size", sz);
+      if (this.__overflowEl) {
+        this.__overflowEl.setAttribute("data-size", sz);
+      }
+      this._syncGroupLayout();
+    },
+
+    _applyItems(items) {
+      this._disposeOwnedAvatars();
+      if (!Array.isArray(items) || items.length === 0) {
+        this._syncGroupLayout();
+        return;
+      }
+
+      const sz = this.getSize() || "md";
+      for (const spec of items) {
+        if (!spec || typeof spec !== "object") continue;
+        const avatar = new ville.ui.basic.Avatar(spec.name || null, spec.src || null, sz);
+        if (spec.status) {
+          avatar.setStatus(spec.status);
+        }
+        if (spec.radius) {
+          avatar.setRadius(spec.radius);
+        }
+        this.__ownedAvatars.push(avatar);
+        // @ts-ignore
+        this._add(avatar);
+      }
+      this._syncGroupLayout();
+    },
+
+    _syncGroupLayout() {
+      const children = this.getChildren();
+      const max = this.getMax();
+      const sz = this.getSize() || "md";
+      const limit = max != null && max >= 0 ? max : children.length;
+      let hiddenCount = 0;
+
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        if (typeof child.setSize === "function") {
+          child.setSize(sz);
+        }
+        const visible = i < limit;
+        child.getContentElement().setStyle("display", visible ? "" : "none");
+        if (!visible) hiddenCount++;
+      }
+
+      if (this.__overflowEl && this.__overflowText) {
+        // Keep overflow chip as the trailing DOM sibling
+        const rootEl = this.getContentElement();
+        if (rootEl.hasChild(this.__overflowEl)) {
+          rootEl.remove(this.__overflowEl);
+        }
+        rootEl.add(this.__overflowEl);
+
+        if (hiddenCount > 0) {
+          this.__overflowText.setText(`+${hiddenCount}`);
+          this.__overflowEl.setAttribute("aria-label", `${hiddenCount} more`);
+          this.__overflowEl.setAttribute("title", `${hiddenCount} more`);
+          this.__overflowEl.setAttribute("data-size", sz);
+          this.__overflowEl.setStyle("display", "");
+        } else {
+          this.__overflowEl.setStyle("display", "none");
+        }
+      }
+    },
+
+    _disposeOwnedAvatars() {
+      if (!this.__ownedAvatars) return;
+      for (const av of this.__ownedAvatars) {
+        if (this.indexOf(av) !== -1) {
+          this._remove(av);
+        }
+        if (!av.isDisposed()) {
+          av.dispose();
+        }
+      }
+      this.__ownedAvatars = [];
+    }
+  },
+
+  destruct() {
+    this._disposeOwnedAvatars();
+    this.__overflowEl = null;
+    this.__overflowText = null;
+  }
+});
+
+
 /* === ville.ui.basic.Element === */
 /**
  * Used as a base component or as a replacement for HTML elements
@@ -36880,6 +37120,677 @@ ville.Class.define("ville.ui.control.DateChooser", {
 });
 
 
+/* === ville.ui.data.DataList === */
+/**
+ * Path B Semantic Key-Value Description List (`ville.ui.data.DataList` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Renders a native HTML5 `<dl class="ville-datalist">` with standard grouped
+ * `<div class="ville-datalist-item"><dt>...</dt><dd>...</dd></div>` entries for record
+ * summaries, metadata panels, and inspector drawers (comparable to AntD `Descriptions` /
+ * Radix `DataList`).
+ *
+ * Supports plain text values, nested Ville UI `Widget` values (e.g. `Badge`, `Anchor`, `Code`),
+ * optional per-item inline `CopyButton`, horizontal/vertical orientation, and 1–4 CSS Grid columns.
+ *
+ * @example
+ * const dl = new ville.ui.data.DataList([
+ *   { label: "Package", value: "@villeui/core", copyable: true },
+ *   { label: "License", value: "MIT" },
+ *   { label: "Status", value: new ville.ui.indicator.Badge("Active", "success") }
+ * ]);
+ */
+ville.Class.define("ville.ui.data.DataList", {
+  extend: ville.ui.core.Widget,
+
+  /**
+   * @param {Array<{label:string, value:string|number|ville.ui.core.Widget|null, hint?:string, copyable?:boolean}>|null} [items=null]
+   * @param {Object|null} [options=null] Optional `{ orientation, columns, bordered, striped, size, labelWidth }`.
+   */
+  construct(items = null, options = null) {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.__ownedCopyButtons = [];
+
+    this.initOrientation();
+    this.initColumns();
+    this.initBordered();
+    this.initStriped();
+    this.initSize();
+
+    if (options && typeof options === "object") {
+      if (options.orientation) this.setOrientation(options.orientation);
+      if (typeof options.columns === "number") this.setColumns(options.columns);
+      if (typeof options.bordered === "boolean") this.setBordered(options.bordered);
+      if (typeof options.striped === "boolean") this.setStriped(options.striped);
+      if (options.size) this.setSize(options.size);
+      if (options.labelWidth) this.setLabelWidth(options.labelWidth);
+    }
+
+    if (Array.isArray(items)) {
+      this.setItems(items);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "datalist"
+    },
+
+    /** Array of `{ label, value, hint?, copyable? }` key-value descriptors. */
+    items: {
+      check: "Array",
+      init: null,
+      nullable: true,
+      apply: "_renderItems",
+      event: "changeItems"
+    },
+
+    /** Layout of `<dt>` vs. `<dd>` within each entry (`"horizontal"` or `"vertical"`). */
+    orientation: {
+      check: ["horizontal", "vertical"],
+      init: "horizontal",
+      apply: "_applyOrientation",
+      event: "changeOrientation"
+    },
+
+    /** Number of responsive CSS Grid columns (`1`–`4`). */
+    columns: {
+      check: "Integer",
+      init: 1,
+      apply: "_applyColumns",
+      event: "changeColumns"
+    },
+
+    /** Render subtle horizontal dividers and outer border (`data-bordered`). */
+    bordered: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyBordered",
+      event: "changeBordered"
+    },
+
+    /** Alternate row tinting (`data-striped`). */
+    striped: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyStriped",
+      event: "changeStriped"
+    },
+
+    /** Density scale (`"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Optional CSS length for `<dt>` label column width in horizontal mode (e.g. `"11rem"`). */
+    labelWidth: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyLabelWidth",
+      event: "changeLabelWidth"
+    }
+  },
+
+  members: {
+    /** @type {ville.ui.form.CopyButton[]} @private */
+    __ownedCopyButtons: null,
+
+    /**
+     * Returns a native HTML5 `<dl>` root element (`T2`).
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("dl", null, {
+        class: "ville-datalist"
+      });
+    },
+
+    _applyOrientation(value) {
+      this._setAttribute("data-orientation", value || "horizontal");
+    },
+
+    _applyColumns(value) {
+      const cols = Math.max(1, Math.min(4, Number(value) || 1));
+      this._setAttribute("data-columns", String(cols));
+      this.getContentElement().setStyle("--ville-datalist-cols", String(cols));
+    },
+
+    _applyBordered(value) {
+      this._setAttribute("data-bordered", value ? "true" : "false");
+    },
+
+    _applyStriped(value) {
+      this._setAttribute("data-striped", value ? "true" : null);
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyLabelWidth(value) {
+      if (value) {
+        this.getContentElement().setStyle("--ville-datalist-label-width", value);
+      } else {
+        this.getContentElement().removeStyle("--ville-datalist-label-width");
+      }
+    },
+
+    _renderItems(items) {
+      this._disposeCopyButtons();
+      const rootEl = this.getContentElement();
+      rootEl.removeAll();
+
+      if (!Array.isArray(items) || items.length === 0) return;
+
+      for (const entry of items) {
+        if (!entry || typeof entry !== "object") continue;
+
+        const row = new ville.html.Element("div", null, {
+          class: "ville-datalist-item"
+        });
+
+        const dt = new ville.html.Element("dt", null, {
+          class: "ville-datalist-term"
+        });
+        dt.add(new ville.html.Text(entry.label != null ? String(entry.label) : ""));
+
+        const dd = new ville.html.Element("dd", null, {
+          class: "ville-datalist-detail"
+        });
+
+        const valueWrap = new ville.html.Element("span", null, {
+          class: "ville-datalist-value"
+        });
+        const val = entry.value;
+        let copyText = "";
+        if (val && typeof val.getContentElement === "function") {
+          valueWrap.add(val.getContentElement());
+          if (typeof val.getText === "function") copyText = String(val.getText() || "");
+          else if (typeof val.getLabel === "function") copyText = String(val.getLabel() || "");
+          else if (typeof val.getValue === "function") copyText = String(val.getValue() || "");
+        } else if (val instanceof ville.html.Element) {
+          valueWrap.add(val);
+        } else {
+          copyText = val != null ? String(val) : "—";
+          valueWrap.add(new ville.html.Text(copyText));
+        }
+        dd.add(valueWrap);
+
+        if (entry.copyable && copyText) {
+          const copyBtn = new ville.ui.form.CopyButton(copyText, {
+            iconOnly: true,
+            variant: "subtle",
+            size: "xs"
+          });
+          this.__ownedCopyButtons.push(copyBtn);
+          dd.add(copyBtn.getContentElement());
+        }
+
+        if (entry.hint) {
+          const hintEl = new ville.html.Element("span", null, {
+            class: "ville-datalist-hint"
+          });
+          hintEl.add(new ville.html.Text(String(entry.hint)));
+          dd.add(hintEl);
+        }
+
+        row.add(dt);
+        row.add(dd);
+        rootEl.add(row);
+      }
+    },
+
+    _disposeCopyButtons() {
+      if (!this.__ownedCopyButtons) return;
+      for (const btn of this.__ownedCopyButtons) {
+        if (!btn.isDisposed()) btn.dispose();
+      }
+      this.__ownedCopyButtons = [];
+    }
+  },
+
+  destruct() {
+    this._disposeCopyButtons();
+  }
+});
+
+
+/* === ville.ui.data.Statistic === */
+/**
+ * Path B Semantic KPI Statistic & Countdown Primitive (`ville.ui.data.Statistic` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Displays a crisp metric figure with `tabular-nums`, browser-native `Intl.NumberFormat`
+ * formatting (`T1`), prefix/suffix affixes, trend delta badge (`up` / `down` / `neutral`),
+ * optional supporting hint, loading shimmer state, and an optional live countdown timer
+ * (`countdownTarget`) with deterministic `dispose()` cleanup.
+ *
+ * @example
+ * const revenue = new ville.ui.data.Statistic("Monthly Revenue", 48250, {
+ *   formatOptions: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+ *   delta: "+14.2%",
+ *   trend: "up",
+ *   description: "vs. prior 30 days"
+ * });
+ */
+ville.Class.define("ville.ui.data.Statistic", {
+  extend: ville.ui.core.Box,
+
+  statics: {
+    /**
+     * Format remaining milliseconds into `HH:MM:SS` or `Dd HH:MM:SS`.
+     *
+     * @param {number} remainingMs Remaining milliseconds (>= 0).
+     * @returns {string}
+     */
+    formatDuration(remainingMs) {
+      const totalSec = Math.max(0, Math.floor(remainingMs / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      const hms = `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      return days > 0 ? `${days}d ${hms}` : hms;
+    }
+  },
+
+  /**
+   * @param {string} [label=""] Metric title / label.
+   * @param {number|string|null} [value=0] Numeric or pre-formatted value.
+   * @param {Object|null} [options=null] Optional `{ prefix, suffix, delta, trend, description, locale, formatOptions, size, loading, countdownTarget }`.
+   */
+  construct(label = "", value = 0, options = null) {
+    // @ts-ignore
+    this.base(arguments, "div");
+    this.addClass("ville-statistic");
+    this._setAttribute("role", "group");
+
+    this.__countdownTimerId = null;
+
+    const rootEl = this.getContentElement();
+
+    const labelEl = new ville.html.Element("div", null, {
+      class: "ville-statistic-label"
+    });
+    const labelText = new ville.html.Text("");
+    labelEl.add(labelText);
+
+    const valueRow = new ville.html.Element("div", null, {
+      class: "ville-statistic-value-row"
+    });
+    const prefixEl = new ville.html.Element("span", null, {
+      class: "ville-statistic-affix ville-statistic-prefix"
+    });
+    const prefixText = new ville.html.Text("");
+    prefixEl.add(prefixText);
+    prefixEl.setStyle("display", "none");
+
+    const valueEl = new ville.html.Element("span", null, {
+      class: "ville-statistic-value"
+    });
+    const valueText = new ville.html.Text("");
+    valueEl.add(valueText);
+
+    const suffixEl = new ville.html.Element("span", null, {
+      class: "ville-statistic-affix ville-statistic-suffix"
+    });
+    const suffixText = new ville.html.Text("");
+    suffixEl.add(suffixText);
+    suffixEl.setStyle("display", "none");
+
+    const deltaEl = new ville.html.Element("span", null, {
+      class: "ville-statistic-delta"
+    });
+    const deltaText = new ville.html.Text("");
+    deltaEl.add(deltaText);
+    deltaEl.setStyle("display", "none");
+
+    valueRow.add(prefixEl);
+    valueRow.add(valueEl);
+    valueRow.add(suffixEl);
+    valueRow.add(deltaEl);
+
+    const descEl = new ville.html.Element("div", null, {
+      class: "ville-statistic-description"
+    });
+    const descText = new ville.html.Text("");
+    descEl.add(descText);
+    descEl.setStyle("display", "none");
+
+    rootEl.add(labelEl);
+    rootEl.add(valueRow);
+    rootEl.add(descEl);
+
+    this.__labelText = labelText;
+    this.__prefixEl = prefixEl;
+    this.__prefixText = prefixText;
+    this.__valueText = valueText;
+    this.__suffixEl = suffixEl;
+    this.__suffixText = suffixText;
+    this.__deltaEl = deltaEl;
+    this.__deltaText = deltaText;
+    this.__descEl = descEl;
+    this.__descText = descText;
+
+    this.initSize();
+    this.initTrend();
+
+    const opts = options && typeof options === "object" ? options : {};
+    if (opts.locale) this.setLocale(opts.locale);
+    if (opts.formatOptions) this.setFormatOptions(opts.formatOptions);
+    if (opts.prefix != null) this.setPrefix(String(opts.prefix));
+    if (opts.suffix != null) this.setSuffix(String(opts.suffix));
+    if (opts.delta != null) this.setDelta(String(opts.delta));
+    if (opts.trend) this.setTrend(opts.trend);
+    if (opts.description != null) this.setDescription(String(opts.description));
+    if (opts.size) this.setSize(opts.size);
+    if (typeof opts.loading === "boolean") this.setLoading(opts.loading);
+
+    if (label != null) {
+      this.setLabel(String(label));
+    }
+    if (opts.countdownTarget != null) {
+      this.setCountdownTarget(opts.countdownTarget);
+    } else {
+      if (value != null) {
+        this.setValue(value);
+      }
+      this._syncFormattedValue();
+    }
+  },
+
+  events: {
+    /** Fired when a live countdown reaches zero. */
+    finish: "ville.event.type.Event"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "statistic"
+    },
+
+    /** Descriptive metric title displayed above the figure. */
+    label: {
+      check: "String",
+      init: "",
+      apply: "_applyLabel",
+      event: "changeLabel"
+    },
+
+    /** Numeric or string metric value. */
+    value: {
+      init: 0,
+      nullable: true,
+      apply: "_syncFormattedValue",
+      event: "changeValue"
+    },
+
+    /** Optional leading affix (e.g. `"$"` or `"~"`). */
+    prefix: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyPrefix",
+      event: "changePrefix"
+    },
+
+    /** Optional trailing affix (e.g. `"%"` or `"ms"`). */
+    suffix: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applySuffix",
+      event: "changeSuffix"
+    },
+
+    /** Optional trend delta label (e.g. `"+12.4%"` or `"-3.1%"`). */
+    delta: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyDelta",
+      event: "changeDelta"
+    },
+
+    /** Visual semantic direction of `delta` (`"up"`, `"down"`, `"neutral"`). */
+    trend: {
+      check: ["up", "down", "neutral"],
+      init: "neutral",
+      apply: "_applyTrend",
+      event: "changeTrend"
+    },
+
+    /** Supporting helper caption displayed beneath the figure. */
+    description: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyDescription",
+      event: "changeDescription"
+    },
+
+    /** Optional BCP 47 locale passed to `Intl.NumberFormat` (e.g. `"en-US"`). */
+    locale: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncFormattedValue"
+    },
+
+    /** Optional `Intl.NumberFormatOptions` object for numeric formatting. */
+    formatOptions: {
+      check: "Object",
+      nullable: true,
+      init: null,
+      apply: "_syncFormattedValue"
+    },
+
+    /** Typography scale (`"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["sm", "md", "lg"],
+      init: "md",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    },
+
+    /** Show loading shimmer state (`aria-busy="true"`). */
+    loading: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyLoading",
+      event: "changeLoading"
+    },
+
+    /** Optional epoch ms or `Date` target for live countdown mode (`null` disables countdown). */
+    countdownTarget: {
+      nullable: true,
+      init: null,
+      apply: "_applyCountdownTarget",
+      event: "changeCountdownTarget"
+    }
+  },
+
+  members: {
+    /** @type {ReturnType<typeof setInterval>|null} @private */
+    __countdownTimerId: null,
+    /** @type {ville.html.Text|null} @private */
+    __labelText: null,
+    /** @type {ville.html.Element|null} @private */
+    __prefixEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __prefixText: null,
+    /** @type {ville.html.Text|null} @private */
+    __valueText: null,
+    /** @type {ville.html.Element|null} @private */
+    __suffixEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __suffixText: null,
+    /** @type {ville.html.Element|null} @private */
+    __deltaEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __deltaText: null,
+    /** @type {ville.html.Element|null} @private */
+    __descEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __descText: null,
+
+    /**
+     * Returns the formatted display string currently shown for the metric.
+     *
+     * @returns {string}
+     */
+    getFormattedValue() {
+      return this.__valueText ? String(this.__valueText.getText() || "") : "";
+    },
+
+    _applyLabel(value) {
+      const text = value == null ? "" : String(value);
+      if (this.__labelText) this.__labelText.setText(text);
+      this._setAttribute("aria-label", text || null);
+    },
+
+    _applyPrefix(value) {
+      if (!this.__prefixEl || !this.__prefixText) return;
+      const has = value != null && value !== "";
+      this.__prefixText.setText(has ? String(value) : "");
+      this.__prefixEl.setStyle("display", has ? "" : "none");
+    },
+
+    _applySuffix(value) {
+      if (!this.__suffixEl || !this.__suffixText) return;
+      const has = value != null && value !== "";
+      this.__suffixText.setText(has ? String(value) : "");
+      this.__suffixEl.setStyle("display", has ? "" : "none");
+    },
+
+    _applyDelta(value) {
+      if (!this.__deltaEl || !this.__deltaText) return;
+      const has = value != null && value !== "";
+      this.__deltaText.setText(has ? String(value) : "");
+      this.__deltaEl.setStyle("display", has ? "" : "none");
+    },
+
+    _applyTrend(value) {
+      if (this.__deltaEl) {
+        this.__deltaEl.setAttribute("data-trend", value || "neutral");
+      }
+    },
+
+    _applyDescription(value) {
+      if (!this.__descEl || !this.__descText) return;
+      const has = value != null && value !== "";
+      this.__descText.setText(has ? String(value) : "");
+      this.__descEl.setStyle("display", has ? "" : "none");
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "md");
+      this._syncModifierState("size", value, old);
+    },
+
+    _applyLoading(value) {
+      this._setAttribute("data-loading", value ? "true" : null);
+      this._setAttribute("aria-busy", value ? "true" : null);
+    },
+
+    _syncFormattedValue() {
+      if (this.getCountdownTarget() != null) return;
+      const raw = this.getValue();
+      let formatted = "";
+      if (typeof raw === "number" && Number.isFinite(raw)) {
+        try {
+          const fmt = new Intl.NumberFormat(
+            this.getLocale() || undefined,
+            this.getFormatOptions() || undefined
+          );
+          formatted = fmt.format(raw);
+        } catch (_) {
+          formatted = String(raw);
+        }
+      } else if (raw != null) {
+        formatted = String(raw);
+      } else {
+        formatted = "—";
+      }
+      if (this.__valueText) {
+        this.__valueText.setText(formatted);
+      }
+    },
+
+    _applyCountdownTarget(target) {
+      this._stopCountdown();
+      if (target == null) {
+        this._syncFormattedValue();
+        return;
+      }
+
+      const targetMs = target instanceof Date ? target.getTime() : Number(target);
+      if (!Number.isFinite(targetMs)) {
+        this._syncFormattedValue();
+        return;
+      }
+
+      const tick = () => {
+        if (this.isDisposed()) {
+          this._stopCountdown();
+          return;
+        }
+        const remaining = targetMs - Date.now();
+        if (remaining <= 0) {
+          if (this.__valueText) {
+            this.__valueText.setText(ville.ui.data.Statistic.formatDuration(0));
+          }
+          this._stopCountdown();
+          this.fireEvent("finish");
+          return;
+        }
+        if (this.__valueText) {
+          this.__valueText.setText(ville.ui.data.Statistic.formatDuration(remaining));
+        }
+      };
+
+      tick();
+      if (typeof window !== "undefined" && targetMs - Date.now() > 0) {
+        this.__countdownTimerId = setInterval(tick, 1000);
+      }
+    },
+
+    _stopCountdown() {
+      if (this.__countdownTimerId !== null) {
+        clearInterval(this.__countdownTimerId);
+        this.__countdownTimerId = null;
+      }
+    }
+  },
+
+  destruct() {
+    this._stopCountdown();
+    this.__labelText = null;
+    this.__prefixEl = null;
+    this.__prefixText = null;
+    this.__valueText = null;
+    this.__suffixEl = null;
+    this.__suffixText = null;
+    this.__deltaEl = null;
+    this.__deltaText = null;
+    this.__descEl = null;
+    this.__descText = null;
+  }
+});
+
+
 /* === ville.ui.disclosure.Accordion === */
 /**
  * Hero UI `DisclosureGroup` / Accordion Container (`ville.ui.disclosure.Accordion`).
@@ -40233,6 +41144,51 @@ ville.Class.define("ville.ui.form.CheckedSelectBox", {
 });
 
 
+/* === ville.ui.form.CloseButton === */
+/**
+ * Path B Standardized Dismiss Button (`ville.ui.form.CloseButton` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Extends `ville.ui.form.ActionIcon` with the built-in `CLOSE` SVG glyph, a sensible
+ * default accessible label (`aria-label="Close"`), and `"subtle"` variant styling—reusable
+ * across `Alert`, `Modal`, `Drawer`, `Tag`, `Notification`, and custom panels.
+ *
+ * @example
+ * const close = new ville.ui.form.CloseButton("Dismiss banner", "sm");
+ * close.addListener("execute", () => banner.exclude());
+ */
+ville.Class.define("ville.ui.form.CloseButton", {
+  extend: ville.ui.form.ActionIcon,
+
+  /**
+   * @param {string} [ariaLabel="Close"] Accessible button name.
+   * @param {"xs"|"sm"|"md"|"lg"|"xl"} [size="md"] Button size scale.
+   * @param {"default"|"filled"|"light"|"outline"|"subtle"|"transparent"|"white"} [variant="subtle"] Visual variant.
+   */
+  construct(ariaLabel = "Close", size = "md", variant = "subtle") {
+    // @ts-ignore
+    this.base(arguments, "CLOSE", variant || "subtle", null);
+    this.addClass("ville-close-btn");
+
+    this.setAriaLabel(ariaLabel != null && ariaLabel !== "" ? String(ariaLabel) : "Close");
+    if (size) {
+      this.setSize(size);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "closebutton"
+    },
+
+    ariaLabel: {
+      refine: true,
+      init: "Close"
+    }
+  }
+});
+
+
 /* === ville.ui.form.ComboBox === */
 /**
  * Mode 3 / Path B Unified ComboBox Widget (`ville.ui.form.ComboBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).
@@ -40718,6 +41674,243 @@ ville.Class.define("ville.ui.form.ComboBox", {
         popup.setOpened(value);
       }
     }
+  }
+});
+
+
+/* === ville.ui.form.CopyButton === */
+/**
+ * Path B Semantic Clipboard Copy Button (`ville.ui.form.CopyButton` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Extends `ville.ui.form.Button` to copy `value` via the Baseline Async Clipboard API
+ * (`navigator.clipboard.writeText`), automatically switching icon, label, and
+ * `data-copied="true"` feedback state for `timeout` milliseconds before resetting cleanly.
+ *
+ * Deterministic `dispose()` cancels any pending reset timer. Safe in SSR / headless Node.js.
+ *
+ * @example
+ * const copy = new ville.ui.form.CopyButton("npm install @villeui/core");
+ * copy.addListener("copy", (e) => console.log("Copied:", e.getData()));
+ */
+ville.Class.define("ville.ui.form.CopyButton", {
+  extend: ville.ui.form.Button,
+
+  /**
+   * @param {string|Function|null} [value=""] Text string (or zero-arg getter function) to copy.
+   * @param {Object} [options] Optional configuration (`timeout`, `copyLabel`, `copiedLabel`, `iconOnly`, `variant`, `size`).
+   */
+  construct(value = "", options = null) {
+    const opts = options && typeof options === "object" ? options : {};
+    const initialLabel = opts.iconOnly ? null : (opts.copyLabel || "Copy");
+    // @ts-ignore
+    this.base(arguments, initialLabel, "COPY", null);
+    this.addClass("ville-copy-btn");
+
+    this.__resetTimerId = null;
+    this.__valueProvider = typeof value === "function" ? value : null;
+
+    if (opts.copyLabel != null) {
+      this.setCopyLabel(String(opts.copyLabel));
+    }
+    if (opts.copiedLabel != null) {
+      this.setCopiedLabel(String(opts.copiedLabel));
+    }
+    if (typeof opts.timeout === "number") {
+      this.setTimeout(opts.timeout);
+    }
+    if (opts.iconOnly) {
+      this.setIconOnly(true);
+    }
+    if (opts.variant) {
+      this.setVariant(opts.variant);
+    } else {
+      this.setVariant("subtle");
+    }
+    if (opts.size) {
+      this.setSize(opts.size);
+    } else {
+      this.setSize("xs");
+    }
+
+    if (typeof value === "string") {
+      this.setValue(value);
+    }
+
+    this._syncCopyPresentation(false);
+    this.addListener("execute", this._onExecuteCopy, this);
+  },
+
+  events: {
+    /** Fired after text is successfully copied to the clipboard. Data: copied string. */
+    copy: "ville.event.type.Data",
+
+    /** Fired when clipboard copy fails or is unavailable. Data: Error instance. */
+    copyError: "ville.event.type.Data"
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "copybutton"
+    },
+
+    /** Text string written to the clipboard on activation. */
+    value: {
+      check: "String",
+      init: "",
+      event: "changeValue"
+    },
+
+    /** Milliseconds to retain the `copied` state before reverting (`0` keeps copied until reset). */
+    timeout: {
+      check: "Integer",
+      init: 2000,
+      event: "changeTimeout"
+    },
+
+    /** Whether the button is currently showing the post-copy confirmation state. */
+    copied: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyCopied",
+      event: "changeCopied"
+    },
+
+    /** Label shown before copying (ignored visually when `iconOnly` is `true`). */
+    copyLabel: {
+      check: "String",
+      init: "Copy",
+      apply: "_applyCopyLabels",
+      event: "changeCopyLabel"
+    },
+
+    /** Label shown immediately after copying. */
+    copiedLabel: {
+      check: "String",
+      init: "Copied",
+      apply: "_applyCopyLabels",
+      event: "changeCopiedLabel"
+    },
+
+    /** Render icon-only chrome with `aria-label` reflecting copy/copied state. */
+    iconOnly: {
+      check: "Boolean",
+      init: false,
+      apply: "_applyIconOnly",
+      event: "changeIconOnly"
+    }
+  },
+
+  members: {
+    /** @type {ReturnType<typeof setTimeout>|null} @private */
+    __resetTimerId: null,
+    /** @type {Function|null} @private */
+    __valueProvider: null,
+
+    /**
+     * Resolve the text to copy (supports dynamic value getter or `value` property).
+     *
+     * @returns {string}
+     */
+    getCopyText() {
+      if (typeof this.__valueProvider === "function") {
+        const computed = this.__valueProvider();
+        return computed == null ? "" : String(computed);
+      }
+      const val = this.getValue();
+      return val == null ? "" : String(val);
+    },
+
+    /**
+     * Trigger a clipboard copy programmatically.
+     *
+     * @returns {Promise<boolean>} Resolves `true` on success, `false` on error.
+     */
+    async copy() {
+      const text = this.getCopyText();
+      try {
+        if (
+          typeof navigator !== "undefined" &&
+          navigator.clipboard &&
+          typeof navigator.clipboard.writeText === "function"
+        ) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error("Async Clipboard API unavailable in this environment");
+        }
+
+        this.setCopied(true);
+        this.fireDataEvent("copy", text);
+        this._scheduleReset();
+        return true;
+      } catch (err) {
+        this.fireDataEvent("copyError", err instanceof Error ? err : new Error(String(err)));
+        return false;
+      }
+    },
+
+    /**
+     * Immediately clear the `copied` confirmation state and any pending timer.
+     */
+    resetCopied() {
+      this._clearResetTimer();
+      this.setCopied(false);
+    },
+
+    _onExecuteCopy() {
+      this.copy();
+    },
+
+    _applyCopied(value) {
+      this._setAttribute("data-copied", value ? "true" : null);
+      this._syncCopyPresentation(Boolean(value));
+    },
+
+    _applyCopyLabels() {
+      this._syncCopyPresentation(this.getCopied());
+    },
+
+    _applyIconOnly(value) {
+      this.setShow(value ? "icon" : "both");
+      this._syncCopyPresentation(this.getCopied());
+    },
+
+    _syncCopyPresentation(isCopied) {
+      const activeText = isCopied ? this.getCopiedLabel() : this.getCopyLabel();
+      this.setIcon(isCopied ? "CHECK" : "COPY");
+      if (this.getIconOnly()) {
+        this.setLabel(null);
+        this._setAttribute("aria-label", activeText);
+      } else {
+        this.setLabel(activeText);
+        this._setAttribute("aria-label", null);
+      }
+    },
+
+    _scheduleReset() {
+      this._clearResetTimer();
+      const ms = this.getTimeout();
+      if (ms > 0) {
+        this.__resetTimerId = setTimeout(() => {
+          this.__resetTimerId = null;
+          if (!this.isDisposed()) {
+            this.setCopied(false);
+          }
+        }, ms);
+      }
+    },
+
+    _clearResetTimer() {
+      if (this.__resetTimerId !== null) {
+        clearTimeout(this.__resetTimerId);
+        this.__resetTimerId = null;
+      }
+    }
+  },
+
+  destruct() {
+    this._clearResetTimer();
+    this.__valueProvider = null;
   }
 });
 
@@ -50205,6 +51398,18 @@ ville.Class.define("ville.ui.icon.Default", {
           '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
       },
 
+      COPY: {
+        id: "ville-icon-copy",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        markup:
+          '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
+      },
+
       BELL: {
         id: "ville-icon-bell",
         viewBox: "0 0 24 24",
@@ -51629,6 +52834,96 @@ ville.Class.define("ville.ui.layout.AppShell", {
      */
     getFooter() {
       return /** @type {ville.ui.core.Box} */ (this.getChildControl("footer"));
+    }
+  }
+});
+
+
+/* === ville.ui.layout.AspectRatio === */
+/**
+ * Path B Browser-Native Aspect Ratio Container (`ville.ui.layout.AspectRatio` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Enforces an explicit aspect ratio on child media (`<img>`, `<video>`, `<iframe>`, `<canvas>`, `<svg>`)
+ * or arbitrary widgets using native CSS `aspect-ratio` (`T1` Browser-Native First — zero legacy
+ * padding-bottom wrapper hacks).
+ *
+ * @example
+ * const frame = new ville.ui.layout.AspectRatio(16 / 9);
+ * frame.setRadius("md");
+ * frame.add(new ville.ui.basic.Image("/hero.jpg"));
+ */
+ville.Class.define("ville.ui.layout.AspectRatio", {
+  extend: ville.ui.core.Box,
+
+  /**
+   * @param {number|string} [ratio="16 / 9"] Aspect ratio as a number (`16 / 9`, `1`, `4 / 3`) or CSS ratio string (`"16 / 9"`).
+   * @param {"cover"|"contain"|"fill"|"none"|"scale-down"} [objectFit="cover"] Child media `object-fit` mode.
+   */
+  construct(ratio = "16 / 9", objectFit = "cover") {
+    // @ts-ignore
+    this.base(arguments, "div");
+    this.addClass("ville-aspect-ratio");
+
+    this.initObjectFit();
+    if (objectFit) {
+      this.setObjectFit(objectFit);
+    }
+    this.initRatio();
+    if (ratio != null) {
+      this.setRatio(ratio);
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "aspectratio"
+    },
+
+    /** CSS aspect ratio (positive number or `"W / H"` ratio string). */
+    ratio: {
+      init: "16 / 9",
+      apply: "_applyRatio",
+      event: "changeRatio"
+    },
+
+    /** How direct media children fit the aspect frame (`object-fit`). */
+    objectFit: {
+      check: ["cover", "contain", "fill", "none", "scale-down"],
+      init: "cover",
+      apply: "_applyObjectFit",
+      event: "changeObjectFit"
+    },
+
+    /** Optional corner radius token (`"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`, `"full"`). */
+    radius: {
+      check: ["none", "xs", "sm", "md", "lg", "xl", "full"],
+      nullable: true,
+      init: null,
+      apply: "_applyRadius",
+      event: "changeRadius"
+    }
+  },
+
+  members: {
+    _applyRatio(value) {
+      if (value == null || value === "") {
+        this.getContentElement().removeStyle("aspect-ratio");
+        return;
+      }
+      const cssRatio = typeof value === "number" && Number.isFinite(value) && value > 0
+        ? String(Number(value.toFixed(6)))
+        : String(value).trim();
+      this.getContentElement().setStyle("aspect-ratio", cssRatio);
+    },
+
+    _applyObjectFit(value) {
+      this._setAttribute("data-fit", value || "cover");
+      this.getContentElement().setStyle("--ville-aspect-fit", value || "cover");
+    },
+
+    _applyRadius(value) {
+      this._setAttribute("data-radius", value && value !== "none" ? value : null);
     }
   }
 });
@@ -69071,6 +70366,403 @@ ville.Class.define("ville.ui.tree.TreeFile", {
 });
 
 
+/* === ville.ui.typography.Code === */
+/**
+ * Path B Semantic Code Snippet Primitive (`ville.ui.typography.Code` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Renders either:
+ *  - **Inline mode (`block: false`, default):** A bare semantic `<code class="ville-code">` element
+ *    with zero wrapper `<div>` overhead (`T2`).
+ *  - **Block mode (`block: true`):** A semantic `<figure class="ville-code-block">` with an optional
+ *    header bar (filename / language tag + integrated `ville.ui.form.CopyButton`) and a keyboard-focusable
+ *    `<pre class="ville-code-pre" tabindex="0"><code>...</code></pre>` container (zero
+ *    `scrollable-region-focusable` violations).
+ *
+ * Zero raw `.innerHTML =` (100% `ville.html.Text`), SSR-safe, and theme-adaptive across all 8 themes.
+ *
+ * @example
+ * const inline = new ville.ui.typography.Code("npm install @villeui/core");
+ * const snippet = new ville.ui.typography.Code("const btn = new Button('Save');", {
+ *   block: true,
+ *   language: "js",
+ *   filename: "main.js",
+ *   copyable: true
+ * });
+ */
+ville.Class.define("ville.ui.typography.Code", {
+  extend: ville.ui.core.Widget,
+
+  /**
+   * @param {string} [text=""] Source code text.
+   * @param {Object|boolean|null} [options=null] Boolean shorthand for `block`, or `{ block, language, filename, copyable }`.
+   */
+  construct(text = "", options = null) {
+    const opts =
+      typeof options === "boolean"
+        ? { block: options }
+        : (options && typeof options === "object" ? options : {});
+
+    this.__isBlock = Boolean(opts.block);
+    this.__codeText = null;
+    this.__headerEl = null;
+    this.__metaText = null;
+    this.__copyBtn = null;
+
+    // @ts-ignore
+    this.base(arguments);
+
+    if (this.__isBlock) {
+      this._buildBlockDom();
+    } else {
+      const textNode = new ville.html.Text("");
+      this.getContentElement().add(textNode);
+      this.__codeText = textNode;
+    }
+
+    if (opts.language != null) {
+      this.setLanguage(String(opts.language));
+    }
+    if (opts.filename != null) {
+      this.setFilename(String(opts.filename));
+    }
+    if (typeof opts.copyable === "boolean") {
+      this.setCopyable(opts.copyable);
+    } else if (this.__isBlock) {
+      this._syncBlockHeader();
+    }
+
+    if (text != null) {
+      this.setText(String(text));
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "code"
+    },
+
+    /** Plain source code string rendered safely via `ville.html.Text`. */
+    text: {
+      check: "String",
+      init: "",
+      apply: "_applyText",
+      event: "changeText"
+    },
+
+    /** Optional language label (e.g. `"js"`, `"css"`, `"html"`, `"bash"`). */
+    language: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMeta",
+      event: "changeLanguage"
+    },
+
+    /** Optional filename caption shown in the block header bar. */
+    filename: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_applyMeta",
+      event: "changeFilename"
+    },
+
+    /** Show integrated `CopyButton` in block mode (defaults to `true` in block mode). */
+    copyable: {
+      check: "Boolean",
+      init: true,
+      apply: "_applyCopyable",
+      event: "changeCopyable"
+    }
+  },
+
+  members: {
+    /** @type {boolean} @private */
+    __isBlock: false,
+    /** @type {ville.html.Text|null} @private */
+    __codeText: null,
+    /** @type {ville.html.Element|null} @private */
+    __headerEl: null,
+    /** @type {ville.html.Text|null} @private */
+    __metaText: null,
+    /** @type {ville.ui.form.CopyButton|null} @private */
+    __copyBtn: null,
+
+    /**
+     * Returns whether this instance renders as a `<figure>/<pre>` code block.
+     *
+     * @returns {boolean}
+     */
+    isBlock() {
+      return this.__isBlock;
+    },
+
+    /**
+     * Returns the internal `CopyButton` in block mode (if enabled), or `null`.
+     *
+     * @returns {ville.ui.form.CopyButton|null}
+     */
+    getCopyButton() {
+      return this.__copyBtn;
+    },
+
+    /**
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      if (this.__isBlock) {
+        return new ville.html.Element("figure", null, {
+          class: "ville-code-block",
+          "data-block": "true"
+        });
+      }
+      return new ville.html.Element("code", null, {
+        class: "ville-code"
+      });
+    },
+
+    _buildBlockDom() {
+      const rootEl = this.getContentElement();
+
+      const headerEl = new ville.html.Element("figcaption", null, {
+        class: "ville-code-header"
+      });
+      const metaEl = new ville.html.Element("span", null, {
+        class: "ville-code-meta"
+      });
+      const metaText = new ville.html.Text("");
+      metaEl.add(metaText);
+      headerEl.add(metaEl);
+
+      const copyBtn = new ville.ui.form.CopyButton(() => this.getText(), {
+        variant: "subtle",
+        size: "xs"
+      });
+      headerEl.add(copyBtn.getContentElement());
+
+      const preEl = new ville.html.Element("pre", null, {
+        class: "ville-code-pre",
+        tabindex: "0"
+      });
+      const codeEl = new ville.html.Element("code", null, {
+        class: "ville-code-content"
+      });
+      const codeText = new ville.html.Text("");
+      codeEl.add(codeText);
+      preEl.add(codeEl);
+
+      rootEl.add(headerEl);
+      rootEl.add(preEl);
+
+      this.__headerEl = headerEl;
+      this.__metaText = metaText;
+      this.__copyBtn = copyBtn;
+      this.__codeText = codeText;
+    },
+
+    _applyText(value) {
+      if (this.__codeText) {
+        this.__codeText.setText(value == null ? "" : String(value));
+      }
+      if (this.__copyBtn) {
+        this.__copyBtn.setValue(value == null ? "" : String(value));
+      }
+    },
+
+    _applyMeta() {
+      const lang = this.getLanguage();
+      this._setAttribute("data-language", lang || null);
+      this._syncBlockHeader();
+    },
+
+    _applyCopyable() {
+      this._syncBlockHeader();
+    },
+
+    _syncBlockHeader() {
+      if (!this.__isBlock || !this.__headerEl) return;
+      const filename = this.getFilename();
+      const lang = this.getLanguage();
+      const copyable = this.getCopyable();
+
+      const metaLabel = filename || lang || "";
+      if (this.__metaText) {
+        this.__metaText.setText(metaLabel);
+      }
+      if (this.__copyBtn) {
+        this.__copyBtn.getContentElement().setStyle("display", copyable ? "" : "none");
+      }
+
+      const showHeader = Boolean(metaLabel || copyable);
+      this.__headerEl.setStyle("display", showHeader ? "" : "none");
+    }
+  },
+
+  destruct() {
+    if (this.__copyBtn && !this.__copyBtn.isDisposed()) {
+      this.__copyBtn.dispose();
+    }
+    this.__copyBtn = null;
+    this.__codeText = null;
+    this.__headerEl = null;
+    this.__metaText = null;
+  }
+});
+
+
+/* === ville.ui.typography.Kbd === */
+/**
+ * Path B Semantic Keyboard Shortcut Primitive (`ville.ui.typography.Kbd` — v1.1 Sprint 1, `WAP-01`).
+ *
+ * Renders a native HTML5 `<kbd class="ville-kbd">` keycap for a single key (`new Kbd("⌘K")`)
+ * or nested semantic `<kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></kbd>` shortcut
+ * sequences via `keys` or `Kbd.combo(["Ctrl", "K"])`.
+ *
+ * Zero wrapper `<div>` soup, zero raw `.innerHTML =`, SSR-safe, and theme-adaptive via
+ * `data-size` modifiers (`WAP-02`).
+ *
+ * @example
+ * const key = new ville.ui.typography.Kbd("Esc");
+ * const combo = ville.ui.typography.Kbd.combo(["⌘", "K"], " ");
+ */
+ville.Class.define("ville.ui.typography.Kbd", {
+  extend: ville.ui.core.Widget,
+
+  statics: {
+    /**
+     * Convenience factory for a multi-key shortcut sequence.
+     *
+     * @param {string[]} keys Ordered list of keycap labels (e.g. `["Ctrl", "Shift", "P"]`).
+     * @param {string} [separator="+"] Visual separator placed between nested `<kbd>` chips.
+     * @param {"xs"|"sm"|"md"|"lg"} [size="sm"] Size scale.
+     * @returns {ville.ui.typography.Kbd}
+     */
+    combo(keys, separator = "+", size = "sm") {
+      const kbd = new ville.ui.typography.Kbd(null, size);
+      kbd.setSeparator(separator);
+      kbd.setKeys(Array.isArray(keys) ? keys : []);
+      return kbd;
+    }
+  },
+
+  /**
+   * @param {string|string[]|null} [textOrKeys=null] Single keycap string or array of shortcut keys.
+   * @param {"xs"|"sm"|"md"|"lg"} [size="sm"] Keycap size scale.
+   */
+  construct(textOrKeys = null, size = "sm") {
+    // @ts-ignore
+    this.base(arguments);
+
+    this.initSize();
+    if (size) {
+      this.setSize(size);
+    }
+
+    if (Array.isArray(textOrKeys)) {
+      this.setKeys(textOrKeys);
+    } else if (textOrKeys != null) {
+      this.setText(String(textOrKeys));
+    }
+  },
+
+  properties: {
+    appearance: {
+      refine: true,
+      init: "kbd"
+    },
+
+    /** Single keycap label (used when `keys` is null/empty). */
+    text: {
+      check: "String",
+      nullable: true,
+      init: null,
+      apply: "_syncContent",
+      event: "changeText"
+    },
+
+    /** Ordered shortcut sequence rendered as nested `<kbd>` chips. */
+    keys: {
+      check: "Array",
+      nullable: true,
+      init: null,
+      apply: "_syncContent",
+      event: "changeKeys"
+    },
+
+    /** Separator text placed between keycaps in combo mode (e.g. `"+"` or `" "`). */
+    separator: {
+      check: "String",
+      init: "+",
+      apply: "_syncContent",
+      event: "changeSeparator"
+    },
+
+    /** Keycap typography and padding scale (`"xs"`, `"sm"`, `"md"`, `"lg"`). */
+    size: {
+      check: ["xs", "sm", "md", "lg"],
+      init: "sm",
+      themeable: true,
+      apply: "_applySize",
+      event: "changeSize"
+    }
+  },
+
+  members: {
+    /**
+     * Returns a bare native `<kbd>` root element (`T2` Semantic HTML5 & Flat DOM).
+     *
+     * @returns {ville.html.Element}
+     * @override
+     */
+    _createContentElement() {
+      return new ville.html.Element("kbd", null, {
+        class: "ville-kbd"
+      });
+    },
+
+    _applySize(value, old) {
+      this._setAttribute("data-size", value || "sm");
+      this._syncModifierState("size", value, old);
+    },
+
+    _syncContent() {
+      const el = this.getContentElement();
+      el.removeAll();
+
+      const keys = this.getKeys();
+      if (Array.isArray(keys) && keys.length > 0) {
+        el.setAttribute("data-combo", "true");
+        const sep = this.getSeparator();
+        for (let i = 0; i < keys.length; i++) {
+          if (i > 0 && sep != null && sep !== "") {
+            const sepEl = new ville.html.Element("span", null, {
+              class: "ville-kbd-sep",
+              "aria-hidden": "true"
+            });
+            sepEl.add(new ville.html.Text(sep));
+            el.add(sepEl);
+          }
+          const chip = new ville.html.Element("kbd", null, {
+            class: "ville-kbd-chip"
+          });
+          chip.add(new ville.html.Text(String(keys[i])));
+          el.add(chip);
+        }
+        return;
+      }
+
+      el.removeAttribute("data-combo");
+      const text = this.getText();
+      if (text != null && text !== "") {
+        el.add(new ville.html.Text(text));
+      }
+    }
+  }
+});
+
+
 /* === ville.ui.typography.Text === */
 /**
  * Gradient configuration object for `ville.ui.typography.Text` when `variant="gradient"`.
@@ -69749,6 +71441,8 @@ const Flow = globalThis.ville?.ui?.layout?.Flow;
 
 const Grow = globalThis.ville?.ui?.layout?.Grow;
 
+const AspectRatio = globalThis.ville?.ui?.layout?.AspectRatio;
+
 const Label = globalThis.ville?.ui?.basic?.Label;
 
 const Image = globalThis.ville?.ui?.basic?.Image;
@@ -69756,6 +71450,8 @@ const Image = globalThis.ville?.ui?.basic?.Image;
 const Icon = globalThis.ville?.ui?.basic?.Icon;
 
 const Avatar = globalThis.ville?.ui?.basic?.Avatar;
+
+const AvatarGroup = globalThis.ville?.ui?.basic?.AvatarGroup;
 
 const Card = globalThis.ville?.ui?.container?.Card;
 
@@ -69770,6 +71466,14 @@ const Title = globalThis.ville?.ui?.typography?.Title;
 const Text = globalThis.ville?.ui?.typography?.Text;
 
 const Typography = globalThis.ville?.ui?.typography?.Typography;
+
+const Kbd = globalThis.ville?.ui?.typography?.Kbd;
+
+const Code = globalThis.ville?.ui?.typography?.Code;
+
+const DataList = globalThis.ville?.ui?.data?.DataList;
+
+const Statistic = globalThis.ville?.ui?.data?.Statistic;
 
 const Form = globalThis.ville?.ui?.form?.Form;
 
@@ -69786,6 +71490,10 @@ const FieldError = globalThis.ville?.ui?.form?.FieldError;
 const Button = globalThis.ville?.ui?.form?.Button;
 
 const ButtonGroup = globalThis.ville?.ui?.form?.ButtonGroup;
+
+const CloseButton = globalThis.ville?.ui?.form?.CloseButton;
+
+const CopyButton = globalThis.ville?.ui?.form?.CopyButton;
 
 const ToggleButton = globalThis.ville?.ui?.form?.ToggleButton;
 
@@ -69925,4 +71633,4 @@ const BasicColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Basic;
 
 const ResizeColumnModel = globalThis.ville?.ui?.table?.columnmodel?.Resize;
 
-module.exports = { ville: __ville, qx: __qx, default: __ville, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, Label, Image, Icon, Avatar, Card, Alert, EmptyState, InlineRoot, Title, Text, Typography, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Spotlight, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
+module.exports = { ville: __ville, qx: __qx, default: __ville, Router, Pwa, WorkerClient, PartLoader, Transport, DataArray, DataAdapter, DuckDBService, FetchStore, FormController, ObjectController, ListController, TreeController, LocaleManager, JsonMarshal, Serializer, Hydrator, HtmlElement, HtmlInput, HtmlText, NativeElement, XPath, ThemeMeta, Widget, Box, Paper, Divider, Spacer, AppShell, HBox, VBox, HGroup, VStack, Grid, SimpleGrid, Flex, Center, Container, Dock, Flow, Grow, AspectRatio, Label, Image, Icon, Avatar, AvatarGroup, Card, Alert, EmptyState, InlineRoot, Title, Text, Typography, Kbd, Code, DataList, Statistic, Form, Validator, FormLabel, SingleFormRenderer, FieldSet, FieldError, Button, ButtonGroup, CloseButton, CopyButton, ToggleButton, ActionIcon, ToggleActionIcon, MenuButton, SplitButton, InputGroup, TextField, SearchField, SegmentedControl, PasswordField, PinInput, TextArea, Spinner, Slider, CheckBox, Switch, RadioButton, RadioGroup, RadioButtonGroup, NativeSelect, SelectBox, CheckedSelectBox, CheckedList, ComboBox, DateField, DateChooser, FileUpload, ListItem, Tag, Anchor, Breadcrumbs, Burger, NavLink, Pagination, Stepper, Menu, ToolBar, TabView, TabPage, Disclosure, Accordion, Modal, AlertDialog, LightBox, Spotlight, Window, Drawer, Sheet, Popup, ToolTip, Notification, Badge, Loader, Skeleton, ProgressBar, Meter, SimpleList, List, Tree, TreeFolder, TreeFile, SimpleTable, Table, SimpleTableModel, FilteredTableModel, RemoteTableModel, TableSelectionModel, BasicColumnModel, ResizeColumnModel };
