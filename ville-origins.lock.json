@@ -4,7 +4,7 @@
   "sovereignNamespace": "ks",
   "company": "Kestrel Autonomous Logistics",
   "upstreamPackage": "@villeui/core@1.0.0",
-  "totalClasses": 278,
+  "totalClasses": 284,
   "classes": {
     "ks.application.IApplication": {
       "canonical": "ville.application.IApplication",
@@ -565,6 +565,15 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.container.Carousel": {
+      "canonical": "ville.ui.container.Carousel",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.container.Composite": {
       "canonical": "ville.ui.container.Composite",
       "superclass": "ville.ui.core.Box",
@@ -875,9 +884,27 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.data.MediaItem": {
+      "canonical": "ville.ui.data.MediaItem",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.data.Statistic": {
       "canonical": "ville.ui.data.Statistic",
       "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.data.Timeline": {
+      "canonical": "ville.ui.data.Timeline",
+      "superclass": "ville.ui.core.Widget",
       "mixins": [],
       "interfaces": [],
       "status": "unmodified",
@@ -913,6 +940,15 @@
     },
     "ks.ui.feedback.EmptyState": {
       "canonical": "ville.ui.feedback.EmptyState",
+      "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.feedback.Result": {
+      "canonical": "ville.ui.feedback.Result",
       "superclass": "ville.ui.core.Box",
       "mixins": [],
       "interfaces": [],
@@ -1657,6 +1693,15 @@
       "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
       "license": "MIT (Ville Software / Chris Eskew)"
     },
+    "ks.ui.indicator.RingProgress": {
+      "canonical": "ville.ui.indicator.RingProgress",
+      "superclass": "ville.ui.core.Widget",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/dialog.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
     "ks.ui.indicator.Skeleton": {
       "canonical": "ville.ui.indicator.Skeleton",
       "superclass": "ville.ui.core.Box",
@@ -1777,6 +1822,15 @@
     "ks.ui.layout.HGroup": {
       "canonical": "ville.ui.layout.HGroup",
       "superclass": "ville.ui.core.Box",
+      "mixins": [],
+      "interfaces": [],
+      "status": "unmodified",
+      "cssMechanics": "source/resource/ville/css/mechanics/properties.css",
+      "license": "MIT (Ville Software / Chris Eskew)"
+    },
+    "ks.ui.layout.OverflowList": {
+      "canonical": "ville.ui.layout.OverflowList",
+      "superclass": "ville.ui.core.Widget",
       "mixins": [],
       "interfaces": [],
       "status": "unmodified",

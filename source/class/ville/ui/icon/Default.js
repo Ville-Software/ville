@@ -454,6 +454,23 @@ ville.Class.define("ville.ui.icon.Default", {
         stroke: "none",
         markup:
           '<circle cx="4.5" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/>'
+      },
+
+      PLAY: {
+        id: "ville-icon-play",
+        viewBox: "0 0 24 24",
+        fill: "currentColor",
+        stroke: "none",
+        markup: '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>'
+      },
+
+      PAUSE: {
+        id: "ville-icon-pause",
+        viewBox: "0 0 24 24",
+        fill: "currentColor",
+        stroke: "none",
+        markup:
+          '<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>'
       }
     },
 

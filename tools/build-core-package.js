@@ -89,6 +89,7 @@ const NAMED_EXPORT_MAP = {
   Flow: "ville.ui.layout.Flow",
   Grow: "ville.ui.layout.Grow",
   AspectRatio: "ville.ui.layout.AspectRatio",
+  OverflowList: "ville.ui.layout.OverflowList",
 
   // Typography, Basic, Container, Data Display & Feedback
   Label: "ville.ui.basic.Label",
@@ -97,8 +98,10 @@ const NAMED_EXPORT_MAP = {
   Avatar: "ville.ui.basic.Avatar",
   AvatarGroup: "ville.ui.basic.AvatarGroup",
   Card: "ville.ui.container.Card",
+  Carousel: "ville.ui.container.Carousel",
   Alert: "ville.ui.feedback.Alert",
   EmptyState: "ville.ui.feedback.EmptyState",
+  Result: "ville.ui.feedback.Result",
   InlineRoot: "ville.ui.root.Inline",
   Title: "ville.ui.typography.Title",
   Text: "ville.ui.typography.Text",
@@ -107,6 +110,8 @@ const NAMED_EXPORT_MAP = {
   Code: "ville.ui.typography.Code",
   DataList: "ville.ui.data.DataList",
   Statistic: "ville.ui.data.Statistic",
+  Timeline: "ville.ui.data.Timeline",
+  MediaItem: "ville.ui.data.MediaItem",
 
   // Forms, Buttons & Controls
   Form: "ville.ui.form.Form",
@@ -176,6 +181,7 @@ const NAMED_EXPORT_MAP = {
   Loader: "ville.ui.indicator.Loader",
   Skeleton: "ville.ui.indicator.Skeleton",
   ProgressBar: "ville.ui.indicator.ProgressBar",
+  RingProgress: "ville.ui.indicator.RingProgress",
   Meter: "ville.ui.indicator.Meter",
 
   // Data Views (List, Tree, Table & Models)
