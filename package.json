@@ -1,7 +1,7 @@
 {
   "name": "@villeui/core",
   "version": "1.0.2",
-  "description": "Ville UI (v1.0.0 Guadalupe) — Zero-Compiler ES2025 Object-Oriented & Reactive-Property Web Standards, SSR, SSG, PWA & NativeScript UI Framework",
+  "description": "Ville UI (v1.0.0 Guadalupe) — Zero-Compiler ES2025 Object-Oriented & Reactive-Property Single Page Application (SPA) UI Framework built on Web Standards (with optional SSR, SSG, PWA & NativeScript)",
   "author": {
     "name": "Chris Eskew",
     "url": "https://villesoftware.com"
@@ -18,6 +18,8 @@
   "keywords": [
     "villeui",
     "ui",
+    "spa",
+    "single-page-application",
     "framework",
     "web-standards",
     "es2025",

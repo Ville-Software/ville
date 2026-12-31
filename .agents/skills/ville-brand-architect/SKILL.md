@@ -27,8 +27,8 @@ Your primary goal is ensuring that branding, style, and messaging flow cohesivel
     2. **Durable Full-Stack & Data Systems** — Laravel + Inertia, Python cloud analytics, DuckDB-WASM high-density views, and zero-bloat web platforms.
     3. **Verification-First AI Engineering Workflows** — Portable `AGENTS.md` contracts, Google Antigravity pipelines, CI bundle budgets, W3C Baseline gates, and CSP Trusted Types checks.
 - **Ville UI (Flagship Product & Living Proof of Craft):** Demonstrates in open-source code how Ville Software engineers durable, standards-based web systems.
-  - **Recommended Product Hero:** *Pure ES2025 JavaScript UI. Built on Semantic HTML5, Modern CSS & W3C Web Standards.*
-  - **Product Subhead:** *Zero JSX, zero virtual DOM diffing, zero mandatory build toolchain. Drop straight into plain HTML or tree-shake down to ~33–42 KB gzip in Vite or Turbopack, with 8 switchable light/dark themes.*
+  - **Recommended Product Hero:** *Pure ES2025 JavaScript SPA UI. Built on Semantic HTML5, Modern CSS & W3C Web Standards.*
+  - **Product Subhead:** *Build Single Page Applications with zero JSX, zero virtual DOM diffing, and zero mandatory build toolchain. Drop straight into plain HTML or tree-shake down to ~33–42 KB gzip in Vite or Turbopack, with 8 switchable light/dark themes and optional SSR/SSG.*
   - **Site Cross-Linking Rule:** On `villesoftware.com`, place an *"Open Source Stewardship"* band below core services linking to `villeui.com`. On `villeui.com`, link back to `villesoftware.com` in 3 high-intent spots: *"Maintained by Ville Software"* badge, Incremental Migration docs, and Enterprise Support / Architecture Reviews.
   - **Qooxdoo Community Companion Hub (`villeui.com/qooxdoo.html`):** Keep Qooxdoo-specific resources hosted on the dedicated **Qooxdoo v7 & v8 Community Companion Hub** (Qooxdoo themes `ville.Clean` & `ville.Fluent`, Iconify `compile.js` hook, upstream-aligned v8 checklist, standalone `AGENTS.md`, `STRAT-QX7-01` enhancements, and optional coexistence) — written peer-to-peer with zero condescension and zero migration pressure.
 

@@ -1,6 +1,6 @@
 # Ville UI (`@villeui/core` v1.0.0 `Guadalupe`)
 
-**Ville UI (`@villeui/core`)** is a pure ES2025 JavaScript (`.js` + JSDoc) UI toolkit built directly on **Semantic HTML5**, **modern CSS**, and **W3C Baseline 2025–2026 Web APIs** — with zero JSX, zero virtual DOM diffing, zero TypeScript compilation steps, and zero mandatory build toolchain.
+**Ville UI (`@villeui/core`)** is a pure ES2025 JavaScript (`.js` + JSDoc) framework for building **Single Page Applications (SPAs)** directly on **Semantic HTML5**, **modern CSS**, and **W3C Baseline 2025–2026 Web APIs** — with zero JSX, zero virtual DOM diffing, zero TypeScript compilation steps, and zero mandatory build toolchain (plus optional Node.js SSR, SSG, PWA, and inline embedding).
 
 Write clean, readable object-oriented JavaScript once, switch between **8 light/dark visual design systems** cleanly via CSS, and deploy either directly in plain HTML or tree-shaken down to `~33–42 KB` gzip in Vite or Turbopack.
 
