@@ -1,34 +1,39 @@
 /**
- * Ville UI — Layer 2 Vendor Theme: Obsidian-Compatible Design Tokens (`STRAT-CSS-06`)
+ * Ville UI — Layer 2 Vendor Theme: Graphite Desktop Workspace Design Tokens (`STRAT-CSS-06`)
  * Copyright (c) 2025-2026 Chris Eskew (Ville Software). Released under the MIT License.
  *
- * Clean-room MIT token sheet implementing Obsidian's publicly documented
- * theme/plugin CSS custom property contract (`--background-primary`, `--text-normal`,
- * `--interactive-accent`, `--radius-*`, `--size-*`) using Ville UI's official
- * 10-stop green palette (`--villeui-color-0` .. `--villeui-color-9`).
+ * Clean-room MIT token sheet implementing desktop knowledge-workspace CSS custom properties
+ * (`--background-primary`, `--text-normal`, `--interactive-accent`, `--radius-*`, `--size-*`)
+ * paired with Graphite's signature focused Violet accent (`#7c3aed` Light / `#8b5cf6` & `#a78bfa` Dark).
  */
 
 :root,
-.theme-light {
-  --villeui-color-0: #effbef;
-  --villeui-color-1: #ddf4de;
-  --villeui-color-2: #b5eab7;
-  --villeui-color-3: #8bdf8e;
-  --villeui-color-4: #69d66c;
-  --villeui-color-5: #54d056;
-  --villeui-color-6: #48cd4a;
-  --villeui-color-7: #3ab53c;
-  --villeui-color-8: #30a133;
-  --villeui-color-9: #25962b;
+.theme-light,
+.light,
+html[data-theme="light"],
+html[data-mantine-color-scheme="light"] {
+  color-scheme: light;
 
-  --villeui-color-text: var(--villeui-color-filled);
-  --villeui-color-filled: var(--villeui-color-6);
-  --villeui-color-filled-hover: var(--villeui-color-7);
-  --villeui-color-light: #40c0571a;
-  --villeui-color-light-hover: #40c0571f;
-  --villeui-color-light-color: var(--villeui-color-6);
-  --villeui-color-outline: var(--villeui-color-6);
-  --villeui-color-outline-hover: #40bf570d;
+  /* Graphite Violet Accent Scale (Synced to Layer 1 --villeui-color-*) */
+  --villeui-color-0: #f5f3ff;
+  --villeui-color-1: #ede9fe;
+  --villeui-color-2: #ddd6fe;
+  --villeui-color-3: #c4b5fd;
+  --villeui-color-4: #a78bfa;
+  --villeui-color-5: #8b5cf6;
+  --villeui-color-6: #7c3aed;
+  --villeui-color-7: #6d28d9;
+  --villeui-color-8: #5b21b6;
+  --villeui-color-9: #4c1d95;
+
+  --villeui-color-text: #6d28d9;
+  --villeui-color-filled: #7c3aed;
+  --villeui-color-filled-hover: #6d28d9;
+  --villeui-color-light: rgba(124, 58, 237, 0.11);
+  --villeui-color-light-hover: rgba(124, 58, 237, 0.17);
+  --villeui-color-light-color: #6d28d9;
+  --villeui-color-outline: #7c3aed;
+  --villeui-color-outline-hover: rgba(124, 58, 237, 0.08);
 
   --anim-duration-superfast: 75ms;
   --anim-duration-fast: 150ms;
@@ -74,7 +79,7 @@
     box-shadow var(--anim-duration-superfast) ease-in-out,
     border-color var(--anim-duration-superfast) ease-in-out;
 
-  /* Light Mode Palette (Ville UI Official Green Accent) */
+  /* Light Mode Palette (Graphite Violet Accent) */
   --background-primary: #ffffff;
   --background-primary-alt: #f9f9fb;
   --background-secondary: #f4f4f7;
@@ -105,19 +110,39 @@
   --input-shadow-hover: inset 0 0 0 1px rgba(15, 23, 42, 0.2), 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-s: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.08);
   --shadow-l: 0 4px 16px rgba(15, 23, 42, 0.12), 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* Cross-Theme Layer 1 Compatibility Aliases */
+  --ville-font-sans: var(--font-interface);
+  --ville-font-display: var(--font-interface);
+  --ville-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius: var(--radius-s);
+  --field-radius: var(--radius-s);
+  --container-radius: var(--radius-m);
+  --background: var(--background-primary);
+  --foreground: var(--text-normal);
+  --surface: var(--background-secondary);
+  --surface-foreground: var(--text-normal);
+  --primary: var(--interactive-accent);
+  --primary-foreground: var(--text-on-accent);
+  --border: var(--background-modifier-border);
+  --ring: var(--background-modifier-border-focus);
+  --focus: var(--background-modifier-border-focus);
 }
 
 .theme-dark,
 html.dark,
-html[data-theme="dark"] {
-  --villeui-color-text: var(--villeui-color-4);
-  --villeui-color-filled: var(--villeui-color-8);
-  --villeui-color-filled-hover: var(--villeui-color-9);
-  --villeui-color-light: #40c05726;
-  --villeui-color-light-hover: #40c05733;
-  --villeui-color-light-color: var(--villeui-color-3);
-  --villeui-color-outline: var(--villeui-color-4);
-  --villeui-color-outline-hover: #69db7c0d;
+html[data-theme="dark"],
+html[data-mantine-color-scheme="dark"] {
+  color-scheme: dark;
+
+  --villeui-color-text: #a78bfa;
+  --villeui-color-filled: #7c3aed;
+  --villeui-color-filled-hover: #8b5cf6;
+  --villeui-color-light: rgba(139, 92, 246, 0.2);
+  --villeui-color-light-hover: rgba(139, 92, 246, 0.28);
+  --villeui-color-light-color: #c4b5fd;
+  --villeui-color-outline: #a78bfa;
+  --villeui-color-outline-hover: rgba(167, 139, 250, 0.12);
 
   --background-primary: #1e1e22;
   --background-primary-alt: #232328;
@@ -147,4 +172,14 @@ html[data-theme="dark"] {
 
   --input-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.25);
   --input-shadow-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 1px 3px rgba(0, 0, 0, 0.35);
+
+  --background: var(--background-primary);
+  --foreground: var(--text-normal);
+  --surface: var(--background-secondary);
+  --surface-foreground: var(--text-normal);
+  --primary: var(--interactive-accent);
+  --primary-foreground: var(--text-on-accent);
+  --border: var(--background-modifier-border);
+  --ring: var(--background-modifier-border-focus);
+  --focus: var(--background-modifier-border-focus);
 }

@@ -51,36 +51,36 @@ html[data-theme="light"] {
   --clean-border: rgba(34, 36, 38, 0.15);
   --clean-border-strong: rgba(34, 36, 38, 0.24);
   --clean-border-subtle: rgba(34, 36, 38, 0.08);
-  --clean-border-focus: #35bdb2;
-  --clean-focus-ring: rgba(53, 189, 178, 0.35);
+  --clean-border-focus: #0f766e;
+  --clean-focus-ring: rgba(15, 118, 110, 0.28);
 
-  /* Semantic UI Logo Teal Primary (#35bdb2) & Status Colors */
-  --clean-primary: #35bdb2;
-  --clean-primary-hover: #2aa89e;
-  --clean-primary-active: #229188;
-  --clean-primary-ink: #177870;
-  --clean-primary-soft: rgba(53, 189, 178, 0.14);
+  /* Semantic Teal Primary (WCAG AA 5.4:1 with white text) & Status Colors */
+  --clean-primary: #0f766e;
+  --clean-primary-hover: #0d9488;
+  --clean-primary-active: #115e59;
+  --clean-primary-ink: #0f766e;
+  --clean-primary-soft: rgba(15, 118, 110, 0.12);
   --clean-primary-text: #ffffff;
 
   /* Layer 1 Ville UI Brand Scale Sync (Table, Tree, List, NativeSelect, SplitPane, Tags) */
-  --villeui-color-0: #eefbf9;
-  --villeui-color-1: #d6f4f0;
-  --villeui-color-2: #ade9e2;
-  --villeui-color-3: #80dcd2;
-  --villeui-color-4: #56cdc2;
-  --villeui-color-5: #35bdb2;
-  --villeui-color-6: #2aa89e;
-  --villeui-color-7: #229188;
-  --villeui-color-8: #1a7c74;
-  --villeui-color-9: #14645d;
+  --villeui-color-0: #f0fdfa;
+  --villeui-color-1: #ccfbf1;
+  --villeui-color-2: #99f6e4;
+  --villeui-color-3: #5eead4;
+  --villeui-color-4: #2dd4bf;
+  --villeui-color-5: #14b8a6;
+  --villeui-color-6: #0d9488;
+  --villeui-color-7: #0f766e;
+  --villeui-color-8: #115e59;
+  --villeui-color-9: #134e4a;
   --villeui-color-text: var(--clean-primary-ink);
   --villeui-color-filled: var(--clean-primary);
   --villeui-color-filled-hover: var(--clean-primary-hover);
   --villeui-color-light: var(--clean-primary-soft);
-  --villeui-color-light-hover: rgba(53, 189, 178, 0.22);
+  --villeui-color-light-hover: rgba(15, 118, 110, 0.18);
   --villeui-color-light-color: var(--clean-primary-ink);
   --villeui-color-outline: var(--clean-primary);
-  --villeui-color-outline-hover: rgba(53, 189, 178, 0.1);
+  --villeui-color-outline-hover: rgba(15, 118, 110, 0.08);
 
   --clean-positive: #21ba45;
   --clean-positive-hover: #16ab39;
@@ -179,24 +179,24 @@ html[data-mantine-color-scheme="dark"] {
   --clean-border: rgba(255, 255, 255, 0.14);
   --clean-border-strong: rgba(255, 255, 255, 0.24);
   --clean-border-subtle: rgba(255, 255, 255, 0.08);
-  --clean-border-focus: #45ccc1;
-  --clean-focus-ring: rgba(53, 189, 178, 0.32);
+  --clean-border-focus: #2dd4bf;
+  --clean-focus-ring: rgba(45, 212, 191, 0.32);
 
-  --clean-primary: #35bdb2;
-  --clean-primary-hover: #45ccc1;
-  --clean-primary-active: #2aa89e;
-  --clean-primary-ink: #5ce0d5;
-  --clean-primary-soft: rgba(53, 189, 178, 0.2);
-  --clean-primary-text: #ffffff;
+  --clean-primary: #2dd4bf;
+  --clean-primary-hover: #5eead4;
+  --clean-primary-active: #14b8a6;
+  --clean-primary-ink: #5eead4;
+  --clean-primary-soft: rgba(45, 212, 191, 0.18);
+  --clean-primary-text: #042f2e;
 
   --villeui-color-text: var(--clean-primary-ink);
   --villeui-color-filled: var(--clean-primary);
   --villeui-color-filled-hover: var(--clean-primary-hover);
   --villeui-color-light: var(--clean-primary-soft);
-  --villeui-color-light-hover: rgba(53, 189, 178, 0.28);
+  --villeui-color-light-hover: rgba(45, 212, 191, 0.26);
   --villeui-color-light-color: var(--clean-primary-ink);
   --villeui-color-outline: var(--clean-primary-ink);
-  --villeui-color-outline-hover: rgba(53, 189, 178, 0.14);
+  --villeui-color-outline-hover: rgba(45, 212, 191, 0.14);
 
   --clean-positive: #2ecc40;
   --clean-positive-hover: #24b335;
@@ -245,9 +245,9 @@ html[data-clean-variant="classic"] {
   --clean-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --clean-btn-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --clean-btn-shadow-active: inset 0 1px 2px rgba(34, 36, 38, 0.14);
-  --clean-btn-primary-bg: linear-gradient(180deg, #3dc9be 0%, #2db0a5 100%);
-  --clean-btn-primary-bg-hover: linear-gradient(180deg, #35bdb2 0%, #249b91 100%);
-  --clean-btn-primary-bg-active: linear-gradient(180deg, #24968c 0%, #2daaa0 100%);
+  --clean-btn-primary-bg: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+  --clean-btn-primary-bg-hover: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+  --clean-btn-primary-bg-active: linear-gradient(180deg, #115e59 0%, #0f766e 100%);
   --clean-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --clean-btn-primary-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.22);
   --clean-header-bg: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
@@ -270,9 +270,9 @@ html[data-theme="dark"][data-clean-variant="classic"] {
   --clean-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
   --clean-btn-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --clean-btn-shadow-active: inset 0 1px 3px rgba(0, 0, 0, 0.4);
-  --clean-btn-primary-bg: linear-gradient(180deg, #3fc9be 0%, #29a49a 100%);
-  --clean-btn-primary-bg-hover: linear-gradient(180deg, #4ed4c9 0%, #32b5aa 100%);
-  --clean-btn-primary-bg-active: linear-gradient(180deg, #24948b 0%, #2ea89e 100%);
+  --clean-btn-primary-bg: linear-gradient(180deg, #5eead4 0%, #2dd4bf 100%);
+  --clean-btn-primary-bg-hover: linear-gradient(180deg, #99f6e4 0%, #5eead4 100%);
+  --clean-btn-primary-bg-active: linear-gradient(180deg, #14b8a6 0%, #2dd4bf 100%);
   --clean-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   --clean-btn-primary-shadow-active: inset 0 1px 3px rgba(0, 0, 0, 0.35);
   --clean-header-bg: linear-gradient(180deg, #26292d 0%, #1d1f22 100%);
@@ -304,9 +304,9 @@ html[data-clean-variant="raised"] {
   --clean-btn-shadow-active:
     inset 0 2px 3px 0 rgba(34, 36, 38, 0.16),
     inset 0 -1px 0 0 rgba(34, 36, 38, 0.12);
-  --clean-btn-primary-bg: linear-gradient(180deg, #3dc9be 0%, #2db0a5 100%);
-  --clean-btn-primary-bg-hover: linear-gradient(180deg, #35bdb2 0%, #249b91 100%);
-  --clean-btn-primary-bg-active: linear-gradient(180deg, #24968c 0%, #2daaa0 100%);
+  --clean-btn-primary-bg: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+  --clean-btn-primary-bg-hover: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+  --clean-btn-primary-bg-active: linear-gradient(180deg, #115e59 0%, #0f766e 100%);
   --clean-btn-primary-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     inset 0 -3px 0 0 rgba(0, 0, 0, 0.22),
@@ -345,9 +345,9 @@ html[data-theme="dark"][data-clean-variant="raised"] {
   --clean-btn-shadow-active:
     inset 0 2px 4px rgba(0, 0, 0, 0.45),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-  --clean-btn-primary-bg: linear-gradient(180deg, #3fc9be 0%, #29a49a 100%);
-  --clean-btn-primary-bg-hover: linear-gradient(180deg, #4ed4c9 0%, #32b5aa 100%);
-  --clean-btn-primary-bg-active: linear-gradient(180deg, #24948b 0%, #2ea89e 100%);
+  --clean-btn-primary-bg: linear-gradient(180deg, #5eead4 0%, #2dd4bf 100%);
+  --clean-btn-primary-bg-hover: linear-gradient(180deg, #99f6e4 0%, #5eead4 100%);
+  --clean-btn-primary-bg-active: linear-gradient(180deg, #14b8a6 0%, #2dd4bf 100%);
   --clean-btn-primary-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -3px 0 0 rgba(0, 0, 0, 0.36),

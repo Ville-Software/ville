@@ -131,108 +131,220 @@
         "com.villesoftware.cssVar": "--mantine-radius-default"
       }
     },
+    "ville-font-sans": {
+      "$value": "var(--mantine-font-family)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-font-sans"
+      },
+      "$type": "fontFamily"
+    },
+    "ville-font-display": {
+      "$value": "var(--mantine-font-family-headings)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-font-display"
+      },
+      "$type": "fontFamily"
+    },
+    "ville-font-mono": {
+      "$value": "var(--mantine-font-family-monospace)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--ville-font-mono"
+      },
+      "$type": "fontFamily"
+    },
+    "radius": {
+      "$value": "var(--mantine-radius-default)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--radius"
+      },
+      "$type": "dimension"
+    },
+    "field-radius": {
+      "$value": "var(--mantine-radius-default)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--field-radius"
+      },
+      "$type": "dimension"
+    },
+    "container-radius": {
+      "$value": "var(--mantine-radius-default)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--container-radius"
+      },
+      "$type": "dimension"
+    },
     "villeui-color-0": {
-      "$value": "#effbef",
+      "$value": "#e7f5ff",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-0"
       },
       "$type": "color"
     },
     "villeui-color-1": {
-      "$value": "#ddf4de",
+      "$value": "#d0ebff",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-1"
       },
       "$type": "color"
     },
     "villeui-color-2": {
-      "$value": "#b5eab7",
+      "$value": "#a5d8ff",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-2"
       },
       "$type": "color"
     },
     "villeui-color-3": {
-      "$value": "#8bdf8e",
+      "$value": "#74c0fc",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-3"
       },
       "$type": "color"
     },
     "villeui-color-4": {
-      "$value": "#69d66c",
+      "$value": "#4dabf7",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-4"
       },
       "$type": "color"
     },
     "villeui-color-5": {
-      "$value": "#54d056",
+      "$value": "#339af0",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-5"
       },
       "$type": "color"
     },
     "villeui-color-6": {
-      "$value": "#48cd4a",
+      "$value": "#228be6",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-6"
       },
       "$type": "color"
     },
     "villeui-color-7": {
-      "$value": "#3ab53c",
+      "$value": "#1c7ed6",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-7"
       },
       "$type": "color"
     },
     "villeui-color-8": {
-      "$value": "#30a133",
+      "$value": "#1971c2",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-8"
       },
       "$type": "color"
     },
     "villeui-color-9": {
-      "$value": "#25962b",
+      "$value": "#1864ab",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-9"
       },
       "$type": "color"
     },
+    "villeui-color-text": {
+      "$value": "var(--mantine-color-blue-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-text"
+      },
+      "$type": "color"
+    },
+    "villeui-color-filled": {
+      "$value": "var(--mantine-color-blue-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-filled"
+      },
+      "$type": "color"
+    },
+    "villeui-color-filled-hover": {
+      "$value": "var(--mantine-color-blue-7)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-filled-hover"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light": {
+      "$value": "rgba(34, 139, 230, 0.1)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light-hover": {
+      "$value": "rgba(34, 139, 230, 0.14)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light-hover"
+      },
+      "$type": "color"
+    },
+    "villeui-color-light-color": {
+      "$value": "var(--mantine-color-blue-7)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-light-color"
+      },
+      "$type": "color"
+    },
+    "villeui-color-outline": {
+      "$value": "var(--mantine-color-blue-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-outline"
+      },
+      "$type": "color"
+    },
+    "villeui-color-outline-hover": {
+      "$value": "rgba(34, 139, 230, 0.06)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--villeui-color-outline-hover"
+      },
+      "$type": "color"
+    },
     "mantine-primary-color-filled": {
-      "$value": "var(--villeui-color-filled)",
+      "$value": "var(--mantine-color-blue-filled)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-filled"
       },
       "$type": "color"
     },
     "mantine-primary-color-filled-hover": {
-      "$value": "var(--villeui-color-filled-hover)",
+      "$value": "var(--mantine-color-blue-filled-hover)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-filled-hover"
       },
       "$type": "color"
     },
     "mantine-primary-color-light": {
-      "$value": "var(--villeui-color-light)",
+      "$value": "var(--mantine-color-blue-light)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-light"
       },
       "$type": "color"
     },
     "mantine-primary-color-light-hover": {
-      "$value": "var(--villeui-color-light-hover)",
+      "$value": "var(--mantine-color-blue-light-hover)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-light-hover"
       },
       "$type": "color"
     },
     "mantine-primary-color-light-color": {
-      "$value": "var(--villeui-color-light-color)",
+      "$value": "var(--mantine-color-blue-light-color)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-light-color"
+      },
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "var(--mantine-color-blue-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary"
+      },
+      "$type": "color"
+    },
+    "primary-foreground": {
+      "$value": "var(--mantine-color-white)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary-foreground"
       },
       "$type": "color"
     },
@@ -453,70 +565,70 @@
       "$type": "number"
     },
     "mantine-primary-color-0": {
-      "$value": "var(--villeui-color-0)",
+      "$value": "var(--mantine-color-blue-0)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-0"
       },
       "$type": "color"
     },
     "mantine-primary-color-1": {
-      "$value": "var(--villeui-color-1)",
+      "$value": "var(--mantine-color-blue-1)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-1"
       },
       "$type": "color"
     },
     "mantine-primary-color-2": {
-      "$value": "var(--villeui-color-2)",
+      "$value": "var(--mantine-color-blue-2)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-2"
       },
       "$type": "color"
     },
     "mantine-primary-color-3": {
-      "$value": "var(--villeui-color-3)",
+      "$value": "var(--mantine-color-blue-3)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-3"
       },
       "$type": "color"
     },
     "mantine-primary-color-4": {
-      "$value": "var(--villeui-color-4)",
+      "$value": "var(--mantine-color-blue-4)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-4"
       },
       "$type": "color"
     },
     "mantine-primary-color-5": {
-      "$value": "var(--villeui-color-5)",
+      "$value": "var(--mantine-color-blue-5)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-5"
       },
       "$type": "color"
     },
     "mantine-primary-color-6": {
-      "$value": "var(--villeui-color-6)",
+      "$value": "var(--mantine-color-blue-6)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-6"
       },
       "$type": "color"
     },
     "mantine-primary-color-7": {
-      "$value": "var(--villeui-color-7)",
+      "$value": "var(--mantine-color-blue-7)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-7"
       },
       "$type": "color"
     },
     "mantine-primary-color-8": {
-      "$value": "var(--villeui-color-8)",
+      "$value": "var(--mantine-color-blue-8)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-8"
       },
       "$type": "color"
     },
     "mantine-primary-color-9": {
-      "$value": "var(--villeui-color-9)",
+      "$value": "var(--mantine-color-blue-9)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-9"
       },
@@ -1678,65 +1790,9 @@
       "$type": "color"
     },
     "mantine-color-anchor": {
-      "$value": "var(--villeui-color-6)",
+      "$value": "var(--mantine-color-blue-6)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-color-anchor"
-      },
-      "$type": "color"
-    },
-    "villeui-color-text": {
-      "$value": "var(--villeui-color-filled)",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-text"
-      },
-      "$type": "color"
-    },
-    "villeui-color-filled": {
-      "$value": "var(--villeui-color-6)",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-filled"
-      },
-      "$type": "color"
-    },
-    "villeui-color-filled-hover": {
-      "$value": "var(--villeui-color-7)",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-filled-hover"
-      },
-      "$type": "color"
-    },
-    "villeui-color-light": {
-      "$value": "#40c0571a",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-light"
-      },
-      "$type": "color"
-    },
-    "villeui-color-light-hover": {
-      "$value": "#40c0571f",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-light-hover"
-      },
-      "$type": "color"
-    },
-    "villeui-color-light-color": {
-      "$value": "var(--villeui-color-6)",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-light-color"
-      },
-      "$type": "color"
-    },
-    "villeui-color-outline": {
-      "$value": "var(--villeui-color-6)",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-outline"
-      },
-      "$type": "color"
-    },
-    "villeui-color-outline-hover": {
-      "$value": "#40bf570d",
-      "$extensions": {
-        "com.villesoftware.cssVar": "--villeui-color-outline-hover"
       },
       "$type": "color"
     },
@@ -2638,100 +2694,114 @@
       "$type": "color"
     },
     "mantine-color-anchor": {
-      "$value": "var(--villeui-color-4)",
+      "$value": "var(--mantine-color-blue-4)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-color-anchor"
       },
       "$type": "color"
     },
     "villeui-color-text": {
-      "$value": "var(--villeui-color-4)",
+      "$value": "var(--mantine-color-blue-4)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-text"
       },
       "$type": "color"
     },
     "villeui-color-filled": {
-      "$value": "var(--villeui-color-8)",
+      "$value": "var(--mantine-color-blue-8)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-filled"
       },
       "$type": "color"
     },
     "villeui-color-filled-hover": {
-      "$value": "var(--villeui-color-9)",
+      "$value": "var(--mantine-color-blue-9)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-filled-hover"
       },
       "$type": "color"
     },
     "villeui-color-light": {
-      "$value": "#40c05726",
+      "$value": "rgba(51, 154, 240, 0.16)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-light"
       },
       "$type": "color"
     },
     "villeui-color-light-hover": {
-      "$value": "#40c05733",
+      "$value": "rgba(51, 154, 240, 0.24)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-light-hover"
       },
       "$type": "color"
     },
     "villeui-color-light-color": {
-      "$value": "var(--villeui-color-3)",
+      "$value": "var(--mantine-color-blue-3)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-light-color"
       },
       "$type": "color"
     },
     "villeui-color-outline": {
-      "$value": "var(--villeui-color-4)",
+      "$value": "var(--mantine-color-blue-4)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-outline"
       },
       "$type": "color"
     },
     "villeui-color-outline-hover": {
-      "$value": "#69db7c0d",
+      "$value": "rgba(77, 171, 247, 0.08)",
       "$extensions": {
         "com.villesoftware.cssVar": "--villeui-color-outline-hover"
       },
       "$type": "color"
     },
     "mantine-primary-color-filled": {
-      "$value": "var(--villeui-color-filled)",
+      "$value": "var(--mantine-color-blue-filled)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-filled"
       },
       "$type": "color"
     },
     "mantine-primary-color-filled-hover": {
-      "$value": "var(--villeui-color-filled-hover)",
+      "$value": "var(--mantine-color-blue-filled-hover)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-filled-hover"
       },
       "$type": "color"
     },
     "mantine-primary-color-light": {
-      "$value": "var(--villeui-color-light)",
+      "$value": "var(--mantine-color-blue-light)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-light"
       },
       "$type": "color"
     },
     "mantine-primary-color-light-hover": {
-      "$value": "var(--villeui-color-light-hover)",
+      "$value": "var(--mantine-color-blue-light-hover)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-light-hover"
       },
       "$type": "color"
     },
     "mantine-primary-color-light-color": {
-      "$value": "var(--villeui-color-light-color)",
+      "$value": "var(--mantine-color-blue-light-color)",
       "$extensions": {
         "com.villesoftware.cssVar": "--mantine-primary-color-light-color"
+      },
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "var(--mantine-color-blue-8)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary"
+      },
+      "$type": "color"
+    },
+    "primary-foreground": {
+      "$value": "var(--mantine-color-white)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--primary-foreground"
       },
       "$type": "color"
     },

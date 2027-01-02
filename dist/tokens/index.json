@@ -41,22 +41,22 @@
       "theme": "mantine",
       "tier": "compat",
       "file": "tokens/mantine.tokens.json",
-      "lightTokens": 371,
-      "darkTokens": 142
+      "lightTokens": 379,
+      "darkTokens": 144
     },
     {
       "theme": "shadcn",
       "tier": "compat",
       "file": "tokens/shadcn.tokens.json",
-      "lightTokens": 43,
-      "darkTokens": 27
+      "lightTokens": 50,
+      "darkTokens": 29
     },
     {
       "theme": "graphite",
       "tier": "compat",
       "file": "tokens/graphite.tokens.json",
-      "lightTokens": 80,
-      "darkTokens": 33
+      "lightTokens": 95,
+      "darkTokens": 42
     }
   ]
 }

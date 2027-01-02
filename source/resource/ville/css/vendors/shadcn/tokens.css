@@ -1,51 +1,65 @@
 /**
  * Ville UI — Layer 2 Vendor Theme: shadcn/ui OKLCH Design Tokens (`STRAT-CSS-06`)
  *
- * Uses Ville UI's official 10-stop green palette (`--villeui-color-0` .. `--villeui-color-9`)
- * as the default `--primary` and `--ring` brand color across light and dark modes.
+ * Authentic shadcn/ui neutral monochrome Zinc palette (`#18181b` Light / `#fafafa` Dark)
+ * with OKLCH hairline borders, high-contrast primary actions, and Layer 1 token sync.
  */
 
-:root {
-  --villeui-color-0: #effbef;
-  --villeui-color-1: #ddf4de;
-  --villeui-color-2: #b5eab7;
-  --villeui-color-3: #8bdf8e;
-  --villeui-color-4: #69d66c;
-  --villeui-color-5: #54d056;
-  --villeui-color-6: #48cd4a;
-  --villeui-color-7: #3ab53c;
-  --villeui-color-8: #30a133;
-  --villeui-color-9: #25962b;
+:root,
+.light,
+html[data-theme="light"],
+html[data-mantine-color-scheme="light"] {
+  color-scheme: light;
 
-  --villeui-color-text: var(--villeui-color-filled);
-  --villeui-color-filled: var(--villeui-color-6);
-  --villeui-color-filled-hover: var(--villeui-color-7);
-  --villeui-color-light: #40c0571a;
-  --villeui-color-light-hover: #40c0571f;
-  --villeui-color-light-color: var(--villeui-color-6);
-  --villeui-color-outline: var(--villeui-color-6);
-  --villeui-color-outline-hover: #40bf570d;
+  /* Monochrome Zinc Scale (Synced to Layer 1 --villeui-color-*) */
+  --villeui-color-0: #fafafa;
+  --villeui-color-1: #f4f4f5;
+  --villeui-color-2: #e4e4e7;
+  --villeui-color-3: #d4d4d8;
+  --villeui-color-4: #a1a1aa;
+  --villeui-color-5: #71717a;
+  --villeui-color-6: #52525b;
+  --villeui-color-7: #3f3f46;
+  --villeui-color-8: #27272a;
+  --villeui-color-9: #18181b;
+
+  --villeui-color-text: #18181b;
+  --villeui-color-filled: #18181b;
+  --villeui-color-filled-hover: #27272a;
+  --villeui-color-light: rgba(24, 24, 27, 0.06);
+  --villeui-color-light-hover: rgba(24, 24, 27, 0.11);
+  --villeui-color-light-color: #18181b;
+  --villeui-color-outline: #71717a;
+  --villeui-color-outline-hover: rgba(24, 24, 27, 0.05);
+
+  --ville-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --ville-font-display: var(--ville-font-sans);
+  --ville-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --radius: 0.5rem;
+  --field-radius: calc(var(--radius) - 2px);
+  --container-radius: calc(var(--radius) + 2px);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: var(--villeui-color-filled);
+  --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: var(--villeui-color-light);
-  --accent-foreground: oklch(0.145 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: var(--villeui-color-outline);
+  --ring: oklch(0.708 0 0);
 
   --ville-spacing-xs: 0.5rem;
   --ville-spacing-sm: 0.75rem;
@@ -55,33 +69,38 @@
 }
 
 .dark,
-html[data-theme="dark"] {
-  --villeui-color-text: var(--villeui-color-4);
-  --villeui-color-filled: var(--villeui-color-8);
-  --villeui-color-filled-hover: var(--villeui-color-9);
-  --villeui-color-light: #40c05726;
-  --villeui-color-light-hover: #40c05733;
-  --villeui-color-light-color: var(--villeui-color-3);
-  --villeui-color-outline: var(--villeui-color-4);
-  --villeui-color-outline-hover: #69db7c0d;
+html[data-theme="dark"],
+html[data-mantine-color-scheme="dark"] {
+  color-scheme: dark;
+
+  --villeui-color-text: #fafafa;
+  --villeui-color-filled: #fafafa;
+  --villeui-color-filled-hover: #e4e4e7;
+  --villeui-color-light: rgba(250, 250, 250, 0.1);
+  --villeui-color-light-hover: rgba(250, 250, 250, 0.16);
+  --villeui-color-light-color: #fafafa;
+  --villeui-color-outline: #a1a1aa;
+  --villeui-color-outline-hover: rgba(250, 250, 250, 0.08);
 
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
+  --surface: oklch(0.205 0 0);
+  --surface-foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--villeui-color-filled);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
-  --accent: var(--villeui-color-light);
+  --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: var(--villeui-color-outline);
+  --ring: oklch(0.556 0 0);
 }
