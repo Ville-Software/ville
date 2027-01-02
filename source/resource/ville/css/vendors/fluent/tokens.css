@@ -9,9 +9,9 @@
  *    `--colorSubtleBackground*`, `--colorNeutralStencil1` / `2` for Wait UX skeletons)
  *  - Fluent 2 Semantic Foregrounds & Strokes (`--colorNeutralForeground1` .. `4`,
  *    `--colorNeutralStroke1` .. `3`, `--colorNeutralStrokeAccessible`, `--colorStrokeFocus1` / `2`)
- *  - Official Ville UI 10-Stop Green Brand Scale (`--villeui-color-0` .. `9`) bound to
- *    Fluent 2 Brand Tokens (`--colorBrandBackground`, `--colorCompoundBrandStroke`, etc.),
- *    with classic Fluent Blue (`#0078d4` / `Brand1.js`) available via `html[data-fluent-brand="blue"|"brand1"]`
+ *  - Classic Microsoft Fluent 2 Web Blue Brand Scale (`#0f6cbd` Light / `#115ea3` + `#479ef5` Dark)
+ *    bound by default to Fluent 2 Brand Tokens (`--colorBrandBackground`, `--colorCompoundBrandStroke`, etc.),
+ *    with Official Ville UI Green available via `html[data-fluent-brand="ville"|"green"]`
  *    and `ville.Fluent` Amber/Bronze (`#8b5b14` / `Brand2.js`) via `html[data-fluent-brand="brand2"|"amber"]`
  *  - Authentic Fluent 2 Dual-Layer Ambient + Key Elevation Shadows (`--shadow2` .. `--shadow64` & `--shadow2Brand` .. `--shadow64Brand`),
  *    Corner Radii (`--borderRadiusSmall: 2px`, `--borderRadiusMedium: 4px`, `--borderRadiusXLarge: 8px`),
@@ -24,26 +24,26 @@
 html[data-theme="light"] {
   color-scheme: light;
 
-  /* --- 1. Official Ville UI 10-Stop Green Brand Scale --- */
-  --villeui-color-0: #effbef;
-  --villeui-color-1: #ddf4de;
-  --villeui-color-2: #b5eab7;
-  --villeui-color-3: #8bdf8e;
-  --villeui-color-4: #69d66c;
-  --villeui-color-5: #54d056;
-  --villeui-color-6: #48cd4a;
-  --villeui-color-7: #3ab53c;
-  --villeui-color-8: #30a133;
-  --villeui-color-9: #25962b;
+  /* --- 1. Fluent 2 Web Blue Brand Scale (Synced to Layer 1 --villeui-color-*) --- */
+  --villeui-color-0: #ebf3fc;
+  --villeui-color-1: #cfe4fa;
+  --villeui-color-2: #b4d6fa;
+  --villeui-color-3: #77b7f7;
+  --villeui-color-4: #479ef5;
+  --villeui-color-5: #2886de;
+  --villeui-color-6: #0f6cbd;
+  --villeui-color-7: #115ea3;
+  --villeui-color-8: #0f548c;
+  --villeui-color-9: #0c3b5e;
 
-  --villeui-color-text: #25962b;
-  --villeui-color-filled: var(--villeui-color-8);
-  --villeui-color-filled-hover: var(--villeui-color-9);
-  --villeui-color-light: #40c0571a;
-  --villeui-color-light-hover: #40c05726;
-  --villeui-color-light-color: #25962b;
-  --villeui-color-outline: var(--villeui-color-8);
-  --villeui-color-outline-hover: #40bf570d;
+  --villeui-color-text: #0f6cbd;
+  --villeui-color-filled: #0f6cbd;
+  --villeui-color-filled-hover: #115ea3;
+  --villeui-color-light: rgba(15, 108, 189, 0.12);
+  --villeui-color-light-hover: rgba(15, 108, 189, 0.18);
+  --villeui-color-light-color: #0f548c;
+  --villeui-color-outline: #0f6cbd;
+  --villeui-color-outline-hover: rgba(15, 108, 189, 0.08);
 
   /* --- 2. Fluent 2 Typography (`Segoe UI Variable` / `Cascadia Code`) --- */
   --fontFamilyBase: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
@@ -200,48 +200,64 @@ html[data-theme="light"] {
   --colorStrokeFocus1: #ffffff;
   --colorStrokeFocus2: #000000;
 
-  /* --- 8. Fluent 2 Brand Tokens (`Brand1.js` / `@fluentui/tokens`) --- */
-  --colorBrandBackground: var(--villeui-color-8);         /* #30a133 */
-  --colorBrandBackgroundHover: var(--villeui-color-9);    /* #25962b */
-  --colorBrandBackgroundPressed: #1b7420;
-  --colorBrandBackgroundSelected: var(--villeui-color-9);
-  --colorBrandBackgroundStatic: var(--villeui-color-8);
-  --colorBrandBackground2: var(--villeui-color-0);        /* #effbef */
-  --colorBrandBackground2Hover: var(--villeui-color-1);   /* #ddf4de */
+  /* --- 8. Fluent 2 Brand Tokens (Default: Microsoft Fluent 2 Web Blue #0f6cbd) --- */
+  --colorBrand10: #061724;
+  --colorBrand20: #082338;
+  --colorBrand30: #0a2e4a;
+  --colorBrand40: #0c3b5e;
+  --colorBrand50: #0e4775;
+  --colorBrand60: #0f548c;
+  --colorBrand70: #115ea3;
+  --colorBrand80: #0f6cbd;
+  --colorBrand90: #2886de;
+  --colorBrand100: #479ef5;
+  --colorBrand110: #62abf5;
+  --colorBrand120: #77b7f7;
+  --colorBrand130: #96c6fa;
+  --colorBrand140: #b4d6fa;
+  --colorBrand150: #cfe4fa;
+  --colorBrand160: #ebf3fc;
+  --colorBrandBackground: #0f6cbd;
+  --colorBrandBackgroundHover: #115ea3;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorBrandBackgroundSelected: #0f548c;
+  --colorBrandBackgroundStatic: #0f6cbd;
+  --colorBrandBackground2: #ebf3fc;
+  --colorBrandBackground2Hover: #cfe4fa;
   --colorBrandBackgroundInverted: #ffffff;
-  --colorBrandBackgroundInvertedHover: var(--villeui-color-0);
-  --colorBrandBackgroundInvertedPressed: var(--villeui-color-2);
-  --colorBrandBackgroundInvertedSelected: var(--villeui-color-1);
-  --colorCompoundBrandBackground: var(--villeui-color-8);
-  --colorCompoundBrandBackgroundHover: var(--villeui-color-9);
-  --colorCompoundBrandBackgroundPressed: #1b7420;
-  --colorBrandForeground1: var(--villeui-color-8);
-  --colorBrandForeground2: var(--villeui-color-9);
-  --colorBrandForegroundLink: var(--villeui-color-9);
-  --colorBrandForegroundLinkHover: #1b7420;
-  --colorBrandForegroundLinkPressed: #145918;
-  --colorBrandForegroundLinkSelected: var(--villeui-color-9);
-  --colorBrandForegroundInverted: var(--villeui-color-4);
-  --colorBrandForegroundInvertedHover: var(--villeui-color-3);
-  --colorBrandForegroundInvertedPressed: var(--villeui-color-4);
-  --colorBrandForegroundOnLight: var(--villeui-color-8);
-  --colorBrandForegroundOnLightHover: var(--villeui-color-9);
-  --colorBrandForegroundOnLightPressed: #17661b;
-  --colorBrandForegroundOnLightSelected: #1b7420;
+  --colorBrandBackgroundInvertedHover: #ebf3fc;
+  --colorBrandBackgroundInvertedPressed: #b4d6fa;
+  --colorBrandBackgroundInvertedSelected: #cfe4fa;
+  --colorCompoundBrandBackground: #0f6cbd;
+  --colorCompoundBrandBackgroundHover: #115ea3;
+  --colorCompoundBrandBackgroundPressed: #0f548c;
+  --colorBrandForeground1: #0f6cbd;
+  --colorBrandForeground2: #115ea3;
+  --colorBrandForegroundLink: #115ea3;
+  --colorBrandForegroundLinkHover: #0f548c;
+  --colorBrandForegroundLinkPressed: #0c3b5e;
+  --colorBrandForegroundLinkSelected: #115ea3;
+  --colorBrandForegroundInverted: #479ef5;
+  --colorBrandForegroundInvertedHover: #62abf5;
+  --colorBrandForegroundInvertedPressed: #479ef5;
+  --colorBrandForegroundOnLight: #0f6cbd;
+  --colorBrandForegroundOnLightHover: #115ea3;
+  --colorBrandForegroundOnLightPressed: #0e4775;
+  --colorBrandForegroundOnLightSelected: #0f548c;
   --colorNeutralForeground2BrandHover: var(--colorBrandBackground);
   --colorNeutralForeground2BrandPressed: var(--colorBrandBackgroundHover);
   --colorNeutralForeground2BrandSelected: var(--colorBrandBackground);
   --colorNeutralForeground3BrandHover: var(--colorBrandBackground);
   --colorNeutralForeground3BrandPressed: var(--colorBrandBackgroundHover);
   --colorNeutralForeground3BrandSelected: var(--colorBrandBackground);
-  --colorCompoundBrandForeground1: var(--villeui-color-8);
-  --colorCompoundBrandForeground1Hover: var(--villeui-color-9);
-  --colorCompoundBrandForeground1Pressed: #1b7420;
-  --colorBrandStroke1: var(--villeui-color-8);
-  --colorBrandStroke2: var(--villeui-color-2);
-  --colorCompoundBrandStroke: var(--villeui-color-8);
-  --colorCompoundBrandStrokeHover: var(--villeui-color-9);
-  --colorCompoundBrandStrokePressed: #1b7420;
+  --colorCompoundBrandForeground1: #0f6cbd;
+  --colorCompoundBrandForeground1Hover: #115ea3;
+  --colorCompoundBrandForeground1Pressed: #0f548c;
+  --colorBrandStroke1: #0f6cbd;
+  --colorBrandStroke2: #b4d6fa;
+  --colorCompoundBrandStroke: #0f6cbd;
+  --colorCompoundBrandStrokeHover: #115ea3;
+  --colorCompoundBrandStrokePressed: #0f548c;
 
   /* --- 9. Fluent 2 Status Palette Tokens (`Light.js` & `fluentui.json`) --- */
   --colorPaletteGreenBackground3: #107c10;
@@ -316,17 +332,18 @@ html[data-theme="light"] {
 }
 
 .dark,
-html[data-theme="dark"] {
+html[data-theme="dark"],
+html[data-mantine-color-scheme="dark"] {
   color-scheme: dark;
 
-  --villeui-color-text: var(--villeui-color-4);
-  --villeui-color-filled: var(--villeui-color-8);
-  --villeui-color-filled-hover: var(--villeui-color-9);
-  --villeui-color-light: #40c05726;
-  --villeui-color-light-hover: #40c05733;
-  --villeui-color-light-color: var(--villeui-color-3);
-  --villeui-color-outline: var(--villeui-color-4);
-  --villeui-color-outline-hover: #69db7c0d;
+  --villeui-color-text: #479ef5;
+  --villeui-color-filled: #115ea3;
+  --villeui-color-filled-hover: #0f6cbd;
+  --villeui-color-light: rgba(71, 158, 245, 0.16);
+  --villeui-color-light-hover: rgba(71, 158, 245, 0.24);
+  --villeui-color-light-color: #77b7f7;
+  --villeui-color-outline: #479ef5;
+  --villeui-color-outline-hover: rgba(71, 158, 245, 0.1);
 
   /* --- Fluent 2 Web Dark Neutral Foregrounds (`ville.theme.fluent.Dark`) --- */
   --colorNeutralForeground1: #ffffff;
@@ -392,27 +409,27 @@ html[data-theme="dark"] {
   --colorStrokeFocus1: #000000;
   --colorStrokeFocus2: #ffffff;
 
-  /* --- Fluent 2 Dark Brand Tokens (Official Ville UI Green Scale) --- */
-  --colorBrandBackground: var(--villeui-color-8);         /* #30a133 */
-  --colorBrandBackgroundHover: var(--villeui-color-7);    /* #3ab53c */
-  --colorBrandBackgroundPressed: var(--villeui-color-9);  /* #25962b */
-  --colorBrandBackgroundSelected: var(--villeui-color-8);
-  --colorBrandBackground2: #40c05726;
-  --colorBrandBackground2Hover: #40c05733;
-  --colorCompoundBrandBackground: var(--villeui-color-5); /* #54d056 */
-  --colorCompoundBrandBackgroundHover: var(--villeui-color-4);
-  --colorCompoundBrandBackgroundPressed: var(--villeui-color-6);
-  --colorBrandForeground1: var(--villeui-color-4);        /* #69d66c */
-  --colorBrandForeground2: var(--villeui-color-3);        /* #8bdf8e */
-  --colorBrandForegroundLink: var(--villeui-color-4);
-  --colorBrandForegroundLinkHover: var(--villeui-color-3);
-  --colorCompoundBrandForeground1: var(--villeui-color-4);
-  --colorCompoundBrandForeground1Hover: var(--villeui-color-3);
-  --colorBrandStroke1: var(--villeui-color-5);
-  --colorBrandStroke2: var(--villeui-color-8);
-  --colorCompoundBrandStroke: var(--villeui-color-4);     /* #69d66c */
-  --colorCompoundBrandStrokeHover: var(--villeui-color-3);
-  --colorCompoundBrandStrokePressed: var(--villeui-color-5);
+  /* --- Fluent 2 Dark Brand Tokens (Default: Microsoft Fluent 2 Web Blue) --- */
+  --colorBrandBackground: #115ea3;
+  --colorBrandBackgroundHover: #0f6cbd;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorBrandBackgroundSelected: #0f548c;
+  --colorBrandBackground2: #082338;
+  --colorBrandBackground2Hover: #0a2e4a;
+  --colorCompoundBrandBackground: #479ef5;
+  --colorCompoundBrandBackgroundHover: #62abf5;
+  --colorCompoundBrandBackgroundPressed: #2886de;
+  --colorBrandForeground1: #479ef5;
+  --colorBrandForeground2: #62abf5;
+  --colorBrandForegroundLink: #479ef5;
+  --colorBrandForegroundLinkHover: #62abf5;
+  --colorCompoundBrandForeground1: #479ef5;
+  --colorCompoundBrandForeground1Hover: #62abf5;
+  --colorBrandStroke1: #479ef5;
+  --colorBrandStroke2: #0e4775;
+  --colorCompoundBrandStroke: #479ef5;
+  --colorCompoundBrandStrokeHover: #62abf5;
+  --colorCompoundBrandStrokePressed: #2886de;
 
   /* --- Fluent 2 Dark Shadows (`Dark.js`) --- */
   --shadow2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
@@ -543,4 +560,62 @@ html[data-theme="dark"][data-fluent-brand="amber"] {
   --colorBrandForeground2: #c48010;
   --colorBrandForegroundLink: #b17312;
   --colorBrandForegroundLinkHover: #d88c0d;
+}
+
+/* Preset 3: Optional Ville Green Brand on Fluent (`html[data-fluent-brand="ville"|"green"]`) */
+html[data-fluent-brand="ville"],
+html[data-fluent-brand="green"] {
+  --villeui-color-text: #25962b;
+  --villeui-color-filled: #30a133;
+  --villeui-color-filled-hover: #25962b;
+  --villeui-color-light: rgba(64, 192, 87, 0.12);
+  --villeui-color-light-hover: rgba(64, 192, 87, 0.18);
+  --villeui-color-light-color: #25962b;
+  --villeui-color-outline: #30a133;
+  --colorBrandBackground: #30a133;
+  --colorBrandBackgroundHover: #25962b;
+  --colorBrandBackgroundPressed: #1b7420;
+  --colorBrandBackgroundSelected: #25962b;
+  --colorBrandBackground2: #effbef;
+  --colorBrandStroke1: #30a133;
+  --colorBrandStroke2: #b5eab7;
+  --colorCompoundBrandBackground: #30a133;
+  --colorCompoundBrandBackgroundHover: #25962b;
+  --colorCompoundBrandBackgroundPressed: #1b7420;
+  --colorCompoundBrandStroke: #30a133;
+  --colorCompoundBrandStrokeHover: #25962b;
+  --colorCompoundBrandStrokePressed: #1b7420;
+  --colorBrandForeground1: #30a133;
+  --colorBrandForeground2: #25962b;
+  --colorBrandForegroundLink: #25962b;
+  --colorBrandForegroundLinkHover: #1b7420;
+}
+
+html.dark[data-fluent-brand="ville"],
+html[data-theme="dark"][data-fluent-brand="ville"],
+html.dark[data-fluent-brand="green"],
+html[data-theme="dark"][data-fluent-brand="green"] {
+  --villeui-color-text: #69d66c;
+  --villeui-color-filled: #30a133;
+  --villeui-color-filled-hover: #3ab53c;
+  --villeui-color-light: rgba(64, 192, 87, 0.18);
+  --villeui-color-light-color: #8bdf8e;
+  --villeui-color-outline: #69d66c;
+  --colorBrandBackground: #30a133;
+  --colorBrandBackgroundHover: #3ab53c;
+  --colorBrandBackgroundPressed: #25962b;
+  --colorBrandBackgroundSelected: #30a133;
+  --colorBrandBackground2: rgba(64, 192, 87, 0.16);
+  --colorBrandStroke1: #54d056;
+  --colorBrandStroke2: #30a133;
+  --colorCompoundBrandBackground: #54d056;
+  --colorCompoundBrandBackgroundHover: #69d66c;
+  --colorCompoundBrandBackgroundPressed: #48cd4a;
+  --colorCompoundBrandStroke: #69d66c;
+  --colorCompoundBrandStrokeHover: #8bdf8e;
+  --colorCompoundBrandStrokePressed: #54d056;
+  --colorBrandForeground1: #69d66c;
+  --colorBrandForeground2: #8bdf8e;
+  --colorBrandForegroundLink: #69d66c;
+  --colorBrandForegroundLinkHover: #8bdf8e;
 }
