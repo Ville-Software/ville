@@ -1,12 +1,12 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Ville UI v1.0.2 — W3C DTCG Design Tokens for the \"carbon\" theme (Tier 2 Ecosystem Compatibility).",
+  "$description": "Ville UI v1.0.3 — W3C DTCG Design Tokens for the \"carbon\" theme (Tier 2 Ecosystem Compatibility).",
   "$extensions": {
     "com.villesoftware.villeui": {
       "theme": "carbon",
       "tier": "compat",
       "cssImport": "@villeui/core/themes/compat/carbon.css",
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   },
   "light": {

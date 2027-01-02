@@ -724,7 +724,8 @@ html[data-ville-theme="fluent"] .ville-table-viewport > table.ville-simpletable 
 
 .ville-text {
   margin: 0;
-  font-size: var(--fontSizeBase300);
+  font-size: var(--text-fz, var(--fontSizeBase300));
+  line-height: var(--text-lh, var(--lineHeightBase300));
   color: var(--colorNeutralForeground2);
 }
 
@@ -940,14 +941,69 @@ html[data-ville-theme="fluent"] .ville-toast-card {
   box-shadow: var(--shadow16);
 }
 
-html[data-ville-theme="fluent"] .ville-dataview-item:hover,
-html[data-ville-theme="fluent"] .ville-simplelist-item:hover {
+html[data-ville-theme="fluent"] .ville-dataview-item:hover:not([data-disabled="true"]),
+html[data-ville-theme="fluent"] .ville-simplelist-item:hover:not([data-disabled="true"]):not([data-selected="true"]) {
   background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
 }
 
-html[data-ville-theme="fluent"] .ville-dataview-item[aria-selected="true"] {
+html[data-ville-theme="fluent"] .ville-dataview-item[aria-selected="true"],
+html[data-ville-theme="fluent"] .ville-dataview-item[data-selected="true"],
+html[data-ville-theme="fluent"] .ville-simplelist-item[data-selected="true"] {
   background-color: var(--colorSubtleBackgroundSelected);
+  color: var(--colorNeutralForeground2Selected);
   font-weight: var(--fontWeightSemibold);
+}
+
+/* Fluent 2 Canonical Tree (`@fluentui/react-tree` TreeItemLayout rest / hover / pressed / selected) */
+html[data-ville-theme="fluent"] ul.ville-tree:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: -1px;
+}
+
+html[data-ville-theme="fluent"] .ville-tree-label {
+  min-height: 2rem;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorSubtleBackground);
+  color: var(--colorNeutralForeground2);
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
+}
+
+@media (hover: hover) {
+  html[data-ville-theme="fluent"] .ville-tree-label:hover:not([data-disabled="true"]) {
+    background-color: var(--colorSubtleBackgroundHover);
+    color: var(--colorNeutralForeground2Hover);
+  }
+
+  html[data-ville-theme="fluent"] .ville-tree-label:hover:not([data-disabled="true"]) .ville-tree-chevron {
+    opacity: 1;
+    color: var(--colorNeutralForeground2Hover);
+  }
+}
+
+html[data-ville-theme="fluent"] .ville-tree-label:active:not([data-disabled="true"]) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+html[data-ville-theme="fluent"] .ville-tree-label[data-selected="true"] {
+  background-color: var(--colorSubtleBackgroundSelected);
+  color: var(--colorNeutralForeground2Selected);
+  font-weight: var(--fontWeightSemibold);
+}
+
+@media (hover: hover) {
+  html[data-ville-theme="fluent"] .ville-tree-label[data-selected="true"]:hover:not([data-disabled="true"]) {
+    background-color: var(--colorSubtleBackgroundSelected);
+    color: var(--colorNeutralForeground1Hover);
+  }
+}
+
+html[data-ville-theme="fluent"] .ville-tree-label[data-selected="true"]:active:not([data-disabled="true"]) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground1Pressed);
 }
 
 html[data-ville-theme="fluent"] progress.ville-progressbar,
@@ -1075,7 +1131,9 @@ html[data-ville-theme="fluent"] input[type="range"].ville-slider {
 
 /* Fluent 2 Canonical Typography Ramp Classes (`fluentui.json` Caption 1 -> Display) */
 .fui-Caption1, [data-fluent-font="caption"] { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); font-weight: var(--fontWeightRegular); }
+.fui-Caption1Strong { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); font-weight: var(--fontWeightSemibold); }
 .fui-Body1, [data-fluent-font="body"] { font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); font-weight: var(--fontWeightRegular); }
+.fui-Body1Strong { font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); font-weight: var(--fontWeightSemibold); }
 .fui-Subheadline, [data-fluent-font="subheadline"] { font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400); font-weight: var(--fontWeightSemibold); }
 .fui-Headline, [data-fluent-font="headline"] { font-size: var(--fontSizeBase500); line-height: var(--lineHeightBase500); font-weight: var(--fontWeightSemibold); }
 .fui-Title3, [data-fluent-font="title3"] { font-size: var(--fontSizeBase600); line-height: var(--lineHeightBase600); font-weight: var(--fontWeightSemibold); }

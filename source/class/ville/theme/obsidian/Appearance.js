@@ -567,14 +567,13 @@ ville.Theme.define("ville.theme.obsidian.Appearance", {
     },
     "tabview-page": "widget",
     "tabview-page/button": {
-      include: "button",
       style(states) {
         return {
-          cssUtilityClass: "ville-obsidian-button ville-tabview-button",
+          cssUtilityClass: "ville-tabview-button",
           cssStates: {
-            "set-classes": states.checked ? ["mod-cta"] : [],
             "set-attributes": {
-              "data-active": states.checked ? "true" : null
+              "data-active": states.checked ? "true" : null,
+              "data-disabled": states.disabled ? "true" : null
             }
           }
         };
@@ -591,7 +590,23 @@ ville.Theme.define("ville.theme.obsidian.Appearance", {
     "toolbar/part/container": "hgroup",
     "toolbar/part/handle": "widget",
     "toolbar-separator": "divider",
-    "toolbar-button": "button",
+    "toolbar-button": {
+      include: "button",
+      style(states) {
+        const classes = ["clickable-icon"];
+        if (states.disabled) classes.push("is-disabled");
+        if (states.checked) classes.push("is-active");
+        return {
+          cssStates: {
+            "set-classes": classes,
+            "set-attributes": {
+              "data-variant": "subtle",
+              "data-active": states.checked ? "true" : null
+            }
+          }
+        };
+      }
+    },
     "toolbar-menubutton": "menubutton",
     "toolbar-splitbutton": "button",
     menubar: "toolbar",

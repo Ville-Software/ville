@@ -121,12 +121,26 @@ html[data-mantine-color-scheme="light"] {
   --background: var(--background-primary);
   --foreground: var(--text-normal);
   --surface: var(--background-secondary);
+  --surface-secondary: var(--background-secondary);
   --surface-foreground: var(--text-normal);
+  --card: var(--background-primary);
+  --card-foreground: var(--text-normal);
+  --overlay: var(--background-primary);
+  --overlay-foreground: var(--text-normal);
+  --popover: var(--background-primary);
+  --popover-foreground: var(--text-normal);
   --primary: var(--interactive-accent);
   --primary-foreground: var(--text-on-accent);
+  --muted: var(--text-muted);
+  --muted-foreground: var(--text-muted);
   --border: var(--background-modifier-border);
+  --separator: var(--background-modifier-border);
+  --input: var(--background-modifier-border);
   --ring: var(--background-modifier-border-focus);
   --focus: var(--background-modifier-border-focus);
+  --danger: var(--background-modifier-error);
+  --danger-hover: var(--background-modifier-error-hover);
+  --danger-foreground: var(--text-on-accent);
 }
 
 .theme-dark,
@@ -176,10 +190,24 @@ html[data-mantine-color-scheme="dark"] {
   --background: var(--background-primary);
   --foreground: var(--text-normal);
   --surface: var(--background-secondary);
+  --surface-secondary: var(--background-secondary);
   --surface-foreground: var(--text-normal);
+  --card: var(--background-primary);
+  --card-foreground: var(--text-normal);
+  --overlay: var(--background-primary);
+  --overlay-foreground: var(--text-normal);
+  --popover: var(--background-primary);
+  --popover-foreground: var(--text-normal);
   --primary: var(--interactive-accent);
   --primary-foreground: var(--text-on-accent);
+  --muted: var(--text-muted);
+  --muted-foreground: var(--text-muted);
   --border: var(--background-modifier-border);
+  --separator: var(--background-modifier-border);
+  --input: var(--background-modifier-border);
   --ring: var(--background-modifier-border-focus);
   --focus: var(--background-modifier-border-focus);
+  --danger: var(--background-modifier-error);
+  --danger-hover: var(--background-modifier-error-hover);
+  --danger-foreground: var(--text-on-accent);
 }

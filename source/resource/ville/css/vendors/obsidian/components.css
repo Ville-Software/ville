@@ -25,7 +25,7 @@ body {
 }
 
 /* --- 1. Semantic <button> & .mod-* Modifiers (Clean-Room Ville UI Implementation) --- */
-button,
+button:where(:not(.menu-item):not(.ville-menu-item):not(.ville-anchor):not(.ville-navlink):not(.ville-tabview-button):not(.ville-tabview-scroll-btn):not(.ville-tabview-overflow-btn):not(.ville-input-group-eye-btn):not(.ville-breadcrumbs-link):not(.ville-lightbox-close):not(.ville-lightbox-arrow):not(.ville-lightbox-dot):not(.ville-datechooser-day):not(.ville-pagination-btn):not(.ville-stepper-trigger):not(.ville-segmented-item):not(.ville-spotlight-close):not(.ville-spotlight-clear):not(.ville-spotlight-action):not(.ville-toast-close):not(.ville-toast-action):not(.ville-tag-remove):not(.ville-search-clear):not(.ville-burger)),
 .ville-obsidian-button {
   --text-color: var(--text-normal);
   display: inline-flex;
@@ -47,17 +47,37 @@ button,
   transition: var(--button-transition);
 }
 
-button:not(.clickable-icon):not(.menu-item) {
+button:where(:not(.clickable-icon):not(.menu-item):not(.ville-menu-item):not(.ville-anchor):not(.ville-navlink):not(.ville-tabview-button):not(.ville-tabview-scroll-btn):not(.ville-tabview-overflow-btn):not(.ville-input-group-eye-btn):not(.ville-breadcrumbs-link):not(.ville-lightbox-close):not(.ville-lightbox-arrow):not(.ville-lightbox-dot):not(.ville-datechooser-day):not(.ville-pagination-btn):not(.ville-stepper-trigger):not(.ville-segmented-item):not(.ville-spotlight-close):not(.ville-spotlight-clear):not(.ville-spotlight-action):not(.ville-toast-close):not(.ville-toast-action):not(.ville-tag-remove):not(.ville-search-clear):not(.ville-burger)) {
   color: var(--text-color);
   background-color: var(--interactive-normal);
   box-shadow: var(--input-shadow);
 }
 
 @media (hover: hover) {
-  button:not(.clickable-icon):not(.menu-item):hover:not([disabled]):not([aria-disabled="true"]) {
+  button:where(:not(.clickable-icon):not(.menu-item):not(.ville-menu-item):not(.ville-anchor):not(.ville-navlink):not(.ville-tabview-button):not(.ville-tabview-scroll-btn):not(.ville-tabview-overflow-btn):not(.ville-input-group-eye-btn):not(.ville-breadcrumbs-link):not(.ville-lightbox-close):not(.ville-lightbox-arrow):not(.ville-lightbox-dot):not(.ville-datechooser-day):not(.ville-pagination-btn):not(.ville-stepper-trigger):not(.ville-segmented-item):not(.ville-spotlight-close):not(.ville-spotlight-clear):not(.ville-spotlight-action):not(.ville-toast-close):not(.ville-toast-action):not(.ville-tag-remove):not(.ville-search-clear):not(.ville-burger)):hover:not([disabled]):not([aria-disabled="true"]) {
     background-color: var(--interactive-hover);
     box-shadow: var(--input-shadow-hover);
   }
+}
+
+.ville-anchor {
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  color: var(--text-accent);
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+  cursor: var(--cursor-link);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.ville-anchor:hover {
+  color: var(--text-accent-hover);
+  text-decoration: underline;
 }
 
 button:focus-visible {
@@ -98,10 +118,20 @@ button.clickable-icon {
 }
 
 @media (hover: hover) {
-  button.clickable-icon:hover:not([disabled]) {
+  button.clickable-icon:hover:not([disabled]):not([aria-disabled="true"]) {
     background-color: var(--background-modifier-hover);
     color: var(--text-normal);
+    box-shadow: none;
   }
+}
+
+button.clickable-icon.is-active,
+button.clickable-icon[data-active="true"],
+button.clickable-icon[aria-pressed="true"] {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 500;
+  box-shadow: none;
 }
 
 button.mod-full-width {
@@ -109,8 +139,8 @@ button.mod-full-width {
 }
 
 /* --- 2. Semantic <input>, <select>, <textarea>, <label> & <fieldset> --- */
-input[type="text"],
-input[type="password"],
+input[type="text"]:not(.ville-pin-cell),
+input[type="password"]:not(.ville-pin-cell),
 input[type="email"],
 input[type="search"],
 input[type="number"],
@@ -134,6 +164,22 @@ textarea {
   transition:
     border-color var(--anim-duration-superfast) ease-in-out,
     box-shadow var(--anim-duration-superfast) ease-in-out;
+}
+
+input.ville-pin-cell {
+  width: 2.65rem;
+  height: 2.95rem;
+  padding: 0;
+  flex: 0 0 auto;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-modifier-form-field);
+  color: var(--text-normal);
+  font-family: var(--ville-font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
 }
 
 input:hover:not([disabled]),
@@ -191,14 +237,26 @@ fieldset.ville-obsidian-fieldset > legend {
 }
 
 .menu-item.ville-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--size-4-2);
+  width: 100%;
+  border: 0;
   background: transparent;
   box-shadow: none;
   border-radius: var(--radius-s);
   padding: var(--size-2-2) var(--size-4-2);
   height: 28px;
+  font-family: inherit;
   font-size: var(--font-ui-small);
+  font-weight: 400;
   color: var(--text-normal);
-  justify-content: flex-start;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
@@ -311,4 +369,223 @@ fieldset.ville-obsidian-fieldset > legend {
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-m);
   padding: var(--size-4-4);
+}
+
+/* --- 6. Desktop Workspace TabView (Curved-Foot Active Tab + Floating Hover Pill) --- */
+html[data-ville-theme="graphite"] .ville-tabview-bar-shell,
+html[data-ville-theme="obsidian"] .ville-tabview-bar-shell {
+  width: 100%;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-bottom: 0;
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  box-shadow: inset 0 -1px 0 0 var(--background-modifier-border);
+}
+
+html[data-ville-theme="graphite"] .ville-tabview-bar,
+html[data-ville-theme="obsidian"] .ville-tabview-bar {
+  width: 100%;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 8px 0 8px;
+  background-color: var(--background-secondary);
+  box-shadow: inset 0 -1px 0 0 var(--background-modifier-border);
+}
+
+html[data-ville-theme="graphite"] .ville-tabview-scroll-btn,
+html[data-ville-theme="obsidian"] .ville-tabview-scroll-btn {
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  html[data-ville-theme="graphite"] .ville-tabview-scroll-btn:hover,
+  html[data-ville-theme="obsidian"] .ville-tabview-scroll-btn:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+  }
+}
+
+html[data-ville-theme="graphite"] .ville-tabview-button,
+html[data-ville-theme="obsidian"] .ville-tabview-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 30px;
+  margin-bottom: 5px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+@media (hover: hover) {
+  html[data-ville-theme="graphite"] .ville-tabview-button:hover:not([data-active="true"]):not([disabled]),
+  html[data-ville-theme="obsidian"] .ville-tabview-button:hover:not([data-active="true"]):not([disabled]) {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+  }
+}
+
+html[data-ville-theme="graphite"] .ville-tabview-button[data-active="true"],
+html[data-ville-theme="obsidian"] .ville-tabview-button[data-active="true"] {
+  height: 35px;
+  margin-bottom: 0;
+  padding: 0 12px 4px 12px;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  font-weight: 500;
+  border: 1px solid var(--background-modifier-border);
+  border-bottom-color: var(--background-primary);
+  border-radius: 8px 8px 0 0;
+  z-index: 2;
+}
+
+html[data-ville-theme="graphite"] .ville-tabview-button[data-active="true"]::before,
+html[data-ville-theme="obsidian"] .ville-tabview-button[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: -8px;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent 6.75px,
+    var(--background-modifier-border) 7px,
+    var(--background-modifier-border) 7.95px,
+    var(--background-primary) 8.2px
+  );
+}
+
+html[data-ville-theme="graphite"] .ville-tabview-button[data-active="true"]::after,
+html[data-ville-theme="obsidian"] .ville-tabview-button[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -8px;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent 6.75px,
+    var(--background-modifier-border) 7px,
+    var(--background-modifier-border) 7.95px,
+    var(--background-primary) 8.2px
+  );
+}
+
+/* --- 7. Subtle ToolBar Surface & Buttons --- */
+html[data-ville-theme="graphite"] .ville-toolbar,
+html[data-ville-theme="obsidian"] .ville-toolbar {
+  background-color: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* --- 8. Filesystem Breadcrumbs (Subtle Path Buttons + "/" Separator) --- */
+html[data-ville-theme="graphite"] .ville-breadcrumbs-list,
+html[data-ville-theme="obsidian"] .ville-breadcrumbs-list {
+  gap: 0.25rem;
+  font-size: var(--font-ui-small);
+  font-weight: 400;
+}
+
+html[data-ville-theme="graphite"] .ville-breadcrumbs-item,
+html[data-ville-theme="obsidian"] .ville-breadcrumbs-item {
+  gap: 0.25rem;
+}
+
+html[data-ville-theme="graphite"] .ville-breadcrumbs-link,
+html[data-ville-theme="obsidian"] .ville-breadcrumbs-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+@media (hover: hover) {
+  html[data-ville-theme="graphite"] .ville-breadcrumbs-link:hover,
+  html[data-ville-theme="obsidian"] .ville-breadcrumbs-link:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+  }
+}
+
+html[data-ville-theme="graphite"] .ville-breadcrumbs-separator,
+html[data-ville-theme="obsidian"] .ville-breadcrumbs-separator {
+  font-size: 0;
+  line-height: 1;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+html[data-ville-theme="graphite"] .ville-breadcrumbs-separator::after,
+html[data-ville-theme="obsidian"] .ville-breadcrumbs-separator::after {
+  content: "/";
+  font-size: var(--font-ui-small);
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+html[data-ville-theme="graphite"] .ville-breadcrumbs-current,
+html[data-ville-theme="obsidian"] .ville-breadcrumbs-current {
+  padding: 2px 4px;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+}
+
+/* --- 9. Drawer & Sheet Light/Dark Surfaces --- */
+html[data-ville-theme="graphite"] dialog.ville-drawer,
+html[data-ville-theme="obsidian"] dialog.ville-drawer,
+html[data-ville-theme="graphite"] dialog.ville-sheet,
+html[data-ville-theme="obsidian"] dialog.ville-sheet {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border-color: var(--background-modifier-border);
+  box-shadow: var(--shadow-l);
+}
+
+html[data-ville-theme="graphite"] .ville-drawer-header,
+html[data-ville-theme="obsidian"] .ville-drawer-header {
+  border-bottom-color: var(--background-modifier-border);
+}
+
+html[data-ville-theme="graphite"] .ville-drawer-footer,
+html[data-ville-theme="obsidian"] .ville-drawer-footer {
+  background-color: var(--background-secondary);
+  border-top-color: var(--background-modifier-border);
+}
+
+html[data-ville-theme="graphite"] .ville-drawer-title,
+html[data-ville-theme="obsidian"] .ville-drawer-title {
+  color: var(--text-normal);
+}
+
+html[data-ville-theme="graphite"] .ville-drawer-subtitle,
+html[data-ville-theme="obsidian"] .ville-drawer-subtitle {
+  color: var(--text-muted);
 }

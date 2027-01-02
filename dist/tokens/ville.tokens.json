@@ -1,12 +1,12 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Ville UI v1.0.2 — W3C DTCG Design Tokens for the \"ville\" theme (Tier 1 First-Party MIT).",
+  "$description": "Ville UI v1.0.3 — W3C DTCG Design Tokens for the \"ville\" theme (Tier 1 First-Party MIT).",
   "$extensions": {
     "com.villesoftware.villeui": {
       "theme": "ville",
       "tier": "core",
       "cssImport": "@villeui/core/themes/ville.css",
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   },
   "light": {

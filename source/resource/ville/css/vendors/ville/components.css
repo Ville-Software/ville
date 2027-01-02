@@ -8,7 +8,7 @@
  *    for buttons, text fields, and inputs
  *  - Elevation-first surfaces (`--surface-shadow`, `--field-shadow`, `--overlay-shadow` in
  *    light mode; zero shadow + crisp border/inset edge in dark mode)
- *  - Tactile `transform: scale(0.97)` button press physics & `--ease-out-fluid` transitions
+ *  - Tactile `scale: 0.97` button press physics & `--ease-out-fluid` transitions
  *  - Full semantic button variant hierarchy (`primary`/`filled`, `secondary`/`default`,
  *    `tertiary`/`light`, `outline`, `ghost`/`subtle`, `danger`/`destructive`, `danger-soft`)
  */
@@ -121,6 +121,7 @@ body {
   outline: none;
   transform-origin: center;
   transition:
+    scale 250ms var(--ease-out-fluid),
     transform 250ms var(--ease-out-fluid),
     background-color 150ms var(--ease-smooth),
     color 150ms var(--ease-smooth),
@@ -129,10 +130,10 @@ body {
     opacity 150ms var(--ease-smooth);
 }
 
-/* Tactile Active Press (`transform: scale(0.97)`) */
+/* Tactile Active Press (`scale: 0.97` — individual transform preserves any layout `transform`) */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-reduce-motion="true"]) .ville-btn:active:not([disabled]):not([aria-disabled="true"]) {
-    transform: scale(0.97);
+    scale: 0.97;
   }
 }
 
@@ -430,18 +431,18 @@ body {
 
 /* ScrollShadow edge fade masks when TabBar overflows */
 .ville-tabview-bar[data-scroll-shadow="left"] {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 100%);
 }
 
 .ville-tabview-bar[data-scroll-shadow="right"] {
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2.25rem), transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2.25rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
 }
 
 .ville-tabview-bar[data-scroll-shadow="both"] {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 calc(100% - 2.25rem), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 calc(100% - 2.25rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
 }
 
 .ville-tabview-bar[data-scroll-shadow="top"] {

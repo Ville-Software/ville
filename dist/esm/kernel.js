@@ -1,6 +1,6 @@
-/* @villeui/core/kernel v1.0.2 — Idempotent Tree-Shakeable ESM Kernel */
+/* @villeui/core/kernel v1.0.3 — Idempotent Tree-Shakeable ESM Kernel */
 if (!globalThis.ville || !globalThis.ville.Class) {
-/* @villeui/core/kernel v1.0.2 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
+/* @villeui/core/kernel v1.0.3 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
   var g = typeof globalThis !== "undefined" ? globalThis : window;
   g.qx = g.qx || {};
@@ -2172,7 +2172,28 @@ if (!globalThis.ville || !globalThis.ville.Class) {
 
         const ownResult =
           typeof entry.style === "function" ? entry.style(states, baseResult) || {} : {};
-        return Object.assign({}, baseResult, ownResult);
+        const merged = Object.assign({}, baseResult, ownResult);
+        if (baseResult.cssStates && ownResult.cssStates) {
+          const baseCs = baseResult.cssStates;
+          const ownCs = ownResult.cssStates;
+          const mergedCs = Object.assign({}, baseCs, ownCs);
+          if (baseCs["set-attributes"] && ownCs["set-attributes"]) {
+            mergedCs["set-attributes"] = Object.assign(
+              {},
+              baseCs["set-attributes"],
+              ownCs["set-attributes"]
+            );
+          }
+          if (baseCs["set-styles"] && ownCs["set-styles"]) {
+            mergedCs["set-styles"] = Object.assign(
+              {},
+              baseCs["set-styles"],
+              ownCs["set-styles"]
+            );
+          }
+          merged.cssStates = mergedCs;
+        }
+        return merged;
       }
     }
   });
@@ -2384,7 +2405,7 @@ if (!globalThis.ville || !globalThis.ville.Class) {
     members: {
       toUri(id) {
         if (!id || typeof id !== "string") return id;
-        if (/^(https?:|data:|blob:|\/)/.test(id)) return id;
+        if (/^(https?:|data:|blob:|\/|\.\.?\/)/.test(id)) return id;
         const libs = globalScope.qx?.$$libraries;
         const data = globalScope.qx?.$$resources?.[id];
         const libNs = Array.isArray(data) && data[3] ? data[3] : id.split("/")[0];

@@ -72,7 +72,7 @@
 
 .ville-menu-item[data-open="true"],
 .ville-menu-item[data-selected="true"] {
-  background-color: var(--default, var(--accent-soft, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.14)))));
+  background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent-soft, rgba(128, 128, 128, 0.14)))))))));
 }
 
 .ville-menu-item-shortcut,

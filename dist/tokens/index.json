@@ -1,6 +1,6 @@
 {
   "format": "W3C-DTCG",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "themes": [
     {
       "theme": "ville",
@@ -41,8 +41,8 @@
       "theme": "mantine",
       "tier": "compat",
       "file": "tokens/mantine.tokens.json",
-      "lightTokens": 379,
-      "darkTokens": 144
+      "lightTokens": 388,
+      "darkTokens": 153
     },
     {
       "theme": "shadcn",
@@ -55,8 +55,8 @@
       "theme": "graphite",
       "tier": "compat",
       "file": "tokens/graphite.tokens.json",
-      "lightTokens": 95,
-      "darkTokens": 42
+      "lightTokens": 109,
+      "darkTokens": 56
     }
   ]
 }

@@ -391,6 +391,13 @@ html[data-ville-theme="carbon"] .sixman-header-navlink.ville-navlink {
   border-block-end: 3px solid transparent;
 }
 
+@media (hover: hover) {
+  html[data-ville-theme="carbon"] .ville-navlink:hover:not([disabled]):not([aria-disabled="true"]):not([data-active="true"]) {
+    background-color: var(--cds-layer-hover-01);
+    color: var(--cds-text-primary);
+  }
+}
+
 html[data-ville-theme="carbon"] .ville-navlink[data-active="true"] {
   background-color: var(--cds-layer-selected-01) !important;
   color: var(--cds-text-primary) !important;
@@ -606,6 +613,8 @@ html[data-ville-theme="carbon"] dialog.ville-window {
 }
 
 .ville-breadcrumbs-link:hover {
+  color: var(--cds-link-primary-hover);
+  background-color: transparent;
   text-decoration: underline;
 }
 
@@ -629,6 +638,7 @@ html[data-ville-theme="carbon"] .ville-disclosure,
 html[data-ville-theme="carbon"] .ville-drawer,
 html[data-ville-theme="carbon"] .ville-sheet,
 html[data-ville-theme="carbon"] .ville-toast-card,
+html[data-ville-theme="carbon"] .ville-table-colmenu-popover,
 html[data-ville-theme="carbon"] .ville-popover,
 html[data-ville-theme="carbon"] .ville-tooltip,
 html[data-ville-theme="carbon"] .ville-datechooser,
@@ -678,10 +688,29 @@ html[data-ville-theme="carbon"] .ville-disclosure {
 }
 
 html[data-ville-theme="carbon"] .ville-toast-card {
-  border-inline-start: 3px solid var(--cds-interactive);
+  border-inline-start: 3px solid var(--cds-border-strong-01);
   background-color: var(--cds-layer-01);
   color: var(--cds-text-primary);
   box-shadow: var(--cds-shadow);
+}
+
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="accent"],
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="info"],
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="loading"] {
+  border-inline-start-color: var(--cds-support-info, var(--cds-interactive));
+}
+
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="success"] {
+  border-inline-start-color: var(--cds-support-success);
+}
+
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="warning"] {
+  border-inline-start-color: var(--cds-support-warning);
+}
+
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="danger"],
+html[data-ville-theme="carbon"] .ville-toast-card[data-variant="error"] {
+  border-inline-start-color: var(--cds-support-error);
 }
 
 html[data-ville-theme="carbon"] .ville-dataview-item:hover,
@@ -691,7 +720,6 @@ html[data-ville-theme="carbon"] .ville-simplelist-item:hover {
 
 html[data-ville-theme="carbon"] .ville-dataview-item[aria-selected="true"] {
   background-color: var(--cds-layer-selected-01);
-  border-inline-start: 3px solid var(--cds-interactive);
 }
 
 html[data-ville-theme="carbon"] progress.ville-progressbar {

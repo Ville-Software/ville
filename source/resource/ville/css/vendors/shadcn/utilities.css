@@ -306,3 +306,43 @@ body {
   color: var(--foreground);
   text-decoration: underline;
 }
+
+/* --- shadcn/ui Canonical Breadcrumbs (`BreadcrumbList`, `BreadcrumbLink`, `BreadcrumbPage`) --- */
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-list {
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-item {
+  gap: 0.625rem;
+}
+
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-link {
+  padding: 0;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  background: transparent;
+  transition: color 150ms ease;
+}
+
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-link:hover {
+  color: var(--foreground);
+  background-color: transparent;
+}
+
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-separator {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+html[data-ville-theme="shadcn"] .ville-breadcrumbs-current {
+  color: var(--foreground);
+  font-weight: 400;
+}

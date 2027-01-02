@@ -337,6 +337,13 @@ html[data-ville-theme="mui"] .wtx-range-card:hover {
  * 4. MATERIAL UI TABS (`.MuiTab-root`), NAVLINKS, MENUS & DIALOGS
  * ========================================================================== */
 
+@media (hover: hover) {
+  html[data-ville-theme="mui"] .ville-navlink:hover:not([disabled]):not([aria-disabled="true"]):not([data-active="true"]) {
+    background-color: var(--mui-palette-action-hover);
+    color: var(--mui-palette-text-primary);
+  }
+}
+
 html[data-ville-theme="mui"] .ville-navlink[data-active="true"] {
   background-color: var(--mui-palette-action-selected) !important;
   color: var(--mui-palette-primary-main) !important;
@@ -519,6 +526,7 @@ html[data-ville-theme="mui"] dialog.ville-window {
 
 .ville-breadcrumbs-link:hover {
   color: var(--mui-palette-primary-main);
+  background-color: transparent;
   text-decoration: underline;
 }
 

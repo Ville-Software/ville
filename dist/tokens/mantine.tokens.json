@@ -1,12 +1,12 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Ville UI v1.0.2 — W3C DTCG Design Tokens for the \"mantine\" theme (Tier 2 Ecosystem Compatibility).",
+  "$description": "Ville UI v1.0.3 — W3C DTCG Design Tokens for the \"mantine\" theme (Tier 2 Ecosystem Compatibility).",
   "$extensions": {
     "com.villesoftware.villeui": {
       "theme": "mantine",
       "tier": "compat",
       "cssImport": "@villeui/core/themes/compat/mantine.css",
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   },
   "light": {
@@ -345,6 +345,69 @@
       "$value": "var(--mantine-color-white)",
       "$extensions": {
         "com.villesoftware.cssVar": "--primary-foreground"
+      },
+      "$type": "color"
+    },
+    "background": {
+      "$value": "var(--mantine-color-gray-0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--background"
+      },
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "var(--mantine-color-white)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--surface"
+      },
+      "$type": "color"
+    },
+    "surface-secondary": {
+      "$value": "var(--mantine-color-gray-0)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--surface-secondary"
+      },
+      "$type": "color"
+    },
+    "overlay": {
+      "$value": "var(--mantine-color-white)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--overlay"
+      },
+      "$type": "color"
+    },
+    "foreground": {
+      "$value": "var(--mantine-color-text)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--foreground"
+      },
+      "$type": "color"
+    },
+    "muted": {
+      "$value": "var(--mantine-color-dimmed)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted"
+      },
+      "$type": "color"
+    },
+    "muted-foreground": {
+      "$value": "var(--mantine-color-dimmed)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted-foreground"
+      },
+      "$type": "color"
+    },
+    "border": {
+      "$value": "var(--mantine-color-default-border)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--border"
+      },
+      "$type": "color"
+    },
+    "input": {
+      "$value": "var(--mantine-color-default-border)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--input"
       },
       "$type": "color"
     },
@@ -2802,6 +2865,69 @@
       "$value": "var(--mantine-color-white)",
       "$extensions": {
         "com.villesoftware.cssVar": "--primary-foreground"
+      },
+      "$type": "color"
+    },
+    "background": {
+      "$value": "var(--mantine-color-dark-8)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--background"
+      },
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "var(--mantine-color-dark-7)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--surface"
+      },
+      "$type": "color"
+    },
+    "surface-secondary": {
+      "$value": "var(--mantine-color-dark-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--surface-secondary"
+      },
+      "$type": "color"
+    },
+    "overlay": {
+      "$value": "var(--mantine-color-dark-6)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--overlay"
+      },
+      "$type": "color"
+    },
+    "foreground": {
+      "$value": "var(--mantine-color-text)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--foreground"
+      },
+      "$type": "color"
+    },
+    "muted": {
+      "$value": "var(--mantine-color-dimmed)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted"
+      },
+      "$type": "color"
+    },
+    "muted-foreground": {
+      "$value": "var(--mantine-color-dimmed)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--muted-foreground"
+      },
+      "$type": "color"
+    },
+    "border": {
+      "$value": "var(--mantine-color-default-border)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--border"
+      },
+      "$type": "color"
+    },
+    "input": {
+      "$value": "var(--mantine-color-default-border)",
+      "$extensions": {
+        "com.villesoftware.cssVar": "--input"
       },
       "$type": "color"
     },

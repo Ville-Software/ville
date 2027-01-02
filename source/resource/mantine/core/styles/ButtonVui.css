@@ -166,9 +166,9 @@
 
 .m_77c9d27d:where([data-variant='outline']) {
   --button-bg: transparent;
-  --button-hover: var(--mantine-primary-color-light-hover);
-  --button-color: var(--mantine-primary-color-filled);
-  --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-primary-color-filled);
+  --button-hover: var(--villeui-color-outline-hover, rgba(34, 139, 230, 0.06));
+  --button-color: var(--villeui-color-outline, var(--mantine-primary-color-filled));
+  --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--villeui-color-outline, var(--mantine-primary-color-filled));
 }
 
 .m_77c9d27d:where([data-variant='subtle']) {

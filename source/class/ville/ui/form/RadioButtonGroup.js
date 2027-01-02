@@ -71,21 +71,42 @@ ville.Class.define("ville.ui.form.RadioButtonGroup", {
       return this.getName() || this.__groupName;
     },
 
-    // Override Box#add to register radio buttons and synchronize their shared `name`
+    // Override Box#add to support both `add(child, layoutOptions)` and variadic `add(r1, r2, r3)`
     add(child, options) {
-      this.base(arguments, child, options);
-      if (child && !this.__items.includes(child)) {
-        this.__items.push(child);
-        if (typeof child.setName === "function") {
-          child.setName(this.getEffectiveGroupName());
+      const registerRadio = (item) => {
+        if (item && !this.__items.includes(item)) {
+          this.__items.push(item);
+          if (typeof item.setName === "function") {
+            item.setName(this.getEffectiveGroupName());
+          }
+          if (typeof item.setGroup === "function") {
+            item.setGroup(this);
+          }
+          if (typeof item.getValue === "function" && item.getValue()) {
+            this.__selectItem(item);
+          }
         }
-        if (typeof child.setGroup === "function") {
-          child.setGroup(this);
+      };
+
+      const isVariadicWidgets =
+        arguments.length > 2 ||
+        (arguments.length === 2 &&
+          options &&
+          typeof options.getContentElement === "function");
+
+      if (isVariadicWidgets) {
+        for (let i = 0; i < arguments.length; i++) {
+          const item = arguments[i];
+          if (item && typeof item.getContentElement === "function") {
+            this.base(arguments, item);
+            registerRadio(item);
+          }
         }
-        if (typeof child.getValue === "function" && child.getValue()) {
-          this.__selectItem(child);
-        }
+        return this;
       }
+
+      this.base(arguments, child, options);
+      registerRadio(child);
       return this;
     },
 

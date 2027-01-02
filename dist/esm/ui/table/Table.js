@@ -699,6 +699,11 @@ ville.Class.define("ville.ui.table.Table", {
         const pop = document.createElement("div");
         pop.className = "ville-table-colmenu-popover";
         pop.setAttribute("popover", "auto");
+        pop.addEventListener("toggle", (evt) => {
+          if (evt && evt.newState === "closed") {
+            this._detachColumnMenuTracking();
+          }
+        });
         document.body.appendChild(pop);
         this.__colMenuPopoverEl = pop;
       }
@@ -715,14 +720,147 @@ ville.Class.define("ville.ui.table.Table", {
         ? this.__colMenuBtn.getContentElement().getDomElement()
         : null;
       if (btnDom) {
-        const r = btnDom.getBoundingClientRect();
-        pop.style.top = `${Math.round(r.bottom + 6)}px`;
-        pop.style.left = `${Math.max(12, Math.round(r.right - 235))}px`;
+        this._positionColumnMenuPopover(pop, btnDom);
       }
 
       if (typeof pop.showPopover === "function") {
         pop.showPopover();
       }
+
+      if (btnDom) {
+        this._attachColumnMenuTracking(pop, btnDom);
+      }
+    },
+
+    /**
+     * Positions the column visibility popover anchored to `btnDom`, using CSS Anchor
+     * Positioning when available and falling back to clamped viewport coordinates.
+     *
+     * @param {HTMLElement} pop
+     * @param {HTMLElement} btnDom
+     * @private
+     */
+    _positionColumnMenuPopover(pop, btnDom) {
+      const supportsAnchor =
+        typeof CSS !== "undefined" &&
+        typeof CSS.supports === "function" &&
+        CSS.supports("anchor-name", "--ville-a") &&
+        CSS.supports("position-area", "block-end span-inline-start");
+
+      if (supportsAnchor) {
+        const hash =
+          typeof this.toHashCode === "function"
+            ? this.toHashCode()
+            : this.$$hash || "tbl";
+        const anchorName = `--ville-table-colmenu-${hash}`;
+        btnDom.style.setProperty("anchor-name", anchorName);
+        pop.style.setProperty("position-anchor", anchorName);
+        pop.style.inset = "auto";
+        pop.style.top = "";
+        pop.style.left = "";
+        pop.style.right = "";
+        pop.style.bottom = "";
+        pop.style.margin = "6px 0 0 0";
+        pop.style.setProperty("position-area", "block-end span-inline-start");
+        pop.style.setProperty("position-try-fallbacks", "flip-block, flip-inline");
+        return;
+      }
+
+      const r = btnDom.getBoundingClientRect();
+      const popWidth = pop.offsetWidth || 232;
+      const popHeight = Math.min(pop.offsetHeight || 280, 320);
+      const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+      const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+
+      let left = Math.round(r.right - popWidth);
+      left = Math.max(12, Math.min(left, vw - popWidth - 12));
+
+      let top = Math.round(r.bottom + 6);
+      if (top + popHeight > vh - 12 && r.top - popHeight - 6 >= 12) {
+        top = Math.round(r.top - popHeight - 6);
+      }
+
+      pop.style.inset = "auto";
+      pop.style.right = "";
+      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`;
+    },
+
+    /**
+     * Attaches passive capture scroll/resize listeners while the column popover is open
+     * so fallback positioning tracks scrolling containers and the popover auto-hides if
+     * the trigger button scrolls out of its clipping viewport.
+     *
+     * @param {HTMLElement} pop
+     * @param {HTMLElement} btnDom
+     * @private
+     */
+    _attachColumnMenuTracking(pop, btnDom) {
+      this._detachColumnMenuTracking();
+      if (typeof window === "undefined") return;
+
+      const findClipBounds = (el) => {
+        let top = 0;
+        let bottom = window.innerHeight;
+        let left = 0;
+        let right = window.innerWidth;
+        let parent = el.parentElement;
+        while (parent && parent !== document.body && parent !== document.documentElement) {
+          const cs = window.getComputedStyle(parent);
+          const ov = `${cs.overflowY} ${cs.overflowX}`;
+          if (/(auto|scroll|clip|hidden)/.test(ov)) {
+            const pr = parent.getBoundingClientRect();
+            top = Math.max(top, pr.top);
+            bottom = Math.min(bottom, pr.bottom);
+            left = Math.max(left, pr.left);
+            right = Math.min(right, pr.right);
+          }
+          parent = parent.parentElement;
+        }
+        return { top, bottom, left, right };
+      };
+
+      const onViewportChange = (evt) => {
+        if (!pop.isConnected || !pop.matches || !pop.matches(":popover-open")) {
+          this._detachColumnMenuTracking();
+          return;
+        }
+        if (evt && evt.target && (evt.target === pop || pop.contains(evt.target))) {
+          return;
+        }
+        const r = btnDom.getBoundingClientRect();
+        const clip = findClipBounds(btnDom);
+        const outOfView =
+          r.bottom <= clip.top ||
+          r.top >= clip.bottom ||
+          r.right <= clip.left ||
+          r.left >= clip.right;
+
+        if (outOfView) {
+          if (typeof pop.hidePopover === "function") {
+            pop.hidePopover();
+          }
+          return;
+        }
+        this._positionColumnMenuPopover(pop, btnDom);
+      };
+
+      this.__colMenuTrackHandler = onViewportChange;
+      window.addEventListener("scroll", onViewportChange, { capture: true, passive: true });
+      window.addEventListener("resize", onViewportChange, { passive: true });
+    },
+
+    /**
+     * Removes any active scroll/resize tracking listeners for the column menu popover.
+     *
+     * @private
+     */
+    _detachColumnMenuTracking() {
+      if (this.__colMenuTrackHandler && typeof window !== "undefined") {
+        window.removeEventListener("scroll", this.__colMenuTrackHandler, true);
+        window.removeEventListener("resize", this.__colMenuTrackHandler);
+      }
+      this.__colMenuTrackHandler = null;
     },
 
     _populateColumnMenuDom(pop, model) {
@@ -1881,6 +2019,7 @@ ville.Class.define("ville.ui.table.Table", {
   },
 
   destruct() {
+    this._detachColumnMenuTracking();
     if (this.__colMenuPopoverEl && this.__colMenuPopoverEl.isConnected) {
       this.__colMenuPopoverEl.remove();
       this.__colMenuPopoverEl = null;

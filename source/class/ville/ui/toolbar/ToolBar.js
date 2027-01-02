@@ -8,7 +8,9 @@ ville.Class.define("ville.ui.toolbar.ToolBar", {
   extend: ville.ui.core.Box,
 
   construct() {
-    this.base(arguments, new ville.ui.layout.HBox());
+    const layout = new ville.ui.layout.HBox(4);
+    layout.setAlignY("middle");
+    this.base(arguments, layout);
 
     this.setAttribute("role", "toolbar");
     this.setAlignY("middle");

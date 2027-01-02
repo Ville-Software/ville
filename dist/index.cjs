@@ -1,6 +1,6 @@
-/* @villeui/core v1.0.2 — 261 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
+/* @villeui/core v1.0.3 — 261 Pure Path B Classes (0 qx.* files, Zero-Transpile ES2025) */
 
-/* @villeui/core/kernel v1.0.2 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
+/* @villeui/core/kernel v1.0.3 — Zero-qx.* ES2025 OOP & Reactive-Property Kernel */
 (function () {
   var g = typeof globalThis !== "undefined" ? globalThis : window;
   g.qx = g.qx || {};
@@ -2172,7 +2172,28 @@
 
         const ownResult =
           typeof entry.style === "function" ? entry.style(states, baseResult) || {} : {};
-        return Object.assign({}, baseResult, ownResult);
+        const merged = Object.assign({}, baseResult, ownResult);
+        if (baseResult.cssStates && ownResult.cssStates) {
+          const baseCs = baseResult.cssStates;
+          const ownCs = ownResult.cssStates;
+          const mergedCs = Object.assign({}, baseCs, ownCs);
+          if (baseCs["set-attributes"] && ownCs["set-attributes"]) {
+            mergedCs["set-attributes"] = Object.assign(
+              {},
+              baseCs["set-attributes"],
+              ownCs["set-attributes"]
+            );
+          }
+          if (baseCs["set-styles"] && ownCs["set-styles"]) {
+            mergedCs["set-styles"] = Object.assign(
+              {},
+              baseCs["set-styles"],
+              ownCs["set-styles"]
+            );
+          }
+          merged.cssStates = mergedCs;
+        }
+        return merged;
       }
     }
   });
@@ -2384,7 +2405,7 @@
     members: {
       toUri(id) {
         if (!id || typeof id !== "string") return id;
-        if (/^(https?:|data:|blob:|\/)/.test(id)) return id;
+        if (/^(https?:|data:|blob:|\/|\.\.?\/)/.test(id)) return id;
         const libs = globalScope.qx?.$$libraries;
         const data = globalScope.qx?.$$resources?.[id];
         const libNs = Array.isArray(data) && data[3] ? data[3] : id.split("/")[0];
@@ -4212,9 +4233,28 @@ ville.Class.define("ville.core.Router", {
       }
       const rawPathname =
         (window.location && window.location.pathname) || "/";
-      return rawPathname
+      const clean = rawPathname
         .replace(/\/index\.html$/i, "")
         .replace(/\/+$/, "");
+
+      if (!clean) {
+        return "";
+      }
+
+      // If the page loaded directly on a registered SPA route (e.g. browser refresh
+      // on `/welcome`, `/admin`, or `/app/ranges/davis-mountains`), strip the matched
+      // route suffix so `<base href>` stays anchored to the true app mount root.
+      if (this.__routes && this.__routes.length > 0) {
+        const segs = clean.split("/").filter(Boolean);
+        for (let i = 0; i < segs.length; i++) {
+          const suffix = "/" + segs.slice(i).join("/");
+          if (this._matchRoute(suffix)) {
+            return i === 0 ? "" : "/" + segs.slice(0, i).join("/");
+          }
+        }
+      }
+
+      return clean;
     },
 
     /**
@@ -7542,16 +7582,27 @@ ville.Class.define("ville.data.DuckDBService", {
         let sourceTag = "Local";
 
         // 1. Check if local @duckdb/duckdb-wasm bundle exists in resource/villeuiapp/js/
+        //    (skipped cleanly when `ville.duckdb.source === "cdn"` so static hosts emit 0 probe 404s)
+        const duckdbSource =
+          typeof ville !== "undefined" &&
+          ville.core &&
+          ville.core.Environment &&
+          typeof ville.core.Environment.get === "function"
+            ? ville.core.Environment.get("ville.duckdb.source") || "hybrid"
+            : "hybrid";
+
         let hasLocalBundle = false;
-        try {
-          const probe = await fetch(localMjsUrl, { method: "HEAD" });
-          hasLocalBundle = Boolean(
-            probe &&
-              probe.ok &&
-              !(probe.headers.get("content-type") || "").includes("text/html")
-          );
-        } catch (_) {
-          hasLocalBundle = false;
+        if (duckdbSource !== "cdn") {
+          try {
+            const probe = await fetch(localMjsUrl, { method: "HEAD" });
+            hasLocalBundle = Boolean(
+              probe &&
+                probe.ok &&
+                !(probe.headers.get("content-type") || "").includes("text/html")
+            );
+          } catch (_) {
+            hasLocalBundle = false;
+          }
         }
 
         if (hasLocalBundle) {
@@ -7596,8 +7647,12 @@ ville.Class.define("ville.data.DuckDBService", {
         if (sourceTag === "Local") {
           worker = new Worker(ville.core.TrustedTypes.createScriptURL(bundle.mainWorker));
         } else {
+          const workerPrelude =
+            `const __origLog = console.log.bind(console);\n` +
+            `console.log = (...args) => { if (typeof args[0] === "string" && args[0].startsWith("Buffering missing file:")) return; __origLog(...args); };\n` +
+            `importScripts(${JSON.stringify(bundle.mainWorker)});`;
           const workerBlobUrl = URL.createObjectURL(
-            new Blob([`importScripts("${bundle.mainWorker}");`], {
+            new Blob([workerPrelude], {
               type: "text/javascript"
             })
           );
@@ -17198,16 +17253,40 @@ ville.Theme.define("ville.theme.fluent.Appearance", {
 
     /* --- Typography & Navigation --- */
     "typography-title": {
-      style() {
+      style(states) {
+        let rampClass = "fui-Headline";
+        if (states["order-1"]) rampClass = "fui-Title1";
+        else if (states["order-2"]) rampClass = "fui-Title3";
+        else if (states["order-3"]) rampClass = "fui-Headline";
+        else if (states["order-4"]) rampClass = "fui-Subheadline";
+        else if (states["order-5"]) rampClass = "fui-Body1Strong";
+        else if (states["order-6"]) rampClass = "fui-Caption1Strong";
         return {
-          cssUtilityClass: "fui-Title3 ville-title"
+          cssUtilityClass: `${rampClass} ville-title`
         };
       }
     },
     "typography-text": {
-      style() {
+      style(states) {
+        const setStyles = {};
+        if (states["size-xs"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase200)";
+          setStyles["--text-lh"] = "var(--lineHeightBase200)";
+        } else if (states["size-sm"] || states["size-md"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase300)";
+          setStyles["--text-lh"] = "var(--lineHeightBase300)";
+        } else if (states["size-lg"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase400)";
+          setStyles["--text-lh"] = "var(--lineHeightBase400)";
+        } else if (states["size-xl"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase500)";
+          setStyles["--text-lh"] = "var(--lineHeightBase500)";
+        }
         return {
-          cssUtilityClass: "fui-Text ville-text"
+          cssUtilityClass: "fui-Text ville-text",
+          cssStates: {
+            "set-styles": setStyles
+          }
         };
       }
     },
@@ -18300,7 +18379,15 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     paper: {
       style() {
         return {
-          cssUtilityClass: `m_1b7284a3${ville.core.Environment.get("ville.debug") ? ' mantine-Paper-root' : ''}`
+          cssUtilityClass: `m_1b7284a3${ville.core.Environment.get("ville.debug") ? ' mantine-Paper-root' : ''}`,
+          cssStates: {
+            "set-attributes": {
+              "data-with-border": "true"
+            },
+            "set-styles": {
+              "--paper-shadow": "var(--mantine-shadow-xs)"
+            }
+          }
         };
       }
     },
@@ -18444,9 +18531,29 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     },
 
     "typography-title": {
-      style() {
+      style(states) {
+        let order = null;
+        for (let i = 1; i <= 6; i++) {
+          if (states["order-" + i]) {
+            order = i;
+            break;
+          }
+        }
         return {
-          cssUtilityClass: `m_8a5d1357${ville.core.Environment.get("ville.debug") ? ' mantine-Title-root' : ''}`
+          cssUtilityClass: `m_8a5d1357${ville.core.Environment.get("ville.debug") ? " mantine-Title-root" : ""}`,
+          cssStates: {
+            "set-styles": order
+              ? {
+                  "--title-fz": `var(--mantine-h${order}-font-size)`,
+                  "--title-lh": `var(--mantine-h${order}-line-height)`,
+                  "--title-fw": `var(--mantine-h${order}-font-weight)`
+                }
+              : {
+                  "--title-fz": "var(--mantine-font-size-md)",
+                  "--title-lh": "1.3",
+                  "--title-fw": "600"
+                }
+          }
         };
       }
     },
@@ -19563,11 +19670,17 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
       SPLIT BUTTON
     ---------------------------------------------------------------------------
     */
-    splitbutton: {},
+    splitbutton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-splitbutton ville-hgroup"
+        };
+      }
+    },
 
-    "splitbutton/button": "atom",
+    "splitbutton/button": "button",
 
-    "splitbutton/arrow": {},
+    "splitbutton/arrow": "menubutton",
 
     /*
     ---------------------------------------------------------------------------
@@ -19652,13 +19765,13 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     "datechooser/next-year-button-tooltip": "tooltip",
     "datechooser/next-month-button-tooltip": "tooltip",
 
-    "datechooser/last-year-button": "datechooser/button",
-    "datechooser/last-month-button": "datechooser/button",
-    "datechooser/next-year-button": "datechooser/button",
-    "datechooser/next-month-button": "datechooser/button",
+    "datechooser/last-year-button": "button",
+    "datechooser/last-month-button": "actionicon",
+    "datechooser/next-year-button": "button",
+    "datechooser/next-month-button": "actionicon",
     "datechooser/button/icon": {},
 
-    "datechooser/button": {},
+    "datechooser/button": "actionicon",
 
     "datechooser/month-year-label": {},
 
@@ -19868,12 +19981,20 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     },
     burger: {
       style(states) {
+        const setStyles = {};
+        for (const sz of ["xs", "sm", "md", "lg", "xl"]) {
+          if (states["size-" + sz]) {
+            setStyles["--burger-size"] = `var(--burger-size-${sz})`;
+            break;
+          }
+        }
         return {
-          cssUtilityClass: "ville-burger",
+          cssUtilityClass: `m_fea6bf1a${ville.core.Environment.get("ville.debug") ? " mantine-Burger-root" : ""} ville-burger`,
           cssStates: {
             "set-attributes": {
               "data-opened": states.opened ? "true" : null
-            }
+            },
+            "set-styles": setStyles
           }
         };
       }
@@ -19950,7 +20071,18 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
         };
       }
     },
-    "selectbox/button": "button",
+    "selectbox/button": {
+      include: "button",
+      style() {
+        return {
+          cssStates: {
+            "set-attributes": {
+              "data-variant": "default"
+            }
+          }
+        };
+      }
+    },
     "selectbox/popup": "popup",
     "selectbox/list": {
       style() {
@@ -20288,6 +20420,166 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-spotlight"
+        };
+      }
+    },
+    "input-group": {
+      style(states) {
+        const attrs = {};
+        if (states.invalid) attrs["data-invalid"] = "true";
+        if (states.disabled) attrs["data-disabled"] = "true";
+        for (const stateName in states) {
+          if (stateName.startsWith("variant-")) {
+            attrs["data-variant"] = stateName.slice(8);
+            break;
+          }
+        }
+        return {
+          cssUtilityClass: "ville-input-group",
+          cssStates: {
+            "set-attributes": attrs
+          }
+        };
+      }
+    },
+    "appshell-navbar": {
+      style() {
+        return {
+          cssUtilityClass: "ville-appshell-navbar"
+        };
+      }
+    },
+    "appshell-aside": {
+      style() {
+        return {
+          cssUtilityClass: "ville-appshell-aside"
+        };
+      }
+    },
+    "appshell-footer": {
+      style() {
+        return {
+          cssUtilityClass: "ville-appshell-footer"
+        };
+      }
+    },
+    breadcrumbs: {
+      style() {
+        return {
+          cssUtilityClass: "ville-breadcrumbs"
+        };
+      }
+    },
+    typography: {
+      style() {
+        return {
+          cssUtilityClass: "ville-typography"
+        };
+      }
+    },
+    "pin-input": {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-pin-input",
+          cssStates: {
+            "set-attributes": {
+              "data-invalid": states.invalid ? "true" : null,
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    fileupload: {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-file-upload",
+          cssStates: {
+            "set-attributes": {
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    tag: {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-tag",
+          cssStates: {
+            "set-attributes": {
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    "checked-selectbox": {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-checked-selectbox",
+          cssStates: {
+            "set-attributes": {
+              "data-disabled": states.disabled ? "true" : null,
+              "data-invalid": states.invalid ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    "checked-selectbox/button": "selectbox/button",
+    "checked-selectbox/popup": "popup",
+    "checked-selectbox/list": "checked-list",
+    "checked-list": {
+      style() {
+        return {
+          cssUtilityClass: "ville-checkedlist ville-dataview-list"
+        };
+      }
+    },
+    disclosure: {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-disclosure",
+          cssStates: {
+            "set-attributes": {
+              "data-expanded": states.expanded ? "true" : null,
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    accordion: {
+      style() {
+        return {
+          cssUtilityClass: "ville-accordion"
+        };
+      }
+    },
+    drawer: {
+      style() {
+        return {
+          cssUtilityClass: "ville-drawer"
+        };
+      }
+    },
+    "drawer/header": "hgroup",
+    "drawer/title": "typography-title",
+    "drawer/close-button": "actionicon",
+    "drawer/body": "vstack",
+    "drawer/footer": "hgroup",
+    sheet: {
+      style() {
+        return {
+          cssUtilityClass: "ville-drawer ville-sheet"
+        };
+      }
+    },
+    notification: {
+      style() {
+        return {
+          cssUtilityClass: "ville-toast-stack"
         };
       }
     },
@@ -22124,14 +22416,13 @@ ville.Theme.define("ville.theme.obsidian.Appearance", {
     },
     "tabview-page": "widget",
     "tabview-page/button": {
-      include: "button",
       style(states) {
         return {
-          cssUtilityClass: "ville-obsidian-button ville-tabview-button",
+          cssUtilityClass: "ville-tabview-button",
           cssStates: {
-            "set-classes": states.checked ? ["mod-cta"] : [],
             "set-attributes": {
-              "data-active": states.checked ? "true" : null
+              "data-active": states.checked ? "true" : null,
+              "data-disabled": states.disabled ? "true" : null
             }
           }
         };
@@ -22148,7 +22439,23 @@ ville.Theme.define("ville.theme.obsidian.Appearance", {
     "toolbar/part/container": "hgroup",
     "toolbar/part/handle": "widget",
     "toolbar-separator": "divider",
-    "toolbar-button": "button",
+    "toolbar-button": {
+      include: "button",
+      style(states) {
+        const classes = ["clickable-icon"];
+        if (states.disabled) classes.push("is-disabled");
+        if (states.checked) classes.push("is-active");
+        return {
+          cssStates: {
+            "set-classes": classes,
+            "set-attributes": {
+              "data-variant": "subtle",
+              "data-active": states.checked ? "true" : null
+            }
+          }
+        };
+      }
+    },
     "toolbar-menubutton": "menubutton",
     "toolbar-splitbutton": "button",
     menubar: "toolbar",
@@ -46042,21 +46349,42 @@ ville.Class.define("ville.ui.form.RadioButtonGroup", {
       return this.getName() || this.__groupName;
     },
 
-    // Override Box#add to register radio buttons and synchronize their shared `name`
+    // Override Box#add to support both `add(child, layoutOptions)` and variadic `add(r1, r2, r3)`
     add(child, options) {
-      this.base(arguments, child, options);
-      if (child && !this.__items.includes(child)) {
-        this.__items.push(child);
-        if (typeof child.setName === "function") {
-          child.setName(this.getEffectiveGroupName());
+      const registerRadio = (item) => {
+        if (item && !this.__items.includes(item)) {
+          this.__items.push(item);
+          if (typeof item.setName === "function") {
+            item.setName(this.getEffectiveGroupName());
+          }
+          if (typeof item.setGroup === "function") {
+            item.setGroup(this);
+          }
+          if (typeof item.getValue === "function" && item.getValue()) {
+            this.__selectItem(item);
+          }
         }
-        if (typeof child.setGroup === "function") {
-          child.setGroup(this);
+      };
+
+      const isVariadicWidgets =
+        arguments.length > 2 ||
+        (arguments.length === 2 &&
+          options &&
+          typeof options.getContentElement === "function");
+
+      if (isVariadicWidgets) {
+        for (let i = 0; i < arguments.length; i++) {
+          const item = arguments[i];
+          if (item && typeof item.getContentElement === "function") {
+            this.base(arguments, item);
+            registerRadio(item);
+          }
         }
-        if (typeof child.getValue === "function" && child.getValue()) {
-          this.__selectItem(child);
-        }
+        return this;
       }
+
+      this.base(arguments, child, options);
+      registerRadio(child);
       return this;
     },
 
@@ -64849,6 +65177,11 @@ ville.Class.define("ville.ui.table.Table", {
         const pop = document.createElement("div");
         pop.className = "ville-table-colmenu-popover";
         pop.setAttribute("popover", "auto");
+        pop.addEventListener("toggle", (evt) => {
+          if (evt && evt.newState === "closed") {
+            this._detachColumnMenuTracking();
+          }
+        });
         document.body.appendChild(pop);
         this.__colMenuPopoverEl = pop;
       }
@@ -64865,14 +65198,147 @@ ville.Class.define("ville.ui.table.Table", {
         ? this.__colMenuBtn.getContentElement().getDomElement()
         : null;
       if (btnDom) {
-        const r = btnDom.getBoundingClientRect();
-        pop.style.top = `${Math.round(r.bottom + 6)}px`;
-        pop.style.left = `${Math.max(12, Math.round(r.right - 235))}px`;
+        this._positionColumnMenuPopover(pop, btnDom);
       }
 
       if (typeof pop.showPopover === "function") {
         pop.showPopover();
       }
+
+      if (btnDom) {
+        this._attachColumnMenuTracking(pop, btnDom);
+      }
+    },
+
+    /**
+     * Positions the column visibility popover anchored to `btnDom`, using CSS Anchor
+     * Positioning when available and falling back to clamped viewport coordinates.
+     *
+     * @param {HTMLElement} pop
+     * @param {HTMLElement} btnDom
+     * @private
+     */
+    _positionColumnMenuPopover(pop, btnDom) {
+      const supportsAnchor =
+        typeof CSS !== "undefined" &&
+        typeof CSS.supports === "function" &&
+        CSS.supports("anchor-name", "--ville-a") &&
+        CSS.supports("position-area", "block-end span-inline-start");
+
+      if (supportsAnchor) {
+        const hash =
+          typeof this.toHashCode === "function"
+            ? this.toHashCode()
+            : this.$$hash || "tbl";
+        const anchorName = `--ville-table-colmenu-${hash}`;
+        btnDom.style.setProperty("anchor-name", anchorName);
+        pop.style.setProperty("position-anchor", anchorName);
+        pop.style.inset = "auto";
+        pop.style.top = "";
+        pop.style.left = "";
+        pop.style.right = "";
+        pop.style.bottom = "";
+        pop.style.margin = "6px 0 0 0";
+        pop.style.setProperty("position-area", "block-end span-inline-start");
+        pop.style.setProperty("position-try-fallbacks", "flip-block, flip-inline");
+        return;
+      }
+
+      const r = btnDom.getBoundingClientRect();
+      const popWidth = pop.offsetWidth || 232;
+      const popHeight = Math.min(pop.offsetHeight || 280, 320);
+      const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+      const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+
+      let left = Math.round(r.right - popWidth);
+      left = Math.max(12, Math.min(left, vw - popWidth - 12));
+
+      let top = Math.round(r.bottom + 6);
+      if (top + popHeight > vh - 12 && r.top - popHeight - 6 >= 12) {
+        top = Math.round(r.top - popHeight - 6);
+      }
+
+      pop.style.inset = "auto";
+      pop.style.right = "";
+      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`;
+    },
+
+    /**
+     * Attaches passive capture scroll/resize listeners while the column popover is open
+     * so fallback positioning tracks scrolling containers and the popover auto-hides if
+     * the trigger button scrolls out of its clipping viewport.
+     *
+     * @param {HTMLElement} pop
+     * @param {HTMLElement} btnDom
+     * @private
+     */
+    _attachColumnMenuTracking(pop, btnDom) {
+      this._detachColumnMenuTracking();
+      if (typeof window === "undefined") return;
+
+      const findClipBounds = (el) => {
+        let top = 0;
+        let bottom = window.innerHeight;
+        let left = 0;
+        let right = window.innerWidth;
+        let parent = el.parentElement;
+        while (parent && parent !== document.body && parent !== document.documentElement) {
+          const cs = window.getComputedStyle(parent);
+          const ov = `${cs.overflowY} ${cs.overflowX}`;
+          if (/(auto|scroll|clip|hidden)/.test(ov)) {
+            const pr = parent.getBoundingClientRect();
+            top = Math.max(top, pr.top);
+            bottom = Math.min(bottom, pr.bottom);
+            left = Math.max(left, pr.left);
+            right = Math.min(right, pr.right);
+          }
+          parent = parent.parentElement;
+        }
+        return { top, bottom, left, right };
+      };
+
+      const onViewportChange = (evt) => {
+        if (!pop.isConnected || !pop.matches || !pop.matches(":popover-open")) {
+          this._detachColumnMenuTracking();
+          return;
+        }
+        if (evt && evt.target && (evt.target === pop || pop.contains(evt.target))) {
+          return;
+        }
+        const r = btnDom.getBoundingClientRect();
+        const clip = findClipBounds(btnDom);
+        const outOfView =
+          r.bottom <= clip.top ||
+          r.top >= clip.bottom ||
+          r.right <= clip.left ||
+          r.left >= clip.right;
+
+        if (outOfView) {
+          if (typeof pop.hidePopover === "function") {
+            pop.hidePopover();
+          }
+          return;
+        }
+        this._positionColumnMenuPopover(pop, btnDom);
+      };
+
+      this.__colMenuTrackHandler = onViewportChange;
+      window.addEventListener("scroll", onViewportChange, { capture: true, passive: true });
+      window.addEventListener("resize", onViewportChange, { passive: true });
+    },
+
+    /**
+     * Removes any active scroll/resize tracking listeners for the column menu popover.
+     *
+     * @private
+     */
+    _detachColumnMenuTracking() {
+      if (this.__colMenuTrackHandler && typeof window !== "undefined") {
+        window.removeEventListener("scroll", this.__colMenuTrackHandler, true);
+        window.removeEventListener("resize", this.__colMenuTrackHandler);
+      }
+      this.__colMenuTrackHandler = null;
     },
 
     _populateColumnMenuDom(pop, model) {
@@ -66031,6 +66497,7 @@ ville.Class.define("ville.ui.table.Table", {
   },
 
   destruct() {
+    this._detachColumnMenuTracking();
     if (this.__colMenuPopoverEl && this.__colMenuPopoverEl.isConnected) {
       this.__colMenuPopoverEl.remove();
       this.__colMenuPopoverEl = null;
@@ -67715,7 +68182,9 @@ ville.Class.define("ville.ui.toolbar.ToolBar", {
   extend: ville.ui.core.Box,
 
   construct() {
-    this.base(arguments, new ville.ui.layout.HBox());
+    const layout = new ville.ui.layout.HBox(4);
+    layout.setAlignY("middle");
+    this.base(arguments, layout);
 
     this.setAttribute("role", "toolbar");
     this.setAlignY("middle");

@@ -29,6 +29,7 @@ body {
 .ui-AppShell,
 .ville-appshell {
   display: grid;
+  width: 100%;
   min-height: 100dvh;
   background-color: var(--clean-bg);
   color: var(--clean-text);
@@ -121,9 +122,21 @@ body {
 
 .ui-Link,
 .ville-anchor {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  font-family: var(--clean-font-sans);
+  font-size: 0.875rem;
   color: var(--clean-primary);
   text-decoration: none;
   font-weight: 600;
+  cursor: pointer;
+  text-underline-offset: 3px;
 }
 .ui-Link:hover,
 .ville-anchor:hover {
@@ -355,8 +368,10 @@ html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--su
 
 .ui-InputGroup,
 .ville-input-group {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: 100%;
+  box-sizing: border-box;
   border: 1px solid var(--clean-border);
   border-radius: var(--clean-radius);
   background-color: var(--clean-surface);
@@ -370,6 +385,9 @@ html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--su
 }
 .ui-InputGroup .ui-Input,
 .ui-InputGroup .ville-input {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
   border: none;
   box-shadow: none;
   background: transparent;
@@ -856,16 +874,21 @@ html[data-clean-variant="raised"] .ui-Button:not(.ui-TabItem):not(.ui-Button--su
 }
 .ui-MenuItem:hover,
 .ville-menu-item:hover,
-.ui-SelectionItem:hover,
-.ville-dataview-item:hover {
+.ui-SelectionItem:hover:not([data-selected="true"]),
+.ville-dataview-item:hover:not([data-selected="true"]) {
   background-color: var(--clean-surface-hover);
   color: var(--clean-text-strong);
 }
 .ui-SelectionItem[data-selected="true"],
 .ville-dataview-item[data-selected="true"] {
   background-color: var(--clean-primary-soft);
-  color: var(--clean-primary);
+  color: var(--clean-primary-ink);
   font-weight: 700;
+}
+.ui-SelectionItem[data-selected="true"]:hover:not([data-disabled="true"]),
+.ville-dataview-item[data-selected="true"]:hover:not([data-disabled="true"]) {
+  background-color: var(--villeui-color-light-hover);
+  color: var(--clean-primary-ink);
 }
 
 .ui-MenuDivider,
@@ -998,7 +1021,6 @@ dialog.ville-drawer {
   background-color: var(--clean-primary-soft);
   color: var(--clean-primary-ink);
   font-weight: 700;
-  box-shadow: inset 3px 0 0 0 var(--clean-primary);
 }
 
 /* Accordion & Disclosure */
@@ -1037,14 +1059,15 @@ dialog.ville-drawer {
   text-decoration: none;
   font-weight: 600;
 }
-.ui-NavItem:hover,
-.ville-navlink:hover {
+.ui-NavItem:hover:not([data-active="true"]),
+.ville-navlink:hover:not([disabled]):not([aria-disabled="true"]):not([data-active="true"]) {
   background-color: var(--clean-surface-hover);
+  color: var(--clean-text-strong);
 }
 .ui-NavItem[data-active="true"],
 .ville-navlink[data-active="true"] {
   background-color: var(--clean-primary-soft);
-  color: var(--clean-primary);
+  color: var(--clean-primary-ink);
   font-weight: 700;
 }
 
@@ -1056,6 +1079,21 @@ dialog.ville-drawer {
   gap: 0.4rem;
   font-size: 0.85rem;
   color: var(--clean-text-muted);
+}
+.ui-Breadcrumb .ville-breadcrumbs-link,
+.ville-breadcrumbs .ville-breadcrumbs-link {
+  color: var(--clean-primary-ink);
+  background-color: transparent;
+}
+.ui-Breadcrumb .ville-breadcrumbs-link:hover,
+.ville-breadcrumbs .ville-breadcrumbs-link:hover {
+  color: var(--clean-primary-hover);
+  background-color: transparent;
+  text-decoration: underline;
+}
+.ui-Breadcrumb .ville-breadcrumbs-current,
+.ville-breadcrumbs .ville-breadcrumbs-current {
+  color: var(--clean-text-strong);
 }
 
 /* Calendar / DateChooser */

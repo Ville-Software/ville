@@ -186,7 +186,15 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     paper: {
       style() {
         return {
-          cssUtilityClass: `m_1b7284a3${ville.core.Environment.get("ville.debug") ? ' mantine-Paper-root' : ''}`
+          cssUtilityClass: `m_1b7284a3${ville.core.Environment.get("ville.debug") ? ' mantine-Paper-root' : ''}`,
+          cssStates: {
+            "set-attributes": {
+              "data-with-border": "true"
+            },
+            "set-styles": {
+              "--paper-shadow": "var(--mantine-shadow-xs)"
+            }
+          }
         };
       }
     },
@@ -330,9 +338,29 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     },
 
     "typography-title": {
-      style() {
+      style(states) {
+        let order = null;
+        for (let i = 1; i <= 6; i++) {
+          if (states["order-" + i]) {
+            order = i;
+            break;
+          }
+        }
         return {
-          cssUtilityClass: `m_8a5d1357${ville.core.Environment.get("ville.debug") ? ' mantine-Title-root' : ''}`
+          cssUtilityClass: `m_8a5d1357${ville.core.Environment.get("ville.debug") ? " mantine-Title-root" : ""}`,
+          cssStates: {
+            "set-styles": order
+              ? {
+                  "--title-fz": `var(--mantine-h${order}-font-size)`,
+                  "--title-lh": `var(--mantine-h${order}-line-height)`,
+                  "--title-fw": `var(--mantine-h${order}-font-weight)`
+                }
+              : {
+                  "--title-fz": "var(--mantine-font-size-md)",
+                  "--title-lh": "1.3",
+                  "--title-fw": "600"
+                }
+          }
         };
       }
     },
@@ -1449,11 +1477,17 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
       SPLIT BUTTON
     ---------------------------------------------------------------------------
     */
-    splitbutton: {},
+    splitbutton: {
+      style() {
+        return {
+          cssUtilityClass: "ville-splitbutton ville-hgroup"
+        };
+      }
+    },
 
-    "splitbutton/button": "atom",
+    "splitbutton/button": "button",
 
-    "splitbutton/arrow": {},
+    "splitbutton/arrow": "menubutton",
 
     /*
     ---------------------------------------------------------------------------
@@ -1538,13 +1572,13 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     "datechooser/next-year-button-tooltip": "tooltip",
     "datechooser/next-month-button-tooltip": "tooltip",
 
-    "datechooser/last-year-button": "datechooser/button",
-    "datechooser/last-month-button": "datechooser/button",
-    "datechooser/next-year-button": "datechooser/button",
-    "datechooser/next-month-button": "datechooser/button",
+    "datechooser/last-year-button": "button",
+    "datechooser/last-month-button": "actionicon",
+    "datechooser/next-year-button": "button",
+    "datechooser/next-month-button": "actionicon",
     "datechooser/button/icon": {},
 
-    "datechooser/button": {},
+    "datechooser/button": "actionicon",
 
     "datechooser/month-year-label": {},
 
@@ -1754,12 +1788,20 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
     },
     burger: {
       style(states) {
+        const setStyles = {};
+        for (const sz of ["xs", "sm", "md", "lg", "xl"]) {
+          if (states["size-" + sz]) {
+            setStyles["--burger-size"] = `var(--burger-size-${sz})`;
+            break;
+          }
+        }
         return {
-          cssUtilityClass: "ville-burger",
+          cssUtilityClass: `m_fea6bf1a${ville.core.Environment.get("ville.debug") ? " mantine-Burger-root" : ""} ville-burger`,
           cssStates: {
             "set-attributes": {
               "data-opened": states.opened ? "true" : null
-            }
+            },
+            "set-styles": setStyles
           }
         };
       }
@@ -1836,7 +1878,18 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
         };
       }
     },
-    "selectbox/button": "button",
+    "selectbox/button": {
+      include: "button",
+      style() {
+        return {
+          cssStates: {
+            "set-attributes": {
+              "data-variant": "default"
+            }
+          }
+        };
+      }
+    },
     "selectbox/popup": "popup",
     "selectbox/list": {
       style() {
@@ -2174,6 +2227,166 @@ ville.Theme.define("ville.theme.mantine.Appearance", {
       style() {
         return {
           cssUtilityClass: "ville-modal ville-spotlight"
+        };
+      }
+    },
+    "input-group": {
+      style(states) {
+        const attrs = {};
+        if (states.invalid) attrs["data-invalid"] = "true";
+        if (states.disabled) attrs["data-disabled"] = "true";
+        for (const stateName in states) {
+          if (stateName.startsWith("variant-")) {
+            attrs["data-variant"] = stateName.slice(8);
+            break;
+          }
+        }
+        return {
+          cssUtilityClass: "ville-input-group",
+          cssStates: {
+            "set-attributes": attrs
+          }
+        };
+      }
+    },
+    "appshell-navbar": {
+      style() {
+        return {
+          cssUtilityClass: "ville-appshell-navbar"
+        };
+      }
+    },
+    "appshell-aside": {
+      style() {
+        return {
+          cssUtilityClass: "ville-appshell-aside"
+        };
+      }
+    },
+    "appshell-footer": {
+      style() {
+        return {
+          cssUtilityClass: "ville-appshell-footer"
+        };
+      }
+    },
+    breadcrumbs: {
+      style() {
+        return {
+          cssUtilityClass: "ville-breadcrumbs"
+        };
+      }
+    },
+    typography: {
+      style() {
+        return {
+          cssUtilityClass: "ville-typography"
+        };
+      }
+    },
+    "pin-input": {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-pin-input",
+          cssStates: {
+            "set-attributes": {
+              "data-invalid": states.invalid ? "true" : null,
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    fileupload: {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-file-upload",
+          cssStates: {
+            "set-attributes": {
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    tag: {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-tag",
+          cssStates: {
+            "set-attributes": {
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    "checked-selectbox": {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-checked-selectbox",
+          cssStates: {
+            "set-attributes": {
+              "data-disabled": states.disabled ? "true" : null,
+              "data-invalid": states.invalid ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    "checked-selectbox/button": "selectbox/button",
+    "checked-selectbox/popup": "popup",
+    "checked-selectbox/list": "checked-list",
+    "checked-list": {
+      style() {
+        return {
+          cssUtilityClass: "ville-checkedlist ville-dataview-list"
+        };
+      }
+    },
+    disclosure: {
+      style(states) {
+        return {
+          cssUtilityClass: "ville-disclosure",
+          cssStates: {
+            "set-attributes": {
+              "data-expanded": states.expanded ? "true" : null,
+              "data-disabled": states.disabled ? "true" : null
+            }
+          }
+        };
+      }
+    },
+    accordion: {
+      style() {
+        return {
+          cssUtilityClass: "ville-accordion"
+        };
+      }
+    },
+    drawer: {
+      style() {
+        return {
+          cssUtilityClass: "ville-drawer"
+        };
+      }
+    },
+    "drawer/header": "hgroup",
+    "drawer/title": "typography-title",
+    "drawer/close-button": "actionicon",
+    "drawer/body": "vstack",
+    "drawer/footer": "hgroup",
+    sheet: {
+      style() {
+        return {
+          cssUtilityClass: "ville-drawer ville-sheet"
+        };
+      }
+    },
+    notification: {
+      style() {
+        return {
+          cssUtilityClass: "ville-toast-stack"
         };
       }
     },

@@ -217,16 +217,40 @@ ville.Theme.define("ville.theme.fluent.Appearance", {
 
     /* --- Typography & Navigation --- */
     "typography-title": {
-      style() {
+      style(states) {
+        let rampClass = "fui-Headline";
+        if (states["order-1"]) rampClass = "fui-Title1";
+        else if (states["order-2"]) rampClass = "fui-Title3";
+        else if (states["order-3"]) rampClass = "fui-Headline";
+        else if (states["order-4"]) rampClass = "fui-Subheadline";
+        else if (states["order-5"]) rampClass = "fui-Body1Strong";
+        else if (states["order-6"]) rampClass = "fui-Caption1Strong";
         return {
-          cssUtilityClass: "fui-Title3 ville-title"
+          cssUtilityClass: `${rampClass} ville-title`
         };
       }
     },
     "typography-text": {
-      style() {
+      style(states) {
+        const setStyles = {};
+        if (states["size-xs"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase200)";
+          setStyles["--text-lh"] = "var(--lineHeightBase200)";
+        } else if (states["size-sm"] || states["size-md"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase300)";
+          setStyles["--text-lh"] = "var(--lineHeightBase300)";
+        } else if (states["size-lg"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase400)";
+          setStyles["--text-lh"] = "var(--lineHeightBase400)";
+        } else if (states["size-xl"]) {
+          setStyles["--text-fz"] = "var(--fontSizeBase500)";
+          setStyles["--text-lh"] = "var(--lineHeightBase500)";
+        }
         return {
-          cssUtilityClass: "fui-Text ville-text"
+          cssUtilityClass: "fui-Text ville-text",
+          cssStates: {
+            "set-styles": setStyles
+          }
         };
       }
     },

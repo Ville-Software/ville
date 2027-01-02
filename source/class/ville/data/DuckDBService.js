@@ -136,16 +136,27 @@ ville.Class.define("ville.data.DuckDBService", {
         let sourceTag = "Local";
 
         // 1. Check if local @duckdb/duckdb-wasm bundle exists in resource/villeuiapp/js/
+        //    (skipped cleanly when `ville.duckdb.source === "cdn"` so static hosts emit 0 probe 404s)
+        const duckdbSource =
+          typeof ville !== "undefined" &&
+          ville.core &&
+          ville.core.Environment &&
+          typeof ville.core.Environment.get === "function"
+            ? ville.core.Environment.get("ville.duckdb.source") || "hybrid"
+            : "hybrid";
+
         let hasLocalBundle = false;
-        try {
-          const probe = await fetch(localMjsUrl, { method: "HEAD" });
-          hasLocalBundle = Boolean(
-            probe &&
-              probe.ok &&
-              !(probe.headers.get("content-type") || "").includes("text/html")
-          );
-        } catch (_) {
-          hasLocalBundle = false;
+        if (duckdbSource !== "cdn") {
+          try {
+            const probe = await fetch(localMjsUrl, { method: "HEAD" });
+            hasLocalBundle = Boolean(
+              probe &&
+                probe.ok &&
+                !(probe.headers.get("content-type") || "").includes("text/html")
+            );
+          } catch (_) {
+            hasLocalBundle = false;
+          }
         }
 
         if (hasLocalBundle) {
@@ -190,8 +201,12 @@ ville.Class.define("ville.data.DuckDBService", {
         if (sourceTag === "Local") {
           worker = new Worker(ville.core.TrustedTypes.createScriptURL(bundle.mainWorker));
         } else {
+          const workerPrelude =
+            `const __origLog = console.log.bind(console);\n` +
+            `console.log = (...args) => { if (typeof args[0] === "string" && args[0].startsWith("Buffering missing file:")) return; __origLog(...args); };\n` +
+            `importScripts(${JSON.stringify(bundle.mainWorker)});`;
           const workerBlobUrl = URL.createObjectURL(
-            new Blob([`importScripts("${bundle.mainWorker}");`], {
+            new Blob([workerPrelude], {
               type: "text/javascript"
             })
           );

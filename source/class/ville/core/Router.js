@@ -498,9 +498,28 @@ ville.Class.define("ville.core.Router", {
       }
       const rawPathname =
         (window.location && window.location.pathname) || "/";
-      return rawPathname
+      const clean = rawPathname
         .replace(/\/index\.html$/i, "")
         .replace(/\/+$/, "");
+
+      if (!clean) {
+        return "";
+      }
+
+      // If the page loaded directly on a registered SPA route (e.g. browser refresh
+      // on `/welcome`, `/admin`, or `/app/ranges/davis-mountains`), strip the matched
+      // route suffix so `<base href>` stays anchored to the true app mount root.
+      if (this.__routes && this.__routes.length > 0) {
+        const segs = clean.split("/").filter(Boolean);
+        for (let i = 0; i < segs.length; i++) {
+          const suffix = "/" + segs.slice(i).join("/");
+          if (this._matchRoute(suffix)) {
+            return i === 0 ? "" : "/" + segs.slice(0, i).join("/");
+          }
+        }
+      }
+
+      return clean;
     },
 
     /**

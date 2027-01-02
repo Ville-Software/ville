@@ -62,11 +62,6 @@ dialog.ville-modal::backdrop {
   backdrop-filter: blur(var(--ville-backdrop-blur, 2px));
 }
 
-/* Prevent scrollbar width reflow when modal <dialog> opens/closes in the top layer */
-html {
-  scrollbar-gutter: stable;
-}
-
 /* --- Shared Tier A1 Interactive Controls Mechanics --- */
 
 /* Burger 3-bar icon toggle */
@@ -233,8 +228,8 @@ html {
 
 @media (hover: hover) {
   .ville-navlink:hover:not([disabled]):not([aria-disabled="true"]):not([data-active="true"]) {
-    background-color: var(--colorSubtleBackgroundHover, var(--wtx-bg-hover, var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.12))))));
-    color: var(--colorNeutralForeground1, var(--wtx-text-primary, var(--foreground, inherit)));
+    background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.12)))))))));
+    color: var(--colorNeutralForeground1, var(--foreground, inherit));
   }
 }
 
@@ -274,25 +269,25 @@ html {
   padding: 0.1rem 0.25rem;
   border-radius: 0.3rem;
   font: inherit;
-  color: var(--colorNeutralForeground2, var(--wtx-text-secondary, var(--muted, #a1a1aa)));
+  color: var(--colorNeutralForeground2, var(--muted-foreground, var(--mantine-color-dimmed, var(--text-muted, var(--muted, #71717a)))));
   text-decoration: none;
   cursor: pointer;
   transition: color 120ms ease, background-color 120ms ease;
 }
 
 .ville-breadcrumbs-link:hover {
-  color: var(--colorNeutralForeground1, var(--wtx-text-primary, var(--foreground, inherit)));
-  background-color: var(--colorSubtleBackgroundHover, var(--wtx-bg-hover, rgba(128, 128, 128, 0.1)));
+  color: var(--colorNeutralForeground1, var(--foreground, inherit));
+  background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.1)))))));
 }
 
 .ville-breadcrumbs-separator {
-  color: var(--colorNeutralForeground3, var(--wtx-text-muted, var(--muted, #71717a)));
+  color: var(--colorNeutralForeground3, var(--muted-foreground, var(--mantine-color-dimmed, var(--text-muted, var(--muted, #71717a)))));
   user-select: none;
   font-size: 0.8rem;
 }
 
 .ville-breadcrumbs-current {
-  color: var(--colorNeutralForeground1, var(--wtx-text-primary, var(--foreground, inherit)));
+  color: var(--colorNeutralForeground1, var(--foreground, inherit));
   font-weight: 600;
 }
 
@@ -371,18 +366,26 @@ html {
 }
 
 @media (hover: hover) {
-  .ville-dataview-item:hover:not([data-disabled="true"]) {
-    background-color: var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.12))));
+  .ville-dataview-item:hover:not([data-disabled="true"]):not([data-selected="true"]) {
+    background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.12)))))))));
   }
 }
 
-.ville-dataview-item[data-highlighted="true"] {
-  background-color: var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.16))));
+.ville-dataview-item[data-highlighted="true"]:not([data-selected="true"]) {
+  background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.16)))))))));
 }
 
 .ville-dataview-item[data-selected="true"] {
-  background-color: var(--accent, var(--background-modifier-hover, var(--mantine-primary-color-light, var(--villeui-color-light, #40c05726))));
+  background-color: var(--villeui-color-light, var(--mantine-primary-color-light, rgba(64, 192, 87, 0.15)));
+  color: var(--villeui-color-light-color, inherit);
   font-weight: 600;
+}
+
+@media (hover: hover) {
+  .ville-dataview-item[data-selected="true"]:hover:not([data-disabled="true"]) {
+    background-color: var(--villeui-color-light-hover, var(--villeui-color-light, rgba(64, 192, 87, 0.22)));
+    color: var(--villeui-color-light-color, inherit);
+  }
 }
 
 .ville-dataview-item[data-disabled="true"] {
@@ -434,8 +437,8 @@ html {
 .ville-combobox[data-button-position="inside-end"] > button {
   position: absolute;
   inset-inline-end: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
+  inset-block: 0;
+  margin-block: auto !important;
   width: 1.75rem !important;
   min-width: 1.75rem !important;
   height: 1.75rem !important;
@@ -458,8 +461,8 @@ html {
 .ville-combobox[data-button-position="inside-start"] > button {
   position: absolute;
   inset-inline-start: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
+  inset-block: 0;
+  margin-block: auto !important;
   width: 1.75rem !important;
   min-width: 1.75rem !important;
   height: 1.75rem !important;
@@ -586,8 +589,8 @@ meter.ville-meter::-moz-meter-bar {
 .ville-datefield[data-button-position="inside-end"] > button {
   position: absolute;
   inset-inline-end: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
+  inset-block: 0;
+  margin-block: auto !important;
   width: 1.75rem !important;
   min-width: 1.75rem !important;
   height: 1.75rem !important;
@@ -609,8 +612,8 @@ meter.ville-meter::-moz-meter-bar {
 .ville-datefield[data-button-position="inside-start"] > button {
   position: absolute;
   inset-inline-start: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
+  inset-block: 0;
+  margin-block: auto !important;
   width: 1.75rem !important;
   min-width: 1.75rem !important;
   height: 1.75rem !important;
@@ -742,7 +745,7 @@ meter.ville-meter::-moz-meter-bar {
   font-weight: 600;
 }
 
-.ville-datechooser-day:hover:not([disabled]) {
+.ville-datechooser-day:hover:not([disabled]):not([data-selected="true"]) {
   background-color: var(--accent-soft, var(--villeui-color-light, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.14))))) !important;
 }
 
@@ -756,6 +759,13 @@ meter.ville-meter::-moz-meter-bar {
   color: var(--primary-foreground, var(--text-on-accent, var(--mantine-color-white, #ffffff))) !important;
   font-weight: 600;
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .ville-datechooser-day[data-selected="true"]:hover:not([disabled]) {
+    background-color: var(--villeui-color-filled-hover, var(--primary, var(--interactive-accent, var(--mantine-primary-color-filled-hover, #2b8a3e)))) !important;
+    color: var(--primary-foreground, var(--text-on-accent, var(--mantine-color-white, #ffffff))) !important;
+  }
 }
 
 .ville-datechooser-day[disabled] {
@@ -848,18 +858,18 @@ meter.ville-meter::-moz-meter-bar {
 
 /* Universal ScrollShadow edge fade masks when TabBar overflows (scroll mode) */
 .ville-tabview-bar[data-scroll-shadow="left"] {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 100%);
 }
 
 .ville-tabview-bar[data-scroll-shadow="right"] {
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2.25rem), transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2.25rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
 }
 
 .ville-tabview-bar[data-scroll-shadow="both"] {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 calc(100% - 2.25rem), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 2.25rem, #000 calc(100% - 2.25rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 1.75rem, #000 3.25rem, #000 calc(100% - 3.25rem), transparent calc(100% - 1.75rem), transparent 100%);
 }
 
 .ville-tabview-bar[data-scroll-shadow="top"] {
@@ -936,7 +946,7 @@ meter.ville-meter::-moz-meter-bar {
   border: none !important;
   border-radius: var(--radius, var(--borderRadiusMedium, 0.375rem));
   background: transparent !important;
-  color: var(--muted, var(--colorNeutralForeground2, currentColor));
+  color: var(--muted-foreground, var(--colorNeutralForeground2, var(--mantine-color-dimmed, var(--muted, currentColor))));
   cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease;
 }
@@ -978,14 +988,23 @@ html[data-ville-theme="mantine"] .ville-tabview-button[data-active="true"] {
 }
 
 .ville-toolbar [role="separator"][aria-orientation="vertical"] {
-  width: 1px;
+  display: block;
+  width: 1px !important;
+  min-width: 1px;
   height: 1.25rem;
   min-height: 1.25rem;
+  margin-block: 0 !important;
   margin-inline: 0.25rem;
+  padding: 0;
   background-color: var(--border, var(--background-modifier-border, var(--mantine-color-default-border, rgba(128, 128, 128, 0.3))));
-  border: 0;
+  border: 0 !important;
   align-self: center;
   flex: 0 0 1px;
+}
+
+.ville-toolbar [role="separator"][aria-orientation="vertical"]::before,
+.ville-toolbar [role="separator"][aria-orientation="vertical"]::after {
+  display: none;
 }
 
 .ville-splitpane {
@@ -1112,7 +1131,7 @@ select.ville-nativeselect {
 
   /* Native `::picker-icon` pseudo-element is automatically excluded from the AOM accessibility tree */
   select.ville-nativeselect::picker-icon {
-    color: var(--muted, var(--text-muted, var(--mantine-color-dimmed, #888888)));
+    color: var(--muted-foreground, var(--text-muted, var(--mantine-color-dimmed, var(--muted, #71717a))));
     transition: transform 150ms ease;
   }
 
@@ -1134,7 +1153,7 @@ select.ville-nativeselect {
   select.ville-nativeselect optgroup {
     font-weight: 600;
     font-size: 0.75rem;
-    color: var(--muted, var(--text-muted, var(--mantine-color-dimmed, #888888)));
+    color: var(--muted-foreground, var(--text-muted, var(--mantine-color-dimmed, var(--muted, #71717a))));
     padding: 0.35rem 0.5rem 0.15rem;
   }
 
@@ -1153,7 +1172,7 @@ select.ville-nativeselect {
 
   select.ville-nativeselect option:hover,
   select.ville-nativeselect option:focus-visible {
-    background-color: var(--default, var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.14)))));
+    background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.14)))))))));
     outline: none;
   }
 
@@ -1231,8 +1250,8 @@ ol.ville-simplelist[data-with-border="true"] {
 }
 
 @media (hover: hover) {
-  .ville-simplelist-item:hover:not([data-disabled="true"]) {
-    background-color: var(--default, var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.12)))));
+  .ville-simplelist-item:hover:not([data-disabled="true"]):not([data-selected="true"]) {
+    background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.12)))))))));
   }
 }
 
@@ -1240,7 +1259,6 @@ ol.ville-simplelist[data-with-border="true"] {
   background-color: var(--villeui-color-light, #40c05726);
   color: var(--villeui-color-light-color, inherit);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 0 var(--villeui-color-filled, #30a133);
 }
 
 /* Pure Semantic <table> (`SimpleTable`) vendor-neutral baseline mechanics */
@@ -1308,8 +1326,8 @@ table.ville-simpletable[data-with-table-border="true"] {
 }
 
 @media (hover: hover) {
-  .ville-simpletable-tbody > .ville-simpletable-tr[data-hover="true"]:hover {
-    background-color: var(--default, var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.1)))));
+  .ville-simpletable-tbody > .ville-simpletable-tr[data-hover="true"]:hover:not([data-selected="true"]) {
+    background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.1)))))))));
     cursor: pointer;
   }
 }
@@ -1318,7 +1336,6 @@ table.ville-simpletable[data-with-table-border="true"] {
   background-color: var(--villeui-color-light, #40c05726) !important;
   color: var(--villeui-color-light-color, inherit);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 0 var(--villeui-color-filled, #30a133);
 }
 
 .ville-simpletable-caption {
@@ -1369,7 +1386,7 @@ table.ville-simpletable[data-with-table-border="true"] {
 }
 
 .ville-table-th[data-sortable="true"]:hover {
-  background-color: var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.1))));
+  background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.1)))))))));
 }
 
 .ville-table-col-resizer:hover {
@@ -1399,7 +1416,6 @@ table.ville-simpletable[data-with-table-border="true"] {
   background-color: var(--villeui-color-light, #40c05726);
   color: var(--villeui-color-light-color, inherit);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 0 var(--villeui-color-filled, #30a133);
 }
 
 /* Advanced `ville.ui.tree.Tree` (`<ul role="tree">` + `<li role="treeitem">`) */
@@ -1440,8 +1456,8 @@ ul.ville-tree[data-with-lines="true"] ul.ville-tree-subtree {
 }
 
 @media (hover: hover) {
-  .ville-tree-label:hover:not([data-disabled="true"]) {
-    background-color: var(--default, var(--accent, var(--background-modifier-hover, var(--mantine-color-default-hover, rgba(128, 128, 128, 0.12)))));
+  .ville-tree-label:hover:not([data-disabled="true"]):not([data-selected="true"]) {
+    background-color: var(--colorSubtleBackgroundHover, var(--mui-palette-action-hover, var(--cds-layer-hover-01, var(--clean-surface-hover, var(--background-modifier-hover, var(--mantine-color-default-hover, var(--default, var(--accent, rgba(128, 128, 128, 0.12)))))))));
   }
 }
 
@@ -1449,7 +1465,6 @@ ul.ville-tree[data-with-lines="true"] ul.ville-tree-subtree {
   background-color: var(--villeui-color-light, #40c05726);
   color: var(--villeui-color-light-color, inherit);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 0 var(--villeui-color-filled, #30a133);
 }
 
 .ville-tree-chevron {
@@ -1525,9 +1540,9 @@ dialog.ville-drawer {
   position: fixed;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--wtx-border-strong, var(--border, rgba(128, 128, 128, 0.25)));
-  background-color: var(--wtx-bg-surface, var(--overlay, var(--card, #18181b)));
-  color: var(--wtx-text-primary, var(--foreground, inherit));
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.25)));
+  background-color: var(--overlay, var(--card, var(--ville-surface, var(--surface, var(--background-primary, #ffffff)))));
+  color: var(--overlay-foreground, var(--foreground, var(--ville-text, inherit)));
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
   flex-direction: column;
   gap: 0;
@@ -1637,12 +1652,12 @@ dialog.ville-drawer[data-backdrop="transparent"]::backdrop {
   width: 2.75rem;
   height: 0.3rem;
   border-radius: 9999px;
-  background-color: color-mix(in oklab, var(--wtx-text-secondary, #a1a1aa) 55%, transparent);
+  background-color: color-mix(in oklab, var(--muted-foreground, var(--mantine-color-dimmed, #71717a)) 55%, transparent);
   transition: background-color 140ms ease, width 140ms ease;
 }
 
 .ville-drawer-handle-row:hover .ville-drawer-handle {
-  background-color: var(--wtx-text-primary, #fafafa);
+  background-color: var(--ville-text, var(--foreground, currentColor));
   width: 3.25rem;
 }
 
@@ -1672,7 +1687,7 @@ dialog.ville-drawer[data-backdrop="transparent"]::backdrop {
 
 .ville-drawer-subtitle {
   font-size: 0.8rem;
-  color: var(--wtx-text-secondary, var(--muted, #a1a1aa));
+  color: var(--muted-foreground, var(--mantine-color-dimmed, var(--text-muted, var(--muted, #71717a))));
   line-height: 1.4;
 }
 
@@ -1689,8 +1704,8 @@ dialog.ville-drawer[data-backdrop="transparent"]::backdrop {
   justify-content: flex-end;
   gap: 0.5rem;
   padding: 0.85rem 1.25rem;
-  border-top: 1px solid var(--wtx-border, var(--border, rgba(128, 128, 128, 0.2)));
-  background-color: color-mix(in oklab, var(--wtx-bg-surface, #18181b) 92%, transparent);
+  border-top: 1px solid var(--ville-border, var(--border, rgba(128, 128, 128, 0.2)));
+  background-color: var(--surface-secondary, var(--ville-surface, var(--surface, #ffffff)));
   flex-shrink: 0;
 }
 
@@ -1823,7 +1838,7 @@ table.ville-simpletable[data-wide="true"] {
 
 .ville-table-colmenu-hint {
   font-size: 0.75rem;
-  color: var(--wtx-text-secondary, var(--muted, #a1a1aa));
+  color: var(--muted-foreground, var(--mantine-color-dimmed, var(--text-muted, var(--muted, #71717a))));
 }
 
 .ville-table-colmenu-popover {
@@ -1834,9 +1849,9 @@ table.ville-simpletable[data-wide="true"] {
   max-height: 20rem;
   overflow-y: auto;
   border-radius: 0.7rem;
-  border: 1px solid var(--wtx-border-strong, var(--border, #27272a));
-  background-color: var(--wtx-bg-surface, var(--overlay, var(--surface, #18181b)));
-  color: var(--wtx-text-primary, var(--foreground, #fafafa));
+  border: 1px solid var(--border, var(--background-modifier-border, rgba(128, 128, 128, 0.25)));
+  background-color: var(--overlay, var(--card, var(--ville-surface, var(--surface, var(--background-primary, #ffffff)))));
+  color: var(--overlay-foreground, var(--foreground, var(--ville-text, inherit)));
   box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
 }
 
@@ -1989,7 +2004,7 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
 .ville-checkedlist-box[data-checked="true"] {
   background-color: var(--wtx-theme-accent, var(--primary, var(--villeui-color-filled, #30a133)));
   border-color: var(--wtx-theme-accent, var(--primary, var(--villeui-color-filled, #30a133)));
-  color: #ffffff;
+  color: var(--primary-foreground, var(--ville-accent-foreground, #ffffff));
 }
 
 /* Path B Multi-Select CheckedSelectBox (`ville.ui.form.CheckedSelectBox`) */
@@ -2083,6 +2098,11 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
 .ville-alert[data-variant="filled"] {
   background: var(--_alert-accent);
   border-color: var(--_alert-accent);
+  color: var(--ville-accent-foreground, #ffffff);
+}
+.ville-alert[data-variant="filled"][data-severity="success"],
+.ville-alert[data-variant="filled"][data-severity="warning"],
+.ville-alert[data-variant="filled"][data-severity="error"] {
   color: #ffffff;
 }
 .ville-alert[data-variant="outline"] {
@@ -2177,7 +2197,7 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
 
 /* Badge (`ville.ui.indicator.Badge`) */
 .ville-badge {
-  --_badge-accent: var(--ville-accent, #228be6);
+  --_badge-accent: var(--ville-accent, #48cd4a);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2190,17 +2210,29 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
   line-height: 1;
   white-space: nowrap;
   background: var(--_badge-accent);
-  color: #ffffff;
+  color: var(--ville-accent-foreground, #ffffff);
   border: 1px solid transparent;
 }
-.ville-badge[data-severity="neutral"] { --_badge-accent: #495057; }
-.ville-badge[data-severity="info"]    { --_badge-accent: var(--ville-accent, #1565c0); }
-.ville-badge[data-severity="success"] { --_badge-accent: var(--ville-success, #1b7420); }
+.ville-badge[data-severity="neutral"] {
+  --_badge-accent: #495057;
+  color: #ffffff;
+}
+.ville-badge[data-severity="info"] {
+  --_badge-accent: var(--ville-accent, #1565c0);
+  color: var(--ville-accent-foreground, #ffffff);
+}
+.ville-badge[data-severity="success"] {
+  --_badge-accent: var(--ville-success, #1b7420);
+  color: #ffffff;
+}
 .ville-badge[data-severity="warning"] {
   --_badge-accent: var(--ville-warning, #f59f00);
   color: #18181b;
 }
-.ville-badge[data-severity="error"]   { --_badge-accent: var(--ville-danger, #c92a2a); }
+.ville-badge[data-severity="error"] {
+  --_badge-accent: var(--ville-danger, #c92a2a);
+  color: #ffffff;
+}
 .ville-badge[data-variant="light"] {
   background: color-mix(in srgb, var(--_badge-accent) 16%, transparent);
   color: var(--_badge-accent);
@@ -2209,6 +2241,11 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
   background: transparent;
   border-color: var(--_badge-accent);
   color: var(--_badge-accent);
+}
+.ville-badge[data-severity="success"][data-variant="light"],
+.ville-badge[data-severity="success"][data-variant="outline"] {
+  color: light-dark(#1b7420, #4ade80);
+  border-color: light-dark(#1b7420, #4ade80);
 }
 .ville-badge[data-severity="warning"][data-variant="light"],
 .ville-badge[data-severity="warning"][data-variant="outline"] {
@@ -2235,7 +2272,7 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
 }
 .ville-loader {
   --_loader-size: 1.5rem;
-  --_loader-color: var(--ville-accent, #228be6);
+  --_loader-color: var(--ville-accent-text, var(--ville-accent, #48cd4a));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2348,8 +2385,8 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 .ville-card[data-variant="filled"] {
-  background: color-mix(in srgb, var(--ville-accent, #228be6) 7%, var(--ville-surface, #f8f9fa));
-  border-color: transparent;
+  background: color-mix(in srgb, var(--ville-accent, #48cd4a) 12%, var(--ville-surface, #f8f9fa));
+  border-color: color-mix(in srgb, var(--ville-accent, #48cd4a) 28%, var(--ville-border, transparent));
 }
 .ville-card[data-radius="xs"] { border-radius: 0.25rem; }
 .ville-card[data-radius="sm"] { border-radius: 0.375rem; }
@@ -2422,15 +2459,22 @@ fieldset.ville-fieldset[data-unchecked="true"] > :not(legend) {
 .ville-pagination[data-size="xs"] .ville-pagination-btn { min-width: 1.5rem; height: 1.5rem; font-size: 0.72rem; }
 .ville-pagination[data-size="sm"] .ville-pagination-btn { min-width: 1.75rem; height: 1.75rem; font-size: 0.78rem; }
 .ville-pagination[data-size="lg"] .ville-pagination-btn { min-width: 2.35rem; height: 2.35rem; font-size: 0.95rem; }
-.ville-pagination-btn:hover:not(:disabled) {
+.ville-pagination-btn:hover:not(:disabled):not([data-active="true"]) {
   background: color-mix(in srgb, var(--ville-accent, #228be6) 12%, transparent);
   border-color: var(--ville-accent, #228be6);
 }
 .ville-pagination-btn[data-active="true"] {
-  background: var(--ville-accent, #228be6);
-  border-color: var(--ville-accent, #228be6);
-  color: #ffffff;
+  background: var(--ville-accent, #48cd4a);
+  border-color: var(--ville-accent, #48cd4a);
+  color: var(--ville-accent-foreground, #ffffff);
   font-weight: 600;
+}
+@media (hover: hover) {
+  .ville-pagination-btn[data-active="true"]:hover:not(:disabled) {
+    background: var(--villeui-color-filled-hover, var(--ville-accent, #48cd4a));
+    border-color: var(--villeui-color-filled-hover, var(--ville-accent, #48cd4a));
+    color: var(--ville-accent-foreground, #ffffff);
+  }
 }
 .ville-pagination-btn:disabled {
   opacity: 0.4;
@@ -2493,13 +2537,13 @@ button.ville-stepper-trigger { cursor: pointer; }
   flex-shrink: 0;
 }
 .ville-stepper-step[data-status="active"] .ville-stepper-indicator {
-  border-color: var(--ville-accent, #228be6);
-  color: var(--ville-accent, #228be6);
+  border-color: var(--ville-accent-text, var(--ville-accent, #48cd4a));
+  color: var(--ville-accent-text, var(--ville-accent, #48cd4a));
 }
 .ville-stepper-step[data-status="completed"] .ville-stepper-indicator {
-  border-color: var(--ville-accent, #228be6);
-  background: var(--ville-accent, #228be6);
-  color: #ffffff;
+  border-color: var(--ville-accent, #48cd4a);
+  background: var(--ville-accent, #48cd4a);
+  color: var(--ville-accent-foreground, #ffffff);
 }
 .ville-stepper-step[data-status="error"] .ville-stepper-indicator {
   border-color: var(--ville-danger, #e03131);
@@ -2542,9 +2586,25 @@ button.ville-stepper-trigger { cursor: pointer; }
   margin-top: 0.75rem;
 }
 .ville-alert-dialog[data-severity="danger"] .ville-alert-dialog-confirm {
-  background: var(--ville-danger, #e03131);
-  border-color: var(--ville-danger, #e03131);
-  color: #ffffff;
+  --button-bg: var(--danger, var(--mantine-color-red-6, var(--ville-danger, #e03131)));
+  --button-hover: var(--danger-hover, var(--mantine-color-red-7, color-mix(in srgb, var(--danger, var(--ville-danger, #e03131)) 84%, black)));
+  --button-color: #ffffff;
+  --button-hover-color: #ffffff;
+  background: var(--danger, var(--mantine-color-red-6, var(--ville-danger, #e03131))) !important;
+  border-color: var(--danger, var(--mantine-color-red-6, var(--ville-danger, #e03131))) !important;
+  color: #ffffff !important;
+}
+@media (hover: hover) {
+  .ville-alert-dialog[data-severity="danger"] .ville-alert-dialog-confirm:hover:not(:disabled):not([data-disabled="true"]) {
+    background: var(--danger-hover, var(--mantine-color-red-7, color-mix(in srgb, var(--danger, var(--ville-danger, #e03131)) 84%, black))) !important;
+    border-color: var(--danger-hover, var(--mantine-color-red-7, color-mix(in srgb, var(--danger, var(--ville-danger, #e03131)) 84%, black))) !important;
+    color: #ffffff !important;
+  }
+}
+.ville-alert-dialog[data-severity="danger"] .ville-alert-dialog-confirm:active:not(:disabled):not([data-disabled="true"]) {
+  background: color-mix(in srgb, var(--danger, var(--ville-danger, #e03131)) 76%, black) !important;
+  border-color: color-mix(in srgb, var(--danger, var(--ville-danger, #e03131)) 76%, black) !important;
+  color: #ffffff !important;
 }
 
 
@@ -2607,8 +2667,8 @@ button.ville-stepper-trigger { cursor: pointer; }
   width: 3rem;
   height: 3rem;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--ville-accent, #228be6) 12%, transparent);
-  color: var(--ville-accent, #228be6);
+  background: color-mix(in srgb, var(--ville-accent, #48cd4a) 14%, transparent);
+  color: var(--ville-accent-text, var(--ville-accent, #48cd4a));
   margin-block-end: 0.25rem;
 }
 .ville-empty-state-title {
@@ -2737,7 +2797,7 @@ button.ville-stepper-trigger { cursor: pointer; }
 .ville-segmented-control[data-size="lg"] .ville-segmented-item { padding: 0.48rem 1rem; font-size: 0.92rem; }
 .ville-segmented-item[data-active="true"] {
   background: var(--ville-surface, #ffffff);
-  color: var(--ville-accent, #228be6);
+  color: var(--ville-accent-text, var(--ville-text, inherit));
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
